@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600&display=swap');
+/* Web fonts are linked in layout.tsx, so they load once */
 @import 'tailwindcss';
 
 /* Kassandra's name and all text: Morpheus. Unused faces (Fette National Fraktur,
@@ -31,6 +31,8 @@
   --oxblood: #3d0b12;
   --oxblood-deep: #200407;
   --oxblood-bright: #761725;
+  /* A lighter oxblood for small text and error messages on black (WCAG AA) */
+  --oxblood-light: #db6b7e;
 
   --emerald: #087f5b;
   --emerald-deep: #034a36;
@@ -428,7 +430,7 @@ summary::-webkit-details-marker {
 
 .language-selector__code {
   font-family: var(--text);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -569,7 +571,7 @@ summary::-webkit-details-marker {
 
 .legal-footer__contact span {
   color: var(--emerald-bright);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.24em;
   line-height: 1;
@@ -669,7 +671,7 @@ summary::-webkit-details-marker {
   max-width: 80ch;
   margin: 0;
   color: var(--bone);
-  font-size: clamp(8px, 0.72vw, 11px);
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -692,7 +694,7 @@ summary::-webkit-details-marker {
   padding-bottom: 4px;
   border-bottom: 1px solid transparent;
   color: var(--bone);
-  font-size: 9.1px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-decoration: none;
@@ -1500,7 +1502,7 @@ main {
   justify-content: space-between;
   gap: 20px;
   color: var(--bone);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1590,7 +1592,7 @@ main {
 .menu__foot {
   margin: 0;
   color: var(--emerald-bright);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1609,7 +1611,7 @@ main {
   align-items: center;
   gap: 9px;
   color: var(--bone);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-decoration: none;
@@ -1666,7 +1668,7 @@ main {
   .menu__socials a {
     flex-direction: column;
     gap: 5px;
-    font-size: 7px;
+    font-size: 11px;
     text-align: center;
   }
 }
@@ -1702,7 +1704,7 @@ main {
   height: 100dvh;
   flex-direction: column;
   padding: clamp(24px, 2.5vw, 36px);
-  background: #11100f;
+  background: var(--ink);
   color: var(--bone);
   box-shadow: -18px 0 48px rgb(0 0 0 / 20%);
   transform: translateX(100%);
@@ -2234,9 +2236,9 @@ main {
   padding: 6px 4px;
   border: 0;
   background: none;
-  color: #ffffff;
+  color: var(--bone);
   font-family: var(--name);
-  font-size: 8.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.34em;
   text-indent: 0.34em;
@@ -2335,8 +2337,8 @@ main {
   z-index: 2147483647;
   transform: translateY(-150%);
   border-radius: 6px;
-  background: #111827;
-  color: #fff;
+  background: var(--oxblood);
+  color: var(--bone);
   padding: 8px 12px;
   font:
     600 14px/1.2 system-ui,
@@ -2410,7 +2412,7 @@ main {
   border-bottom: 1px solid var(--emerald-bright);
   color: var(--bone);
   font-family: var(--text);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-decoration: none;
@@ -2446,7 +2448,7 @@ main {
 
 .works-page__intro span {
   color: var(--bone-dim);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .works-grid {
@@ -2503,7 +2505,7 @@ main {
   gap: 12px;
   color: var(--emerald-bright);
   font-family: var(--text);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2552,7 +2554,7 @@ main {
 .works-card__credits dt {
   color: var(--emerald-bright);
   font-family: var(--text);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -2576,7 +2578,7 @@ main {
   border-bottom: 1px solid var(--oxblood-bright);
   color: var(--bone);
   font-family: var(--text);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-decoration: none;
@@ -2587,7 +2589,7 @@ main {
   width: 100%;
   margin-top: 30px;
   border-radius: 18px;
-  background: #000;
+  background: var(--ink);
 }
 
 .works-card__gallery {
@@ -2613,7 +2615,7 @@ main {
   margin-top: 9px;
   color: var(--bone-dim);
   font-family: var(--text);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -2729,7 +2731,7 @@ main {
 .news-detail time,
 .award-card > p {
   color: var(--emerald-bright);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2792,7 +2794,7 @@ main {
 }
 
 .contact-form__error {
-  color: #ffb4b4;
+  color: var(--oxblood-light);
   font-size: 0.85rem;
 }
 
@@ -2827,7 +2829,7 @@ main {
   border: 1px solid var(--emerald-bright);
   border-radius: 999px;
   color: var(--emerald-bright);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2898,7 +2900,7 @@ main {
 
 /* A lighter oxblood so the small recognition label is readable (WCAG AA) */
 .award-card h3 {
-  color: #db6b7e;
+  color: var(--oxblood-light);
   font-family: var(--name);
   font-size: 0.85rem;
   text-transform: uppercase;
@@ -3116,7 +3118,7 @@ main {
 }
 
 /* ============================================================
-   About page: a personal portrait beneath the gold frame
+   About page: her portrait in the arched frame
    ============================================================ */
 
 .about__profile {
@@ -3233,7 +3235,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--emerald-bright);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -3362,7 +3364,7 @@ blockquote {
   }
 
   .hero__roles {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .legal-footer {
@@ -3402,7 +3404,7 @@ blockquote {
   .hero__roles {
     width: max-content;
     max-width: none;
-    font-size: clamp(5px, 1.5vw, 8px);
+    font-size: 11px;
     letter-spacing: 0.08em;
     line-height: 1;
   }
@@ -3632,7 +3634,7 @@ select,
   );
 }
 
-/* A hairline of gold traces the opening while it is narrow */
+/* An oxblood hairline traces the opening while it is narrow */
 .has-zoom [data-zoom]::before {
   position: absolute;
   z-index: 0;
@@ -3640,10 +3642,10 @@ select,
   right: var(--ap-side);
   bottom: 0;
   left: var(--ap-side);
-  border: 1px solid rgb(201 162 74 / 60%);
+  border: 1px solid rgb(219 107 126 / 45%);
   border-bottom: 0;
   border-radius: var(--ap-round) var(--ap-round) 0 0;
-  background: radial-gradient(ellipse at 50% 0%, rgb(201 162 74 / 8%), transparent 65%);
+  background: radial-gradient(ellipse at 50% 0%, rgb(118 23 37 / 14%), transparent 65%);
   content: '';
   opacity: calc(1 - var(--zoom-open));
   pointer-events: none;
@@ -3725,8 +3727,8 @@ select,
   --delay: 0.18;
 }
 
-/* ---------- Profile: the portrait comes into focus and a gallery light
-   sweeps across the gold frame ---------- */
+/* ---------- Profile: the portrait comes into focus and a soft light
+   sweeps across it ---------- */
 .has-zoom #profile .profile__photo-window img {
   filter: blur(calc((1 - var(--zoom-open)) * 8px));
 }
@@ -3735,17 +3737,16 @@ select,
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgb(255 233 180 / 55%) 50%, transparent 62%);
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 38%, rgb(239 232 221 / 22%) 50%, transparent 62%);
   background-position: calc(110% - 120% * var(--zoom-open)) 0;
   background-size: 300% 100%;
   content: '';
-  mask: url('/images/ornate-gold-baroque-frame.webp') center / contain no-repeat;
-  -webkit-mask: url('/images/ornate-gold-baroque-frame.webp') center / contain no-repeat;
   mix-blend-mode: screen;
   pointer-events: none;
 }
 
-/* ---------- Festivals & Awards: a gold line writes itself under each entry;
+/* ---------- Festivals & Awards: an emerald line writes itself under each entry;
    while the list is waiting, it flickers like a marquee before it lights ---------- */
 .has-zoom #festivals .awards--home li::after {
   --step: clamp(0, (var(--zoom-open) - 0.45 - var(--delay, 0)) * 3, 1);
@@ -3754,7 +3755,7 @@ select,
   bottom: -1px;
   left: 0;
   height: 1px;
-  background: linear-gradient(90deg, #c9a24a, rgb(201 162 74 / 35%) 70%, transparent);
+  background: linear-gradient(90deg, var(--emerald-bright), rgb(8 127 91 / 35%) 70%, transparent);
   content: '';
   transform: scaleX(var(--step));
   transform-origin: left center;
@@ -3795,7 +3796,7 @@ select,
   60%,
   100% {
     opacity: 1;
-    text-shadow: 0 0 18px rgb(201 162 74 / 45%);
+    text-shadow: 0 0 18px rgb(80 200 120 / 40%);
   }
 }
 
@@ -4045,7 +4046,7 @@ select,
 }
 
 .legal-footer__copy nav a {
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   opacity: 0.72;
   text-transform: uppercase;
@@ -4098,7 +4099,7 @@ select,
 
   .legal-footer__rights {
     justify-self: stretch;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.08em;
   }
 }
@@ -4129,7 +4130,7 @@ select,
 }
 
 .legal-footer__copy nav a {
-  font-size: clamp(7.5px, 2.15vw, 10.5px);
+  font-size: 11px;
   letter-spacing: clamp(0.08em, 0.6vw, 0.18em);
 }
 
@@ -4145,7 +4146,7 @@ select,
 
 /* ============================================================
    Profile on the homepage. On phones, one centred column: her name, then
-   her portrait in the gold frame, then the roles and her words. On larger
+   her portrait in the arched frame, then the roles and her words. On larger
    screens her name and words sit on the left and the framed portrait on
    the right.
    ============================================================ */
@@ -4383,13 +4384,13 @@ select,
 }
 
 .hero__roles {
-  font-size: clamp(9px, 0.78vw, 12px);
+  font-size: clamp(11px, 0.78vw, 12px);
   font-weight: 500;
   letter-spacing: 0.22em;
 }
 
 .hero__nav a {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.2em;
 }
@@ -4412,7 +4413,7 @@ select,
 
 @media (max-width: 640px) {
   .hero__roles {
-    font-size: clamp(7.5px, 2.3vw, 9px);
+    font-size: 11px;
     letter-spacing: 0.08em;
   }
 }
@@ -4484,7 +4485,7 @@ select,
 
   #works .button-row .btn {
     padding: 0 11px;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.1em;
   }
 }
@@ -4515,7 +4516,7 @@ select,
 }
 
 .legal-footer__contact span {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
 }
@@ -4540,7 +4541,7 @@ select,
   grid-area: auto;
   padding: 0;
   border: 0;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-align: left;
 }
@@ -4552,7 +4553,7 @@ select,
 }
 
 .legal-footer__bar nav a {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
   opacity: 0.6;
@@ -4594,7 +4595,7 @@ select,
   }
 
   .legal-footer__rights {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.04em;
     text-align: center;
   }
@@ -5445,7 +5446,7 @@ body:has(.contact-page__body) .contact-page__body {
    ============================================================ */
 @media (min-width: 900px) {
   .profile--home .profile__roles {
-    font-size: clamp(8px, 0.78vw, 11px);
+    font-size: 11px;
     letter-spacing: 0.12em;
     white-space: nowrap;
   }
@@ -5489,7 +5490,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 
   .legal-footer__bar nav a {
-    font-size: clamp(7.5px, 2.2vw, 8.5px);
+    font-size: 11px;
     letter-spacing: 0.1em;
     white-space: nowrap;
   }
@@ -5498,7 +5499,7 @@ body:has(.contact-page__body) .contact-page__body {
 /* Phones: the green roles line under her name sits on one line */
 @media (max-width: 899px) {
   .profile--home .profile__roles {
-    font-size: clamp(7px, 2.25vw, 11px);
+    font-size: 11px;
     letter-spacing: 0.1em;
     white-space: nowrap;
   }
@@ -5515,7 +5516,7 @@ body:has(.contact-page__body) .contact-page__body {
 
   .works-card .works-card__credits dt {
     margin-bottom: 4px;
-    font-size: clamp(9px, 2.8vw, 11px);
+    font-size: 11px;
     letter-spacing: 0.12em;
     white-space: nowrap;
   }
@@ -5558,7 +5559,7 @@ body:has(.contact-page__body) .contact-page__body {
 
   .work .credits dt {
     margin-bottom: 4px;
-    font-size: clamp(9px, 2.8vw, 11px);
+    font-size: 11px;
     letter-spacing: 0.12em;
     white-space: nowrap;
   }
@@ -5583,7 +5584,7 @@ body:has(.contact-page__body) .contact-page__body {
    sits on one line */
 @media (max-width: 700px) {
   .works-card .works-card__body > p.works-card__meta {
-    font-size: clamp(7.5px, 2.4vw, 10px);
+    font-size: 11px;
     letter-spacing: 0.1em;
     white-space: nowrap;
   }
@@ -5592,7 +5593,7 @@ body:has(.contact-page__body) .contact-page__body {
 /* Phones: her roles line under the Films page heading on one line */
 @media (max-width: 700px) {
   .works-page:not(.writing-page) .works-page__intro span {
-    font-size: clamp(7px, 2.25vw, 11px);
+    font-size: 11px;
     letter-spacing: 0.1em;
     white-space: nowrap;
   }
@@ -5658,7 +5659,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 
   .writing-page .writing-page__intro span {
-    font-size: clamp(7.5px, 2.5vw, 11px);
+    font-size: 11px;
     letter-spacing: 0.12em;
     white-space: nowrap;
   }
@@ -5667,7 +5668,7 @@ body:has(.contact-page__body) .contact-page__body {
 /* Phones: the privacy line under the contact form fits on two lines */
 @media (max-width: 700px) {
   .contact-page__privacy {
-    font-size: clamp(10px, 2.9vw, 12px);
+    font-size: clamp(11px, 2.9vw, 12px);
     line-height: 1.5;
     text-wrap: balance;
   }
@@ -5906,4 +5907,87 @@ body:has(.contact-page__body) .contact-page__body {
     width: min(100%, calc((100svh - clamp(18px, 2.8vw, 42px) * 2 - 62px) * 16 / 9));
     margin-inline: auto;
   }
+}
+
+/* ============================================================
+   Polish pass, November 2026. Keep this block last: it settles
+   the earlier layers above.
+   ============================================================ */
+
+/* Her portrait in an arched window: an oxblood hairline outside, an emerald
+   one around the photograph. This replaces the gilt frame from the Figma
+   export (the site has no gold, and that frame image was missing). */
+.profile .profile__photo {
+  width: min(100%, 400px);
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgb(219 107 126 / 45%);
+  border-radius: 999px 999px 20px 20px;
+  background: radial-gradient(ellipse at 50% 30%, rgb(118 23 37 / 30%), transparent 70%);
+  box-shadow: 0 26px 38px rgb(0 0 0 / 42%);
+}
+
+.profile .profile__photo-window {
+  top: 10px;
+  left: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  border-radius: 999px 999px 12px 12px;
+  box-shadow: 0 0 0 1px var(--emerald);
+}
+
+.has-zoom #profile .profile__photo::after {
+  inset: 10px;
+  border-radius: 999px 999px 12px 12px;
+}
+
+/* A film with no poster yet: a quiet oxblood glow, never a "TBA" label */
+.work__poster-empty,
+.works-card__empty {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(118 23 37 / 35%), transparent 70%), var(--ink-raised);
+}
+
+/* The uploaded trailer plays in the 16:9 box */
+.preview__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  object-fit: contain;
+}
+
+/* Phones and small tablets: with every label at a readable 11px, lines that
+   used to be squeezed onto one row now wrap neatly instead */
+@media (max-width: 700px) {
+  .hero__roles {
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  .legal-footer__copy nav,
+  .legal-footer__bar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+    white-space: normal;
+  }
+
+  .legal-footer__rights {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 899px) {
+  .profile--home .profile__roles {
+    text-wrap: balance;
+    white-space: normal;
+  }
+}
+
+/* 404: a way back instead of a dead end */
+.not-found__actions {
+  justify-content: center;
+  margin: clamp(28px, 4vw, 48px) auto clamp(80px, 10vw, 140px);
 }
