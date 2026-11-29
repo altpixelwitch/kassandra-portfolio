@@ -25,12 +25,16 @@ export const HOLD = 0.45 // the screen stays fully engulfed for a moment
 export const REVEAL = 1.15 // the vegetation fades away onto the homepage
 export const END = COVER_END + HOLD + REVEAL
 
-/* The existing garden's colours: flat, like cut paper */
-const VINE = '#0b7d55'
-const VINE_DEEP = '#0a3a2b'
-const ROSE = '#7c0a1c'
-const ROSE_LINE = '#b52a40'
-const ROSE_DEEP = '#4e0611'
+/* Flat colours, like cut paper, kept as dark as the logo itself so nothing
+   outshines it: the roses are the logo's own oxblood (#651928, measured from
+   the PNG) and the greens are deep, shadowed emeralds */
+const VINE = '#114a37'
+const LEAF = '#0f4231'
+const LEAF_DARK = '#0b3326'
+const VINE_DEEP = '#0a2119'
+const ROSE = '#5e1726'
+const ROSE_LINE = '#7a2536'
+const ROSE_DEEP = '#3b0c16'
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
@@ -95,11 +99,13 @@ const popOut = (p: number) => {
   return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2)
 }
 
-/* Turns the logo's box on screen into seeds and an oval for the garden */
+/* Turns the logo's box on screen into seeds and an oval for the garden.
+   Nothing grows across the drawing: each sprig continues beyond the oval's
+   outer line, so three to four shoots leave the rim just outside each sprig,
+   fanning outwards from it like the sprig growing on past its frame. */
 export function seedsFromLogo(rect: { left: number; top: number; width: number; height: number }) {
   const sx = rect.width / LOGO_SIZE.w
   const sy = rect.height / LOGO_SIZE.h
-  const at = ([x, y]: [number, number]) => ({ x: rect.left + x * sx, y: rect.top + y * sy })
   const oval: Oval = {
     cx: rect.left + LOGO_OVAL.cx * sx,
     cy: rect.top + LOGO_OVAL.cy * sy,
@@ -107,26 +113,27 @@ export function seedsFromLogo(rect: { left: number; top: number; width: number; 
     ry: LOGO_OVAL.ry * sy,
   }
   const seeds: Seed[] = []
-  for (const sprig of LOGO_SPRIGS) {
-    sprig.forEach((end, i) => {
-      const p = at(end)
-      const other = at(sprig[1 - i])
-      /* away from the centre of the drawing, bent a little along the sprig */
-      const out = Math.atan2(p.y - oval.cy, p.x - oval.cx)
-      const along = Math.atan2(p.y - other.y, p.x - other.x)
-      seeds.push({ x: p.x, y: p.y, a: out })
-      seeds.push({ x: p.x, y: p.y, a: along })
-    })
-    /* and one from the middle of the sprig, straight out */
-    const mid = at([(sprig[0][0] + sprig[1][0]) / 2, (sprig[0][1] + sprig[1][1]) / 2])
-    seeds.push({ x: mid.x, y: mid.y, a: Math.atan2(mid.y - oval.cy, mid.x - oval.cx) })
-  }
+  LOGO_SPRIGS.forEach((sprig, i) => {
+    const mx = rect.left + ((sprig[0][0] + sprig[1][0]) / 2) * sx
+    const my = rect.top + ((sprig[0][1] + sprig[1][1]) / 2) * sy
+    /* where the line from the centre through the sprig meets the rim */
+    const theta = Math.atan2((my - oval.cy) / oval.ry, (mx - oval.cx) / oval.rx)
+    const fan = i === 2 ? [-0.2, -0.07, 0.07, 0.2] : [-0.16, 0, 0.16]
+    for (const k of fan) {
+      const th = theta + k
+      const x = oval.cx + Math.cos(th) * oval.rx * 1.03
+      const y = oval.cy + Math.sin(th) * oval.ry * 1.03
+      /* straight out from the rim, opening slightly like a fan */
+      const normal = Math.atan2(Math.sin(th) / oval.ry, Math.cos(th) / oval.rx)
+      seeds.push({ x, y, a: normal + k * 1.6 })
+    }
+  })
   return { seeds, oval }
 }
 
-const insideOval = (x: number, y: number, o: Oval, grow = 1) => {
-  const dx = (x - o.cx) / (o.rx * grow)
-  const dy = (y - o.cy) / (o.ry * grow)
+const insideOval = (x: number, y: number, o: Oval, grow = 1, margin = 0) => {
+  const dx = (x - o.cx) / (o.rx * grow + margin)
+  const dy = (y - o.cy) / (o.ry * grow + margin)
   return dx * dx + dy * dy <= 1
 }
 
@@ -154,7 +161,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
     for (let c = 0; c < cols; c++) {
       const x = (c - 2 + 0.5) * cell
       const y = (r - 2 + 0.5) * cell
-      if (insideOval(x, y, oval, 0.9)) occ[r * cols + c] = LOGO
+      if (insideOval(x, y, oval, 1, cell * 0.2)) occ[r * cols + c] = LOGO
     }
 
   const vines: Vine[] = []
@@ -179,7 +186,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
 
   const startVine = (x: number, y: number, a: number, t: number, depth: number, parent: number) => {
     const id = vines.length
-    vines.push({ pts: [{ x, y, t }], w: Math.max(1.3, vmin * (0.0042 - depth * 0.0006)) })
+    vines.push({ pts: [{ x, y, t }], w: Math.max(1.1, vmin * (0.0034 - depth * 0.0005)) })
     tips.push({
       x,
       y,
@@ -195,6 +202,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
   }
 
   const tryRose = (x: number, y: number, r: number, t: number) => {
+    if (insideOval(x, y, oval, 1, r * 1.05)) return false
     const span = Math.ceil(r / cell)
     const c0 = Math.floor(x / cell) + 2
     const r0 = Math.floor(y / cell) + 2
@@ -230,12 +238,12 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
       t += s / speed
       pts.push({ x, y, t })
     }
-    vines.push({ pts, w: Math.max(1.1, vmin * 0.0026) })
+    vines.push({ pts, w: Math.max(0.9, vmin * 0.0021) })
   }
 
   /* Shoots leave each sprig of the logo one after another */
   seeds.forEach((seed, i) => {
-    startVine(seed.x, seed.y, seed.a + (rand() - 0.5) * 0.5, 0.04 + i * 0.03 + rand() * 0.06, 0, -1)
+    startVine(seed.x, seed.y, seed.a + (rand() - 0.5) * 0.25, 0.05 + i * 0.035 + rand() * 0.05, 0, -1)
   })
 
   const MAX_POINTS = 11000
@@ -263,8 +271,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
       const free =
         owner === -1 ||
         owner === tip.vine ||
-        (tip.steps < 3 && owner === tip.parent) ||
-        (owner === LOGO && tip.depth === 0 && tip.steps < 4)
+        (tip.steps < 3 && owner === tip.parent)
       if (!free) continue
       placed = true
       const t = tip.t + (step / speed) * (1 + tip.depth * 0.04)
@@ -286,7 +293,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
     }
 
     /* leaves either side of the stem */
-    if (tip.steps % 2 === 0 && rand() < 0.6) {
+    if (tip.steps % 2 === 0 && rand() < 0.6 && !insideOval(tip.x, tip.y, oval, 1, cell * 0.9)) {
       tip.side = -tip.side
       leaves.push({
         x: tip.x,
@@ -385,8 +392,9 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
       const y = gy + (rand() - 0.5) * 2 * jitter
       const d = Math.min(1, fromSeeds(x, y) / Math.min(dmax, far))
       let t = COVER_START + Math.pow(d, 0.85) * span + (rand() - 0.5) * 0.22
-      /* Over the logo the carpet closes last, from its rim inwards */
-      if (insideOval(x, y, oval, 1.04)) {
+      /* Over the logo, and far enough round it that no rose's edge reaches the
+         drawing early, the carpet closes last, from the rim inwards */
+      if (insideOval(x, y, oval, 1, s * 1.05)) {
         const rim = Math.hypot((x - oval.cx) / oval.rx, (y - oval.cy) / oval.ry)
         t = Math.max(t, lastBloom - 0.45 + (1 - Math.min(1, rim)) * 0.4 + rand() * 0.05)
       }
@@ -533,8 +541,8 @@ let art: Art | null = null
 const getArt = (): Art =>
   (art ??= {
     roses: Array.from({ length: 6 }, (_, i) => drawRose(i + 1)),
-    leaf: drawLeaf(VINE),
-    darkLeaf: drawLeaf('#095c40'),
+    leaf: drawLeaf(LEAF),
+    darkLeaf: drawLeaf(LEAF_DARK),
   })
 
 function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number, img: HTMLCanvasElement) {

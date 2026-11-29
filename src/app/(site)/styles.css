@@ -2377,6 +2377,12 @@ main {
   color: var(--bone);
 }
 
+/* A quiet focus ring, so it doesn't outshine the logo but still shows */
+.garden__skip:focus-visible {
+  outline: 1px solid rgb(239 232 221 / 40%);
+  outline-offset: 3px;
+}
+
 .figma-custom-code-fragment {
   display: contents;
 }
