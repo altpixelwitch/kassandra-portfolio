@@ -2183,10 +2183,10 @@ main {
   padding: 24px max(16px, 3vw);
 }
 
-/* The KS XIII logo, exactly as supplied. Only its size is set (the width;
-   the height follows from the file's own proportions), and it is never
-   shown larger than its 1080px-wide file can draw sharply: 540px on high-
-   density screens, up to 1080px on standard ones. */
+/* The KS XIII logo, exactly as supplied. Only its size is set; the file
+   is square with empty transparent space either side of the oval (18.6% of
+   its width each side), which negative margins take out of the layout so
+   ENTER and the centring follow the drawing itself. */
 .garden__float {
   display: block;
   line-height: 0;
@@ -2195,10 +2195,12 @@ main {
 }
 
 .garden__logo {
+  --logo-w: min(115vw, 53.6svh, 1300px);
   display: block;
-  width: min(72vw, 46svh, 540px);
+  width: var(--logo-w);
   max-width: none;
   height: auto;
+  margin-inline: calc(var(--logo-w) * -0.186);
   opacity: 0;
   transition: opacity 900ms ease;
   user-select: none;
@@ -2207,12 +2209,6 @@ main {
 
 .garden__logo.is-ready {
   opacity: 1;
-}
-
-@media (max-resolution: 1.4dppx) {
-  .garden__logo {
-    width: min(72vw, 46svh, 1080px);
-  }
 }
 
 /* The whole logo drifts a few pixels up and down as one piece */

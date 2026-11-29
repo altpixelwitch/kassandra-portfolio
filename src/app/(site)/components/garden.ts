@@ -57,25 +57,25 @@ export type Garden = {
 }
 
 /* Points on the sprigs drawn in the logo, in the PNG's own pixels
-   (1080 × 1350). Each pair is the two ends of one sprig; vines leave from
-   both ends, heading away from the centre of the drawing. */
-export const LOGO_SIZE = { w: 1080, h: 1350 }
+   (4000 × 4000, with the drawing centred and empty transparent space either
+   side). Each pair is the two ends of one sprig. */
+export const LOGO_SIZE = { w: 4000, h: 4000 }
 const LOGO_SPRIGS: [number, number][][] = [
   [
-    [405, 205],
-    [252, 405],
+    [1591, 501],
+    [1104, 1137],
   ], // upper left
   [
-    [670, 205],
-    [828, 410],
+    [2434, 501],
+    [2936, 1152],
   ], // upper right
   [
-    [245, 940],
-    [400, 1135],
+    [1082, 2837],
+    [1575, 3457],
   ], // lower left
 ]
-/* The drawn oval, in the PNG's pixels */
-const LOGO_OVAL = { cx: 542, cy: 674, rx: 410, ry: 597 }
+/* The drawn oval's outer line, in the PNG's pixels (measured from the file) */
+const LOGO_OVAL = { cx: 1999.5, cy: 1990, rx: 1255, ry: 1899 }
 
 /* Seeded random so the garden grows the same way every visit */
 export function makeRandom(seed: number) {

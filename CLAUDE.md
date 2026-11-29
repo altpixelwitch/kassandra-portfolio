@@ -141,10 +141,14 @@ refuses a standalone build and the service crash-loops.
   and a carpet of foliage and oxblood roses blooms outward until **every pixel** is covered, then
   the vegetation fades away onto the homepage. Skip and Escape leave at any point; reduced motion
   goes straight in. The flowers are original drawings. Don't copy roses from references.
-- **The KS XIII logo** (`public/images/ks-xiii-logo.png`) is Emma's original Procreate artwork,
-  approved by Kass. **Never redraw, recolour, crop, retouch, re-export or replace the file.**
-  Show it with a plain `<img>` (not `next/image`, which re-encodes it), set only its width, and
-  never animate parts of it separately. The garden must never paint over it before the carpet
+- **The KS XIII logo** (`public/images/ks-xiii-logo.png`, 4000 × 4000, transparent) is Emma's
+  original Procreate export, approved by Kass. **Never redraw, recolour, crop, retouch or replace
+  it.** `ks-xiii-logo-1400/2000/2800.png` are the same file scaled down (high-quality resampling,
+  nothing else changed) so phones don't download 5 MB; if the original is ever replaced,
+  regenerate them from it. Show it with a plain `<img>` and `srcset` (not `next/image`, which
+  re-encodes it lossily), set only its width (the empty sides are taken out of the layout with
+  negative margins), and never animate parts of it separately. The sprig and oval coordinates in
+  `garden.ts` are measured from this file. The garden must never paint over it before the carpet
   closes over it last.
 - **Full coverage is tested, not assumed.** `garden.ts` explains the geometry: foliage patches of
   radius 0.72 × spacing on a staggered grid cover every point. If you change spacing, jitter or
