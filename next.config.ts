@@ -74,7 +74,8 @@ const nextConfig: NextConfig = {
     ]
   },
   poweredByHeader: false,
-  output: 'standalone',
+  /* No output: 'standalone' here. Railway starts the site with `pnpm start` (next start),
+     which refuses to run a standalone build and exits, so the service kept restarting. */
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
