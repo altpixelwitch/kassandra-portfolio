@@ -28,7 +28,8 @@ src/
       layout.tsx         Shell: fonts, particles, cursor, translator, footer
       page.tsx           Homepage (server): loads CMS data, renders HomePageClient
       styles.css         ALL public styling (~6,000 lines, see "Design rules")
-      components/        Every public component (header, intro, logo, cards, footer)
+      components/        Every public component (header, intro, logo, cards, footer);
+                         garden.ts draws the opening's vines and flower carpet
       films/ news/ poetry-writing/ awards/ about/ contact/   Public pages
       privacy/ cookies/ terms/ copyright/ accessibility/     Legal pages (CMS-backed)
       preview/           Draft preview, admin only
@@ -45,7 +46,8 @@ src/
 public/
   fonts/                 Morpheus, Inter, Cormorant Garamond, Dela Gothic One (self-hosted);
                          Deutsch and Fette Fraktur (kept, unused); licenses/ holds the OFL texts
-  images/                Serpent-on-pole emblem, Kass's headshot (fallback portrait), the ornate frame
+  images/                KS XIII logo (opening screen), serpent-on-pole emblem, Kass's headshot
+                         (fallback portrait), the ornate frame
   brand/                 Social icons (IMDb, Vimeo, YouTube, Instagram, Letterboxd, Stage 32, X)
   dark-red-rose.png      The custom link cursor
 CMS-GUIDE.md             Plain-English guide to the dashboard, for Kass
@@ -72,8 +74,10 @@ npx tsc --noEmit         # type check (the build ignores type errors, so run thi
 There are no automated tests. `next.config.ts` has `typescript.ignoreBuildErrors: true`, so a
 green build does **not** mean the types are right. Run `tsc` yourself.
 
-Deploys happen on Railway from GitHub (`railway.toml`): migrate, build, then `pnpm start`, with a
-health check on `/`.
+Deploys happen on Railway from GitHub (`railway.toml`): migrate, build, then the start command in
+`railway.toml` (migrate, then `next start` run directly so redeploys shut down cleanly), with a
+health check on `/`. Don't add `output: 'standalone'` back to `next.config.ts`: `next start`
+refuses a standalone build and the service crash-loops.
 
 ## Coding rules
 
@@ -127,11 +131,25 @@ health check on `/`.
 - **Her roles**, always in this order and wording: *Filmmaker · Poet · Performance Artist · Actor ·
   Writer*. Never the old list (screenwriter, model).
 - **Never mention London** anywhere on the site.
-- **The logo** (`KassandraLogo`) is "Kassandra" in Morpheus over "STANLEY SHOSTLE" in oxblood
-  capitals, with the serpent-on-pole emblem. It is identical everywhere; places only set its size.
-- **The intro** (`CinematicEntrance.tsx`): oxblood roses and emerald vines grow out of the name,
-  fill the screen, then grow back into it and open onto the homepage. The flowers are original
-  drawings. Don't copy roses from references.
+- **The name logo** (`KassandraLogo`) is "Kassandra" in Morpheus over "STANLEY SHOSTLE" in oxblood
+  capitals, with the serpent-on-pole emblem. It is used everywhere except the opening screen and is
+  identical everywhere; places only set its size. The professional name stays Kassandra Stanley
+  Shostle until Kass decides otherwise.
+- **The opening screen** (`CinematicEntrance.tsx` + `garden.ts`): only the KS XIII logo, floating
+  a few pixels, with a small ENTER beneath it on warm near-black (`--entrance-ink`). No name
+  lettering, no other text. After ENTER, emerald vines grow out of the sprigs drawn in the logo
+  and a carpet of foliage and oxblood roses blooms outward until **every pixel** is covered, then
+  the vegetation fades away onto the homepage. Skip and Escape leave at any point; reduced motion
+  goes straight in. The flowers are original drawings. Don't copy roses from references.
+- **The KS XIII logo** (`public/images/ks-xiii-logo.png`) is Emma's original Procreate artwork,
+  approved by Kass. **Never redraw, recolour, crop, retouch, re-export or replace the file.**
+  Show it with a plain `<img>` (not `next/image`, which re-encodes it), set only its width, and
+  never animate parts of it separately. The garden must never paint over it before the carpet
+  closes over it last.
+- **Full coverage is tested, not assumed.** `garden.ts` explains the geometry: foliage patches of
+  radius 0.72 × spacing on a staggered grid cover every point. If you change spacing, jitter or
+  patch size, re-run a pixel check of the carpet canvas at `COVER_END` at phone, tablet,
+  landscape-phone and 4K sizes, and confirm zero pixels below full opacity.
 - **No placeholder or review text on the public site** ("TBA", "goes here", "coming soon",
   "temporary"). If there's no content yet, hide the section or show a quiet empty state.
 - **No stock photos of other people.** Only Kass's own images, from the CMS.
