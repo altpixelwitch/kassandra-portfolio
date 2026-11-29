@@ -8,7 +8,7 @@ export default function GlobalError({ unstable_retry }: { unstable_retry: () => 
           style={{
             alignItems: 'center',
             background: '#151311',
-            color: '#efe8dd',
+            color: '#c9c0b3',
             display: 'flex',
             flexDirection: 'column',
             fontFamily: 'serif',
@@ -26,7 +26,7 @@ export default function GlobalError({ unstable_retry }: { unstable_retry: () => 
             onClick={() => unstable_retry()}
             style={{
               border: '1px solid #50c878',
-              color: '#efe8dd',
+              color: '#c9c0b3',
               padding: '10px 18px',
             }}
           >
