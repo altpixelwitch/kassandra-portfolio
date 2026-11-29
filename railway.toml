@@ -3,7 +3,7 @@ builder = "RAILPACK"
 buildCommand = "DATABASE_URL=\"$DATABASE_PUBLIC_URL\" pnpm payload migrate && DATABASE_URL=\"$DATABASE_PUBLIC_URL\" pnpm build"
 
 [deploy]
-startCommand = "pnpm start"
+startCommand = "NODE_OPTIONS=--no-deprecation pnpm payload migrate && NODE_OPTIONS=--no-deprecation exec node node_modules/next/dist/bin/next start"
 healthcheckPath = "/"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
