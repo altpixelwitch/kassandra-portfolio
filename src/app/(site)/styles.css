@@ -1,4 +1,3 @@
-/* Web fonts are linked in layout.tsx, so they load once */
 @import 'tailwindcss';
 
 /* Kassandra's name and all text: Morpheus. Unused faces (Fette National Fraktur,
@@ -10,6 +9,43 @@
   font-weight: 400;
   font-display: swap;
   src: url('/fonts/Morpheus-Regular.ttf') format('truetype');
+}
+
+/* Every font is served from this site, not from Google Fonts, so no visitor's
+   IP address is sent to Google (a GDPR risk in the EU). Inter, Cormorant
+   Garamond and Dela Gothic One are open-source (SIL Open Font License, see
+   public/fonts/licenses). They are cut down to Latin and Cyrillic letters to
+   stay small; Japanese, Korean and Chinese use the visitor's own system serif. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Inter-Variable.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-Variable.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-Italic-Variable.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Dela Gothic One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/DelaGothicOne-Regular.woff') format('woff');
 }
 
 /* ============================================================
@@ -75,22 +111,6 @@ body {
   -webkit-font-smoothing: antialiased;
   /* The black and its glow are painted on <html>, so the particles can sit between them and the pages */
   background: transparent;
-}
-
-/* Google Website Translator is loaded only after a visitor requests a translation. */
-html.translated-ltr body,
-html.translated-rtl body {
-  top: 0 !important;
-}
-
-.goog-te-banner-frame,
-iframe.goog-te-banner-frame {
-  display: none !important;
-}
-
-html.translated-ltr :is(h1, h2, h3, h4, p, a, button, dd, dt, li, span),
-html.translated-rtl :is(h1, h2, h3, h4, p, a, button, dd, dt, li, span) {
-  overflow-wrap: anywhere;
 }
 
 ::selection {

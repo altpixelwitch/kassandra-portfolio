@@ -57,14 +57,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={language}>
       <head>
         {renderHeadCustomCode(customScripts?.headStart, 'head-start')}
-        {/* Web fonts are linked here: the build drops @import url(...) from styles.css,
-            so without these the labels and reading text fell back to system fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600&display=swap"
-        />
+        {/* All fonts are served from this site (see the @font-face rules in
+            styles.css), so visitors' browsers never contact Google for them */}
         {renderHeadCustomCode(customScripts?.headEnd, 'head-end')}
       </head>
       <body>

@@ -71,16 +71,24 @@ route.
 
 ## Website translation
 
-The public flag selector supports English, French, Russian, Spanish, German, Italian, Japanese,
-Korean, and Simplified Chinese. English is the original and default language. Selecting another
-language loads Google Website Translator and sends the visible page text to Google for automatic
-translation; no translation API key or recurring translation subscription is required. The
-visitor’s choice is remembered in local storage and a `googtrans` cookie.
+The flag button offers nine languages: English, French, Russian, Spanish, German, Italian,
+Japanese, Korean, and Simplified Chinese. English is the original and default language.
 
-Film titles, Kassandra’s name, credit names, photographs, videos, and artwork remain in their
-original form. Newly published CMS descriptions, awards, news, and legal text are translated when
-they appear on a page. Automatic output may be inaccurate and should not be treated as an
-authoritative legal translation. Google controls service availability and processing terms.
+The translations are built into the website itself. Choosing a language swaps the page text for
+translations stored on the site, so nothing is sent to Google or any other translation service, and
+there is no subscription or API key. The visitor's choice is remembered in their browser's local
+storage, and no cookie is set.
+
+**What is translated:** everything written into the website itself, including menus, buttons,
+headings, the contact form, the cookie notice, and the built-in text of the five legal pages.
+
+**What stays in English:** anything you type into the dashboard, such as film synopses and
+descriptions, news, awards, your biography and About text, and any legal page you publish with
+your own wording. Kassandra's name, film titles, and credit names always stay as written, as do
+photographs, videos, and artwork.
+
+To have new website wording translated, a developer adds the English sentence and its translations
+to `src/app/(site)/i18n/translations.ts` (see CLAUDE.md).
 
 ## Backup and recovery
 
@@ -97,8 +105,8 @@ authoritative legal translation. Google controls service availability and proces
 ## Security and privacy notes
 
 - `/admin`, private previews, and administrative APIs are server-protected and marked no-index.
-- The **Security & Recovery** dashboard reports only controls the application can verify. Figma
-  account MFA/passkeys, account sign-in history, hosting logs, WAF/CDN controls, TLS, encryption at
+- The **Security & Recovery** dashboard reports only controls the application can verify.
+  Two-step sign-in and passkeys on your Railway, GitHub, and domain accounts, account sign-in history, hosting logs, WAF/CDN controls, TLS, encryption at
   rest, and managed backups remain platform/account responsibilities.
 - `robots.txt` asks named AI-training crawlers not to crawl the public site. This is a request, not a
   security boundary. `noai`, `noimageai`, and `TDM-Reservation` response headers are also preference
