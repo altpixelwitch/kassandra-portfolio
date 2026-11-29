@@ -27,8 +27,8 @@ const contentSecurityPolicy = [
   "frame-ancestors 'self'",
   "img-src 'self' data: blob: https://images.unsplash.com https://translate.google.com https://translate.googleapis.com https://www.google.com https://*.gstatic.com",
   "media-src 'self' blob: https:",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com https://*.gstatic.com",
+  "font-src 'self' data:",
+  "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://*.gstatic.com",
   `script-src 'self' 'unsafe-inline'${
     process.env.NODE_ENV === 'production' ? '' : " 'unsafe-eval'"
   } https://www.googletagmanager.com https://translate.google.com https://*.googleapis.com https://*.gstatic.com`,
