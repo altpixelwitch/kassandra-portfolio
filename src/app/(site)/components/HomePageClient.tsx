@@ -9,42 +9,10 @@ import KassandraLogo from './KassandraLogo'
 import LanguageSelector from './LanguageSelector'
 import SocialLinks from './SocialLinks'
 
-/* Temporary images: swap these for Kass's own stills, poster and portrait. */
-const assets = {
-  redPortrait:
-    'https://images.unsplash.com/photo-1637961239771-6578d3eb8d8e?auto=format&fit=crop&w=2200&q=85',
-  shore:
-    'https://images.unsplash.com/photo-1706821554141-11d33c4b650b?auto=format&fit=crop&w=2200&q=85',
-  water:
-    'https://images.unsplash.com/photo-1597423638372-47d2468de1ce?auto=format&fit=crop&w=2200&q=85',
-  silhouette:
-    'https://images.unsplash.com/photo-1530501452251-8d78c4b7e7c1?auto=format&fit=crop&w=2200&q=85',
-  waves:
-    'https://images.unsplash.com/photo-1761399876992-8c8f295ea60e?auto=format&fit=crop&w=2200&q=85',
-  profile:
-    'https://images.unsplash.com/photo-1625856198195-909122522ec6?auto=format&fit=crop&w=1200&q=85',
-}
+/* Only Kass's own images are shown. With no hero stills in the CMS, the hero
+   uses the featured film's poster; with neither, the frame stays a quiet black. */
 
-const fallbackHeroStills = [assets.shore, assets.redPortrait, assets.silhouette, assets.waves]
-
-const fallbackNews: HomeNews[] = [
-  {
-    date: '2026',
-    title: 'TBA',
-    body: 'TBA',
-  },
-  {
-    date: '2027',
-    title: 'TBA',
-    body: 'TBA',
-  },
-  {
-    date: '2027',
-    title: 'TBA',
-    body: 'TBA',
-  },
-]
-
+/* Same items and order as navigationItems in PortfolioHeader.tsx */
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Films', href: '/films' },
@@ -70,6 +38,9 @@ export type HomeWork = {
   } | null
   awards?: { text?: string | null }[] | null
   credits?: { label?: string | null; value?: string | null }[] | null
+  /* A link to the trailer (Vimeo, YouTube...) or an uploaded trailer video */
+  trailerUrl?: string | null
+  trailerVideo?: string | null
 }
 
 export type HomeBiography = {
@@ -102,10 +73,6 @@ function Chevron({ className = '' }: { className?: string }) {
   )
 }
 
-function Placeholder({ children }: { children: string }) {
-  return <span className="placeholder-tag">{children}</span>
-}
-
 function SectionTitle({ children, kicker }: { children: ReactNode; kicker?: string }) {
   return (
     <header className="section-title">
@@ -113,15 +80,6 @@ function SectionTitle({ children, kicker }: { children: ReactNode; kicker?: stri
       <h2>{children}</h2>
     </header>
   )
-}
-
-/* Unsplash stills are requested at the size the screen needs, not always 2200px */
-function unsplashLoader({ src, width, quality }: { src: string; width: number; quality?: number }) {
-  const url = new URL(src)
-  url.searchParams.set('w', String(width))
-  url.searchParams.set('q', String(quality ?? 80))
-  url.searchParams.set('auto', 'format')
-  return url.toString()
 }
 
 function HeroSlideshow({ images, video }: { images: string[]; video?: string | null }) {
@@ -135,7 +93,7 @@ function HeroSlideshow({ images, video }: { images: string[]; video?: string | n
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
+    if (reduce || images.length < 2) return
     const timer = window.setInterval(() => setActive((i) => (i + 1) % images.length), 5500)
     return () => window.clearInterval(timer)
   }, [images.length])
@@ -159,23 +117,19 @@ function HeroSlideshow({ images, video }: { images: string[]; video?: string | n
 
   return (
     <div className="hero__slides" aria-hidden="true">
-      {images.slice(0, loaded).map((src, i) => {
-        const fromUnsplash = src.startsWith('https://images.unsplash.com/')
-        return (
-          <Image
-            alt=""
-            className={i === active ? 'is-active' : ''}
-            fetchPriority={i === 0 ? 'high' : 'low'}
-            fill
-            key={src}
-            loader={fromUnsplash ? unsplashLoader : undefined}
-            loading="eager"
-            sizes="(min-width: 900px) calc(100vw - 84px), calc(100vw - 36px)"
-            src={src}
-            unoptimized={!fromUnsplash && !src.startsWith('/api/')}
-          />
-        )
-      })}
+      {images.slice(0, loaded).map((src, i) => (
+        <Image
+          alt=""
+          className={i === active ? 'is-active' : ''}
+          fetchPriority={i === 0 ? 'high' : 'low'}
+          fill
+          key={src}
+          loading="eager"
+          sizes="(min-width: 900px) calc(100vw - 84px), calc(100vw - 36px)"
+          src={src}
+          unoptimized={!src.startsWith('/api/')}
+        />
+      ))}
     </div>
   )
 }
@@ -210,6 +164,10 @@ export default function HomePageClient({
     .map((award) => award.text?.trim())
     .filter((text): text is string => Boolean(text))
   const pageLocked = overlayOpen || entranceVisible
+  const heroStills =
+    heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
+  const trailerUrl = featuredWork?.trailerUrl?.trim() || null
+  const trailerVideo = featuredWork?.trailerVideo || null
 
   useEffect(() => {
     if (window.location.hash === '#home') setEntranceVisible(false)
@@ -265,13 +223,12 @@ export default function HomePageClient({
           <span />
         </button>
 
-        {/* ---------- Hero: stills play inside a rounded gilt frame ---------- */}
+        {/* ---------- Hero: stills play inside a rounded frame ---------- */}
         <section id="home" className="hero">
           <div className="hero__frame">
-            <HeroSlideshow
-              images={heroImages.length > 0 ? heroImages : fallbackHeroStills}
-              video={featuredVideo}
-            />
+            {(heroStills.length > 0 || featuredVideo) && (
+              <HeroSlideshow images={heroStills} video={featuredVideo} />
+            )}
             <div className="hero__shade" />
             <div className="hero__content">
               <KassandraLogo as="h1" className="hero__name" emblem="still" />
@@ -281,7 +238,6 @@ export default function HomePageClient({
               <Link href="/about">About</Link>
               <Link href="/films">Films</Link>
             </nav>
-            <Placeholder>Showreel goes here</Placeholder>
           </div>
         </section>
 
@@ -302,7 +258,7 @@ export default function HomePageClient({
                         sizes="(min-width: 900px) 55vw, 100vw"
                       />
                     ) : (
-                      <div className="work__poster-empty">Poster TBA</div>
+                      <div className="work__poster-empty" aria-hidden="true" />
                     )}
                     <figcaption>
                       <span className="work__poster-credit">
@@ -347,13 +303,25 @@ export default function HomePageClient({
 
                   {/* Under the poster on larger screens, after the details on phones */}
                   <div className="button-row work__actions">
-                    <button
-                      ref={previewButtonRef}
-                      className="btn btn--primary"
-                      onClick={() => setPreviewOpen(true)}
-                    >
-                      Watch the trailer <Chevron />
-                    </button>
+                    {/* Shown only when the film has a real trailer in the CMS */}
+                    {trailerUrl ? (
+                      <a
+                        className="btn btn--primary"
+                        href={trailerUrl}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        Watch the trailer <Chevron />
+                      </a>
+                    ) : trailerVideo ? (
+                      <button
+                        ref={previewButtonRef}
+                        className="btn btn--primary"
+                        onClick={() => setPreviewOpen(true)}
+                      >
+                        Watch the trailer <Chevron />
+                      </button>
+                    ) : null}
                     <Link
                       className="btn btn--ghost"
                       href={featuredWork.slug ? `/films/${featuredWork.slug}` : '/films'}
@@ -380,29 +348,21 @@ export default function HomePageClient({
             <div className="panel panel--emerald">
               <div className="profile profile--home">
                 <KassandraLogo as="h3" className="profile__name profile__name--logo" />
-                <figure className="profile__photo">
-                  <span className="profile__photo-window">
-                    <Image
-                      className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
-                      src={
-                        biography.portrait?.url || '/images/kassandra-stanley-shostle-headshot.jpeg'
-                      }
-                      alt="Kassandra Stanley Shostle"
-                      unoptimized={!biography.portrait?.url?.startsWith('/api/')}
-                      width="789"
-                      height="686"
-                    />
-                  </span>
-                  <Image
-                    className="profile__frame"
-                    src="/images/ornate-gold-baroque-frame.webp"
-                    alt=""
-                    width="4096"
-                    height="4096"
-                    aria-hidden="true"
-                    unoptimized
-                  />
-                </figure>
+                {biography.portrait?.url && (
+                  <figure className="profile__photo">
+                    <span className="profile__photo-window">
+                      <Image
+                        className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
+                        src={biography.portrait.url}
+                        alt="Kassandra Stanley Shostle"
+                        sizes="(min-width: 900px) 400px, 80vw"
+                        unoptimized={!biography.portrait.url.startsWith('/api/')}
+                        width="789"
+                        height="686"
+                      />
+                    </span>
+                  </figure>
+                )}
                 <div className="profile__text">
                   <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
                   <p className="lede">{biography.shortBiography}</p>
@@ -414,40 +374,38 @@ export default function HomePageClient({
 
           {/* ---------- Festivals & Awards ---------- */}
           {/* Filled from the featured film's "Festivals & awards" list in the CMS */}
-          <section id="festivals" className="block block--narrow" data-zoom>
-            <SectionTitle>Festivals &amp; Awards</SectionTitle>
-            <ul className="awards awards--home">
-              {(festivalItems.length > 0 ? festivalItems : ['Festival announcements TBA']).map(
-                (text, index) => (
-                  <li
-                    className={festivalItems.length > 0 ? undefined : 'awards__pending'}
-                    key={index}
-                  >
-                    {text}
-                  </li>
-                ),
-              )}
-            </ul>
-          </section>
+          {/* Hidden until there is something to show */}
+          {festivalItems.length > 0 && (
+            <section id="festivals" className="block block--narrow" data-zoom>
+              <SectionTitle>Festivals &amp; Awards</SectionTitle>
+              <ul className="awards awards--home">
+                {festivalItems.map((text, index) => (
+                  <li key={index}>{text}</li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* ---------- News ---------- */}
-          <section id="news" className="block block--narrow" data-zoom>
-            <SectionTitle>News</SectionTitle>
-            <div className="news">
-              {(news.length > 0 ? news : fallbackNews).map((item, i) => (
-                <details key={i} className="news__item">
-                  <summary>
-                    <span className="news__date">{item.date}</span>
-                    <span className="news__title">
-                      {item.href ? <Link href={item.href}>{item.title}</Link> : item.title}
-                    </span>
-                    <Chevron className="news__chevron" />
-                  </summary>
-                  <p>{item.body}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+          {news.length > 0 && (
+            <section id="news" className="block block--narrow" data-zoom>
+              <SectionTitle>News</SectionTitle>
+              <div className="news">
+                {news.map((item, i) => (
+                  <details key={i} className="news__item">
+                    <summary>
+                      <span className="news__date">{item.date}</span>
+                      <span className="news__title">
+                        {item.href ? <Link href={item.href}>{item.title}</Link> : item.title}
+                      </span>
+                      <Chevron className="news__chevron" />
+                    </summary>
+                    {item.body && <p>{item.body}</p>}
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
         </main>
         <HomepageFooter />
       </div>
@@ -493,13 +451,13 @@ export default function HomePageClient({
         </aside>
       </div>
 
-      {/* ---------- Trailer placeholder ---------- */}
-      {previewOpen && (
+      {/* ---------- Trailer (an uploaded trailer video) ---------- */}
+      {previewOpen && trailerVideo && (
         <div
           className="preview"
           role="dialog"
           aria-modal="true"
-          aria-label="Trailer placeholder"
+          aria-label={featuredWork ? `${featuredWork.title} trailer` : 'Trailer'}
           onMouseDown={(e) => e.target === e.currentTarget && setPreviewOpen(false)}
         >
           <button
@@ -510,25 +468,14 @@ export default function HomePageClient({
             Close
           </button>
           <div className="preview__box">
-            <Image
-              alt=""
-              fill
-              sizes="(min-width: 800px) 70vw, 94vw"
-              src={assets.water}
-              unoptimized
+            <video
+              className="preview__video"
+              autoPlay
+              controls
+              playsInline
+              poster={featuredWork?.poster?.url}
+              src={trailerVideo}
             />
-            <div className="preview__text">
-              <span className="preview__play" aria-hidden="true">
-                ▶
-              </span>
-              <p>Trailer coming soon</p>
-              <small>
-                Temporary preview ·{' '}
-                <span className="notranslate" translate="no">
-                  The Water Remembers
-                </span>
-              </small>
-            </div>
           </div>
         </div>
       )}

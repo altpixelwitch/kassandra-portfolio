@@ -6,7 +6,7 @@ import { getBiography } from '@/lib/content'
 export const metadata: Metadata = {
   title: 'About | Kassandra Stanley Shostle',
   description:
-    'About Kassandra Stanley Shostle, British filmmaker, screenwriter, actor, poet, and model.',
+    'About Kassandra Stanley Shostle: filmmaker, poet, performance artist, actor, and writer.',
 }
 
 export default async function AboutPage() {

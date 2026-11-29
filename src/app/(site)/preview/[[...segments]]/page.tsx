@@ -87,6 +87,8 @@ export default async function PreviewPage({
           synopsis: featured.synopsis,
           title: featured.title,
           type: featured.type,
+          trailerUrl: featured.trailerUrl,
+          trailerVideo: serializeMedia(featured.trailerFile)?.url ?? null,
           year: featured.year,
         }
       : null
@@ -94,7 +96,7 @@ export default async function PreviewPage({
       fullBiography: biography.fullBiography || '',
       portrait: serializeMedia(biography.portrait),
       portraitPosition: biography.portraitPosition || 'center',
-      roles: biography.roles || 'Filmmaker · Screenwriter · Actor · Poet · Model',
+      roles: biography.roles || 'Filmmaker · Poet · Performance Artist · Actor · Writer',
       shortBiography:
         biography.shortBiography ||
         'An international multilingual creative, with a background in film production, theatre, the healing arts, for the people and the natural world.',

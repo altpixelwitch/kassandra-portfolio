@@ -1,11 +1,7 @@
+import Link from 'next/link'
 import PortfolioHeader from './components/PortfolioHeader'
 
-/**
- * Custom not-found page for the frontend.
- * This renders when `notFound()` is called from any page in the (frontend) route group.
- *
- * Customize this component to match your app's design and provide helpful navigation.
- */
+/* Shown whenever notFound() is called or a page doesn't exist */
 export default function NotFound() {
   return (
     <main className="works-page inner-page">
@@ -15,6 +11,14 @@ export default function NotFound() {
         <h1>Page Not Found</h1>
         <span>The page you&apos;re looking for doesn&apos;t exist or has been moved.</span>
       </section>
+      <div className="button-row not-found__actions">
+        <Link className="btn btn--ghost" href="/#home">
+          Back to the homepage
+        </Link>
+        <Link className="btn btn--ghost" href="/films">
+          See the films
+        </Link>
+      </div>
     </main>
   )
 }

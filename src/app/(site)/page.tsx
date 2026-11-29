@@ -47,6 +47,8 @@ export default async function HomePage() {
         synopsis: featured.synopsis,
         title: featured.title,
         type: featured.type,
+        trailerUrl: featured.trailerUrl,
+        trailerVideo: serializeMedia(featured.trailerFile)?.url ?? null,
         year: featured.year,
       }
     : null
