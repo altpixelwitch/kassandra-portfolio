@@ -10,7 +10,7 @@ export const Biography: GlobalConfig = {
     update: isPayloadAdminGlobal,
   },
   admin: {
-    description: 'Update your biography and the photograph inside the arched frame.',
+    description: 'Update your biography and the photograph inside the gold frame.',
     group: 'My Website',
     preview: () => '/preview/about',
   },
@@ -89,7 +89,7 @@ export const Biography: GlobalConfig = {
       relationTo: 'media',
       label: 'My photograph',
       admin: {
-        description: 'Replacing this changes only the photograph inside the arched frame.',
+        description: 'Replacing this changes only the photograph inside the gold frame.',
       },
     },
     {
