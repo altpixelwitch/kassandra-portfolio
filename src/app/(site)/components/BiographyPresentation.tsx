@@ -51,25 +51,32 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
         <span>{standfirst}</span>
       </section>
 
-      {portrait?.url && (
-        <div className="panel panel--emerald">
-          <div className="profile about__profile">
-            <figure className="profile__photo">
-              <span className="profile__photo-window">
-                <Image
-                  alt="Kassandra Stanley Shostle"
-                  className={`profile__portrait profile__portrait--${biography.portraitPosition || 'center'}`}
-                  height="686"
-                  sizes="(min-width: 900px) 400px, 80vw"
-                  src={portrait.url}
-                  unoptimized={!portrait.url.startsWith('/api/')}
-                  width="789"
-                />
-              </span>
-            </figure>
-          </div>
+      <div className="panel panel--emerald">
+        <div className="profile about__profile">
+          <figure className="profile__photo">
+            <span className="profile__photo-window">
+              <Image
+                alt="Kassandra Stanley Shostle"
+                className={`profile__portrait profile__portrait--${biography.portraitPosition || 'center'}`}
+                height="686"
+                sizes="(min-width: 900px) 300px, 60vw"
+                src={portrait?.url || '/images/kassandra-stanley-shostle-headshot.jpeg'}
+                unoptimized={!portrait?.url?.startsWith('/api/')}
+                width="789"
+              />
+            </span>
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="profile__frame"
+              height="4096"
+              src="/images/ornate-gold-baroque-frame.webp"
+              unoptimized
+              width="4096"
+            />
+          </figure>
         </div>
-      )}
+      </div>
 
       <article className="about" aria-label="Biography">
         {opening && (

@@ -43,7 +43,7 @@ src/
   components/admin/      Custom dashboard pieces for /admin
 public/
   fonts/                 Morpheus (in use); Deutsch and Fette Fraktur (kept, unused)
-  images/                The serpent-on-pole emblem art
+  images/                Serpent-on-pole emblem, Kass's headshot (fallback portrait), the ornate frame
   brand/                 Social icons (IMDb, Vimeo, YouTube, Instagram, Letterboxd, Stage 32, X)
   dark-red-rose.png      The custom link cursor
 CMS-GUIDE.md             Plain-English guide to the dashboard, for Kass
@@ -99,6 +99,9 @@ health check on `/`.
 - **Three colours only:** warm black (`--ink #151311`, never pure `#000`), **oxblood**
   (`--oxblood*`) and **emerald** (`--emerald*`), plus bone text (`--bone`, `--bone-dim`).
   **No gold, no pure white, no other accent.** Use the CSS variables in `:root` and never raw hex.
+  **The one approved exception** is the ornate baroque frame around her portrait
+  (`ornate-gold-baroque-frame.webp`) and its light sweep. Emma wants it kept. Don't remove or
+  recolour it, and don't add gold anywhere else.
 - **Mood:** decadent and opulent, but cool and contemporary. Not theatrical. **No curtains.**
 - **Fonts:**
   - **Morpheus** for her name, large titles and text
@@ -136,8 +139,10 @@ inside media queries for phones, tablets or laptops. Before changing a rule:
 1. **Editing an overridden CSS rule.** Grep every occurrence and change the one that actually wins.
 2. **Reintroducing gold or pure white/black** because "baroque" and "opulent" suggest it. The
    palette is three colours, full stop.
-3. **Referencing images that don't exist** (this already happened with a headshot and a gilt frame
-   from the Figma export). `ls public/...` before using any path.
+3. **Referencing images that don't exist, or removing ones that do.** `ls public/...` before using
+   any path. The headshot and frame once lived only on an unmerged branch, so a check of `main`
+   alone made them look missing. If an image seems missing, search every branch before removing
+   the code that uses it, and ask.
 4. **Hand-editing `payload-types.ts` or `(payload)/` routes.** Regenerate them instead.
 5. **Changing a collection without a migration.** Production runs `payload migrate` on deploy. A
    missing migration breaks the deploy or loses data.

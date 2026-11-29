@@ -3118,7 +3118,7 @@ main {
 }
 
 /* ============================================================
-   About page: her portrait in the arched frame
+   About page: a personal portrait beneath the gold frame
    ============================================================ */
 
 .about__profile {
@@ -3727,8 +3727,8 @@ select,
   --delay: 0.18;
 }
 
-/* ---------- Profile: the portrait comes into focus and a soft light
-   sweeps across it ---------- */
+/* ---------- Profile: the portrait comes into focus and a gallery light
+   sweeps across the frame ---------- */
 .has-zoom #profile .profile__photo-window img {
   filter: blur(calc((1 - var(--zoom-open)) * 8px));
 }
@@ -3737,11 +3737,12 @@ select,
   position: absolute;
   z-index: 2;
   inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(105deg, transparent 38%, rgb(239 232 221 / 22%) 50%, transparent 62%);
+  background: linear-gradient(105deg, transparent 38%, rgb(255 233 180 / 55%) 50%, transparent 62%);
   background-position: calc(110% - 120% * var(--zoom-open)) 0;
   background-size: 300% 100%;
   content: '';
+  mask: url('/images/ornate-gold-baroque-frame.webp') center / contain no-repeat;
+  -webkit-mask: url('/images/ornate-gold-baroque-frame.webp') center / contain no-repeat;
   mix-blend-mode: screen;
   pointer-events: none;
 }
@@ -4146,7 +4147,7 @@ select,
 
 /* ============================================================
    Profile on the homepage. On phones, one centred column: her name, then
-   her portrait in the arched frame, then the roles and her words. On larger
+   her portrait in the gold frame, then the roles and her words. On larger
    screens her name and words sit on the left and the framed portrait on
    the right.
    ============================================================ */
@@ -5913,32 +5914,6 @@ body:has(.contact-page__body) .contact-page__body {
    Polish pass, November 2026. Keep this block last: it settles
    the earlier layers above.
    ============================================================ */
-
-/* Her portrait in an arched window: an oxblood hairline outside, an emerald
-   one around the photograph. This replaces the gilt frame from the Figma
-   export (the site has no gold, and that frame image was missing). */
-.profile .profile__photo {
-  width: min(100%, 400px);
-  aspect-ratio: 4 / 5;
-  border: 1px solid rgb(219 107 126 / 45%);
-  border-radius: 999px 999px 20px 20px;
-  background: radial-gradient(ellipse at 50% 30%, rgb(118 23 37 / 30%), transparent 70%);
-  box-shadow: 0 26px 38px rgb(0 0 0 / 42%);
-}
-
-.profile .profile__photo-window {
-  top: 10px;
-  left: 10px;
-  width: calc(100% - 20px);
-  height: calc(100% - 20px);
-  border-radius: 999px 999px 12px 12px;
-  box-shadow: 0 0 0 1px var(--emerald);
-}
-
-.has-zoom #profile .profile__photo::after {
-  inset: 10px;
-  border-radius: 999px 999px 12px 12px;
-}
 
 /* A film with no poster yet: a quiet oxblood glow, never a "TBA" label */
 .work__poster-empty,

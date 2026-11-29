@@ -348,21 +348,30 @@ export default function HomePageClient({
             <div className="panel panel--emerald">
               <div className="profile profile--home">
                 <KassandraLogo as="h3" className="profile__name profile__name--logo" />
-                {biography.portrait?.url && (
-                  <figure className="profile__photo">
-                    <span className="profile__photo-window">
-                      <Image
-                        className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
-                        src={biography.portrait.url}
-                        alt="Kassandra Stanley Shostle"
-                        sizes="(min-width: 900px) 400px, 80vw"
-                        unoptimized={!biography.portrait.url.startsWith('/api/')}
-                        width="789"
-                        height="686"
-                      />
-                    </span>
-                  </figure>
-                )}
+                <figure className="profile__photo">
+                  <span className="profile__photo-window">
+                    <Image
+                      className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
+                      src={
+                        biography.portrait?.url || '/images/kassandra-stanley-shostle-headshot.jpeg'
+                      }
+                      alt="Kassandra Stanley Shostle"
+                      sizes="(min-width: 900px) 300px, 60vw"
+                      unoptimized={!biography.portrait?.url?.startsWith('/api/')}
+                      width="789"
+                      height="686"
+                    />
+                  </span>
+                  <Image
+                    className="profile__frame"
+                    src="/images/ornate-gold-baroque-frame.webp"
+                    alt=""
+                    width="4096"
+                    height="4096"
+                    aria-hidden="true"
+                    unoptimized
+                  />
+                </figure>
                 <div className="profile__text">
                   <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
                   <p className="lede">{biography.shortBiography}</p>
