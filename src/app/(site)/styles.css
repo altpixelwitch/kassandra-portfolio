@@ -113,22 +113,6 @@ body {
   background: transparent;
 }
 
-/* Google Website Translator is loaded only after a visitor requests a translation. */
-html.translated-ltr body,
-html.translated-rtl body {
-  top: 0 !important;
-}
-
-.goog-te-banner-frame,
-iframe.goog-te-banner-frame {
-  display: none !important;
-}
-
-html.translated-ltr :is(h1, h2, h3, h4, p, a, button, dd, dt, li, span),
-html.translated-rtl :is(h1, h2, h3, h4, p, a, button, dd, dt, li, span) {
-  overflow-wrap: anywhere;
-}
-
 ::selection {
   background: var(--oxblood-bright);
   color: var(--bone);

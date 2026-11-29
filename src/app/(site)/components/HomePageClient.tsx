@@ -466,7 +466,7 @@ export default function HomePageClient({
           className="preview"
           role="dialog"
           aria-modal="true"
-          aria-label={featuredWork ? `${featuredWork.title} trailer` : 'Trailer'}
+          aria-label="Trailer"
           onMouseDown={(e) => e.target === e.currentTarget && setPreviewOpen(false)}
         >
           <button

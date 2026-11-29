@@ -33,7 +33,8 @@ src/
       privacy/ cookies/ terms/ copyright/ accessibility/     Legal pages (CMS-backed)
       preview/           Draft preview, admin only
       make-assets/       Leftover Figma Make favicon/social route
-      i18n/              Language selector data (Google Website Translator)
+      i18n/              Built-in translator (pageTranslator.ts) and its dictionary
+                         (translations.ts). No outside translation service.
     (payload)/           Payload admin and API routes. Generated; don't hand-edit.
   collections/           Payload collections (Works = films, Writings, News, Awards, Media, ...)
   globals/               Payload single records (Homepage, Biography, ContactSettings, WebsiteSettings)
@@ -85,8 +86,15 @@ health check on `/`.
   and `navigationItems`). The only difference is deliberate: inner pages link Home to `/#home` so
   the rose intro doesn't replay.
 - Social links live only in `components/SocialLinks.tsx`. Don't copy them anywhere else.
-- Kass's name, film titles and credits are wrapped in `notranslate` / `translate="no"` so Google
-  Translate leaves them alone. Keep that on anything that is a name or title.
+- Kass's name, film titles and credits are wrapped in `notranslate` / `translate="no"` so the
+  built-in translator leaves them alone. Keep that on anything that is a name or title.
+- **Translations:** the site has nine languages (en, fr, ru, es, de, it, ja, ko, zh-CN).
+  `i18n/pageTranslator.ts` swaps visible text and `aria-label`/`title`/`alt`/`placeholder` for
+  entries in `i18n/translations.ts`, keyed by the exact English sentence. **Whenever you add or
+  reword visible English text, add or update its entry in all eight non-English languages**, or it
+  will show in English. Never add Google Translate or any external translation service, and never
+  send page text off the site. Text from the CMS is not translated unless its exact sentence is in
+  the dictionary.
 - Images from the CMS come through `/api/...` and use `next/image`. Local static images live in
   `public/`. **Never reference a file that isn't in `public/`.** Check with `ls` first.
 - Respect `prefers-reduced-motion`. The intro, particles, cursor and scroll effects all have

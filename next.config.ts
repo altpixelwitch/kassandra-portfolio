@@ -25,15 +25,15 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'self'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://translate.google.com https://translate.googleapis.com https://www.google.com https://*.gstatic.com",
+  "img-src 'self' data: blob: https://images.unsplash.com",
   "media-src 'self' blob: https:",
   "font-src 'self' data:",
-  "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://*.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline'${
     process.env.NODE_ENV === 'production' ? '' : " 'unsafe-eval'"
-  } https://www.googletagmanager.com https://translate.google.com https://*.googleapis.com https://*.gstatic.com`,
+  } https://www.googletagmanager.com`,
   "connect-src 'self' https: ws: wss:",
-  "frame-src 'self' https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com https://translate.google.com",
+  "frame-src 'self' https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   'upgrade-insecure-requests',
 ].join('; ')
