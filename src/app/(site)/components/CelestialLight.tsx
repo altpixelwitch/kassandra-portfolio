@@ -31,6 +31,7 @@ import {
    motion shows the logo still, with no light at all.
    ------------------------------------------------------------------ */
 
+/* The KS XIII logo's mask; the emblem beside her name passes its own */
 const MASK_SRC = '/images/ks-xiii-celestial-mask.png'
 
 /* Lighter shades of the logo's own off-white (#b5aa99, hue 36°), so the
@@ -46,22 +47,27 @@ const MAX_CANVAS = 1400
 /* Below this width (CSS px) the logo is a small mark: fewer, softer effects */
 const FULL_FROM = 320
 
-let maskImage: HTMLImageElement | null = null
-let maskReady: Promise<HTMLImageElement> | null = null
-function loadMask() {
-  if (!maskReady) {
-    maskReady = new Promise((resolve, reject) => {
-      const img = new Image()
-      img.decoding = 'async'
-      img.onload = () => {
-        maskImage = img
-        resolve(img)
-      }
-      img.onerror = reject
-      img.src = MASK_SRC
-    })
+/* Each mask is loaded once and shared by every logo that uses it */
+const masks = new Map<string, { image: HTMLImageElement | null; ready: Promise<HTMLImageElement> }>()
+function loadMask(src: string) {
+  let entry = masks.get(src)
+  if (!entry) {
+    const e: { image: HTMLImageElement | null; ready: Promise<HTMLImageElement> } = {
+      image: null,
+      ready: new Promise((resolve, reject) => {
+        const img = new Image()
+        img.decoding = 'async'
+        img.onload = () => {
+          e.image = img
+          resolve(img)
+        }
+        img.onerror = reject
+        img.src = src
+      }),
+    }
+    masks.set(src, (entry = e))
   }
-  return maskReady
+  return entry
 }
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
@@ -255,8 +261,11 @@ function createSky(full: boolean) {
 export default function CelestialLight({
   className = '',
   active = true,
+  mask: maskSrc = MASK_SRC,
 }: {
   className?: string
+  /* the picture of exactly this logo's sun, moon, stars and constellation */
+  mask?: string
   /* false fades the light out and stops it (the opening, once Enter is pressed) */
   active?: boolean
 }) {
@@ -315,7 +324,7 @@ export default function CelestialLight({
       last = t
       clock += dt
       sky.step(clock)
-      const mask = maskImage
+      const mask = loadMask(maskSrc).image
       if (mask && canvas.width) {
         g.setTransform(1, 0, 0, 1, 0, 0)
         g.globalCompositeOperation = 'source-over'
@@ -356,7 +365,7 @@ export default function CelestialLight({
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
-      if (visible) loadMask().then(update, () => {})
+      if (visible) loadMask(maskSrc).ready.then(update, () => {})
       update()
     })
     io.observe(canvas)
@@ -375,6 +384,7 @@ export default function CelestialLight({
       window.clearTimeout(stopTimer)
       if (raf) cancelAnimationFrame(raf)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return <canvas ref={canvasRef} className={`celestial-light ${className}`.trim()} aria-hidden="true" />

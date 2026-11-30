@@ -46,7 +46,7 @@ src/
 public/
   fonts/                 Morpheus, Inter, Cormorant Garamond, Dela Gothic One (self-hosted);
                          Deutsch and Fette Fraktur (kept, unused); licenses/ holds the OFL texts
-  images/                KS XIII logo (opening screen and the mark beside her name), the old
+  images/                KS XIII logo (opening screen), the emblem beside her name, the old
                          serpent-on-pole emblem (no longer used), Kass's headshot
                          (fallback portrait), the ornate frame
   brand/                 Social icons (IMDb, Vimeo, YouTube, Instagram, Letterboxd, Stage 32, X)
@@ -134,8 +134,13 @@ refuses a standalone build and the service crash-loops.
   Writer*. Never the old list (screenwriter, model).
 - **Never mention London** anywhere on the site.
 - **The name logo** (`KassandraLogo`) is "Kassandra" in Morpheus over "STANLEY SHOSTLE" in oxblood
-  capitals, with Emma's KS XIII logo as its mark (`KsXiiiMark`, which replaced the old
-  serpent-on-pole emblem at Emma's request). It is used everywhere except the opening screen and is
+  capitals, with Emma's emblem as its mark (`EmblemMark`: the figure wrapped by the serpent,
+  with sun, moon, stars and constellation, no KS lettering or oval; `public/images/
+  kassandra-emblem.png` and its 700/1400 copies, recoloured only to #b5aa99 at her request).
+  It replaced first the old serpent-on-pole emblem and then the KS XIII mark, at Emma's
+  request; the KS XIII logo is kept for the opening screen only. The emblem has the same
+  celestial light as the opening logo, through its own `kassandra-emblem-celestial-mask.png`
+  (its symbols sit at the same positions as in the KS XIII file, so `celestial.ts` applies). It is used everywhere except the opening screen and is
   identical everywhere; places only set its size. The professional name stays Kassandra Stanley
   Shostle until Kass decides otherwise.
 - **The opening screen** (`CinematicEntrance.tsx` + `garden.ts`): only the KS XIII logo, floating
@@ -158,9 +163,8 @@ refuses a standalone build and the service crash-loops.
   `CelestialLight` brightens its own sun, moon, stars and constellation through
   `ks-xiii-celestial-mask.png` (exactly those symbols' pixels), at positions measured from the file
   in `celestial.ts`. If the logo file is ever replaced, re-measure and rebuild the mask, then
-  re-run a screen check that every lit pixel lies on a drawn line. The same file, scaled to `ks-xiii-logo-700.png`, is the
-  mark beside her name; its box is the oval alone (x 743-3256, y 88-3898 in the file), so each
-  place sets only its height. The sprig and oval coordinates in
+  re-run a screen check that every lit pixel lies on a drawn line. (`ks-xiii-logo-700.png` is no longer used; the mark beside her name
+  is now the emblem, whose box is the drawing alone, x 957-3068, y 205-3898 in its file.) The sprig and oval coordinates in
   `garden.ts` are measured from this file. The garden must never paint over it before the carpet
   closes over it last.
 - **Full coverage is tested, not assumed.** `garden.ts` explains the geometry: foliage patches of

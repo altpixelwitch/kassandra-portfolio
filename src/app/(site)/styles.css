@@ -266,30 +266,31 @@ body {
   text-transform: uppercase;
 }
 
-.ks-mark {
+.emblem-mark {
   position: relative;
   display: block;
   flex: 0 0 auto;
   height: 1.785em;
   margin-top: 0.58em;
-  /* the oval of the KS XIII drawing, measured from the file (2513 × 3810) */
-  aspect-ratio: 2513 / 3810;
+  /* the emblem drawing, measured from the file (2112 × 3694) */
+  aspect-ratio: 2112 / 3694;
   line-height: 0;
   pointer-events: none;
 }
 
-/* The file is a 4000 × 4000 square with the oval at x 743-3256, y 88-3898.
-   Sized and shifted so the oval fills the mark's box exactly; the empty
-   sides of the square hang outside it without taking up any room. */
-.ks-mark__img,
-.ks-mark__light {
+/* The file is a 4000 × 4000 square with the drawing at x 957-3068,
+   y 205-3898. Sized and shifted so the drawing fills the mark's box
+   exactly; the empty sides of the square hang outside it without taking
+   up any room. */
+.emblem-mark__img,
+.emblem-mark__light {
   position: absolute;
-  top: -2.3097%; /* -88 / 3810 */
-  left: -29.5663%; /* -743 / 2513 */
+  top: -5.5495%; /* -205 / 3694 */
+  left: -45.3125%; /* -957 / 2112 */
   display: block;
-  width: 159.1723%; /* 4000 / 2513 */
+  width: 189.3939%; /* 4000 / 2112 */
   max-width: none;
-  height: 104.9869%; /* 4000 / 3810 */
+  height: 108.2837%; /* 4000 / 3694 */
   user-select: none;
 }
 
@@ -531,7 +532,7 @@ summary::-webkit-details-marker {
   text-shadow: 0 6px 30px rgb(14 12 11 / 75%);
 }
 
-.hero__name .ks-mark {
+.hero__name .emblem-mark {
   height: 2.03em;
 }
 
@@ -3895,13 +3896,13 @@ select,
 }
 
 /* ============================================================
-   The KS XIII mark, sized and placed for each spot. Each place sets only
+   The emblem mark, sized and placed for each spot. Each place sets only
    its height (the width follows the drawing). Under the name it is
    centred; in the header, menu and Profile it stands beside the name.
    ============================================================ */
 
 /* Showreel: larger, centred under the name */
-.hero__name .ks-mark {
+.hero__name .emblem-mark {
   height: 2.78em;
   margin-top: 0.42em;
 }
@@ -3933,9 +3934,9 @@ select,
   grid-column: 2;
 }
 
-.works-page__name .ks-mark,
-.drawer__name .ks-mark,
-.profile__name--logo .ks-mark {
+.works-page__name .emblem-mark,
+.drawer__name .emblem-mark,
+.profile__name--logo .emblem-mark {
   grid-row: 1 / span 2;
   grid-column: 1;
   height: 2.15em;
@@ -3943,26 +3944,26 @@ select,
 }
 
 /* Profile: a touch taller than the name, as a portrait mark */
-.profile__name--logo .ks-mark {
+.profile__name--logo .emblem-mark {
   height: 2.5em;
 }
 
 /* About: a medium mark centred beneath the name */
-.about__name .ks-mark {
+.about__name .emblem-mark {
   height: 2.23em;
   margin-top: 0.5em;
 }
 
 /* Closing name: the name first, with the mark centred beneath the surname */
-.cinematic-footer__logo .ks-mark {
+.cinematic-footer__logo .emblem-mark {
   height: 2.17em;
   margin: 0.42em auto 0;
 }
 
 /* The slide-out menu name keeps clear of the close button with the mark
-   beside it (the name and mark together are about 7.85em wide) */
+   beside it (the name and mark together are about 7.65em wide) */
 .drawer__name {
-  font-size: min(clamp(2rem, 3.8vw, 3.5rem), calc((100cqi - 38px) / 8.15));
+  font-size: min(clamp(2rem, 3.8vw, 3.5rem), calc((100cqi - 38px) / 7.95));
 }
 
 /* ============================================================
@@ -4588,7 +4589,7 @@ select,
 }
 
 /* Homepage closing name: the mark 20px taller */
-.cinematic-footer__logo .ks-mark {
+.cinematic-footer__logo .emblem-mark {
   height: calc(2.17em + 20px);
 }
 
@@ -4720,12 +4721,12 @@ select,
 
 /* The roles line sits 5px lower and is centred under her name's lettering
    (not under the mark), matching the width of "Kassandra". It moves right
-   by half the mark and its gap: (1.418em + 0.34em) / 2 of the name, which
-   is 5.12em at the roles' own size. */
+   by half the mark and its gap: (1.229em + 0.34em) / 2 of the name, which
+   is 4.57em at the roles' own size. */
 .drawer__roles {
   margin-top: calc(0.32em + 5px);
   font-size: 0.1717em;
-  translate: 5.12em 0;
+  translate: 4.57em 0;
 }
 
 /* ============================================================
