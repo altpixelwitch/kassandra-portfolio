@@ -7319,6 +7319,18 @@ html:lang(ar) body * {
 .bio-col--second {
   grid-column: 2;
   grid-row: 2;
+  margin-top: 28px; /* set a little lower than the first (Emma) */
+}
+
+/* On laptops the words are justified, so each column has a clean right
+   edge and BASED IN PARIS ends exactly where the text does */
+@media (min-width: 900px) {
+  .bio-col p {
+    text-align: justify;
+    text-align-last: left;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
 }
 
 .bio-col p {
