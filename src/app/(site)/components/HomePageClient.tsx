@@ -211,17 +211,14 @@ function AboutScene({ children }: { children: ReactNode }) {
     if (!scene) return
     const wide = window.matchMedia('(min-width: 900px)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
-
     const place = () => {
-      frame = 0
       const travel = scene.offsetHeight - window.innerHeight
       const progress = Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / Math.max(1, travel)))
       scene.style.setProperty('--about-progress', progress.toFixed(4))
     }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(place)
-    }
+    // placed straight away on every scroll (it is one small calculation), so
+    // the slide keeps exact pace with the page
+    const onScroll = () => place()
     const setUp = () => {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
@@ -237,7 +234,6 @@ function AboutScene({ children }: { children: ReactNode }) {
     wide.addEventListener('change', setUp)
     calm.addEventListener('change', setUp)
     return () => {
-      cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       wide.removeEventListener('change', setUp)
