@@ -6385,3 +6385,43 @@ body:has(.contact-page__body) .contact-page__body {
 #works .work__info > .work__eyebrow {
   margin: 0 0 34px;
 }
+
+/* Homepage film on laptops (Emma's request): more room under the FILMS
+   heading so the film's title no longer crowds it, and the title, green
+   line, synopsis, description and credits closer together */
+@media (min-width: 900px) {
+  #works .section-title {
+    margin-bottom: 64px;
+  }
+
+  #works .work__info {
+    padding-top: 14px;
+  }
+
+  #works .work__info > .work__title {
+    margin: 0 0 10px;
+  }
+
+  #works .work__info > .work__eyebrow {
+    margin: 0 0 22px;
+  }
+
+  #works .work__info .label-heading {
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+
+  #works .work__info .lede {
+    margin-top: 0;
+  }
+
+  #works .work__info .lede + p {
+    margin-top: 12px;
+  }
+
+  #works .work__info .credits {
+    margin-top: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
