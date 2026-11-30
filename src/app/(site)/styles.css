@@ -10064,28 +10064,28 @@ body::-webkit-scrollbar {
    button (out from under the black band), the page beneath moved down a
    little, and the contact panel slimmer, clear of the screen's edges (Emma) */
 @media (max-width: 700px) {
-  main.inner-page .works-page__header {
+  main.works-page .works-page__header {
     justify-content: center;
     height: auto;
     min-height: 0;
     padding: 76px 0 0;
   }
 
-  main.inner-page .works-page__header .works-page__name.kass-logo {
+  main.works-page .works-page__header .works-page__name.kass-logo {
     margin-inline: auto;
     font-size: min(11.5vw, 52px);
   }
 
-  main.inner-page .works-page__intro {
+  main.works-page .works-page__intro {
     padding-top: 48px;
   }
 
-  main.inner-page .contact-page__body {
+  main.works-page .contact-page__body {
     margin-inline: 10px;
     padding: 22px 18px;
   }
 
-  main.inner-page .contact-form textarea {
+  main.works-page .contact-form textarea {
     height: 150px;
     min-height: 150px;
   }
@@ -10436,4 +10436,13 @@ body main .fest-scene .section-title h2,
 main .section-title h2 {
   letter-spacing: 0;
   text-transform: none;
+}
+
+/* Phones, Films pages (which aren't marked as inner pages): her roles line
+   under the title kept inside the screen; the name rule above covers these
+   pages too now (Emma) */
+@media (max-width: 700px) {
+  main.works-page:not(.writing-page) .works-page__intro span {
+    letter-spacing: 0.04em;
+  }
 }
