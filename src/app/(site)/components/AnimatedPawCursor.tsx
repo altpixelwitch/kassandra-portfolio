@@ -80,8 +80,8 @@ export default function AnimatedPawCursor() {
       alt=""
       aria-hidden="true"
       draggable={false}
-      width={32}
-      height={32}
+      width={37}
+      height={37}
       className="paw-cursor-animated"
     />
   )
