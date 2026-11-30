@@ -29,8 +29,8 @@ const ROSE_SHADOW = '#3B0B15' // the shade a petal casts on the one beneath it
    same jade in shade and the veins darker still, so the foliage keeps its
    depth; nothing in the garden is a brighter or bluer green than #519B80. */
 export const VINE = '#245742' // deep jade, for stems and vines
-const LEAF_GREENS = ['#3A7960', '#306A54', '#265541'] // muted jade, then the same in shade
-const LEAF_RIB = ['#244D3C', '#204333', '#193A2D']
+const LEAF_GREENS = ['#2D644E', '#245540', '#1D4534'] // muted jade, then the same in shade
+const LEAF_RIB = ['#1C3F30', '#19382B', '#142E22']
 
 /* Each rose picture is a square; the rose itself is ROSE_R from its centre
    to its widest petal, which is how garden.ts sizes it */
