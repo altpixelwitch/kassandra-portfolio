@@ -11,19 +11,18 @@
    thicker and thinner along their length and broken in places, and a few
    roses carry a darker fold or two inside their petals.
 
-   Colour stays flat, like cut paper. Every rose is filled with exactly the
-   red of "STANLEY SHOSTLE" (#761725) and its lines and inner shadows are
-   only darker shades of it. Leaves are long and pointed, in a muted jade
+   Colour stays flat, like cut paper. Every rose uses the deeper
+   opening-animation oxblood (#54101C), with darker pen lines and shadows. Leaves are long and pointed, in a muted jade
    (#519B80) and two shades of it, with a midrib.
    ------------------------------------------------------------------ */
 
 import { makeRandom } from './garden-random'
 
-export const ROSE = '#761725' // exactly --oxblood-bright, the red of "STANLEY SHOSTLE"
-const ROSE_MID = '#67131f' // the same red in shadow, for petals further back
-const ROSE_LINE = '#4f0e19' // pen lines
-const ROSE_DEEP = '#3d0a13' // the darkest hollows
-const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
+export const ROSE = '#54101C' // deeper oxblood for the opening animation only
+const ROSE_MID = '#480D18' // the same red in shadow, for petals further back
+const ROSE_LINE = '#310912' // pen lines
+const ROSE_DEEP = '#23060E' // the darkest hollows
+const ROSE_SHADOW = '#3B0B15' // the shade a petal casts on the one beneath it
 
 /* Foliage, in Emma's exact colours: leaves in a muted jade (#519B80) and
    stems and vines in a deep jade (#28634F). Leaves further back are the
