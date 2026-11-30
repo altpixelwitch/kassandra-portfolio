@@ -6375,3 +6375,13 @@ body:has(.contact-page__body) .contact-page__body {
     bottom: 8px;
   }
 }
+
+/* Homepage film: the green line (type and running time) sits just under the
+   title on every screen, with the usual space before the synopsis */
+#works .work__info > .work__title {
+  margin-bottom: 12px;
+}
+
+#works .work__info > .work__eyebrow {
+  margin: 0 0 34px;
+}

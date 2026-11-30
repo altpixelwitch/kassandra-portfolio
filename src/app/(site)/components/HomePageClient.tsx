@@ -44,16 +44,16 @@ export type HomeWork = {
 }
 
 /* Emma's request: until a real film is published in the dashboard, the
-   Films section shows this sample film (the site's original example, whose
-   wording is already in every language in i18n/translations.ts), so the
-   whole layout can be shown. A published film replaces it automatically. */
+   Films section shows this film (title, year, running time and credits as
+   Emma gave them; the synopsis is still the site's original example text),
+   so the whole layout can be shown. A published film replaces it automatically. */
 const SAMPLE_WORK: HomeWork = {
   slug: null,
-  title: 'The Water Remembers',
-  year: '2026',
+  title: 'Vamp Ink',
+  year: '2024',
   type: 'Short film',
-  status: 'In development',
-  duration: '18 min',
+  status: null,
+  duration: '11 min',
   synopsis:
     'A daughter returns to a tidal town and discovers that what the sea gives back is not always what was lost.',
   description:
@@ -61,8 +61,8 @@ const SAMPLE_WORK: HomeWork = {
   poster: null,
   credits: [
     { label: 'Director', value: 'Kassandra Stanley Shostle' },
+    { label: 'Writer', value: 'Kassandra Stanley Shostle' },
     { label: 'Format', value: 'Short film' },
-    { label: 'Status', value: 'In development' },
   ],
 }
 
@@ -327,14 +327,15 @@ export default function HomePageClient({
                   </figure>
 
                   <div className="work__info">
+                    <h3 className="work__title notranslate" translate="no">
+                      {film.title}
+                    </h3>
+                    {/* the green line (type, status, running time) sits under the title */}
                     <p className="work__eyebrow">
                       {[film.type, film.status, film.duration]
                         .filter(Boolean)
                         .join(' · ')}
                     </p>
-                    <h3 className="work__title notranslate" translate="no">
-                      {film.title}
-                    </h3>
                     {film.synopsis && (
                       <>
                         <h4 className="label-heading">Synopsis</h4>
