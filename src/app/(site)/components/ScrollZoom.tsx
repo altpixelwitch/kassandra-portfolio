@@ -44,7 +44,13 @@ export default function ScrollZoom() {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Small screens use their native scroll. Running clip-path masks and
+    // per-frame section measurements during touch scrolling causes jank.
+    // The desktop projector transitions remain completely unchanged.
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(max-width: 899px)').matches
+    ) return
 
     const root = document.documentElement
     root.classList.add('has-zoom')
