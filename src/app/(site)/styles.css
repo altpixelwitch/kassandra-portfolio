@@ -8730,3 +8730,21 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   font-family: var(--display);
   font-weight: 400;
 }
+
+/* Festivals & News on laptops: the screen is fixed to the window while the
+   scene's scroll runs past it, instead of being moved by code on every
+   scroll step, which always lagged a frame and made it judder and stick
+   (Emma). Only the timed fades change what is seen. */
+@media (min-width: 900px) {
+  .fest-scene.is-sideways .fest-scene__pin {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-left: 0;
+    transform: none;
+  }
+
+  .fest-scene.is-sideways.is-shown.is-leaving .fest-scene__pin {
+    pointer-events: none;
+  }
+}
