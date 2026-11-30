@@ -9575,3 +9575,120 @@ body::-webkit-scrollbar {
     margin-bottom: 18px;
   }
 }
+
+/* ============================================================
+   Phone pass, 30 November evening (Emma: "do it smartly", keeping the
+   laptop's best touches). Keep this block last on phones.
+   ============================================================ */
+@media (max-width: 640px) {
+  /* 1. The first screen: the film fills most of the screen again (cropped
+        to fill, never stretched) with her name large over it */
+  #home.hero {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: max(64px, env(safe-area-inset-top, 0px));
+    padding-bottom: 0;
+  }
+
+  .hero .hero__frame {
+    width: 100%;
+    height: 74svh;
+    max-height: 680px;
+    aspect-ratio: auto;
+    border-radius: 22px;
+  }
+
+  .hero .hero__video,
+  .hero .hero__slides img {
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .hero .hero__name.kass-logo {
+    font-size: min(11vw, 7svh); /* large, but clear of About / Films */
+  }
+
+  /* 2. A soft band of black behind the language and menu buttons, so the
+        words scrolling up never run underneath them */
+  body::after {
+    position: fixed;
+    z-index: 59;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: calc(max(14px, env(safe-area-inset-top, 0px)) + 58px);
+    background: linear-gradient(var(--ink) 55%, transparent);
+    content: '';
+    pointer-events: none;
+  }
+
+  /* 4. No forced full-screen sections: one even rhythm down the page */
+  main > section.block,
+  .about-scene__panel,
+  .fest-scene #festivals,
+  .fest-scene #news {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 76px;
+    padding-bottom: 0;
+  }
+
+  main > #works.block {
+    padding-top: 64px;
+  }
+
+  #profile.about-scene__panel {
+    padding-top: 104px;
+  }
+
+  #bio.about-scene__panel {
+    padding-top: 56px;
+  }
+
+  /* 3. About me: the red roles given room to breathe, at clearly
+        different sizes, each at its own slight angle like on laptops */
+  .about-stage {
+    row-gap: 12px;
+  }
+
+  .about-word--screenwriter {
+    --ratio: 0.46;
+    --rest: 3deg;
+  }
+
+  .about-word--producer {
+    --ratio: 0.48;
+    --rest: -4deg;
+    margin-top: 18px;
+  }
+
+  .about-word--actress {
+    --ratio: 0.62;
+    --rest: 3deg;
+    margin-top: 4px;
+  }
+
+  .about-word--poet {
+    --ratio: 0.72;
+    --rest: -6deg;
+    margin-top: 14px;
+  }
+
+  .about-word--performance {
+    --ratio: 0.4;
+    --rest: 5deg;
+    margin-top: 20px;
+  }
+
+  .about-word--filmmaker {
+    --rest: -2deg;
+  }
+
+  .about-word.is-out {
+    transform: rotate(var(--rest, 0deg));
+  }
+
+  .about-stage__prompt {
+    margin-top: 18px;
+  }
+}
