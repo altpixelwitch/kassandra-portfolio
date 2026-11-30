@@ -80,16 +80,18 @@ export default function ScrollZoom() {
     const slideTrim = (section: HTMLElement) =>
       Math.max(0, parseFloat(getComputedStyle(section).paddingTop) - 96)
 
-    /* Homepage slide: the showreel holds while Films rises over it. The
-       sections after it follow one another closely rather than each
-       filling the screen, so there are no large empty gaps between them */
+    /* Homepage slides: the showreel holds while Films rises over it, and
+       the About me portrait holds while her name and words rise over it
+       (Emma's request). The other sections follow one another closely
+       rather than each filling the screen, so there are no large empty gaps
+       between them */
     const chooseSlides = () => {
       slides.forEach((slide) => slide.classList.remove('is-slide', 'is-covered'))
       slides = []
       if (window.innerWidth < SLIDE_MIN_WIDTH) return
       const hero = document.querySelector<HTMLElement>('.site > .hero')
       if (!hero) return // slides are for the homepage only
-      const candidates = [hero]
+      const candidates = [hero, document.getElementById('profile')]
       for (const candidate of candidates) {
         if (!candidate) continue
         // A slide fills the screen, so only sections whose content fits on

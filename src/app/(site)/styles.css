@@ -6658,3 +6658,18 @@ html.is-grabbing body * {
     text-align: left;
   }
 }
+
+/* Laptops: her name and words fill the screen that rises over the portrait,
+   centred in it, so About me reads as two whole screens */
+@media (min-width: 900px) {
+  .has-zoom main > #bio {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
