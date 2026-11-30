@@ -151,7 +151,7 @@ img {
    off-white lettering. Interactive elements below retain their rose. */
 html,
 body {
-  cursor: url('/cursors/offwhite-hand.svg') 14 2, default;
+  cursor: url('/cursors/offwhite-hand.svg') 12 2, default;
 }
 
 input,
@@ -175,7 +175,7 @@ button,
 summary,
 [role='button'] {
   cursor:
-    url('/cursors/dark-red-rose-40.png') 20 15,
+    url('/cursors/dark-red-rose-35.png') 18 13,
     pointer;
 }
 
@@ -2285,7 +2285,7 @@ main {
 /* A layered rose cursor replaces the standard hand over Enter. */
 .garden__enter {
   cursor:
-    url('/cursors/dark-red-rose-40.png') 20 15,
+    url('/cursors/dark-red-rose-35.png') 18 13,
     default;
 }
 
@@ -6958,7 +6958,7 @@ html:lang(ar) body * {
   width: min(500px, calc(100svh - 250px));
   grid-area: portrait;
   cursor:
-    url('/cursors/dark-red-rose-40.png') 20 15,
+    url('/cursors/dark-red-rose-35.png') 18 13,
     pointer;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
@@ -7522,4 +7522,10 @@ body:has(.cinematic-footer) .legal-footer__bar nav {
     justify-content: center;
     text-align: center;
   }
+}
+
+/* Homepage footer socials: approved 5px increase (18px to 23px)
+   at every screen size; keep icon artwork, colour and tap area unchanged. */
+body:has(.cinematic-footer) .legal-footer .legal-footer__socials .drawer__social-logo {
+  width: 23px;
 }
