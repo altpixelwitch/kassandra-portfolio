@@ -9490,3 +9490,36 @@ body::-webkit-scrollbar {
     margin-bottom: 0;
   }
 }
+
+/* Laptop poster shares the synopsis-to-credits rows, so its height follows
+   the actual film copy rather than a fixed aspect ratio. */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) {
+    --film-end: 6;
+    grid-template-rows: repeat(5, auto) auto;
+    row-gap: 0;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits):has(.work__info > .lede + p) {
+    --film-end: 7;
+    grid-template-rows: repeat(6, auto) auto;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / var(--film-end);
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster {
+    grid-row: 3 / var(--film-end);
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
+    grid-row: var(--film-end);
+    margin-top: 12px;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info .credits {
+    margin-top: 16px;
+  }
+}
