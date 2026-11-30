@@ -231,7 +231,7 @@ export default function HomePageClient({
             )}
             <div className="hero__shade" />
             <div className="hero__content">
-              <KassandraLogo as="h1" className="hero__name" emblem="still" />
+              <KassandraLogo as="h1" className="hero__name" />
               <p className="hero__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
             </div>
             <nav className="hero__nav" aria-label="Main">

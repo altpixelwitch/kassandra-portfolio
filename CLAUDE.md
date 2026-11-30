@@ -46,7 +46,8 @@ src/
 public/
   fonts/                 Morpheus, Inter, Cormorant Garamond, Dela Gothic One (self-hosted);
                          Deutsch and Fette Fraktur (kept, unused); licenses/ holds the OFL texts
-  images/                KS XIII logo (opening screen), serpent-on-pole emblem, Kass's headshot
+  images/                KS XIII logo (opening screen and the mark beside her name), the old
+                         serpent-on-pole emblem (no longer used), Kass's headshot
                          (fallback portrait), the ornate frame
   brand/                 Social icons (IMDb, Vimeo, YouTube, Instagram, Letterboxd, Stage 32, X)
   dark-red-rose.png      The custom link cursor
@@ -133,7 +134,8 @@ refuses a standalone build and the service crash-loops.
   Writer*. Never the old list (screenwriter, model).
 - **Never mention London** anywhere on the site.
 - **The name logo** (`KassandraLogo`) is "Kassandra" in Morpheus over "STANLEY SHOSTLE" in oxblood
-  capitals, with the serpent-on-pole emblem. It is used everywhere except the opening screen and is
+  capitals, with Emma's KS XIII logo as its mark (`KsXiiiMark`, which replaced the old
+  serpent-on-pole emblem at Emma's request). It is used everywhere except the opening screen and is
   identical everywhere; places only set its size. The professional name stays Kassandra Stanley
   Shostle until Kass decides otherwise.
 - **The opening screen** (`CinematicEntrance.tsx` + `garden.ts`): only the KS XIII logo, floating
@@ -150,7 +152,9 @@ refuses a standalone build and the service crash-loops.
   nothing else changed) so phones don't download 5 MB; if the original is ever replaced,
   regenerate them from it. Show it with a plain `<img>` and `srcset` (not `next/image`, which
   re-encodes it lossily), set only its width (the empty sides are taken out of the layout with
-  negative margins), and never animate parts of it separately. The sprig and oval coordinates in
+  negative margins), and never animate parts of it separately. The same file, scaled to `ks-xiii-logo-700.png`, is the
+  mark beside her name; its box is the oval alone (x 743-3256, y 88-3898 in the file), so each
+  place sets only its height. The sprig and oval coordinates in
   `garden.ts` are measured from this file. The garden must never paint over it before the carpet
   closes over it last.
 - **Full coverage is tested, not assumed.** `garden.ts` explains the geometry: foliage patches of

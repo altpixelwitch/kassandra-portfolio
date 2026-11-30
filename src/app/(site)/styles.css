@@ -266,79 +266,30 @@ body {
   text-transform: uppercase;
 }
 
-.serpent-emblem {
+.ks-mark {
   position: relative;
   display: block;
-  width: 0.72em;
-  max-width: 100%;
   flex: 0 0 auto;
+  height: 1.785em;
   margin-top: 0.58em;
-  aspect-ratio: 468 / 1160;
+  /* the oval of the KS XIII drawing, measured from the file (2513 × 3810) */
+  aspect-ratio: 2513 / 3810;
   line-height: 0;
   pointer-events: none;
 }
 
-.serpent-emblem img {
+/* The file is a 4000 × 4000 square with the oval at x 743-3256, y 88-3898.
+   Sized and shifted so the oval fills the mark's box exactly; the empty
+   sides of the square hang outside it without taking up any room. */
+.ks-mark__img {
   position: absolute;
-  inset: 0;
+  top: -2.3097%; /* -88 / 3810 */
+  left: -29.5663%; /* -743 / 2513 */
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 159.1723%; /* 4000 / 2513 */
   max-width: none;
-  object-fit: contain;
-}
-
-.serpent-emblem__animated-art {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.serpent-emblem__serpent {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: serpent-climb 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  will-change: transform;
-}
-
-@keyframes serpent-climb {
-  0%,
-  100% {
-    transform: translate3d(0, -4%, 0) skewX(-0.8deg) scaleX(0.985);
-  }
-
-  25% {
-    transform: translate3d(1.2%, 0, 0) skewX(0.9deg) scaleX(1.015);
-  }
-
-  50% {
-    transform: translate3d(0, 4%, 0) skewX(-0.6deg) scaleX(0.99);
-  }
-
-  75% {
-    transform: translate3d(-1.2%, 0, 0) skewX(0.7deg) scaleX(1.01);
-  }
-}
-
-.serpent-emblem__reduced {
-  display: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .serpent-emblem__animated-art {
-    display: none;
-  }
-
-  .serpent-emblem__serpent {
-    animation: none;
-  }
-
-  .serpent-emblem__reduced {
-    display: block !important;
-  }
+  height: 104.9869%; /* 4000 / 3810 */
+  user-select: none;
 }
 
 .placeholder-tag,
@@ -557,8 +508,8 @@ summary::-webkit-details-marker {
   text-shadow: 0 6px 30px rgb(14 12 11 / 75%);
 }
 
-.hero__name .serpent-emblem {
-  width: 0.82em;
+.hero__name .ks-mark {
+  height: 2.03em;
 }
 
 @media (max-width: 640px) {
@@ -3933,68 +3884,18 @@ select,
 }
 
 /* ============================================================
-   The serpent on the pole, sized and placed for each spot.
-   The intro and the showreel hero carry a still crest, larger and
-   centred under the name; everywhere else the serpent slithers up and
-   down its pole, beside the name or above or below it, in proportion
-   with the lettering around it.
+   The KS XIII mark, sized and placed for each spot. Each place sets only
+   its height (the width follows the drawing). Under the name it is
+   centred; in the header, menu and Profile it stands beside the name.
    ============================================================ */
 
-/* The serpent takes the bone colour of the lettering, so it reads as part
-   of the name rather than a sticker beside it */
-.serpent-emblem img,
-.serpent-emblem__animated-art {
-  filter: sepia(0.2) saturate(0.9) brightness(0.94);
-}
-
-/* The climb: the serpent is hidden until the emblem comes on screen, then
-   it slides up out of the dark from the foot of the pole (a soft-edged mask
-   in SerpentPoleEmblem.tsx), tail first and head last, rising as it goes,
-   with a ripple running up its body. Once at the top it keeps slithering gently up
-   and down the pole. */
-.serpent-emblem--animated .serpent-emblem__serpent {
-  animation: none;
-}
-
-.serpent-emblem--climbing .serpent-emblem__serpent {
-  animation:
-    serpent-climb-on 3.2s cubic-bezier(0.3, 0.55, 0.25, 1) both,
-    serpent-slither 5s ease-in-out 3.2s infinite;
-}
-
-@keyframes serpent-climb-on {
-  0% {
-    transform: translate3d(0, 9%, 0);
-  }
-
-  100% {
-    transform: none;
-  }
-}
-
-/* Once at the top, the body keeps rippling (the wave in the drawing) and
-   the whole serpent drifts a little up and down the pole, as if breathing */
-@keyframes serpent-slither {
-  0%,
-  100% {
-    transform: none;
-  }
-
-  50% {
-    transform: translate3d(0, -2.5%, 0);
-  }
-}
-
-/* Showreel: a larger still crest centred under the name */
-.hero__name .serpent-emblem {
-  width: 1.12em;
-}
-
-.hero__name .serpent-emblem {
+/* Showreel: larger, centred under the name */
+.hero__name .ks-mark {
+  height: 2.78em;
   margin-top: 0.42em;
 }
 
-/* Header, slide-out menu and Profile: the serpent stands beside the name,
+/* Header, slide-out menu and Profile: the mark stands beside the name,
    exactly as tall as both lines of it */
 .works-page__name.kass-logo,
 .drawer__name.kass-logo,
@@ -4021,38 +3922,36 @@ select,
   grid-column: 2;
 }
 
-.works-page__name .serpent-emblem,
-.drawer__name .serpent-emblem,
-.profile__name--logo .serpent-emblem {
+.works-page__name .ks-mark,
+.drawer__name .ks-mark,
+.profile__name--logo .ks-mark {
   grid-row: 1 / span 2;
   grid-column: 1;
-  width: auto;
   height: 2.15em;
   margin: 0;
 }
 
 /* Profile: a touch taller than the name, as a portrait mark */
-.profile__name--logo .serpent-emblem {
+.profile__name--logo .ks-mark {
   height: 2.5em;
 }
 
-/* About: a medium serpent centred beneath the name */
-.about__name .serpent-emblem {
-  width: 0.9em;
+/* About: a medium mark centred beneath the name */
+.about__name .ks-mark {
+  height: 2.23em;
   margin-top: 0.5em;
 }
 
-/* Closing name: the name first, with the serpent centred beneath the
-   surname */
-.cinematic-footer__logo .serpent-emblem {
-  width: 0.875em;
+/* Closing name: the name first, with the mark centred beneath the surname */
+.cinematic-footer__logo .ks-mark {
+  height: 2.17em;
   margin: 0.42em auto 0;
 }
 
-/* The slide-out menu name keeps clear of the close button with the serpent
-   beside it (the name and serpent together are about 7.3em wide) */
+/* The slide-out menu name keeps clear of the close button with the mark
+   beside it (the name and mark together are about 7.85em wide) */
 .drawer__name {
-  font-size: min(clamp(2rem, 3.8vw, 3.5rem), calc((100cqi - 38px) / 7.6));
+  font-size: min(clamp(2rem, 3.8vw, 3.5rem), calc((100cqi - 38px) / 8.15));
 }
 
 /* ============================================================
@@ -4652,7 +4551,7 @@ select,
 }
 
 /* ============================================================
-   Homepage closing name: 20px smaller (the serpent scales with it), and
+   Homepage closing name: 20px smaller (the mark scales with it), and
    the green line above it 20px lower, still well clear of the name
    ============================================================ */
 .cinematic-footer {
@@ -4677,9 +4576,9 @@ select,
   }
 }
 
-/* Homepage closing name: the serpent 20px taller */
-.cinematic-footer__logo .serpent-emblem {
-  width: calc(0.875em + 20px * 468 / 1160);
+/* Homepage closing name: the mark 20px taller */
+.cinematic-footer__logo .ks-mark {
+  height: calc(2.17em + 20px);
 }
 
 /* Footer on larger screens: contact and the icons each sit an inch (96px)
@@ -4809,11 +4708,13 @@ select,
 }
 
 /* The roles line sits 5px lower and is centred under her name's lettering
-   (not under the serpent), matching the width of "Kassandra" */
+   (not under the mark), matching the width of "Kassandra". It moves right
+   by half the mark and its gap: (1.418em + 0.34em) / 2 of the name, which
+   is 5.12em at the roles' own size. */
 .drawer__roles {
   margin-top: calc(0.32em + 5px);
   font-size: 0.1717em;
-  translate: 3.49em 0;
+  translate: 5.12em 0;
 }
 
 /* ============================================================
@@ -5462,8 +5363,8 @@ body:has(.contact-page__body) .contact-page__body {
 
 /* ============================================================
    Homepage footer on laptops and larger: less empty space above the
-   green line, between the serpent and the contact row, and around the
-   legal line. The name, serpent and icons keep their size.
+   green line, between the mark and the contact row, and around the
+   legal line. The name, mark and icons keep their size.
    ============================================================ */
 @media (min-width: 701px) {
   .cinematic-footer {
@@ -5756,7 +5657,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 /* ============================================================
    Laptops: the inner pages (everything except the homepage) tightened.
-   A smaller name and serpent at the top, smaller page titles, less empty
+   A smaller name and mark at the top, smaller page titles, less empty
    space around them and between sections, and the footer icons on one
    line at a smaller size.
    ============================================================ */
