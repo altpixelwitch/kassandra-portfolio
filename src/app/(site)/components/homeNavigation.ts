@@ -23,6 +23,14 @@ export function navigateHome(event: MouseEvent<HTMLAnchorElement>) {
     return
   }
 
+  // HOME closes the navigation drawer too. Shorten only this close so
+  // it is completely gone when the new first frame appears.
+  const drawer = document.querySelector<HTMLElement>('.drawer-backdrop.is-open .drawer')
+  if (drawer) {
+    drawer.style.transitionDuration = '180ms'
+    window.setTimeout(() => drawer.style.removeProperty('transition-duration'), 300)
+  }
+
   const curtain = document.createElement('div')
   curtain.id = 'home-return-curtain'
   curtain.setAttribute('aria-hidden', 'true')
