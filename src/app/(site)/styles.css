@@ -6435,3 +6435,16 @@ body:has(.contact-page__body) .contact-page__body {
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
+
+/* Phones: the homepage film's three credits share the width equally, and a
+   long name (Kassandra Stanley Shostle under Director and Writer) wraps
+   onto two lines instead of pushing Format off the screen */
+@media (max-width: 700px) {
+  .work .credits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .work .credits dd {
+    white-space: normal;
+  }
+}
