@@ -58,10 +58,21 @@ export default function ScrollZoom() {
     let frame = 0
 
     /* The window opens from just above a section's first line, not from the
-       top of its spacing */
+       top of its spacing. The first line is whatever is highest on screen,
+       not the first thing in the code: on phones, About me shows her name
+       and picture above its heading. Boxes that step aside from the layout
+       (display: contents) are looked inside. */
     const measure = (section: HTMLElement) => {
-      const first = section.firstElementChild as HTMLElement | null
-      const top = first ? Math.max(0, first.offsetTop - 28) : 0
+      const base = section.getBoundingClientRect().top
+      let highest = Infinity
+      const visit = (el: Element) => {
+        for (const child of Array.from(el.children)) {
+          if (getComputedStyle(child).display === 'contents') visit(child)
+          else highest = Math.min(highest, child.getBoundingClientRect().top - base)
+        }
+      }
+      visit(section)
+      const top = Number.isFinite(highest) ? Math.max(0, highest - 28) : 0
       section.style.setProperty('--frame-top', `${top}px`)
     }
 

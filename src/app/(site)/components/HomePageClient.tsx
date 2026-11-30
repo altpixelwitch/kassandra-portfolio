@@ -362,7 +362,8 @@ export default function HomePageClient({
 
           {/* ---------- About ---------- */}
           <section id="profile" className="block" data-zoom>
-            <SectionTitle>Profile</SectionTitle>
+            {/* On phones this heading sits under her picture (styles.css) */}
+            <SectionTitle>About me</SectionTitle>
 
             <div className="panel panel--emerald">
               <div className="profile profile--home">
