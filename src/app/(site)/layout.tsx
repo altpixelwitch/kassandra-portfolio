@@ -10,6 +10,7 @@ import ScrollZoom from './components/ScrollZoom'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
 import './styles.css'
+import './paw-cursor.css'
 
 const defaultTitle = 'Kassandra Stanley Shostle'
 const title = makeSiteSettings.title ?? defaultTitle
