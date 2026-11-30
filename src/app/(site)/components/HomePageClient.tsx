@@ -344,28 +344,26 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     const footer = document.querySelector<HTMLElement>('.cinematic-footer')
     const wide = window.matchMedia('(min-width: 900px)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    // in screens of scroll once the scene reaches the top
-    const HOLD = 0.25
-    const CROSS = 0.65
+    /* Each handover plays as one timed fade once the scroll passes its
+       point (styles.css sets the timing), rather than following every
+       step of the wheel: smoother, and nothing waits on the scroll. In
+       screens of scroll once the scene reaches the top: News takes over a
+       quarter of the way in, and the footer rises over the last screen. */
+    const SWAP = 0.25
+    const LEAVE = 0.6
 
     const place = () => {
       const vh = window.innerHeight
       const top = scene.getBoundingClientRect().top
-      // while it comes up under About me's last screen it stays put, fading
-      // in; until then it is out of the way entirely, so it never covers
-      // the portrait (or catches the mouse meant for it)
+      // while it comes up under About me's last screen it stays put; until
+      // it is shown it is hidden and lets the mouse through to the portrait
       if (pin) pin.style.transform = top > 0 && top < vh ? `translate3d(0, ${-top}px, 0)` : ''
-      const enter = Math.min(1, Math.max(0, 1 - top / vh))
-      const fadeIn = Math.min(1, Math.max(0, (enter - 0.5) * 2))
-      scene.style.setProperty('--fest-in', fadeIn.toFixed(4))
-      scene.classList.toggle('is-waiting', fadeIn < 0.5)
+      scene.classList.toggle('is-shown', top < vh * 0.5)
       const scrolled = Math.max(0, -top)
-      const progress = Math.min(1, Math.max(0, (scrolled - HOLD * vh) / (CROSS * vh)))
-      scene.style.setProperty('--scene-progress', progress.toFixed(4))
-      scene.classList.toggle('is-news', progress > 0.5)
-      const exit = Math.min(1, Math.max(0, (scrolled - (2 * HOLD + CROSS) * vh) / vh))
-      scene.style.setProperty('--scene-exit', exit.toFixed(4))
-      footer?.style.setProperty('--footer-in', exit.toFixed(4))
+      scene.classList.toggle('is-news', scrolled > SWAP * vh)
+      const leaving = scrolled > (LEAVE + 0.1) * vh
+      scene.classList.toggle('is-leaving', leaving)
+      footer?.classList.toggle('is-in', leaving)
     }
     const onScroll = () => place()
     const setUp = () => {
@@ -453,6 +451,9 @@ function AboutScene({ children }: { children: ReactNode }) {
       scene.classList.toggle('is-bio', progress > 0.5)
       const exit = Math.min(1, Math.max(0, (-top - fade - overflow) / window.innerHeight))
       scene.style.setProperty('--about-exit', exit.toFixed(4))
+      // halfway through its last screen About me fades away, in its own
+      // time (styles.css), as Festivals & Awards fades in
+      scene.classList.toggle('is-gone', exit >= 0.5)
     }
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page
