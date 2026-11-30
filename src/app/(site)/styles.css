@@ -7770,3 +7770,10 @@ body:has(.cinematic-footer) .legal-footer__bar {
     order: 5;
   }
 }
+
+/* Festivals & Awards page: the title close under the header (Emma), with
+   room between it and the table */
+main.awards-page .works-page__intro {
+  padding-top: 6px;
+  padding-bottom: clamp(28px, 4vh, 40px);
+}
