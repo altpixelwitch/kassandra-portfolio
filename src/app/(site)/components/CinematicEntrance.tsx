@@ -64,7 +64,6 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   const doneRef = useRef(false)
 
   useEffect(() => {
-    enterButtonRef.current?.focus({ preventScroll: true })
     /* ready the flower pictures while the visitor looks at the logo */
     prepareArt()
     /* The logo may already be in the cache before React attaches onLoad */
