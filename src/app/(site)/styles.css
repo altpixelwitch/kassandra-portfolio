@@ -279,7 +279,9 @@ body {
 .kass-logo__last {
   /* small and tucked up close under "Kassandra" (Emma's spacing, first set
      on the homepage's first section) */
-  margin-top: -0.44em;
+  /* (in the surname's own em: about 0.1 of the logo's size between the
+     bottom of "Kassandra" and the top of the capitals) */
+  margin-top: -0.72em;
   color: var(--oxblood-bright);
   font-family: var(--display);
   font-size: 0.36em;
@@ -3960,13 +3962,13 @@ select,
 .profile__name--logo .emblem-mark {
   grid-row: 1 / span 2;
   grid-column: 1;
-  height: 1.75em;
+  height: 1.65em;
   margin: 0;
 }
 
 /* Profile: a touch taller than the name, as a portrait mark */
 .profile__name--logo .emblem-mark {
-  height: 2.05em;
+  height: 1.95em;
 }
 
 /* About: a medium mark centred beneath the name */
