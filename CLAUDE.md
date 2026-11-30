@@ -125,7 +125,8 @@ refuses a standalone build and the service crash-loops.
     was used (`--name`): titles, headings, menu links. Small Candelabra text is set in ordinary
     capitals, not all caps, so it stays readable
   - **Morpheus** stays loaded only as the fallback for letters Candelabra lacks
-  - **Dela Gothic One** only for the surname line of the logo and the intro labels
+  - **Dela Gothic One** only for the surname line of the logo, the intro labels and (at Emma's
+    request) the homepage film's title, which is oxblood like the surname
   - **Inter** (`--ui`) for small labels, buttons and footer lettering
   - **Cormorant Garamond** (`--body`) for long reading text
 

@@ -6425,3 +6425,13 @@ body:has(.contact-page__body) .contact-page__body {
     padding-bottom: 16px;
   }
 }
+
+/* The homepage film's title in the same lettering and colour as STANLEY
+   SHOSTLE: Dela Gothic One capitals in oxblood (Emma's request) */
+#works .work__title {
+  color: var(--oxblood-bright);
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
