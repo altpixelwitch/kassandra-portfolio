@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import AboutQuestions from './AboutQuestions'
 import type { Biography, Media } from '@/payload-types'
 
 function asMedia(value: number | string | Media | null | undefined) {
@@ -13,7 +14,32 @@ type AboutFields = {
   aboutChapters?: Array<{ heading?: string | null; body?: string | null; id?: string | null }> | null
 }
 
-const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+/* The questions the About page asks, shown (Emma's request, so Kass can see
+   the page) with what each answer will hold, until Kass writes her own in
+   the dashboard (About › chapters), which then replace these. Nothing here
+   states a fact about her. */
+const PENDING_QUESTIONS = [
+  {
+    heading: 'Beyond the titles',
+    body: 'Who Kassandra is beyond her professional titles, in her own words.',
+  },
+  {
+    heading: 'On making art',
+    body: 'Her artistic philosophy and the perspective she brings to her work.',
+  },
+  {
+    heading: 'Film, writing and performance',
+    body: 'Her relationship with filmmaking, writing and performance, and how they meet.',
+  },
+  {
+    heading: 'The questions in the work',
+    body: 'The themes, questions and ideas that inform her films, writing and performances.',
+  },
+  {
+    heading: 'How a story is told',
+    body: 'Her individual approach to storytelling.',
+  },
+]
 
 /* A textarea can hold several paragraphs separated by blank lines */
 function paragraphs(text: string) {
@@ -39,10 +65,12 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
   const written = (about.aboutChapters ?? []).filter(
     (chapter) => chapter.heading?.trim() && chapter.body?.trim(),
   )
-  const chapters = written.map((chapter) => ({
-    heading: chapter.heading!.trim(),
-    body: chapter.body!.trim(),
-  }))
+  const chapters = written.length
+    ? written.map((chapter) => ({
+        heading: chapter.heading!.trim(),
+        body: chapter.body!.trim(),
+      }))
+    : PENDING_QUESTIONS
 
   return (
     <>
@@ -51,8 +79,8 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
         <span>{standfirst}</span>
       </section>
 
-      <div className="panel panel--emerald">
-        <div className="profile about__profile">
+      <div className="about-qs__wrap">
+        <AboutQuestions questions={chapters}>
           <figure className="profile__photo">
             <span className="profile__photo-window">
               <Image
@@ -75,7 +103,7 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
               width="4096"
             />
           </figure>
-        </div>
+        </AboutQuestions>
       </div>
 
       <article className="about" aria-label="Biography">
@@ -93,23 +121,6 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
           </blockquote>
         )}
 
-        {chapters.length > 0 && (
-          <ol className="about__chapters">
-            {chapters.map((chapter, index) => (
-              <li className="about__chapter" key={`${chapter.heading}-${index}`}>
-                <span aria-hidden="true" className="about__numeral notranslate" translate="no">
-                  {numerals[index] ?? index + 1}
-                </span>
-                <h3>{chapter.heading}</h3>
-                <div className="about__body">
-                  {paragraphs(chapter.body).map((text, paragraph) => (
-                    <p key={paragraph}>{text}</p>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
       </article>
     </>
   )
