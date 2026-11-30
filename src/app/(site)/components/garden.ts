@@ -1,5 +1,7 @@
 import { makeRandom } from './garden-random'
 import {
+  CANOPY_R,
+  CANOPY_SIZE,
   LEAF_H,
   LEAF_SHAPES,
   LEAF_W,
@@ -8,12 +10,13 @@ import {
   ROSE_TYPES,
   ROSE_VARIANTS,
   VINE,
+  drawCanopies,
   drawLeaves,
   drawRoses,
 } from './gardenArt'
 
 /* ------------------------------------------------------------------
-   The botanical entrance, drawn on three canvases. The pictures (roses in
+   The botanical entrance, drawn on four canvases. The pictures (roses in
    four kinds and three versions each, pointed leaves in three greens) are
    drawn in gardenArt.ts.
 
@@ -22,13 +25,11 @@ import {
    thorned, tapering from stem to tip, with tendrils curling off them and
    roses opening along the way.
 
-   Carpet (two canvases below: the flowers still opening, and those that
-   have settled): a carpet of foliage and roses grows in from the edges and
-   corners of the screen along an uneven front, gathering in dense clusters
-   in places and thinning to foliage in others, and closes over the logo
-   last. Underneath it all is a layer of dark foliage patches on an
-   overlapping grid sized for the screen, so by COVER_END every pixel of
-   every screen is covered, with no gaps for the homepage to show through.
+   Canopy (under the roses): dark overlapping sprays of hand-drawn ivy and
+   briar leaves emerge from around the KS XIII emblem, then spread OUT to
+   the edges. The original emblem stays readable until the very last
+   flowers fold over it. There are no expanding green circles or flat
+   colour wipes: the actual pointed leaves form the opaque undergrowth.
    Only then is the homepage revealed: the garden un-grows, each rose and
    leaf closing and shrinking away, from the edges back in towards the
    middle, while the vines draw back along the paths they grew on.
@@ -38,28 +39,25 @@ import {
    ------------------------------------------------------------------ */
 
 /* Timeline, in seconds after Enter */
-export const GROW = 2.7 // the vines reach the edges of the screen
-export const POP = 0.5 // a rose takes this long to open
-export const COVER_START = 0.45 // the carpet begins to bloom, close behind the vines
-export const COVER_END = 3.9 // every pixel is covered by now
-export const HOLD = 0.45 // the screen stays fully engulfed for a moment
-export const REVEAL = 1.9 // the garden un-grows, uncovering the homepage
+export const GROW = 3.8 // long intertwining vine growth from the emblem
+export const POP = 0.62 // gradual unfolding of the roses
+export const COVER_START = 0.42 // foliage starts around the emblem after the shoots
+export const COVER_END = 5.0 // the living ivy and roses cover every edge
+export const HOLD = 0.55 // hold the fully engulfed botanical tableau
+export const REVEAL = 2.5 // everything withers back towards the emblem
 export const END = COVER_END + HOLD + REVEAL
 const REVEAL_AT = COVER_END + HOLD
-const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
+const WILT = 0.7 // slower curled withdrawal, not a pop
 
-/* Flat colours, like cut paper. The roses and leaves are drawn in
-   gardenArt.ts (every rose filled with exactly the red of "STANLEY
-   SHOSTLE", #761725); the vines are deep jade (#28634F) and the foliage
-   under the carpet the same jade in shade */
-const VINE_DEEP = '#1d4739' // the deep jade (#28634F) in shade, under the carpet
+/* The bone KS XIII logo itself is never recoloured. The surrounding ivy
+   is blackened emerald, the roses oxblood and the veins antique bronze. */
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
 type Bloom = { x: number; y: number; r: number; rot: number; t: number; kind: number; out?: number }
 /* look: which leaf picture (green × 3 + shape), see gardenArt.ts */
 type Leaf = { x: number; y: number; len: number; rot: number; t: number; look: number; out?: number }
-type Patch = { x: number; y: number; r: number; t: number; out: number }
+type Patch = { x: number; y: number; r: number; rot: number; look: number; t: number; out: number }
 
 /* Where a vine sets out from: a point on the logo and a direction */
 export type Seed = { x: number; y: number; a: number }
@@ -77,6 +75,7 @@ export type Garden = {
   leaves: Leaf[]
   roses: Bloom[]
   carpet: { patches: Patch[]; leaves: Leaf[]; roses: Bloom[] }
+  center: { x: number; y: number }
 }
 
 /* Points on the sprigs drawn in the logo, in the PNG's own pixels
@@ -106,11 +105,10 @@ export { makeRandom }
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 export const easeInOut = (p: number) =>
   p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
-/* Springs a little past full size, then settles: the pop of a rose opening */
-const popOut = (p: number) => {
-  const c1 = 1.9
-  const c3 = c1 + 1
-  return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2)
+/* Flowers open like actual petals without springy, bubble-like overshoot. */
+const unfold = (p: number) => {
+  const t = clamp01(p)
+  return t * t * (3 - 2 * t)
 }
 
 /* Turns the logo's box on screen into seeds and an oval for the garden.
@@ -434,20 +432,15 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
   roses.forEach((r) => (r.t = fit(r.t)))
   thorns.forEach((th) => (th.t = fit(th.t)))
 
-  return { vines, thorns, leaves, roses, carpet: growCarpet(oval, w, h) }
+  return { vines, thorns, leaves, roses, carpet: growCarpet(oval, w, h), center: { x: oval.cx, y: oval.cy } }
 }
 
-/* ---------- The carpet that guarantees full coverage ----------
-   Foliage on a staggered (hexagonal) grid, each spot nudged a little so it
-   doesn't look mechanical. On that grid every point of the screen lies
-   within 0.577 × spacing of a grid point, plus at most 0.099 × spacing for
-   the nudge: 0.676 in all. Each spot starts with a dark foliage patch of
-   radius 0.72 × spacing, so the patches alone cover every point of every
-   screen with nothing to see through. Dark leaves, an oxblood rose of
-   varied size and a few bright leaves are layered over each patch, so what
-   the eye sees is dense, mixed vegetation rather than flat colour. */
-const CARPET_JITTER = 0.07 // how far a spot is nudged, as a share of the spacing, on each axis
-const PATCH = 0.72 // the foliage patch at each spot, as a share of the spacing
+/* ---------- Gothic foliage that guarantees complete coverage ----------
+   Hex-staggered, jittered ivy sprays overlap at every point. Their
+   13-pointed leaf silhouettes (not flat circles) interlace beneath the
+   original thorned stems, detailed leaves and oxblood rose blossoms. */
+const CARPET_JITTER = 0.07
+const PATCH = 1.42 // long pointed leaves overlap more than the cell spacing
 
 function growCarpet(oval: Oval, w: number, h: number) {
   const rand = makeRandom(2611)
@@ -500,11 +493,9 @@ function growCarpet(oval: Oval, w: number, h: number) {
     return top * (1 - v) + bottom * v
   }
 
-  /* First lay out the spots and give each one its place in the order the
-     carpet grows: in from the edges and corners of the screen towards the
-     middle, along an uneven front, with the logo and a margin round it
-     last, from its rim inwards, so no rose ever reaches the drawing early */
-  const half = Math.min(w, h) / 2
+  /* Stems and ivy grow OUT from the existing botanical sprigs. Foliage
+     beside the emblem appears first, the corners are swallowed afterwards,
+     and only then do the last flowers fold over the original bone drawing. */
   type Spot = { x: number; y: number; key: number; t: number }
   const spots: Spot[] = []
   for (let row = -1; row * rowH < h + rowH; row++) {
@@ -513,14 +504,12 @@ function growCarpet(oval: Oval, w: number, h: number) {
       const gy = row * rowH
       const x = gx + (rand() - 0.5) * 2 * jitter
       const y = gy + (rand() - 0.5) * 2 * jitter
-      const dx = Math.max(0, Math.min(x, w - x))
-      const dy = Math.max(0, Math.min(y, h - y))
-      /* nearest edge first, corners a little before the middles of the edges */
+      /* Outward radial growth with just enough local variation to form
+         irregular clusters instead of uniform concentric rings. */
       let key =
-        Math.min(1, Math.min(dx, dy) / half) * 0.75 +
-        Math.min(1, Math.sqrt(dx * dy) / half) * 0.25 +
-        (density(x * 1.7, y * 1.7) - 0.5) * 0.18 +
-        (rand() - 0.5) * 0.05
+        Math.min(1, Math.hypot(x - oval.cx, y - oval.cy) / farC) +
+        (density(x * 1.7, y * 1.7) - 0.5) * 0.07 +
+        (rand() - 0.5) * 0.035
       if (insideOval(x, y, oval, 1, s * 1.05)) {
         const rim = Math.hypot((x - oval.cx) / oval.rx, (y - oval.cy) / oval.ry)
         key = 10 + (1 - Math.min(1, rim)) + rand() * 0.04
@@ -547,7 +536,7 @@ function growCarpet(oval: Oval, w: number, h: number) {
     const ring = Math.hypot((x - oval.cx) / oval.rx, (y - oval.cy) / oval.ry)
     const lift = ring <= 1.15 ? 1 : ring >= 1.6 ? 0 : (1.6 - ring) / 0.45
     const dense = density(x, y) * (1 - lift) + (0.78 + density(x, y) * 0.22) * lift
-    patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
+    patches.push({ x, y, r: s * PATCH, rot: rand() * Math.PI * 2, look: Math.floor(rand() * 6), t: t - 0.16, out })
     /* dark, pointed leaves over the patch: more of them where there are no
        roses, so the looser places read as foliage rather than gaps */
     const nLeaves = dense < 0.35 ? 3 : 2
@@ -607,9 +596,9 @@ function growCarpet(oval: Oval, w: number, h: number) {
 }
 
 /* ---------- Painting ---------- */
-type Art = { roses: CanvasImageSource[]; leaves: CanvasImageSource[] }
+type Art = { roses: CanvasImageSource[]; leaves: CanvasImageSource[]; canopies: CanvasImageSource[] }
 let art: Art | null = null
-const getArt = (): Art => (art ??= { roses: drawRoses(), leaves: drawLeaves() })
+const getArt = (): Art => (art ??= { roses: drawRoses(), leaves: drawLeaves(), canopies: drawCanopies() })
 
 /* Stamping a picture that is itself a canvas makes the browser copy it on
    every stamp, thousands of times a second here. Ready-made bitmaps are
@@ -620,9 +609,10 @@ export function prepareArt() {
   if (artReady || typeof createImageBitmap !== 'function') return artReady
   const a = getArt()
   const n = a.roses.length
-  artReady = Promise.all([...a.roses, ...a.leaves].map((c) => createImageBitmap(c as HTMLCanvasElement)))
+  const m = a.leaves.length
+  artReady = Promise.all([...a.roses, ...a.leaves, ...a.canopies].map((c) => createImageBitmap(c as HTMLCanvasElement)))
     .then((b) => {
-      art = { roses: b.slice(0, n), leaves: b.slice(n) }
+      art = { roses: b.slice(0, n), leaves: b.slice(n, n + m), canopies: b.slice(n + m) }
     })
     .catch(() => {})
   return artReady
@@ -632,40 +622,57 @@ export function prepareArt() {
 const wilt = (out: number | undefined, c: number) =>
   out === undefined ? 0 : easeInOut(clamp01((c - out) / WILT))
 
-function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number, img: CanvasImageSource) {
-  const s = popOut(clamp01((c - l.t) / 0.32)) * (1 - wilt(l.out, c))
-  const len = l.len * s
+function paintLeaf(
+  g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number,
+  img: CanvasImageSource, center?: Garden['center'],
+) {
+  const q = wilt(l.out, c)
+  const len = l.len * unfold((c - l.t) / 0.4) * (1 - q)
   if (len <= 0.5) return
-  const cos = Math.cos(l.rot)
-  const sin = Math.sin(l.rot)
+  const rot = l.rot + q * 0.55
+  const cos = Math.cos(rot)
+  const sin = Math.sin(rot)
   const k = len / (LEAF_W - 4)
-  g.setTransform(dpr * cos * k, dpr * sin * k, -dpr * sin * k, dpr * cos * k, dpr * l.x, dpr * l.y)
+  const x = l.x + ((center?.x ?? l.x) - l.x) * q * 0.5
+  const y = l.y + ((center?.y ?? l.y) - l.y) * q * 0.5
+  g.setTransform(dpr * cos * k, dpr * sin * k, -dpr * sin * k, dpr * cos * k, dpr * x, dpr * y)
   g.drawImage(img, -2, -LEAF_H / 2)
 }
 
-function paintRose(g: CanvasRenderingContext2D, r: Bloom, c: number, dpr: number) {
+function paintRose(
+  g: CanvasRenderingContext2D, r: Bloom, c: number, dpr: number,
+  center?: Garden['center'],
+) {
   const p = clamp01((c - r.t) / POP)
   const q = wilt(r.out, c)
-  const s = popOut(p) * (1 - q)
+  const s = unfold(p) * (1 - q)
   if (s <= 0.01) return
-  /* it turns as it opens, and turns back the same way as it closes */
-  const rot = r.rot - (1 - p) * 1.4 - q * 1.4
-  /* the sprite's rose is ROSE_R across its widest scallop */
+  /* A petal folds inward, rather than a rubbery flower spinning into view. */
+  const rot = r.rot - (1 - p) * 0.34 + q * 0.25
   const k = (r.r / ROSE_R) * s
   const cos = Math.cos(rot)
   const sin = Math.sin(rot)
-  g.setTransform(dpr * cos * k, dpr * sin * k, -dpr * sin * k, dpr * cos * k, dpr * r.x, dpr * r.y)
+  const x = r.x + ((center?.x ?? r.x) - r.x) * q * 0.55
+  const y = r.y + ((center?.y ?? r.y) - r.y) * q * 0.55
+  g.setTransform(dpr * cos * k, dpr * sin * k, -dpr * sin * k, dpr * cos * k, dpr * x, dpr * y)
   g.drawImage(getArt().roses[r.kind], -ROSE_SPRITE / 2, -ROSE_SPRITE / 2)
 }
 
-function paintPatch(g: CanvasRenderingContext2D, p: Patch, c: number, dpr: number) {
-  const s = easeInOut(clamp01((c - p.t) / 0.3)) * (1 - wilt(p.out, c))
-  if (s <= 0) return
-  g.setTransform(dpr, 0, 0, dpr, 0, 0)
-  g.beginPath()
-  g.arc(p.x, p.y, p.r * s, 0, Math.PI * 2)
-  g.fillStyle = VINE_DEEP
-  g.fill()
+function paintPatch(
+  g: CanvasRenderingContext2D, p: Patch, c: number, dpr: number,
+  center: Garden['center'],
+) {
+  const q = wilt(p.out, c)
+  const s = unfold((c - p.t) / 0.44) * (1 - q)
+  if (s <= 0.001) return
+  const rot = p.rot + q * 0.5
+  const k = (p.r / CANOPY_R) * s
+  const cos = Math.cos(rot)
+  const sin = Math.sin(rot)
+  const x = p.x + (center.x - p.x) * q * 0.58
+  const y = p.y + (center.y - p.y) * q * 0.58
+  g.setTransform(dpr * cos * k, dpr * sin * k, -dpr * sin * k, dpr * cos * k, dpr * x, dpr * y)
+  g.drawImage(getArt().canopies[p.look], -CANOPY_SIZE / 2, -CANOPY_SIZE / 2)
 }
 
 /* Returns a painter for the four canvases, bottom to top:
@@ -704,10 +711,10 @@ export function createPainter(
   let groundFrom = 0
   const paintGround = (c: number) => {
     while (groundFrom < patches.length && patches[groundFrom].t + 0.3 <= c) {
-      paintPatch(gr, patches[groundFrom], c, dpr)
+      paintPatch(gr, patches[groundFrom], c, dpr, garden.center)
       groundFrom++
     }
-    for (let i = groundFrom; i < patches.length && patches[i].t < c; i++) paintPatch(gr, patches[i], c, dpr)
+    for (let i = groundFrom; i < patches.length && patches[i].t < c; i++) paintPatch(gr, patches[i], c, dpr, garden.center)
     gr.setTransform(1, 0, 0, 1, 0, 0)
   }
 
@@ -724,7 +731,7 @@ export function createPainter(
       t: l.t,
       settle: l.t + 0.32,
       gone: (l.out ?? Infinity) + WILT,
-      paint: (ctx, c) => paintLeaf(ctx, l, c, dpr, getArt().leaves[l.look]),
+      paint: (ctx, c) => paintLeaf(ctx, l, c, dpr, getArt().leaves[l.look], garden.center),
     }),
   )
   garden.carpet.roses.forEach((r) =>
@@ -732,7 +739,7 @@ export function createPainter(
       t: r.t,
       settle: r.t + POP,
       gone: (r.out ?? Infinity) + WILT,
-      paint: (ctx, c) => paintRose(ctx, r, c, dpr),
+      paint: (ctx, c) => paintRose(ctx, r, c, dpr, garden.center),
     }),
   )
   /* Stable order by start time; an item never starts before one under it */
@@ -836,7 +843,7 @@ export function createPainter(
     /* the ground shrinks away with the rest, so it is repainted each frame too */
     gr.setTransform(1, 0, 0, 1, 0, 0)
     gr.clearRect(0, 0, groundCanvas.width, groundCanvas.height)
-    for (const p of patches) if (p.out + WILT > c) paintPatch(gr, p, c, dpr)
+    for (const p of patches) if (p.out + WILT > c) paintPatch(gr, p, c, dpr, garden.center)
     gr.setTransform(1, 0, 0, 1, 0, 0)
     g.setTransform(1, 0, 0, 1, 0, 0)
     g.clearRect(0, 0, carpetCanvas.width, carpetCanvas.height)
