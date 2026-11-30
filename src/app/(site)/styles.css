@@ -6141,3 +6141,30 @@ body:has(.contact-page__body) .contact-page__body {
      scales with the frame */
   padding-bottom: 12%;
 }
+
+/* Laptops and larger: on the opening screen the logo a little smaller, and
+   Enter larger and in Candelabra, like her first name (Emma's request). The
+   light over the logo takes the same size, so it stays on the drawing. */
+@media (min-width: 1024px) {
+  .garden__logo,
+  .garden__light {
+    --logo-w: min(130vw, 52svh, 1400px);
+  }
+
+  .garden__enter {
+    gap: 0.7em;
+    margin-top: clamp(22px, 4svh, 44px);
+    font-family: 'Candelabra', var(--name);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
+    text-transform: none;
+  }
+
+  .garden__enter::before,
+  .garden__enter::after {
+    width: 4px;
+    height: 4px;
+  }
+}
