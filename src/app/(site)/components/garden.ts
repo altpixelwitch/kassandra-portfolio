@@ -29,16 +29,17 @@ export const END = COVER_END + HOLD + REVEAL
 const REVEAL_AT = COVER_END + HOLD
 const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
 
-/* Flat colours, like cut paper, kept as dark as the logo itself so nothing
-   outshines it: the roses are the logo's own oxblood (#651928, measured from
-   the PNG) and the greens are deep, shadowed emeralds */
+/* Flat colours, like cut paper. The roses are the oxblood of "STANLEY
+   SHOSTLE" in the name logo (--oxblood-bright, #761725), with the same
+   lighter and darker shades as the rose cursor, so every rose on the site is
+   the same red; the greens are deep, shadowed emeralds */
 const VINE = '#114a37'
 const LEAF = '#0f4231'
 const LEAF_DARK = '#0b3326'
 const VINE_DEEP = '#0a2119'
-const ROSE = '#5e1726'
-const ROSE_LINE = '#7a2536'
-const ROSE_DEEP = '#3b0c16'
+const ROSE = '#761725'
+const ROSE_LINE = '#912a38'
+const ROSE_DEEP = '#430a13'
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
