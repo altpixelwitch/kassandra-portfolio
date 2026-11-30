@@ -9291,3 +9291,82 @@ body::-webkit-scrollbar {
 #works .section-title h2 {
   font-family: var(--display);
 }
+
+/* The scroll line can be used (Emma): a wider, invisible strip along each
+   edge catches the mouse, the jade line thickens a little under it, and it
+   can be dragged or clicked */
+.scroll-line {
+  background: none;
+}
+
+.scroll-line.is-on {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.scroll-line::before {
+  position: absolute;
+  background: color-mix(in srgb, var(--emerald-bright) 12%, transparent);
+  content: '';
+}
+
+.scroll-line--up {
+  right: 0;
+  width: 14px;
+}
+
+.scroll-line--up::before,
+.scroll-line--up .scroll-line__thumb {
+  right: 3px;
+  left: auto;
+  width: 2px;
+}
+
+.scroll-line--up::before {
+  top: 0;
+  bottom: 0;
+}
+
+.scroll-line--across {
+  bottom: 0;
+  height: 14px;
+}
+
+.scroll-line--across::before,
+.scroll-line--across .scroll-line__thumb {
+  top: auto;
+  bottom: 3px;
+  height: 2px;
+}
+
+.scroll-line--across::before {
+  right: 0;
+  left: 0;
+}
+
+.scroll-line__thumb {
+  transition:
+    width 0.2s ease,
+    height 0.2s ease;
+}
+
+.scroll-line--across .scroll-line__thumb {
+  transition:
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    height 0.2s ease;
+}
+
+.scroll-line--up:hover .scroll-line__thumb,
+.scroll-line--up.is-dragging .scroll-line__thumb {
+  width: 4px;
+}
+
+.scroll-line--across:hover .scroll-line__thumb,
+.scroll-line--across.is-dragging .scroll-line__thumb {
+  height: 4px;
+}
+
+.scroll-line.is-dragging {
+  cursor: grabbing;
+}

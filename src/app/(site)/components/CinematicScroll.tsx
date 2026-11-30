@@ -23,7 +23,7 @@ import { useEffect, useRef } from 'react'
 
 const EASE = 0.16 // share of the remaining distance the wheel glide covers each frame
 const INTERACTIVE =
-  'a, button, [role="button"], input, textarea, select, label, summary, video[controls], [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+  'a, button, [role="button"], input, textarea, select, label, summary, video[controls], [contenteditable="true"], [tabindex]:not([tabindex="-1"]), .scroll-line'
 
 /* A box inside the page that can still scroll the way the wheel is turning */
 function scrollsInside(start: EventTarget | null, dy: number) {
