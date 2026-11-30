@@ -70,7 +70,7 @@ export default async function HomePage() {
 
   const news: HomeNews[] = publishedNews.slice(0, 3).map((post) => ({
     body: post.summary || post.body || '',
-    date: new Intl.DateTimeFormat('en-GB', { year: 'numeric' }).format(
+    date: new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' }).format(
       new Date(post.date || post.createdAt),
     ),
     href: `/news/${post.slug}`,

@@ -73,6 +73,10 @@ const SAMPLE_WORK: HomeWork = {
 /* The homepage About me text: Kass's own words, word for word, given by Emma.
    (The dashboard biography is no longer shown here; to edit this, change it
    here and its entry in every language in i18n/translations.ts.) */
+/* Shown in the homepage News table until any news is published in the
+   dashboard (Emma's words) */
+const SAMPLE_NEWS: HomeNews[] = [{ body: '', date: 'Dec 2026', href: '', title: 'Developing feature' }]
+
 /* The first entry (her opening sentence) is no longer shown, at Emma's
    request: the page starts from "Working across cinema…" */
 const ABOUT_KASS = [
@@ -791,31 +795,24 @@ export default function HomePageClient({
           <section id="news" className="block block--narrow" data-zoom>
             <SectionTitle>News</SectionTitle>
             {/* a table like Festivals & Awards (Emma's request): the newest
-                three, each headline opening its story */}
+                three, each headline opening its story; until any news is
+                published, Emma's line about the feature in development */}
             <table className="awards-table news-table">
               <thead>
                 <tr>
-                  <th scope="col">Year</th>
+                  <th scope="col">Date</th>
                   <th scope="col">News</th>
                 </tr>
               </thead>
               <tbody>
-                {news.length === 0 ? (
-                  <tr>
-                    <td className="news-table__empty" colSpan={2}>
-                      News will appear here.
-                    </td>
+                {(news.length > 0 ? news : SAMPLE_NEWS).map((item, i) => (
+                  <tr key={i}>
+                    <td className="awards-table__year">{item.date}</td>
+                    <th scope="row">
+                      {item.href ? <Link href={item.href}>{item.title}</Link> : item.title}
+                    </th>
                   </tr>
-                ) : (
-                  news.map((item, i) => (
-                    <tr key={i}>
-                      <td className="awards-table__year">{item.date}</td>
-                      <th scope="row">
-                        {item.href ? <Link href={item.href}>{item.title}</Link> : item.title}
-                      </th>
-                    </tr>
-                  ))
-                )}
+                ))}
               </tbody>
             </table>
             <Link className="btn btn--ghost awards-table__more" href="/news">
