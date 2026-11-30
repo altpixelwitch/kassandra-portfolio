@@ -8641,13 +8641,16 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   .fest-scene.is-sideways {
     height: 180vh;
     height: 180dvh;
-    margin-top: -40vh;
-    margin-top: -40dvh;
   }
 
+  /* the footer waits invisibly under News: it only catches the mouse once
+     it has faded in */
   body:has(.cinematic-footer) .cinematic-footer.is-rising {
-    margin-top: -40vh;
-    margin-top: -40dvh;
+    pointer-events: none;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer.is-rising.is-in {
+    pointer-events: auto;
   }
 
   /* Selected Works' title 10px lower, About me's 15px lower */
