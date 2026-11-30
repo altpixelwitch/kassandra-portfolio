@@ -60,18 +60,11 @@ export const ContactMessages: CollectionConfig = {
     plural: 'Messages',
   },
   access: {
-    create: async ({ req }) => {
-      if (req.user?.collection === 'admins') return true
-      const findGlobal = req.payload.findGlobal as (
-        args: Record<string, unknown>,
-      ) => Promise<unknown>
-      const settings = (await findGlobal({
-        slug: 'contact-settings',
-        overrideAccess: true,
-        req,
-      })) as { allowForm?: boolean }
-      return settings.allowForm === true
-    },
+    /* For now the contact form is always shown and always accepted
+       (Emma's request: the page must work when she shows it to Kass),
+       whatever "Allow the form" says in the dashboard. The spam trap and
+       rate limit still apply. */
+    create: () => true,
     delete: isPayloadAdmin,
     read: isPayloadAdmin,
     update: isPayloadAdmin,

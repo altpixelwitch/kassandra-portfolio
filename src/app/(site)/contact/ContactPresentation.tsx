@@ -11,7 +11,9 @@ export default function ContactPresentation({
 }) {
   const showEmail = settings.showEmail && settings.email
   const showTelephone = settings.showTelephone && settings.telephone
-  const hasContactMethod = showEmail || showTelephone || settings.allowForm
+  // the form is always shown for now (Emma's request), so there is always
+  // a way to get in touch
+  const hasContactMethod = true
 
   return (
     <section className="contact contact-page__body">
@@ -37,7 +39,7 @@ export default function ContactPresentation({
               )}
             </div>
           )}
-          {settings.allowForm && (
+          {(
             <div className="contact-page__form" id="message-form">
               <h2>Send a message</h2>
               <p>Messages are stored privately in Kassandra’s website manager.</p>
