@@ -9412,3 +9412,58 @@ body::-webkit-scrollbar {
     align-self: start;
   }
 }
+
+/* Desktop titles sit on the same baseline, using a shared grid row.
+   The film detail wrapper retains its normal internal layout. */
+@media (min-width: 900px) {
+  #works:has(.work) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    column-gap: clamp(42px, 7vw, 92px);
+    grid-template-rows: auto auto auto;
+    row-gap: 12px;
+    align-items: start;
+  }
+  #works:has(.work) > .panel,
+  #works:has(.work) .work {
+    display: contents;
+  }
+  #works:has(.work) > .section-title {
+    grid-column: 1;
+    grid-row: 1;
+    width: calc(100% - 112px);
+    margin: 0;
+    position: static;
+    transform: none;
+    translate: none;
+    text-align: center;
+    align-self: start;
+  }
+  #works:has(.work) > .section-title h2 {
+    font-size: clamp(1.15rem, 1.85vw, 1.75rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  #works:has(.work) .work__info {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    padding-top: 0;
+  }
+  #works:has(.work) .work__info > .work__title {
+    margin-top: 0;
+    line-height: 1;
+  }
+  #works:has(.work) .work__poster {
+    grid-column: 1;
+    grid-row: 2;
+    width: calc(100% - 112px);
+    align-self: start;
+  }
+  #works:has(.work) .work__actions {
+    grid-column: 1;
+    grid-row: 3;
+    width: calc(100% - 112px);
+    margin-top: 0;
+  }
+}
