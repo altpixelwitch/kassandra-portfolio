@@ -6131,7 +6131,8 @@ body:has(.contact-page__body) .contact-page__body {
 }
 
 .hero__name .kass-logo__last {
-  margin-top: 0.12em;
+  /* tucked up close under "Kassandra" */
+  margin-top: -0.12em;
   font-size: 0.36em;
 }
 
@@ -6139,7 +6140,14 @@ body:has(.contact-page__body) .contact-page__body {
   justify-content: flex-end;
   /* a percentage of the frame's width, so the gap above the roles line
      scales with the frame */
-  padding-bottom: 12%;
+  padding-bottom: 7.5%;
+}
+
+/* phones: a little more room, so the name stays clear of the roles line */
+@media (max-width: 640px) {
+  .hero__content {
+    padding-bottom: 11%;
+  }
 }
 
 /* Laptops and larger: on the opening screen the logo a little smaller, and
