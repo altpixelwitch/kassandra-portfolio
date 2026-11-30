@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import KassandraLogo from './KassandraLogo'
 import LanguageSelector from './LanguageSelector'
 import SocialLinks from './SocialLinks'
+import { navigateHome } from './homeNavigation'
 
 const navigationItems = [
   { label: 'Home', href: '/#home' },
@@ -59,6 +60,7 @@ export default function PortfolioHeader({
           as={Link}
           className="works-page__name"
           href="/#home"
+          onClick={navigateHome}
           aria-label="Kassandra Stanley Shostle — home"
         />
         <div className="works-page__actions">
@@ -113,7 +115,11 @@ export default function PortfolioHeader({
           </div>
           <nav className="drawer__links" aria-label="Site navigation">
             {navigationItems.map((item) => (
-              <Link href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+              <Link
+                href={item.href}
+                key={item.href}
+                onClick={item.href === '/#home' ? navigateHome : () => setMenuOpen(false)}
+              >
                 {item.label}
               </Link>
             ))}
