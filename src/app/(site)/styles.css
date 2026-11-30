@@ -9551,3 +9551,13 @@ body::-webkit-scrollbar {
     translate: 0 3px;
   }
 }
+
+/* Selected Works returns to the purchased Kassandra wordmark typeface. */
+#works .section-title h2 {
+  font-family: 'Candelabra', 'Morpheus', serif;
+}
+@media (min-width: 900px) {
+  #works:has(.work) > .section-title h2 {
+    font-family: 'Candelabra', 'Morpheus', serif;
+  }
+}
