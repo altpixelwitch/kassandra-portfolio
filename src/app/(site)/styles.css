@@ -6921,3 +6921,19 @@ html:lang(ar) body * {
     padding-inline: 22px;
   }
 }
+
+/* Phones: About me reads heading, portrait, caption, top to bottom */
+@media (max-width: 640px) {
+  .about-scene #profile .section-title {
+    order: 1;
+    margin: 0 0 22px;
+  }
+
+  .about-scene #profile .profile__photo {
+    order: 2;
+  }
+
+  .about-scene #profile .profile__caption {
+    order: 3;
+  }
+}
