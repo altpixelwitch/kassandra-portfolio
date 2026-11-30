@@ -139,8 +139,8 @@ refuses a standalone build and the service crash-loops.
 - **Her roles**, always in this order and wording: *Filmmaker · Poet · Performance Artist · Actor ·
   Writer*. Never the old list (screenwriter, model).
 - **Never mention London** anywhere on the site.
-- **The name logo** (`KassandraLogo`) is "Kassandra" in Candelabra over "STANLEY SHOSTLE" in oxblood
-  capitals, with Emma's emblem as its mark (`EmblemMark`: the figure wrapped by the serpent,
+- **The name logo** (`KassandraLogo`) is "Kassandra" in Candelabra over "STANLEY SHOSTLE" in small oxblood
+  capitals tucked up close beneath it (Emma's spacing), with Emma's emblem as its mark (`EmblemMark`: the figure wrapped by the serpent,
   with sun, moon, stars and constellation, no KS lettering or oval; `public/images/
   kassandra-emblem.png` and its 700/1400 copies, recoloured only to #b5aa99 at her request).
   It replaced first the old serpent-on-pole emblem and then the KS XIII mark, at Emma's
@@ -148,8 +148,7 @@ refuses a standalone build and the service crash-loops.
   celestial light as the opening logo, through its own `kassandra-emblem-celestial-mask.png`
   (its symbols sit at the same positions as in the KS XIII file, so `celestial.ts` applies). It is used everywhere except the opening screen and is
   identical everywhere; places only set its size. The one exception, at Emma's request: on the
-  homepage's first section (her name over the film) there is no emblem, the surname is smaller
-  and closer (still oxblood), and the name sits low in the frame above the roles line. The professional name stays Kassandra Stanley
+  homepage's first section (her name over the film) there is no emblem, and the name sits low in the frame above the roles line. The professional name stays Kassandra Stanley
   Shostle until Kass decides otherwise.
 - **The opening screen** (`CinematicEntrance.tsx` + `garden.ts`): only the KS XIII logo, floating
   a few pixels, with a small ENTER beneath it on warm near-black (`--entrance-ink`). No name
