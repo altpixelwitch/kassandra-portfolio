@@ -6183,24 +6183,22 @@ body:has(.contact-page__body) .contact-page__body {
 /* The first section, at Emma's request: her roles line along the top of the
    frame, and the About / Films links along the bottom, under her name */
 .hero .hero__roles {
-  top: 5px;
+  top: clamp(8px, 1.5vh, 16px);
   bottom: auto;
 }
 
 .hero .hero__nav {
   top: auto;
-  bottom: -2px;
+  bottom: max(6px, env(safe-area-inset-bottom, 0px));
 }
 
 @media (max-width: 640px) {
   .hero .hero__roles {
-    top: 3px;
+    top: 6px;
   }
 
-  /* each link's 44px tap area may hang below the frame; the lettering
-     itself sits just inside the bottom edge */
   .hero .hero__nav {
-    bottom: -8px;
+    bottom: 0;
   }
 
   /* the links have 44px tap areas on phones, so her name sits a little

@@ -13,8 +13,8 @@
 
    Colour stays flat, like cut paper. Every rose is filled with exactly the
    red of "STANLEY SHOSTLE" (#761725) and its lines and inner shadows are
-   only darker shades of it. Leaves are long and pointed, in three deep
-   greens, with a midrib.
+   only darker shades of it. Leaves are long and pointed, in the jade of the
+   site's links (#50c878) and two shades of it, with a midrib.
    ------------------------------------------------------------------ */
 
 import { makeRandom } from './garden-random'
@@ -25,9 +25,12 @@ const ROSE_LINE = '#4f0e19' // pen lines
 const ROSE_DEEP = '#3d0a13' // the darkest hollows
 const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
 
-export const VINE = '#114a37'
-const LEAF_GREENS = ['#0f4231', '#0b3326', '#072519']
-const LEAF_RIB = ['#0a2c21', '#082419', '#0d3729']
+/* Foliage is the jade of the site's links and roles line (#50c878, exactly
+   --emerald-bright as it renders), with the same green in shade for leaves
+   further back, and darker veins, so it keeps its depth */
+export const VINE = '#3a9258' // the jade in shade, for stems
+const LEAF_GREENS = ['#50c878', '#43a865', '#358550']
+const LEAF_RIB = ['#2f7547', '#2a663f', '#3a9258']
 
 /* Each rose picture is a square; the rose itself is ROSE_R from its centre
    to its widest petal, which is how garden.ts sizes it */
