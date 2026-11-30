@@ -24,12 +24,12 @@ function Globe() {
       aria-hidden="true"
       className="language-selector__globe"
       fill="none"
-      height="15"
+      height="25"
       stroke="currentColor"
       strokeLinecap="round"
-      strokeWidth="1.2"
+      strokeWidth="1.5"
       viewBox="0 0 16 16"
-      width="15"
+      width="25"
     >
       <circle cx="8" cy="8" r="6.6" vectorEffect="non-scaling-stroke" />
       <ellipse cx="8" cy="8" rx="2.9" ry="6.6" vectorEffect="non-scaling-stroke" />
