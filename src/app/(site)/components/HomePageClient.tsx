@@ -282,6 +282,8 @@ function AboutScene({ children }: { children: ReactNode }) {
         holdWorks()
         measure()
         place()
+        // and once more when the fonts have arrived, in case nothing else does
+        document.fonts?.ready.then(() => scene.classList.contains('is-sideways') && onResize())
       }
     }
     setUp()
