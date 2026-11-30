@@ -7266,7 +7266,18 @@ html:lang(ar) body * {
 }
 
 #bio .bio-masthead .profile__name--logo {
+  order: 0;
   margin: 0;
+}
+
+/* the spread always spans the full width of the page, whatever layout the
+   older phone rules give the profile around it */
+#bio .bio-masthead,
+#bio .bio-columns {
+  width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+  justify-self: stretch;
 }
 
 #bio .bio-masthead .profile__name--logo.kass-logo {
