@@ -5,6 +5,8 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Writer": "Scénario",
+    "Short film · 11 min": "Court métrage · 11 min",
     "Short film": "Court métrage",
     "Poetry & Writing": "Poésie & écriture",
     "Selected writing by Kassandra Stanley Shostle": "Textes choisis de Kassandra Stanley Shostle",
@@ -181,6 +183,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Writer": "Сценарий",
+    "Short film · 11 min": "Короткометражный фильм · 11 мин",
     "Short film": "Короткометражный фильм",
     "Poetry & Writing": "Поэзия и проза",
     "Selected writing by Kassandra Stanley Shostle": "Избранные тексты Кассандры Стэнли Шостл",
@@ -357,6 +361,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Writer": "Guion",
+    "Short film · 11 min": "Cortometraje · 11 min",
     "Short film": "Cortometraje",
     "Poetry & Writing": "Poesía y escritura",
     "Selected writing by Kassandra Stanley Shostle": "Textos escogidos de Kassandra Stanley Shostle",
@@ -533,6 +539,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Writer": "Drehbuch",
+    "Short film · 11 min": "Kurzfilm · 11 Min.",
     "Short film": "Kurzfilm",
     "Poetry & Writing": "Lyrik & Texte",
     "Selected writing by Kassandra Stanley Shostle": "Ausgewählte Texte von Kassandra Stanley Shostle",
@@ -709,6 +717,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Writer": "Sceneggiatura",
+    "Short film · 11 min": "Cortometraggio · 11 min",
     "Short film": "Cortometraggio",
     "Poetry & Writing": "Poesia e scrittura",
     "Selected writing by Kassandra Stanley Shostle": "Testi scelti di Kassandra Stanley Shostle",
@@ -885,6 +895,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Writer": "脚本",
+    "Short film · 11 min": "短編映画 · 11分",
     "Short film": "短編映画",
     "Poetry & Writing": "詩と文章",
     "Selected writing by Kassandra Stanley Shostle": "カッサンドラ・スタンリー・ショストル 作品選",
@@ -1061,6 +1073,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Writer": "각본",
+    "Short film · 11 min": "단편 영화 · 11분",
     "Short film": "단편 영화",
     "Poetry & Writing": "시와 글",
     "Selected writing by Kassandra Stanley Shostle": "카산드라 스탠리 쇼스틀 작품 선집",
@@ -1237,6 +1251,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Writer": "编剧",
+    "Short film · 11 min": "短片 · 11分钟",
     "Short film": "短片",
     "Poetry & Writing": "诗歌与写作",
     "Selected writing by Kassandra Stanley Shostle": "卡桑德拉·斯坦利·肖斯托作品选",
