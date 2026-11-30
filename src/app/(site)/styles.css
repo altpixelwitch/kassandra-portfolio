@@ -10058,3 +10058,34 @@ body::-webkit-scrollbar {
     font-size: min(12.5vw, 56px);
   }
 }
+
+/* Phones, inner pages: Kassandra large and centred below the globe and menu
+   button (out from under the black band), the page beneath moved down a
+   little, and the contact panel slimmer, clear of the screen's edges (Emma) */
+@media (max-width: 700px) {
+  main.inner-page .works-page__header {
+    justify-content: center;
+    height: auto;
+    min-height: 0;
+    padding: 76px 0 0;
+  }
+
+  main.inner-page .works-page__header .works-page__name.kass-logo {
+    margin-inline: auto;
+    font-size: min(11.5vw, 52px);
+  }
+
+  main.inner-page .works-page__intro {
+    padding-top: 48px;
+  }
+
+  main.inner-page .contact-page__body {
+    margin-inline: 10px;
+    padding: 22px 18px;
+  }
+
+  main.inner-page .contact-form textarea {
+    height: 150px;
+    min-height: 150px;
+  }
+}
