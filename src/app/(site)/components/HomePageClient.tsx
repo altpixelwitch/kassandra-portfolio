@@ -11,13 +11,14 @@ import KassandraLogo from './KassandraLogo'
 import LanguageSelector from './LanguageSelector'
 import SocialLinks from './SocialLinks'
 import { onLanguageChange } from '../i18n/pageTranslator'
+import { HOME_RETURN_FLAG, navigateHome } from './homeNavigation'
 
 /* Only Kass's own images are shown. With no hero stills in the CMS, the hero
    uses the featured film's poster; with neither, the frame stays a quiet black. */
 
 /* Same items and order as navigationItems in PortfolioHeader.tsx */
 const navItems = [
-  { label: 'Home', href: '/' },
+  { label: 'Home', href: '/#home' },
   { label: 'Films', href: '/films' },
   { label: 'Poetry & Writing', href: '/poetry-writing' },
   { label: 'Festivals & Awards', href: '/awards' },
@@ -554,7 +555,23 @@ export default function HomePageClient({
   const trailerVideo = featuredWork?.trailerVideo || null
 
   useEffect(() => {
-    if (window.location.hash === '#home') setEntranceVisible(false)
+    const returningHome = window.sessionStorage.getItem(HOME_RETURN_FLAG) === '1'
+    if (returningHome) window.sessionStorage.removeItem(HOME_RETURN_FLAG)
+    if (window.location.hash !== '#home' && !returningHome) return
+
+    // HOME and REWIND go to the film at the top, not back through the
+    // crest entrance or to the saved scroll position in a sticky scene.
+    setEntranceVisible(false)
+    const resetScroll = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+    resetScroll()
+    const frame = window.requestAnimationFrame(resetScroll)
+    const timer = window.setTimeout(resetScroll, 120)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
   }, [])
 
   useEffect(() => {
@@ -858,7 +875,11 @@ export default function HomePageClient({
 
           <nav className="drawer__links" aria-label="Site navigation">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={item.href === '/#home' ? navigateHome : () => setMenuOpen(false)}
+              >
                 {item.label}
               </Link>
             ))}
