@@ -11,17 +11,19 @@ import { useEffect, useRef } from 'react'
    left alone, and anything that scrolls inside the page (the menu) or a
    locked page (the opening, an open menu) scrolls as normal.
 
-   The SCROLL cursor: while there is more of the page below, a small circle
-   with the word SCROLL follows the mouse in place of the arrow. Over links,
-   buttons and fields it steps aside so the usual cursor (the rose) shows,
-   and it goes once the bottom of the page is reached.
+   The glove: wherever the page can scroll, the mouse pointer is an open
+   cartoon glove (public/cursors), with a small SCROLL label beside it while
+   there is more below. Click and hold to close the glove and drag the page
+   up or down. Over links and buttons the usual cursor (the rose) shows, and
+   over words the plain arrow does, so text can still be selected by
+   dragging. The label hides while the page is moving.
 
-   Neither runs for visitors who ask their device for less motion, and the
-   cursor only appears on devices with a mouse. */
+   None of this runs for visitors who ask their device for less motion, and
+   the glove only appears on devices with a mouse. */
 
-const EASE = 0.16 // share of the remaining distance covered each frame
+const EASE = 0.16 // share of the remaining distance the wheel glide covers each frame
 const INTERACTIVE =
-  'a, button, [role="button"], input, textarea, select, label, summary, video, [tabindex]:not([tabindex="-1"])'
+  'a, button, [role="button"], input, textarea, select, label, summary, video[controls], [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
 
 /* A box inside the page that can still scroll the way the wheel is turning */
 function scrollsInside(start: EventTarget | null, dy: number) {
@@ -36,22 +38,61 @@ function scrollsInside(start: EventTarget | null, dy: number) {
   return false
 }
 
+/* Is the pointer over actual letters (so a drag there should select text)? */
+function overText(x: number, y: number) {
+  const doc = document as Document & {
+    caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null
+  }
+  let node: Node | null = null
+  let offset = 0
+  if (doc.caretPositionFromPoint) {
+    const pos = doc.caretPositionFromPoint(x, y)
+    if (pos) {
+      node = pos.offsetNode
+      offset = pos.offset
+    }
+  } else if (document.caretRangeFromPoint) {
+    const range = document.caretRangeFromPoint(x, y)
+    if (range) {
+      node = range.startContainer
+      offset = range.startOffset
+    }
+  }
+  if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) return false
+  const parent = node.parentElement
+  if (!parent || getComputedStyle(parent).userSelect === 'none') return false
+  // the caret lands on the nearest letter: only count it if a letter is under the pointer
+  const range = document.createRange()
+  const length = node.textContent.length
+  for (const start of [Math.max(0, offset - 1), offset]) {
+    if (start >= length) continue
+    range.setStart(node, start)
+    range.setEnd(node, start + 1)
+    for (const rect of range.getClientRects()) {
+      if (x >= rect.left - 2 && x <= rect.right + 2 && y >= rect.top && y <= rect.bottom) return true
+    }
+  }
+  return false
+}
+
 const pageLocked = () =>
   document.body.style.overflow === 'hidden' ||
   !!document.querySelector('.garden, .drawer-backdrop.is-open')
+
+const canScroll = () => document.documentElement.scrollHeight > window.innerHeight + 4
 
 const moreBelow = () =>
   window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 4
 
 export default function CinematicScroll() {
-  const ringRef = useRef<HTMLDivElement>(null)
+  const labelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     const mouse = window.matchMedia('(hover: hover) and (pointer: fine)')
     if (calm.matches || !mouse.matches) return
     const root = document.documentElement
-    const ring = ringRef.current
+    const label = labelRef.current
 
     /* ---------- gentle inertia for the wheel ---------- */
     let target = window.scrollY
@@ -65,7 +106,7 @@ export default function CinematicScroll() {
       lastFrame = performance.now()
       const dt = last ? Math.min(3, (now - last) / 16.667) : 1
       last = now
-      // someone scrolled another way (scroll bar, keys, a link): let them
+      // someone scrolled another way (keys, a link, a drag): let them
       if (Math.abs(window.scrollY - Math.round(current)) > 3) {
         gliding = false
         last = 0
@@ -115,71 +156,113 @@ export default function CinematicScroll() {
     }
     window.addEventListener('wheel', onWheel, { passive: false })
 
-    /* ---------- the SCROLL cursor ---------- */
+    /* ---------- the glove, its label, and dragging ---------- */
     let x = -200
     let y = -200
-    let rx = -200
-    let ry = -200
-    let shown = false
-    let overLink = false
     let inside = false
-    let ringRaf = 0
+    let overLink = false
+    let onWords = false
+    let dragging = false
+    let dragFromY = 0
+    let dragFromScroll = 0
+    let moving = false
+    let settle = 0
+    let textCheck = 0
 
     const update = () => {
-      const want = inside && !overLink && !pageLocked() && moreBelow()
-      if (want !== shown) {
-        shown = want
-        root.classList.toggle('is-scroll-cursor', want)
-        ring?.classList.toggle('is-on', want)
-      }
+      const glove = inside && !overLink && !onWords && !pageLocked() && canScroll()
+      root.classList.toggle('is-glove', glove || dragging)
+      // the trail's dot steps aside while the glove shows (SmoothCursor reads this)
+      root.classList.toggle('is-scroll-cursor', glove || dragging)
+      const showLabel = glove && !dragging && !moving && moreBelow()
+      label?.classList.toggle('is-on', showLabel)
     }
-    const follow = () => {
-      ringRaf = 0
-      rx += (x - rx) * 0.35
-      ry += (y - ry) * 0.35
-      if (ring) ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
-      if (Math.abs(x - rx) + Math.abs(y - ry) > 0.2) ringRaf = requestAnimationFrame(follow)
+    const place = () => {
+      if (label) label.style.transform = `translate3d(${x}px, ${y}px, 0)`
     }
+
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return
       x = event.clientX
       y = event.clientY
-      if (!inside) {
-        inside = true
-        rx = x
-        ry = y
+      inside = true
+      place()
+      if (dragging) {
+        window.scrollTo({ top: dragFromScroll - (y - dragFromY), behavior: 'instant' })
+        return
       }
       overLink = !!(event.target as Element | null)?.closest?.(INTERACTIVE)
+      // whether the pointer is over letters only needs checking a few times a second
+      const now = performance.now()
+      if (now - textCheck > 50) {
+        textCheck = now
+        onWords = !overLink && overText(x, y)
+      }
       update()
-      if (!ringRaf) ringRaf = requestAnimationFrame(follow)
     }
+
+    const endDrag = () => {
+      if (!dragging) return
+      dragging = false
+      root.classList.remove('is-grabbing')
+      update()
+    }
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return
+      if (!root.classList.contains('is-glove') || pageLocked()) return
+      // stop the browser starting a text selection or dragging an image
+      event.preventDefault()
+      gliding = false
+      dragging = true
+      dragFromY = event.clientY
+      dragFromScroll = window.scrollY
+      root.classList.add('is-grabbing')
+      update()
+    }
+
     const onLeave = () => {
       inside = false
+      endDrag()
       update()
     }
-    const onScroll = () => update()
+    const onScroll = () => {
+      // the label hides while the page moves, and returns once it settles
+      moving = true
+      window.clearTimeout(settle)
+      settle = window.setTimeout(() => {
+        moving = false
+        update()
+      }, 450)
+      update()
+    }
 
     window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerup', endDrag)
+    window.addEventListener('pointercancel', endDrag)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', update)
     window.addEventListener('blur', onLeave)
     root.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(raf)
-      cancelAnimationFrame(ringRaf)
+      window.clearTimeout(settle)
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', endDrag)
+      window.removeEventListener('pointercancel', endDrag)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', update)
       window.removeEventListener('blur', onLeave)
       root.removeEventListener('pointerleave', onLeave)
-      root.classList.remove('is-scroll-cursor')
+      root.classList.remove('is-glove', 'is-grabbing', 'is-scroll-cursor')
     }
   }, [])
 
   return (
-    <div ref={ringRef} className="scroll-cursor" aria-hidden="true">
-      <span>Scroll</span>
+    <div ref={labelRef} className="scroll-label" aria-hidden="true">
+      Scroll
     </div>
   )
 }
