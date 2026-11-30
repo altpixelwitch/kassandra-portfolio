@@ -52,7 +52,7 @@ const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
    gardenArt.ts (every rose filled with exactly the red of "STANLEY
    SHOSTLE", #761725); the vines are deep jade (#28634F) and the foliage
    under the carpet the same jade in shade */
-const VINE_DEEP = '#1d4739' // the deep jade (#28634F) in shade, under the carpet
+const VINE_DEEP = '#173B2D' // the deep jade (#28634F) in shade, under the carpet
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
