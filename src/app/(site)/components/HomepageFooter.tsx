@@ -57,7 +57,9 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
   return (
     <footer ref={footerRef} className="cinematic-footer" aria-label="Closing credits and contact">
       <div className="cinematic-footer__masthead" aria-hidden="true">
-        <span>PARIS · FRANCE</span>
+        <span className="cinematic-footer__masthead-place">PARIS · FRANCE</span>
+        {/* phones only: AFTER THE CREDITS takes PARIS · FRANCE's place on the line */}
+        <span className="cinematic-footer__masthead-credits">AFTER THE CREDITS</span>
         <span>THE FINAL FRAME / XIII</span>
       </div>
 
