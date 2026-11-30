@@ -52,8 +52,8 @@
     display: block;
   }
 
-  /* These legacy effects were designed around the old glove, not the paw. */
-  html.pink-paw-cursor-active .smooth-cursor,
+  /* Keep the coloured ribbon behind the paw. Only hide the obsolete SCROLL
+     label that used to accompany the white glove. */
   html.pink-paw-cursor-active .scroll-label {
     display: none;
   }
