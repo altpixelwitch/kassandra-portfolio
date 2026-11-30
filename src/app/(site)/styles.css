@@ -9548,5 +9548,6 @@ body::-webkit-scrollbar {
   }
   #works:has(.work) > .section-title {
     align-self: start;
+    translate: 0 3px;
   }
 }
