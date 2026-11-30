@@ -31,7 +31,9 @@ export default function AnimatedPawCursor() {
     }
 
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || !eligible()) {
+      // Keep the opening KS XIII / ENTER screen clean. The paw belongs
+      // inside the site and appears only once the entrance is dismissed.
+      if (event.pointerType !== 'mouse' || !eligible() || document.querySelector('.garden')) {
         hide()
         return
       }

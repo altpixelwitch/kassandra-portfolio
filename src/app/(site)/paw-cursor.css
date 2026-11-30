@@ -58,3 +58,21 @@
     display: none;
   }
 }
+
+/* Opening splash only: keep the original arrow and rose on ENTER.
+   The animated paw becomes available once the .garden entrance unmounts. */
+@media (hover: hover) and (pointer: fine) {
+  html:has(.garden),
+  html:has(.garden) body,
+  html:has(.garden) body * {
+    cursor: default !important;
+  }
+
+  html:has(.garden) .garden__enter {
+    cursor: url('/dark-red-rose.png') 15 11, pointer !important;
+  }
+
+  html:has(.garden) .paw-cursor-animated {
+    display: none !important;
+  }
+}
