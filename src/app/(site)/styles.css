@@ -7529,3 +7529,51 @@ body:has(.cinematic-footer) .legal-footer__bar nav {
 body:has(.cinematic-footer) .legal-footer .legal-footer__socials .drawer__social-logo {
   width: 23px;
 }
+
+/* Homepage closing frame: compact editorial composition.
+   Pull its top rule closer to the floating menu, reduce the wide empty space,
+   and match both horizontal rules at the same page gutters. No other pages
+   or text/font artwork are changed. */
+body:has(.cinematic-footer) .cinematic-footer {
+  position: relative;
+  margin-top: clamp(12px, 2vw, 28px);
+  padding-top: clamp(18px, 2.4vw, 30px);
+  padding-bottom: 4px;
+  border-top: 0;
+}
+
+body:has(.cinematic-footer) .cinematic-footer::before {
+  position: absolute;
+  top: 0;
+  right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  height: 1px;
+  background: rgb(80 200 120 / 18%);
+  content: '';
+}
+
+body:has(.cinematic-footer) .cinematic-footer__crest {
+  width: clamp(205px, 24vw, 315px);
+}
+
+body:has(.cinematic-footer) .legal-footer {
+  row-gap: clamp(8px, 1.5vw, 16px);
+  padding-top: 0;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+}
+
+body:has(.cinematic-footer) .legal-footer__bar {
+  padding-top: clamp(10px, 1.5vw, 16px);
+  padding-inline: 0;
+}
+
+@media (max-width: 700px) {
+  body:has(.cinematic-footer) .cinematic-footer {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer__crest {
+    width: clamp(180px, 56vw, 240px);
+  }
+}
