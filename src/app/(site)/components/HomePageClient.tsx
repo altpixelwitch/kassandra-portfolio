@@ -872,8 +872,13 @@ export default function HomePageClient({
                 key={item.href}
                 href={item.href}
                 onClick={(event) => {
-                  setMenuOpen(false)
-                  if (item.href === '/#home') navigateHome(event)
+                  if (item.href === '/#home') {
+                    // Don't expose the page by closing the drawer before
+                    // the HOME fade has covered it.
+                    navigateHome(event, () => setMenuOpen(false))
+                  } else {
+                    setMenuOpen(false)
+                  }
                 }}
               >
                 {item.label}
