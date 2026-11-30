@@ -779,7 +779,7 @@ main {
 #works .section-title {
   margin-bottom: 28px;
   transform: translateY(-10%);
-  translate: 8px 6px;
+  translate: 13px 8px;
   text-align: left;
 }
 
@@ -9285,4 +9285,9 @@ body::-webkit-scrollbar {
   color: var(--emerald-bright);
   position: relative;
   top: -4px;
+}
+
+/* Homepage Selected Works: match the surname typeface. */
+#works .section-title h2 {
+  font-family: var(--display);
 }
