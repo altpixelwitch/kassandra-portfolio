@@ -4242,7 +4242,9 @@ select,
 
 /* The two buttons are made like the language button and the menu button:
    frosted glass with soft corners, a soft shadow and emerald lettering */
-#works .button-row .btn {
+#works .button-row .btn,
+#festivals .awards-table__more,
+#news .awards-table__more {
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
@@ -4258,13 +4260,19 @@ select,
   transition: background-color 250ms ease;
 }
 
-#works .button-row .btn svg {
+#works .button-row .btn svg,
+#festivals .awards-table__more svg,
+#news .awards-table__more svg {
   width: 15px;
   height: 15px;
 }
 
 #works .button-row .btn:hover,
-#works .button-row .btn:focus-visible {
+#works .button-row .btn:focus-visible,
+#festivals .awards-table__more:hover,
+#festivals .awards-table__more:focus-visible,
+#news .awards-table__more:hover,
+#news .awards-table__more:focus-visible {
   background: rgb(181 170 153 / 8%);
   color: var(--emerald-bright);
   transform: none;
@@ -4297,13 +4305,17 @@ select,
     line-height: 1;
   }
 
-  #works .button-row .btn {
+  #works .button-row .btn,
+  #festivals .awards-table__more,
+  #news .awards-table__more {
     min-height: 38px;
     padding: 0 15px;
     font-size: 11px;
   }
 
-  #works .button-row .btn svg {
+  #works .button-row .btn svg,
+  #festivals .awards-table__more svg,
+  #news .awards-table__more svg {
     width: 13px;
     height: 13px;
   }
@@ -4347,7 +4359,9 @@ select,
     gap: 10px;
   }
 
-  #works .button-row .btn {
+  #works .button-row .btn,
+  #festivals .awards-table__more,
+  #news .awards-table__more {
     padding: 0 14px;
     font-size: 11px;
     letter-spacing: 0.12em;
@@ -4505,7 +4519,9 @@ select,
     gap: 8px;
   }
 
-  #works .button-row .btn {
+  #works .button-row .btn,
+  #festivals .awards-table__more,
+  #news .awards-table__more {
     padding: 0 11px;
     font-size: 11px;
     letter-spacing: 0.1em;
