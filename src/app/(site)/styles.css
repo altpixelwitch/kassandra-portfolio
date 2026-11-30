@@ -6676,8 +6676,9 @@ html.is-grabbing body * {
    the films.
    ============================================================ */
 .about-scene.is-sideways {
-  height: 165vh;
-  height: 165dvh;
+  /* one screen more than before: the last is Festivals rising over it */
+  height: 265vh;
+  height: 265dvh;
 }
 
 .about-scene.is-sideways .about-scene__pin {
@@ -7696,14 +7697,16 @@ body:has(.cinematic-footer) .legal-footer__bar {
   font-weight: 500;
 }
 
-.awards-table tbody td:first-child,
-.awards-table tbody td:nth-child(3),
-.awards-table tbody td:last-child {
+.awards-table .awards-table__year,
+.awards-table .awards-table__recognition,
+.awards-table .awards-table__location {
   color: var(--bone-dim);
 }
 
 .awards-table__more {
-  margin-top: 28px;
+  display: flex;
+  width: max-content;
+  margin: 28px auto 0;
 }
 
 .awards-page__table {
@@ -7754,19 +7757,19 @@ body:has(.cinematic-footer) .legal-footer__bar {
     font-size: 16px;
   }
 
-  .awards-table tbody td:nth-child(4) {
+  .awards-table .awards-table__award {
     order: 2;
   }
 
-  .awards-table tbody td:nth-child(3) {
+  .awards-table .awards-table__recognition {
     order: 3;
   }
 
-  .awards-table tbody td:first-child {
+  .awards-table .awards-table__year {
     order: 4;
   }
 
-  .awards-table tbody td:last-child {
+  .awards-table .awards-table__location {
     order: 5;
   }
 }
@@ -7796,5 +7799,31 @@ main.awards-page .works-page__intro {
 @media (max-width: 1023px) {
   .garden__enter {
     font-size: 19px;
+  }
+}
+
+/* Laptops: Festivals & Awards rises over About me as it fades (AboutScene
+   sets --about-exit and --festivals-in), its title close to the top of the
+   screen and the table just beneath it (Emma) */
+@media (min-width: 900px) {
+  .about-scene.is-sideways .about-scene__pin {
+    opacity: calc(1 - var(--about-exit, 0));
+  }
+
+  #festivals.is-rising {
+    position: relative;
+    z-index: 2;
+    margin-top: -100vh;
+    margin-top: -100dvh;
+    opacity: clamp(0, calc(var(--festivals-in, 1) * 1.4), 1);
+    transform: translate3d(0, calc((1 - var(--festivals-in, 1)) * 24px), 0);
+  }
+
+  #festivals {
+    padding-top: 40px;
+  }
+
+  #festivals .section-title {
+    margin-bottom: 36px;
   }
 }

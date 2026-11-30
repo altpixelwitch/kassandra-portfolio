@@ -343,6 +343,11 @@ function AboutScene({ children }: { children: ReactNode }) {
        and once the crossfade is over the words carry on scrolling up by
        that much before the page moves on */
     const bio = scene.querySelector<HTMLElement>('#bio')
+    /* Festivals & Awards rises over About me as it fades into the dark, the
+       same way About me rises over Selected Works (Emma's request): the
+       scene keeps one more screen at its end for this, and Festivals starts
+       a screen early so it comes up over the fading words */
+    const festivals = document.getElementById('festivals')
     const bioBody = bio?.querySelector<HTMLElement>('.profile--bio')
     let overflow = 0
     const measure = () => {
@@ -350,7 +355,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       // 48px above and below, as the tall layout sets in styles.css
       const need = bioBody.offsetHeight + 96
       overflow = Math.max(0, Math.ceil(need - window.innerHeight))
-      scene.style.height = overflow ? `calc(165dvh + ${overflow}px)` : ''
+      scene.style.height = overflow ? `calc(265dvh + ${overflow}px)` : ''
       scene.classList.toggle('is-tall', overflow > 0)
     }
 
@@ -360,13 +365,17 @@ function AboutScene({ children }: { children: ReactNode }) {
       const enter = Math.min(1, Math.max(0, 1 - top / window.innerHeight))
       scene.style.setProperty('--about-enter', enter.toFixed(4))
       works?.style.setProperty('--works-cover', enter.toFixed(4))
-      // the crossfade takes the same scroll as before; any extra is the words'
-      const fade = Math.max(1, scene.offsetHeight - window.innerHeight - overflow)
+      // the crossfade takes the same scroll as before; any extra is the
+      // words', then the last screen is Festivals rising over the words
+      const fade = Math.max(1, scene.offsetHeight - 2 * window.innerHeight - overflow)
       const progress = Math.min(1, Math.max(0, -top / fade))
       scene.style.setProperty('--about-progress', progress.toFixed(4))
       const shift = Math.min(overflow, Math.max(0, -top - fade))
       scene.style.setProperty('--bio-shift', `${-shift}px`)
       scene.classList.toggle('is-bio', progress > 0.5)
+      const exit = Math.min(1, Math.max(0, (-top - fade - overflow) / window.innerHeight))
+      scene.style.setProperty('--about-exit', exit.toFixed(4))
+      festivals?.style.setProperty('--festivals-in', exit.toFixed(4))
     }
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page
@@ -382,6 +391,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
       works?.classList.toggle('is-held', sideways)
+      festivals?.classList.toggle('is-rising', sideways)
       if (!sideways && works) works.style.top = ''
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
@@ -410,6 +420,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       window.removeEventListener('resize', onResize)
       watch?.disconnect()
       works?.classList.remove('is-held')
+      festivals?.classList.remove('is-rising')
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
     }
@@ -693,7 +704,7 @@ export default function HomePageClient({
           {/* The top five from the dashboard's Festivals & Awards list, as a
               table; until any are published, the two awards from Kass's
               biography (Emma's request, so Kass can see it) */}
-          <section id="festivals" className="block block--narrow" data-zoom>
+          <section id="festivals" className="block block--narrow">
             <SectionTitle>Festivals &amp; Awards</SectionTitle>
             <AwardsTable rows={awards.length > 0 ? awards : SAMPLE_AWARDS} />
             <Link className="btn btn--ghost awards-table__more" href="/awards">

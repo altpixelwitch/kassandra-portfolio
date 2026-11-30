@@ -54,30 +54,48 @@ export function toAwardRow(award: {
   }
 }
 
+const COLUMNS = [
+  { key: 'year', label: 'Year' },
+  { key: 'festival', label: 'Festival' },
+  { key: 'recognition', label: 'Recognition' },
+  { key: 'award', label: 'Award' },
+  { key: 'location', label: 'Location' },
+] as const
+
+// names and titles the translator must leave alone
+const KEEP = new Set(['festival', 'award'])
+
 export default function AwardsTable({ rows }: { rows: AwardRow[] }) {
+  // a column nobody has filled in yet is left out, so the table stays balanced
+  const columns = COLUMNS.filter((column) => rows.some((row) => row[column.key]))
   return (
     <table className="awards-table">
       <thead>
         <tr>
-          <th scope="col">Year</th>
-          <th scope="col">Festival</th>
-          <th scope="col">Recognition</th>
-          <th scope="col">Award</th>
-          <th scope="col">Location</th>
+          {columns.map((column) => (
+            <th key={column.key} scope="col">
+              {column.label}
+            </th>
+          ))}
         </tr>
       </thead>
       <tbody>
         {rows.map((row, index) => (
           <tr key={`${row.festival}-${index}`}>
-            <td>{row.year || ''}</td>
-            <th className="notranslate" scope="row" translate="no">
-              {row.festival}
-            </th>
-            <td>{row.recognition || ''}</td>
-            <td className="notranslate" translate="no">
-              {row.award || ''}
-            </td>
-            <td>{row.location || ''}</td>
+            {columns.map((column) => {
+              const value = row[column.key] || ''
+              const keep = KEEP.has(column.key)
+              const props = keep ? { className: `notranslate awards-table__${column.key}`, translate: 'no' as const } : { className: `awards-table__${column.key}` }
+              return column.key === 'festival' ? (
+                <th key={column.key} scope="row" {...props}>
+                  {value}
+                </th>
+              ) : (
+                <td key={column.key} {...props}>
+                  {value}
+                </td>
+              )
+            })}
           </tr>
         ))}
       </tbody>
