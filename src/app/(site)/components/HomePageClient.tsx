@@ -82,6 +82,12 @@ function SectionTitle({ children, kicker }: { children: ReactNode; kicker?: stri
   )
 }
 
+/* Emma's montage of Kass's work, looping behind her name until a film is
+   uploaded in the dashboard (Home Page > Featured video). Converted from her
+   clip to a light MP4 (H.264, 1280 × 720, no sound) that every browser plays. */
+const MONTAGE = '/videos/kassandra-montage.mp4'
+const MONTAGE_POSTER = '/videos/kassandra-montage-poster.jpg'
+
 /* `playing` is false while the opening covers the page: the hidden video and
    slideshow would only take work away from the flowers, so they start when
    the homepage is uncovered */
@@ -100,7 +106,9 @@ function HeroSlideshow({
   useEffect(() => {
     const el = videoRef.current
     if (!el) return
-    if (playing) el.play().catch(() => {})
+    /* with reduced motion the film stays on its first frame */
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (playing && !reduce) el.play().catch(() => {})
     else el.pause()
   }, [playing])
   /* Only the first still loads straight away; each next one loads just before it shows */
@@ -124,7 +132,7 @@ function HeroSlideshow({
           ref={videoRef}
           className="hero__video"
           src={video}
-          poster={images[0]}
+          poster={images[0] ?? MONTAGE_POSTER}
           muted
           loop
           playsInline
@@ -245,9 +253,13 @@ export default function HomePageClient({
         {/* ---------- Hero: stills play inside a rounded frame ---------- */}
         <section id="home" className="hero">
           <div className="hero__frame">
-            {(heroStills.length > 0 || featuredVideo) && (
-              <HeroSlideshow images={heroStills} video={featuredVideo} playing={!entranceVisible} />
-            )}
+            {/* the film uploaded in the dashboard (Home Page > Featured video), or the
+                homepage photos, or until there is either, Emma's montage of Kass's work */}
+            <HeroSlideshow
+              images={heroStills}
+              video={featuredVideo || (heroStills.length === 0 ? MONTAGE : null)}
+              playing={!entranceVisible}
+            />
             <div className="hero__shade" />
             <div className="hero__content">
               <KassandraLogo as="h1" className="hero__name" />

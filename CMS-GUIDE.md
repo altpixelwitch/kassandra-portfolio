@@ -17,6 +17,14 @@ draft previews.
 Published films, awards, news, homepage content, biography, and contact settings are persistent
 Payload records. Refreshing the browser or signing out does not remove them.
 
+## The film behind your name on the homepage
+
+The first section of the homepage plays a silent, looping film behind your name. Until you add
+your own, it plays the montage Emma made of your work. To change it, open **Home Page**, upload
+your clip under **Featured video** and press **Save**. An MP4 of about 10 to 40 seconds and under
+20 MB works best on phones; keep the important part near the middle, as phones trim the sides.
+If you add **Homepage images** instead (and no video), those play as a slideshow.
+
 ## Add a film
 
 1. Choose **My Films**.
