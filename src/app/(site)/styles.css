@@ -6187,6 +6187,7 @@ body:has(.contact-page__body) .contact-page__body {
 .hero .hero__roles {
   top: auto;
   bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  translate: 0 -2px;
 }
 
 .hero .hero__nav {
