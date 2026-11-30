@@ -7245,10 +7245,10 @@ html:lang(ar) body * {
 /* ============================================================
    About me, second screen (#bio): a magazine spread (Emma's request).
    One shared grid of two equal columns (80px apart) holds everything, so
-   it all lines up: BASED IN PARIS at the top right; her name (STANLEY
-   SHOSTLE centred under Kassandra) at the top of the first column, level
-   with the start of the second; the first paragraph (19px) under her
-   name; the rest (16px) in the second column. All in Inter (the face of
+   it all lines up on two lines: her name (STANLEY SHOSTLE centred under
+   Kassandra) top left with BASED IN PARIS top right on the surname's
+   baseline; then both columns of her words starting on the same line,
+   the first paragraph (19px) on the left, the rest (16px) on the right. All in Inter (the face of
    the old green roles line), regular, off-white. Phones: one column,
    BASED IN PARIS under her name.
    ============================================================ */
@@ -7262,9 +7262,9 @@ html:lang(ar) body * {
   /* clear the older profile layout's rows and areas */
   grid-template-areas: none;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto;
   column-gap: 80px;
-  row-gap: 0;
+  row-gap: 40px;
   align-content: start;
   align-items: start;
 }
@@ -7275,9 +7275,9 @@ html:lang(ar) body * {
   max-width: 100%;
   margin: 0;
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 1;
   justify-self: start;
-  align-self: start;
+  align-self: last baseline;
   font-size: 38px;
 }
 
@@ -7290,11 +7290,11 @@ html:lang(ar) body * {
 }
 
 .bio-place {
-  margin: 0 -3px 28px 0; /* the last letter's spacing hangs past the column edge */
+  margin: 0 -3px 0 0; /* the last letter's spacing hangs past the column edge */
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
-  align-self: end;
+  align-self: last baseline;
   color: var(--emerald-bright);
   font-family: var(--ui);
   font-size: 14px;
@@ -7309,17 +7309,15 @@ html:lang(ar) body * {
   min-width: 0;
 }
 
-/* her name and the second column start on the same line (Emma's request);
-   the first paragraph sits under her name */
+/* both columns start on the same line */
 .bio-col--first {
-  margin-top: 36px;
   grid-column: 1;
-  grid-row: 3;
+  grid-row: 2;
 }
 
 .bio-col--second {
   grid-column: 2;
-  grid-row: 2 / span 2;
+  grid-row: 2;
 }
 
 .bio-col p {
