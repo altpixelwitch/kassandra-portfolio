@@ -9563,7 +9563,7 @@ body::-webkit-scrollbar {
 @media (min-width: 900px) {
   #works:has(.work) > .section-title h2 {
     font-family: 'Candelabra', 'Morpheus', serif;
-    font-size: clamp(2.5rem, 3.8vw, 3.5rem);
+    font-size: calc(clamp(2.5rem, 3.8vw, 3.5rem) + 10px);
     text-transform: none;
     letter-spacing: 0.015em;
   }
