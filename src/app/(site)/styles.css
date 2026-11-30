@@ -6382,15 +6382,16 @@ body:has(.contact-page__body) .contact-page__body {
 
   .hero .hero__frame {
     width: 100%;
-    height: 78svh;
+    height: auto;
     max-height: none;
-    aspect-ratio: auto;
+    aspect-ratio: 16 / 9;
     border-radius: 22px;
   }
 
   .hero .hero__video,
   .hero .hero__slides img {
-    object-position: 50% 35%;
+    object-fit: cover;
+    object-position: center;
   }
 
   .hero .hero__name.kass-logo {
