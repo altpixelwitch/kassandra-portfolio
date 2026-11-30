@@ -9,6 +9,7 @@ import HomepageFooter from './HomepageFooter'
 import KassandraLogo from './KassandraLogo'
 import LanguageSelector from './LanguageSelector'
 import SocialLinks from './SocialLinks'
+import { onLanguageChange } from '../i18n/pageTranslator'
 
 /* Only Kass's own images are shown. With no hero stills in the CMS, the hero
    uses the featured film's poster; with neither, the frame stays a quiet black. */
@@ -206,6 +207,74 @@ function HeroSlideshow({
    scroll drives it, so it moves exactly as far and as fast as the visitor
    scrolls. On phones, and for visitors who ask for less motion,
    the two screens simply follow one another down the page. */
+/* The biography's first paragraph on laptops (Emma's request): its first
+   line level with the first line of "Beyond her directorial work…" (the
+   right column's second paragraph), and its size grown until its last
+   line sits level with the right column's last line. Measured, so it holds
+   at every screen size and in every language. Phones keep the plain size. */
+function useBioFit() {
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 900px)')
+    const bio = document.getElementById('bio')
+    const left = bio?.querySelector<HTMLElement>('.bio-col--first')
+    const lede = bio?.querySelector<HTMLElement>('.bio-lede')
+    const right = bio?.querySelector<HTMLElement>('.bio-col--second')
+    if (!left || !lede || !right) return
+
+    const lines = (el: HTMLElement) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return Array.from(range.getClientRects())
+    }
+    // the baseline of a paragraph's last line (Inter's descent is 0.24em)
+    const lastBaseline = (el: HTMLElement) => {
+      const rects = lines(el)
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      return rects.length ? rects[rects.length - 1].bottom - size * 0.24 : 0
+    }
+    const firstTop = (el: HTMLElement) => {
+      const rects = lines(el)
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      return rects.length ? rects[0].bottom - size * 0.24 - size * 0.73 : 0 // cap top
+    }
+
+    const fit = () => {
+      lede.style.fontSize = ''
+      left.style.marginTop = ''
+      const paragraphs = right.querySelectorAll<HTMLElement>('p')
+      if (!wide.matches || paragraphs.length < 2) return
+      const start = paragraphs[1]
+      const end = paragraphs[paragraphs.length - 1]
+      const place = (size: number) => {
+        lede.style.fontSize = `${size}px`
+        left.style.marginTop = '0px'
+        left.style.marginTop = `${firstTop(start) - firstTop(lede)}px`
+        return lastBaseline(lede) - lastBaseline(end)
+      }
+      // the largest size that does not run past the right column's last line
+      let low = 12
+      let high = 48
+      for (let step = 0; step < 18; step++) {
+        const mid = (low + high) / 2
+        if (place(mid) <= 0.5) low = mid
+        else high = mid
+      }
+      place(low)
+    }
+
+    fit()
+    document.fonts?.ready.then(fit).catch(() => {})
+    window.addEventListener('resize', fit)
+    wide.addEventListener('change', fit)
+    const off = onLanguageChange(() => window.requestAnimationFrame(fit))
+    return () => {
+      window.removeEventListener('resize', fit)
+      wide.removeEventListener('change', fit)
+      off()
+    }
+  }, [])
+}
+
 function AboutScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
 
@@ -326,6 +395,7 @@ export default function HomePageClient({
   const [entranceVisible, setEntranceVisible] = useState(!skipEntrance)
   const [menuOpen, setMenuOpen] = useState(false)
   const [previewOpen, setPreviewOpen] = useState(false)
+  useBioFit()
 
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const menuCloseRef = useRef<HTMLButtonElement>(null)
