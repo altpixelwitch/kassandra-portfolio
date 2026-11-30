@@ -124,7 +124,9 @@ refuses a standalone build and the service crash-loops.
   - **Inter** (`--ui`) for small labels, buttons and footer lettering
   - **Cormorant Garamond** (`--body`) for long reading text
 
-  Don't add another font family. Nothing smaller than **11px** on any screen.
+  Don't add another font family. Nothing smaller than **11px** on any screen. The one
+  exception, at Emma's request: on phones the homepage hero's roles line is about 9px so it fits
+  on one line (it wraps to two only on phones under 360px wide).
 - **All fonts are self-hosted** in `public/fonts/` (`@font-face` rules at the top of
   `styles.css`). **Never load fonts from Google Fonts or any other CDN.** Under GDPR that sends
   visitors' IP addresses to a third party, and EU site owners have been sued for it. To add a

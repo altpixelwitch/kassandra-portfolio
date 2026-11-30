@@ -5941,14 +5941,33 @@ body:has(.contact-page__body) .contact-page__body {
     padding-bottom: 0;
   }
 
+  /* her name smaller, so the film behind it shows */
+  .hero__name {
+    font-size: min(7.4vw, 5vh);
+  }
+
+  /* her roles on one line near the bottom of the frame. At Emma's request
+     this one line goes below the site's 11px minimum on phones (about 9px
+     on an iPhone), so it fits on a single line */
   .hero__roles {
-    width: calc(100% - 40px);
+    width: calc(100% - 24px);
     max-width: none;
-    white-space: normal;
+    font-size: clamp(8px, 2.35vw, 10px);
+    letter-spacing: 0.06em;
+    line-height: 1.4;
     text-align: center;
+    text-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+/* The very smallest phones (under 360px) can't fit it on one line at a
+   readable size, so there it wraps onto two centred lines */
+@media (max-width: 359px) {
+  .hero__roles {
+    font-size: 9px;
     text-wrap: balance;
-    letter-spacing: 0.14em;
-    line-height: 1.6;
+    white-space: normal;
   }
 
   main > section.block {
