@@ -9004,3 +9004,29 @@ main.works-page .about__intro h1 {
 .about-qs__prompt {
   margin-top: 10px;
 }
+
+/* Laptops: the whole About page, footer included, on one screen (Emma).
+   No reserved space under the page, and the portrait sized to what is
+   left once the header, heading, prompt and footer have their room */
+@media (min-width: 900px) {
+  main.works-page:has(.about-qs__wrap) {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  main.works-page:has(.about-qs__wrap) article.about:empty {
+    display: none;
+  }
+
+  .about-qs__wrap {
+    margin-bottom: 8px;
+  }
+
+  .about-qs__portrait {
+    width: min(440px, max(220px, calc(100svh - 400px)));
+  }
+
+  .about-qs__prompt {
+    margin-top: 6px;
+  }
+}
