@@ -9286,7 +9286,7 @@ body::-webkit-scrollbar {
   letter-spacing: 0.02em;
   color: var(--emerald-bright);
   position: relative;
-  top: -4px;
+  top: -14px;
 }
 
 /* Homepage Selected Works: match the surname typeface. */
