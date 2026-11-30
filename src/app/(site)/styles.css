@@ -9523,3 +9523,15 @@ body::-webkit-scrollbar {
     margin-top: 16px;
   }
 }
+
+/* Centre the complete Selected Works scene within the laptop viewport.
+   Preserve the shared synopsis/credits tracks and the current poster size. */
+@media (min-width: 900px) {
+  main > #works.block:has(.work) {
+    box-sizing: border-box;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding-block: 64px;
+    align-content: center;
+  }
+}
