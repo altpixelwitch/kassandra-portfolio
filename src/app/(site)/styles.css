@@ -7248,7 +7248,7 @@ html:lang(ar) body * {
    it all lines up on two lines: her name (STANLEY SHOSTLE centred under
    Kassandra) top left with BASED IN PARIS top right on the surname's
    baseline; then both columns of her words starting on the same line,
-   the large first paragraph (17.1px) and the next (16px) on the left, the
+   the large first paragraph (17.1px) on the left, centred against the
    rest (16px) on the right. All in Inter (the face of
    the old green roles line), regular, off-white. Phones: one column,
    BASED IN PARIS under her name.
@@ -7310,16 +7310,18 @@ html:lang(ar) body * {
   min-width: 0;
 }
 
-/* both columns start on the same line */
+/* the large first paragraph sits centred, top to bottom, against the
+   column of the rest (Emma) */
 .bio-col--first {
   grid-column: 1;
   grid-row: 2;
+  align-self: center;
 }
 
 .bio-col--second {
   grid-column: 2;
   grid-row: 2;
-  margin-top: 28px; /* set a little lower than the first (Emma) */
+  align-self: center;
 }
 
 /* On laptops the words are justified, so each column has a clean right
