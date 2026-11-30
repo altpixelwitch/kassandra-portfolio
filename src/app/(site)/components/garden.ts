@@ -29,16 +29,17 @@ export const END = COVER_END + HOLD + REVEAL
 const REVEAL_AT = COVER_END + HOLD
 const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
 
-/* Flat colours, like cut paper. The roses are the oxblood of "STANLEY
-   SHOSTLE" in the name logo (--oxblood-bright, #761725), with the same
-   lighter and darker shades as the rose cursor, so every rose on the site is
-   the same red; the greens are deep, shadowed emeralds */
+/* Flat colours, like cut paper. Each rose is filled with exactly the red of
+   "STANLEY SHOSTLE" in the name logo (--oxblood-bright, #761725), and its
+   swirl and heart are drawn in a darker shade of it, so the flower as a whole
+   reads as that same red rather than a lighter, pinker one; the greens are
+   deep, shadowed emeralds */
 const VINE = '#114a37'
 const LEAF = '#0f4231'
 const LEAF_DARK = '#0b3326'
 const VINE_DEEP = '#0a2119'
 const ROSE = '#761725'
-const ROSE_LINE = '#912a38'
+const ROSE_LINE = '#4f0e19'
 const ROSE_DEEP = '#430a13'
 
 type Pt = { x: number; y: number; t: number }
@@ -425,8 +426,9 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
       t = Math.min(lastBloom, Math.max(COVER_START, t))
       const out = leaveAt(x, y)
       patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
-      /* dark leaves fanning out over the patch */
-      for (let j = 0; j < 3; j++)
+      /* dark leaves fanning out over the patch (the patch alone guarantees
+         coverage, so two are plenty and keep each frame light) */
+      for (let j = 0; j < 2; j++)
         leaves.push({
           x: x + (rand() - 0.5) * s * 0.35,
           y: y + (rand() - 0.5) * s * 0.35,
@@ -509,7 +511,7 @@ function drawRose(seed: number) {
   g.beginPath()
   g.ellipse(R * 0.04, R * 0.02, R * 0.34, R * 0.3, rand(), 0, Math.PI * 2)
   g.fillStyle = ROSE_DEEP
-  g.globalAlpha = 0.55
+  g.globalAlpha = 0.3
   g.fill()
   g.globalAlpha = 1
 
@@ -564,7 +566,7 @@ function drawLeaf(color: string) {
 }
 
 /* ---------- Painting ---------- */
-type Art = { roses: HTMLCanvasElement[]; leaf: HTMLCanvasElement; darkLeaf: HTMLCanvasElement }
+type Art = { roses: CanvasImageSource[]; leaf: CanvasImageSource; darkLeaf: CanvasImageSource }
 let art: Art | null = null
 const getArt = (): Art =>
   (art ??= {
@@ -573,11 +575,27 @@ const getArt = (): Art =>
     darkLeaf: drawLeaf(LEAF_DARK),
   })
 
+/* Stamping a picture that is itself a canvas makes the browser copy it on
+   every stamp, thousands of times a second here. Ready-made bitmaps are
+   stamped without copying, so the pictures are turned into bitmaps while the
+   visitor is still looking at the logo, before Enter. */
+let artReady: Promise<void> | null = null
+export function prepareArt() {
+  if (artReady || typeof createImageBitmap !== 'function') return artReady
+  const a = getArt()
+  artReady = Promise.all([...a.roses, a.leaf, a.darkLeaf].map((c) => createImageBitmap(c as HTMLCanvasElement)))
+    .then((b) => {
+      art = { roses: b.slice(0, 6), leaf: b[6], darkLeaf: b[7] }
+    })
+    .catch(() => {})
+  return artReady
+}
+
 /* How far a carpet item has closed up during the reveal: 0 = still open, 1 = gone */
 const wilt = (out: number | undefined, c: number) =>
   out === undefined ? 0 : easeInOut(clamp01((c - out) / WILT))
 
-function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number, img: HTMLCanvasElement) {
+function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number, img: CanvasImageSource) {
   const s = popOut(clamp01((c - l.t) / 0.32)) * (1 - wilt(l.out, c))
   const len = l.len * s
   if (len <= 0.5) return
@@ -613,10 +631,11 @@ function paintPatch(g: CanvasRenderingContext2D, p: Patch, c: number, dpr: numbe
   g.fill()
 }
 
-/* Returns a painter for both canvases. Items in the carpet that have
-   finished opening are painted once into a cache, so each frame only
-   draws what is still moving. */
+/* Returns a painter for the three canvases. Items in the carpet that have
+   finished opening are painted once onto the bottom canvas and left there,
+   so each frame the carpet canvas above it only draws what is still moving. */
 export function createPainter(
+  settledCanvas: HTMLCanvasElement,
   carpetCanvas: HTMLCanvasElement,
   vineCanvas: HTMLCanvasElement,
   garden: Garden,
@@ -627,11 +646,10 @@ export function createPainter(
   const g = carpetCanvas.getContext('2d')
   const v = vineCanvas.getContext('2d')
   if (!g || !v) return null
-  const done = document.createElement('canvas')
-  done.width = carpetCanvas.width
-  done.height = carpetCanvas.height
-  const d = done.getContext('2d')
+  const d = settledCanvas.getContext('2d')
   if (!d) return null
+  d.setTransform(1, 0, 0, 1, 0, 0)
+  d.clearRect(0, 0, settledCanvas.width, settledCanvas.height)
   const a = getArt()
 
   /* The carpet in drawing order: patch, then leaves, then rose, in time order */
@@ -673,7 +691,14 @@ export function createPainter(
   for (const l of garden.leaves) vinesDone = Math.max(vinesDone, l.t + 0.32)
   for (const r of garden.roses) vinesDone = Math.max(vinesDone, r.t + POP)
 
+  /* Once every vine, leaf and rose on the vines has finished growing the
+     picture is still, so it is painted once more and then left alone */
+  let vinesPaintedAt = -1
   const paintVines = (c: number) => {
+    const settled = Math.min(c, vinesDone)
+    if (settled === vinesPaintedAt) return
+    vinesPaintedAt = settled
+    c = settled
     v.setTransform(1, 0, 0, 1, 0, 0)
     v.clearRect(0, 0, vineCanvas.width, vineCanvas.height)
     if (c <= 0) return
@@ -715,7 +740,15 @@ export function createPainter(
 
   /* During the reveal everything is closing at once, so the cache is no use:
      each frame repaints whatever is still there, in the same order */
+  let settledCleared = false
   const paintWilting = (c: number) => {
+    /* from here on every item changes each frame, so the settled flowers are
+       handed back to the carpet canvas and their own canvas is emptied */
+    if (!settledCleared) {
+      settledCleared = true
+      d.setTransform(1, 0, 0, 1, 0, 0)
+      d.clearRect(0, 0, settledCanvas.width, settledCanvas.height)
+    }
     g.setTransform(1, 0, 0, 1, 0, 0)
     g.clearRect(0, 0, carpetCanvas.width, carpetCanvas.height)
     for (const it of items) if (it.gone > c) it.paint(g, c)
@@ -723,7 +756,8 @@ export function createPainter(
   }
 
   const paintCarpet = (c: number) => {
-    /* Move every item that has finished opening, and everything under it, into the cache */
+    /* Paint every item that has finished opening, and everything under it,
+       onto the settled canvas, once */
     let settledUpTo = cached
     while (settledUpTo < items.length && items[settledUpTo].settle <= c) settledUpTo++
     for (let i = cached; i < settledUpTo; i++) items[i].paint(d, c)
@@ -732,7 +766,6 @@ export function createPainter(
 
     g.setTransform(1, 0, 0, 1, 0, 0)
     g.clearRect(0, 0, carpetCanvas.width, carpetCanvas.height)
-    g.drawImage(done, 0, 0)
     for (let i = cached; i < items.length; i++) {
       if (items[i].t >= c) break
       items[i].paint(g, c)

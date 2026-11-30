@@ -7,6 +7,7 @@ import {
   END,
   HOLD,
   createPainter,
+  prepareArt,
   growGarden,
   seedsFromLogo,
 } from './garden'
@@ -57,6 +58,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   const enterButtonRef = useRef<HTMLButtonElement>(null)
   const skipButtonRef = useRef<HTMLButtonElement>(null)
   const plantsRef = useRef<HTMLDivElement>(null)
+  const settledRef = useRef<HTMLCanvasElement>(null)
   const carpetRef = useRef<HTMLCanvasElement>(null)
   const vinesRef = useRef<HTMLCanvasElement>(null)
   const rafRef = useRef<number | null>(null)
@@ -64,6 +66,8 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
 
   useEffect(() => {
     enterButtonRef.current?.focus({ preventScroll: true })
+    /* ready the flower pictures while the visitor looks at the logo */
+    prepareArt()
     /* The logo may already be in the cache before React attaches onLoad */
     if (logoRef.current?.complete) setLogoReady(true)
     return () => {
@@ -113,12 +117,13 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   /* Runs once, when Enter is pressed. Moving on to 'revealing' doesn't restart it. */
   useLayoutEffect(() => {
     if (!started) return
+    const settled = settledRef.current
     const carpet = carpetRef.current
     const vines = vinesRef.current
     const plants = plantsRef.current
     const logo = logoRef.current
     const section = sectionRef.current
-    if (!carpet || !vines || !plants || !logo || !section) {
+    if (!settled || !carpet || !vines || !plants || !logo || !section) {
       finish()
       return
     }
@@ -132,8 +137,11 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
       const box = section.getBoundingClientRect()
       const w = Math.max(1, Math.round(box.width))
       const h = Math.max(1, Math.round(box.height))
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      for (const c of [carpet, vines]) {
+      /* The flowers are soft painted shapes, so 1.5× sharpness looks the same as
+         a phone's full 3× while giving the browser four times fewer pixels to
+         move every frame, which is what kept the opening from running smoothly */
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      for (const c of [settled, carpet, vines]) {
         c.width = Math.round(w * dpr)
         c.height = Math.round(h * dpr)
       }
@@ -144,7 +152,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
         width: r.width,
         height: r.height,
       })
-      painter = createPainter(carpet, vines, growGarden(seeds, oval, w, h), w, h, dpr)
+      painter = createPainter(settled, carpet, vines, growGarden(seeds, oval, w, h), w, h, dpr)
       lastClock = -1
     }
     setup()
@@ -246,6 +254,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
         </div>
 
         <div ref={plantsRef} className="garden__plants" aria-hidden="true">
+          <canvas ref={settledRef} className="garden__canvas" />
           <canvas ref={carpetRef} className="garden__canvas" />
           <canvas ref={vinesRef} className="garden__canvas" />
         </div>
