@@ -7258,6 +7258,7 @@ html:lang(ar) body * {
   margin: 0 auto;
   height: auto;
   min-height: 0;
+  flex-shrink: 0; /* never squeezed to the screen's height */
   /* clear the older profile layout's rows and areas */
   grid-template-areas: none;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
