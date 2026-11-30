@@ -40,6 +40,21 @@
   src: url('/fonts/CormorantGaramond-Italic-Variable.woff') format('woff');
 }
 
+/* Candelabra (Rian Magee, Twinbrush) for "Kassandra" in the name logo only.
+   A paid font under a Creative Market Webfont licence bought by Emma for this
+   site (public/fonts/licenses/Candelabra-license.txt). Served from this site
+   in the web formats it came with, unmodified. Not open-source: don't reuse
+   the files elsewhere. */
+@font-face {
+  font-family: 'Candelabra';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url('/fonts/Candelabra.woff2') format('woff2'),
+    url('/fonts/Candelabra.woff') format('woff');
+}
+
 @font-face {
   font-family: 'Dela Gothic One';
   font-style: normal;
@@ -251,8 +266,12 @@ body {
 }
 
 .kass-logo__first {
-  font-family: var(--name);
-  font-size: 1.4em;
+  /* her first name in Candelabra (Morpheus while it loads, and for any
+     letter Candelabra doesn't have) */
+  font-family: 'Candelabra', var(--name);
+  /* Candelabra is narrower than Morpheus was at the same size, so it is set
+     larger, keeping "Kassandra" a little wider than the surname beneath it */
+  font-size: 1.7em;
   letter-spacing: 0;
   text-transform: none;
 }
