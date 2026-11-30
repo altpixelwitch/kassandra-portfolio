@@ -6180,7 +6180,7 @@ body:has(.contact-page__body) .contact-page__body {
 /* The first section, at Emma's request: her roles line along the top of the
    frame, and the About / Films links along the bottom, under her name */
 .hero .hero__roles {
-  top: clamp(22px, 4vh, 40px);
+  top: clamp(14px, 2.6vh, 26px);
   bottom: auto;
 }
 
@@ -6191,7 +6191,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 @media (max-width: 640px) {
   .hero .hero__roles {
-    top: 14px;
+    top: 9px;
   }
 
   .hero .hero__nav {
