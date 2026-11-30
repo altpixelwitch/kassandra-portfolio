@@ -9538,11 +9538,13 @@ body::-webkit-scrollbar {
 
 /* Match the film title's type size and line metrics on their shared row. */
 @media (min-width: 900px) {
-  #works:has(.work) > .section-title h2 {
-    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
-    font-weight: 400;
-    line-height: 1;
+  #works:has(.work) > .section-title h2,
+  #works:has(.work) .work__info > .work__title {
+    font: normal 400 clamp(1.9rem, 2.6vw, 2.5rem)/1 'Dela Gothic One', 'Arial Black', sans-serif;
+    font-synthesis: none;
     letter-spacing: -0.01em;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
   }
   #works:has(.work) > .section-title {
     align-self: start;
