@@ -764,7 +764,7 @@ main {
 #works {
   max-width: none;
   margin-inline: calc(clamp(18px, 2.8vw, 42px) - clamp(20px, 5vw, 72px));
-  padding-top: calc(clamp(32px, 4vw, 56px) + 10px);
+  padding-top: calc(clamp(32px, 4vw, 56px) + 20px);
 }
 
 #news {
@@ -6306,7 +6306,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 @media (min-width: 641px) {
   #works.block {
-    padding-top: 22px;
+    padding-top: 32px;
   }
 }
 
