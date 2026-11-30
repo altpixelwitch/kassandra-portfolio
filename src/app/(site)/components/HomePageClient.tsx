@@ -207,19 +207,39 @@ function HeroSlideshow({
    scroll drives it, so it moves exactly as far and as fast as the visitor
    scrolls. On phones, and for visitors who ask for less motion,
    the two screens simply follow one another down the page. */
-/* The biography's first paragraph on laptops (Emma's request): its first
-   line level with the first line of "Beyond her directorial work…" (the
-   right column's second paragraph), and its size grown until its last
-   line sits level with the right column's last line. Measured, so it holds
-   at every screen size and in every language. Phones keep the plain size. */
+/* The biography's left column on laptops (Emma's request), measured so it
+   holds at every screen size and in every language:
+   - the first paragraph's first line is level with the first line of
+     "Beyond her directorial work…" (the right column's second paragraph),
+     and it grows until its last line is level with the right column's last;
+   - her name sits just above that paragraph and grows until the top of
+     "Kassandra" is level with the right column's first line.
+   Phones keep the plain layout. */
 function useBioFit() {
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 900px)')
     const bio = document.getElementById('bio')
     const left = bio?.querySelector<HTMLElement>('.bio-col--first')
+    const name = bio?.querySelector<HTMLElement>('.profile__name--logo')
+    const first = name?.querySelector<HTMLElement>('.kass-logo__first')
+    const last = name?.querySelector<HTMLElement>('.kass-logo__last')
     const lede = bio?.querySelector<HTMLElement>('.bio-lede')
     const right = bio?.querySelector<HTMLElement>('.bio-col--second')
-    if (!left || !lede || !right) return
+    if (!left || !lede || !right || !name || !first || !last) return
+    const pen = document.createElement('canvas').getContext('2d')
+    // the inked top and baseline of a line of lettering, from its own font
+    const ink = (el: HTMLElement) => {
+      const rects = lines(el)
+      const style = getComputedStyle(el)
+      if (!pen || !rects.length) return { top: 0, base: 0 }
+      pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+      const text = style.textTransform === 'uppercase' ? el.textContent!.toUpperCase() : el.textContent!
+      const m = pen.measureText(text)
+      const rect = rects[rects.length - 1]
+      // the line's content box: font ascent above the baseline, descent below
+      const base = rect.top + (rect.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent
+      return { top: base - m.actualBoundingBoxAscent, base }
+    }
 
     const lines = (el: HTMLElement) => {
       const range = document.createRange()
@@ -241,6 +261,8 @@ function useBioFit() {
     const fit = () => {
       lede.style.fontSize = ''
       left.style.marginTop = ''
+      name.style.fontSize = ''
+      name.style.marginTop = ''
       const paragraphs = right.querySelectorAll<HTMLElement>('p')
       if (!wide.matches || paragraphs.length < 2) return
       const start = paragraphs[1]
@@ -260,6 +282,28 @@ function useBioFit() {
         else high = mid
       }
       place(low)
+
+      // her name: from the right column's first line down to just above the
+      // first paragraph, as large as that space (and the column's width) allows
+      const top = firstTop(paragraphs[0])
+      const bottom = firstTop(lede) - 30
+      const size = (px: number) => {
+        name.style.fontSize = `${px}px`
+        name.style.marginTop = '0px'
+        const shift = top - ink(first).top
+        name.style.marginTop = `${shift}px`
+        const fits = name.scrollWidth <= left.clientWidth + 0.5
+        return { over: ink(last).base - bottom, fits }
+      }
+      let small = 20
+      let big = 160
+      for (let step = 0; step < 18; step++) {
+        const mid = (small + big) / 2
+        const r = size(mid)
+        if (r.over <= 0.5 && r.fits) small = mid
+        else big = mid
+      }
+      size(small)
     }
 
     fit()
