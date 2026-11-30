@@ -10033,3 +10033,21 @@ body::-webkit-scrollbar {
   main .fest-scene .awards-table__more { margin-top: 16px; }
   body:has(.cinematic-footer) .cinematic-footer { padding-top: 6px; }
 }
+
+/* Phones and tablets: TOUCH ME / AGAIN / SCROLL ON directly under the
+   picture, before the words beneath it (Emma) */
+@media (max-width: 899px) {
+  .about-stage {
+    grid-template-areas:
+      'filmmaker filmmaker'
+      'screenwriter screenwriter'
+      'portrait portrait'
+      'prompt prompt'
+      'producer actress'
+      'poet performance';
+  }
+
+  .about-stage .about-stage__prompt {
+    margin-top: 0;
+  }
+}
