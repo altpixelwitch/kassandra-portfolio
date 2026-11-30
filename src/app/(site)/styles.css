@@ -5929,6 +5929,17 @@ body:has(.contact-page__body) .contact-page__body {
    lines instead of running off both sides.
    ============================================================ */
 @media (max-width: 640px) {
+  /* the first section's frame keeps its size and sits in the middle of
+     the screen, with the same space above and below it */
+  #home.hero {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   .hero__roles {
     width: calc(100% - 40px);
     max-width: none;
