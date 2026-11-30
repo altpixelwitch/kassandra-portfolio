@@ -7241,3 +7241,92 @@ html:lang(ar) body * {
     white-space: normal;
   }
 }
+
+/* ============================================================
+   About me, second screen (#bio): a magazine spread (Emma's request).
+   Her name upper left, stacked as everywhere else; BASED IN PARIS far
+   right on the surname's line, in jade. Then her words in two columns,
+   45:55 with a 64px gutter, both starting on the same line, in Inter
+   (the face of the old green roles line), regular, off-white, 17px.
+   Phones: one column, BASED IN PARIS beneath her name.
+   ============================================================ */
+#bio .profile--bio {
+  display: block;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.bio-masthead {
+  display: flex;
+  align-items: flex-end;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 40px;
+}
+
+#bio .bio-masthead .profile__name--logo {
+  margin: 0;
+}
+
+#bio .bio-masthead .profile__name--logo.kass-logo {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.bio-masthead__place {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--emerald-bright);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.bio-columns {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  column-gap: 64px;
+}
+
+.bio-columns__col p {
+  margin: 0 0 20px;
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+  text-align: left;
+  text-transform: none;
+}
+
+.bio-columns__col p:last-child {
+  margin-bottom: 0;
+}
+
+/* Phones and tablets: one readable column, BASED IN PARIS under her name */
+@media (max-width: 899px) {
+  #bio .profile--bio {
+    padding-inline: 22px;
+  }
+
+  .bio-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bio-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bio-columns__col + .bio-columns__col {
+    margin-top: 20px;
+  }
+}

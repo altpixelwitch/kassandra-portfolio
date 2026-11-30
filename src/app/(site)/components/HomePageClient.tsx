@@ -71,11 +71,8 @@ const SAMPLE_WORK: HomeWork = {
 /* The homepage About me text: Kass's own words, word for word, given by Emma.
    (The dashboard biography is no longer shown here; to edit this, change it
    here and its entry in every language in i18n/translations.ts.) */
-/* The opening line of her biography, as Emma worded it */
-const PORTRAIT_CAPTION =
-  'Kassandra Stanley Shostle is an international, award-winning filmmaker, screenwriter, producer, actress and poet based in Paris.'
-
-/* (the first line, as Emma worded it with her full name, is PORTRAIT_CAPTION) */
+/* The first entry (her opening sentence) is no longer shown, at Emma's
+   request: the page starts from "Working across cinema…" */
 const ABOUT_KASS = [
   'Kassandra Stanley is an international, award-winning filmmaker, screenwriter, producer, actress, and poet based in Paris.',
   'Working across cinema, literature, visual and performing arts, her creative practice explores the complexities of human nature, identity, desire, memory, and the relationship between the individual and society. Her cinematic sensibility draws upon European art cinema, Gothic romanticism, historical narratives, and psychological realism, with a particular interest in female authorship and the right to one’s own narrative.',
@@ -524,14 +521,25 @@ export default function HomePageClient({
           </section>
 
           <section id="bio" className="block about-scene__panel">
+            {/* Laid out like a magazine spread (Emma's request): her name upper
+                left with BASED IN PARIS far right on the surname's line, then
+                her words in two columns, 45:55 */}
             <div className="profile profile--home profile--bio">
-              <KassandraLogo as="h3" className="profile__name profile__name--logo" />
-              <div className="profile__text">
-                <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
-                <p className="lede">{PORTRAIT_CAPTION}</p>
-                {ABOUT_KASS.slice(1).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+              <header className="bio-masthead">
+                <KassandraLogo as="h3" className="profile__name profile__name--logo" />
+                <p className="bio-masthead__place">Based in Paris</p>
+              </header>
+              <div className="bio-columns">
+                <div className="bio-columns__col">
+                  {ABOUT_KASS.slice(1, 3).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                <div className="bio-columns__col">
+                  {ABOUT_KASS.slice(3).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
