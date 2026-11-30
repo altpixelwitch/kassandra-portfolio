@@ -9552,12 +9552,19 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Selected Works returns to the purchased Kassandra wordmark typeface. */
+/* Selected Works uses the purchased Kassandra wordmark typeface at a
+   larger optical size for legibility. */
 #works .section-title h2 {
   font-family: 'Candelabra', 'Morpheus', serif;
+  font-size: clamp(2.1rem, 5.5vw, 3rem);
+  text-transform: none;
+  letter-spacing: 0.015em;
 }
 @media (min-width: 900px) {
   #works:has(.work) > .section-title h2 {
     font-family: 'Candelabra', 'Morpheus', serif;
+    font-size: clamp(2.5rem, 3.8vw, 3.5rem);
+    text-transform: none;
+    letter-spacing: 0.015em;
   }
 }
