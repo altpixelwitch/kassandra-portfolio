@@ -10195,3 +10195,24 @@ body::-webkit-scrollbar {
   -webkit-touch-callout: none;
   user-select: none;
 }
+
+/* Phones, homepage: About me right under MORE FILMS, the frame close under
+   it and SCROLL ON close under the frame, no spare gaps (Emma) */
+@media (max-width: 640px) {
+  main #profile.about-scene__panel {
+    padding-top: 22px;
+  }
+
+  main #profile .section-title {
+    margin-bottom: 0;
+  }
+
+  main #profile .about-stage .about-stage__portrait {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  main #profile .about-stage .about-stage__prompt {
+    margin-top: 2px;
+  }
+}
