@@ -21,7 +21,7 @@
 /* Timeline, in seconds after Enter */
 export const GROW = 2.7 // the vines reach the edges of the screen
 export const POP = 0.5 // a rose takes this long to open
-export const COVER_START = 0.9 // the carpet begins to bloom out from the logo
+export const COVER_START = 0.45 // the carpet begins to bloom, close behind the vines
 export const COVER_END = 3.9 // every pixel is covered by now
 export const HOLD = 0.45 // the screen stays fully engulfed for a moment
 export const REVEAL = 1.9 // the garden un-grows, uncovering the homepage
@@ -389,7 +389,6 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
     dmax = Math.max(dmax, fromSeeds(x, y))
 
   const lastBloom = COVER_END - POP
-  const span = lastBloom - COVER_START - 0.35
 
   /* When each spot un-grows: the edges of the screen first, the middle (where
      the logo was) last, so the garden draws back the way it came. Within a
@@ -409,6 +408,12 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
     REVEAL_AT +
     (1 - Math.min(1, Math.hypot(x - oval.cx, y - oval.cy) / (farC * 0.8))) * outSpan +
     rand() * 0.1
+  /* First lay out the spots, and give each one its place in the order the
+     carpet blooms: outwards from the sprigs, following the vines, with the
+     logo and a margin round it last, from its rim inwards, so no rose ever
+     reaches the drawing early. */
+  type Spot = { x: number; y: number; key: number; t: number }
+  const spots: Spot[] = []
   for (let row = -1; row * rowH < h + rowH; row++) {
     for (let col = -1; col * s < w + s; col++) {
       const gx = col * s + (row % 2 ? s * 0.5 : 0)
@@ -416,14 +421,26 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
       const x = gx + (rand() - 0.5) * 2 * jitter
       const y = gy + (rand() - 0.5) * 2 * jitter
       const d = Math.min(1, fromSeeds(x, y) / Math.min(dmax, far))
-      let t = COVER_START + Math.pow(d, 0.85) * span + (rand() - 0.5) * 0.22
-      /* Over the logo, and far enough round it that no rose's edge reaches the
-         drawing early, the carpet closes last, from the rim inwards */
+      let key = Math.pow(d, 0.85) + (rand() - 0.5) * 0.08
       if (insideOval(x, y, oval, 1, s * 1.05)) {
         const rim = Math.hypot((x - oval.cx) / oval.rx, (y - oval.cy) / oval.ry)
-        t = Math.max(t, lastBloom - 0.45 + (1 - Math.min(1, rim)) * 0.4 + rand() * 0.05)
+        key = 10 + (1 - Math.min(1, rim)) + rand() * 0.04
       }
-      t = Math.min(lastBloom, Math.max(COVER_START, t))
+      spots.push({ x, y, key, t: 0 })
+    }
+  }
+  /* Then space them evenly in time, in that order, so the same number of
+     flowers open at every moment from the first to the last: no early gaps,
+     no lull while the edges finish and no sudden burst over the logo */
+  const first = COVER_START + 0.12 // the green under the first rose starts at COVER_START
+  const order = spots.map((_, i) => i).sort((a, b) => spots[a].key - spots[b].key)
+  order.forEach((idx, rank) => {
+    const f = (rank + 0.5 + (rand() - 0.5) * 0.9) / order.length
+    spots[idx].t = first + Math.min(1, Math.max(0, f)) * (lastBloom - first)
+  })
+
+  for (const { x, y, t } of spots) {
+    {
       const out = leaveAt(x, y)
       patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
       /* dark leaves fanning out over the patch (the patch alone guarantees
