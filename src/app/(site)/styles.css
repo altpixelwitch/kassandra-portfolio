@@ -10292,3 +10292,11 @@ body::-webkit-scrollbar {
     line-height: 1.05;
   }
 }
+
+/* Phones, homepage About me: the frame a little higher, closer under the
+   heading (Emma) */
+@media (max-width: 640px) {
+  main #profile .about-stage .about-stage__portrait {
+    margin-top: -24px;
+  }
+}
