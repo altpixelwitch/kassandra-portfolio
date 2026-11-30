@@ -13,6 +13,15 @@ const STARLIGHT = ['#efe8dd', '#efe8dd', '#efe8dd', '#f6f1ea', '#a3243a', '#50c8
 
 export default function SiteParticles() {
   const [show, setShow] = useState(false)
+  const [smallScreen, setSmallScreen] = useState(false)
+
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 899px)')
+    const update = () => setSmallScreen(mobile.matches)
+    update()
+    mobile.addEventListener('change', update)
+    return () => mobile.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     const check = () => setShow(!document.querySelector('.garden'))
@@ -30,26 +39,27 @@ export default function SiteParticles() {
           <Particles
             className="site-particles__layer"
             particleColors={['#efe8dd', '#efe8dd', '#d9cfc3', '#a3243a', '#50c878']}
-            particleCount={1100}
+            particleCount={smallScreen ? 220 : 1100}
             particleSpread={16}
-            speed={0.03}
+            speed={smallScreen ? 0.015 : 0.03}
             particleBaseSize={50}
             sizeRandomness={1.2}
-            maxSize={1.7}
+            maxSize={smallScreen ? 1.5 : 1.7}
+            pixelRatio={smallScreen ? 1 : undefined}
             glow={0}
             twinkle={0.5}
             alphaParticles
             drift="up"
             driftSpeed={0.07}
-            moveParticlesOnHover
+            moveParticlesOnHover={!smallScreen}
             hoverEffect="parallax"
             particleHoverFactor={0.2}
             clickBurst={false}
             variation={3}
             opacity={0.6}
           />
-          {/* Near: the brighter stars */}
-          <Particles
+          {/* Keep the second full-size WebGL star layer on desktop only. */}
+          {!smallScreen && <Particles
             className="site-particles__layer"
             particleColors={STARLIGHT}
             particleCount={650}
@@ -68,7 +78,7 @@ export default function SiteParticles() {
             particleHoverFactor={0.6}
             clickBurst={false}
             opacity={0.85}
-          />
+          />}
         </>
       )}
     </div>
