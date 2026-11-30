@@ -6064,3 +6064,14 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
+/* Phones: the closing name and emblem in the footer, larger (her name about
+   half the screen's width, the emblem nearly twice as tall as before) */
+@media (max-width: 640px) {
+  .cinematic-footer__logo {
+    font-size: clamp(26px, 8.4vw, 40px);
+  }
+
+  .cinematic-footer__logo .emblem-mark {
+    height: calc(3em + 20px);
+  }
+}
