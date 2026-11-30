@@ -6940,9 +6940,10 @@ html:lang(ar) body * {
    Her roles hang around the gold frame in the red and lettering of
    STANLEY SHOSTLE. Each waits behind the middle of the frame and bursts
    out, at its own angle, when the cursor or a finger moves across the
-   portrait: fast at first, then slowing to a stop. FILMMAKER is the largest,
-   POET next, then the rest at deliberately different sizes; BASED IN PARIS
-   is the smallest, centred beneath the frame. Laptops: a loose, asymmetric
+   portrait: fast at first, then slowing to a stop. Emma's sizes at full
+   laptop width: FILMMAKER 48px over AWARD-WINNING 22px, POET 42, ACTRESS 38,
+   PRODUCER 34, SCREENWRITER 30, PERFORMANCE ARTIST 28; all shrink together
+   when there's less room. Laptops: a loose, asymmetric
    arrangement either side of the frame, every word placed by hand. Phones:
    their own vertical arrangement above and below it.
    ============================================================ */
@@ -6954,7 +6955,6 @@ html:lang(ar) body * {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas:
     'left portrait right'
-    'below below below'
     'prompt prompt prompt';
   column-gap: clamp(18px, 2.4vw, 40px);
 }
@@ -7020,8 +7020,8 @@ html:lang(ar) body * {
   color: var(--oxblood-bright);
   font-family: var(--display);
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 0.9;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
   text-transform: uppercase;
   white-space: nowrap;
   /* every title is a set fraction of FILMMAKER's size as fitted (--lead,
@@ -7051,88 +7051,73 @@ html:lang(ar) body * {
 }
 
 .about-word__small {
-  margin-bottom: 0.1em;
-  font-size: max(11px, 0.3em);
-  letter-spacing: 0.02em;
+  margin-bottom: 0.06em;
+  font-size: max(11px, 0.458em); /* 22px beside a 48px FILMMAKER */
+  letter-spacing: -0.015em;
 }
 
-/* Laptops: hand-placed, as fractions of each side's width and height.
-   Left side, set towards the frame: FILMMAKER high, PRODUCER in close to the
-   frame halfway down, POET low and further out. Right side: SCREENWRITER
-   a little lower than FILMMAKER, ACTRESS higher than PRODUCER and further
-   out, PERFORMANCE ARTIST low. */
+/* Laptops: hand-placed, as fractions of each side's width and height, with
+   open space kept between the words and the frame. Left side: FILMMAKER
+   high, PRODUCER halfway down and nearest the frame, POET low and further
+   out. Right side: SCREENWRITER a little lower than FILMMAKER, ACTRESS a
+   little lower than PRODUCER, PERFORMANCE ARTIST low on two lines.
+   Sizes are fractions of FILMMAKER's (--lead), 48px when there's room. */
 .about-word--filmmaker {
-  top: 1%;
-  right: 8%;
-  max-width: 92%;
-  font-size: 14cqw;
+  top: 7%;
+  right: 17%;
+  max-width: 83%;
+  font-size: 48px;
 }
 
 .about-word--producer {
-  top: 47%;
-  right: 0;
-  max-width: 100%;
-  --ratio: 0.46;
+  top: 43%;
+  right: 9%;
+  max-width: 91%;
+  --ratio: 0.7083; /* 34px */
 }
 
 .about-word--poet {
-  right: 17%;
-  bottom: 2%;
-  max-width: 83%;
-  --ratio: 0.86;
+  right: 24%;
+  bottom: 9%;
+  max-width: 76%;
+  --ratio: 0.875; /* 42px */
 }
 
 .about-word--screenwriter {
-  top: 12%;
-  left: 3%;
-  max-width: 97%;
-  --ratio: 0.4;
+  top: 21%;
+  left: 11%;
+  max-width: 89%;
+  --ratio: 0.625; /* 30px */
 }
 
 .about-word--actress {
-  top: 33%;
-  left: 18%;
-  max-width: 82%;
-  --ratio: 0.6;
+  top: 51%;
+  left: 15%;
+  max-width: 85%;
+  --ratio: 0.7917; /* 38px */
 }
 
 .about-word--performance {
-  bottom: 12%;
-  left: 1%;
-  max-width: 99%;
-  --ratio: 0.48;
+  bottom: 7%;
+  left: 10%;
+  max-width: 90%;
+  --ratio: 0.5833; /* 28px */
 }
 
-/* BASED IN PARIS: precisely centred under the frame, smaller than every title */
-.about-stage__below {
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  grid-area: below;
-  margin-top: clamp(10px, 1.8vh, 18px);
-}
-
-.about-word--paris {
-  position: relative;
-  max-width: 100%;
-  font-size: clamp(13px, 1.15cqw, 20px);
-  letter-spacing: 0.04em;
-}
-
-/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading, in the jade
-   of the menu button */
+/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading, centred
+   directly under the frame, in the jade of the menu button */
 .about-stage__prompt {
   position: relative;
   height: 2.2em;
-  margin: clamp(8px, 1.6vh, 16px) 0 0;
+  margin: clamp(12px, 2vh, 20px) 0 0;
   grid-area: prompt;
   color: var(--emerald-bright);
   font-family: var(--ui);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.46em;
+  letter-spacing: 2px;
   text-align: center;
-  text-indent: 0.46em;
+  text-indent: 2px;
   text-transform: uppercase;
 }
 
@@ -7174,7 +7159,6 @@ html:lang(ar) body * {
       'portrait portrait'
       'producer actress'
       'poet performance'
-      'below below'
       'prompt prompt';
     column-gap: 14px;
   }
@@ -7215,7 +7199,7 @@ html:lang(ar) body * {
     grid-area: producer;
     align-self: start;
     justify-self: start;
-    margin: 30px 0 0 8%;
+    margin: 8px 0 0 8%;
     --ratio: 0.5;
     text-align: left;
   }
@@ -7224,7 +7208,7 @@ html:lang(ar) body * {
     grid-area: actress;
     align-self: start;
     justify-self: end;
-    margin: 8px 0 0;
+    margin: 30px 0 0;
     --ratio: 0.62;
     text-align: right;
   }
@@ -7247,16 +7231,8 @@ html:lang(ar) body * {
     text-align: right;
   }
 
-  .about-stage__below {
-    margin-top: 22px;
-  }
-
-  .about-word--paris {
-    font-size: max(13px, min(4.2cqw, 24px));
-  }
-
   .about-stage__prompt {
-    margin-top: 12px;
+    margin-top: 24px;
   }
 }
 
