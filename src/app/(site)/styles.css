@@ -9370,3 +9370,13 @@ body::-webkit-scrollbar {
 .scroll-line.is-dragging {
   cursor: grabbing;
 }
+
+/* Desktop featured film: match the poster's top edge to the film title
+   while keeping its bottom edge aligned with the credits. */
+@media (min-width: 900px) {
+  #works .work__poster {
+    width: calc(100% - 48px);
+    justify-self: start;
+    align-self: end;
+  }
+}
