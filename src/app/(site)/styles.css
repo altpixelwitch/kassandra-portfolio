@@ -6719,21 +6719,39 @@ html.is-grabbing body * {
   will-change: opacity, transform;
 }
 
-/* the portrait: "About me" near the top and the frame as large as the
-   screen allows; it fades and drifts left as the words arrive */
+/* the portrait: "About me" and the frame centred on the screen, the frame
+   as large as leaves a calm margin above and below; it fades in as it
+   rises over Selected Works, then fades and drifts left as the words
+   arrive */
 .about-scene.is-sideways #profile {
-  justify-content: flex-start;
-  padding-top: 18px;
-  opacity: clamp(0, calc(1 - var(--about-progress, 0) * 1.7), 1);
+  justify-content: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  opacity: clamp(0, min(var(--about-enter, 1), 1 - var(--about-progress, 0) * 1.7), 1);
   transform: translate3d(calc(var(--about-progress, 0) * -8vw), 0, 0);
 }
 
 .about-scene.is-sideways #profile .section-title {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .about-scene.is-sideways #profile .profile--portrait .profile__photo {
-  width: min(600px, 78svh);
+  width: min(560px, 70svh);
+}
+
+/* Selected Works holds once its end is on screen and fades back into the
+   dark as About me rises over it (AboutScene sets its top and the fade) */
+main > #works.is-held {
+  position: sticky;
+  z-index: 0;
+  opacity: calc(1 - min(1, var(--works-cover, 0) * 1.15));
+  transform: scale(calc(1 - 0.06 * var(--works-cover, 0)));
+  transform-origin: 50% 65%;
+}
+
+.about-scene {
+  position: relative;
+  z-index: 1;
 }
 
 /* her name and words fade in from the right */

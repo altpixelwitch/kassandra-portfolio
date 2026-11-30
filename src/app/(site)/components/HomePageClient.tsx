@@ -211,23 +211,43 @@ function AboutScene({ children }: { children: ReactNode }) {
     if (!scene) return
     const wide = window.matchMedia('(min-width: 900px)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    /* Selected Works holds in place once its end is reached, and About me
+       rises over it while it fades back into the dark, the way the
+       showreel gives way to Selected Works (Emma's request) */
+    const works = document.getElementById('works')
+    const holdWorks = () => {
+      if (works) works.style.top = `${Math.min(0, window.innerHeight - works.offsetHeight)}px`
+    }
+
     const place = () => {
+      const top = scene.getBoundingClientRect().top
+      // 0 while About me is below the screen, 1 once it has risen to the top
+      const enter = Math.min(1, Math.max(0, 1 - top / window.innerHeight))
+      scene.style.setProperty('--about-enter', enter.toFixed(4))
+      works?.style.setProperty('--works-cover', enter.toFixed(4))
       const travel = scene.offsetHeight - window.innerHeight
-      const progress = Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / Math.max(1, travel)))
+      const progress = Math.min(1, Math.max(0, -top / Math.max(1, travel)))
       scene.style.setProperty('--about-progress', progress.toFixed(4))
       scene.classList.toggle('is-bio', progress > 0.5)
     }
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page
     const onScroll = () => place()
+    const onResize = () => {
+      holdWorks()
+      place()
+    }
     const setUp = () => {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
+      works?.classList.toggle('is-held', sideways)
+      if (!sideways && works) works.style.top = ''
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
       if (sideways) {
         window.addEventListener('scroll', onScroll, { passive: true })
-        window.addEventListener('resize', onScroll)
+        window.addEventListener('resize', onResize)
+        holdWorks()
         place()
       }
     }
@@ -236,7 +256,8 @@ function AboutScene({ children }: { children: ReactNode }) {
     calm.addEventListener('change', setUp)
     return () => {
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
+      works?.classList.remove('is-held')
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
     }
