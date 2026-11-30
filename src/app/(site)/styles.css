@@ -7582,3 +7582,49 @@ body:has(.cinematic-footer) .legal-footer__bar {
     width: clamp(180px, 56vw, 240px);
   }
 }
+
+/* BASED IN PARIS (Emma, final): a little smaller, left-aligned just above
+   "Working across cinema…". On laptops it hangs above the first paragraph
+   without taking any room, so the measured alignment is unchanged; on
+   phones it sits under her name, before the words. */
+#bio .profile--bio .bio-place {
+  margin: 0;
+  font-size: 12px;
+  text-align: left;
+  justify-self: start;
+}
+
+@media (min-width: 900px) {
+  #bio .profile--bio {
+    grid-template-rows: auto;
+    row-gap: 0;
+  }
+
+  #bio .profile--bio .profile__name--logo,
+  #bio .profile--bio .bio-col--first,
+  #bio .profile--bio .bio-col--second {
+    grid-row: 1;
+  }
+
+  #bio .profile--bio .bio-col--first {
+    position: relative;
+  }
+
+  #bio .profile--bio .bio-place {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 899px) {
+  #bio .profile--bio .bio-col--first {
+    margin-top: 14px;
+  }
+
+  #bio .profile--bio .bio-place {
+    margin-bottom: 40px;
+  }
+}
