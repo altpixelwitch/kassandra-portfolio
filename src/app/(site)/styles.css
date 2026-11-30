@@ -7083,13 +7083,14 @@ html:lang(ar) body * {
   letter-spacing: 0.01em;
 }
 
-/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading */
+/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading, in the
+   off-white lettering colour (Emma's request) */
 .about-stage__prompt {
   position: relative;
   height: 2.2em;
   margin: clamp(6px, 1.4vh, 14px) 0 0;
   grid-area: prompt;
-  color: var(--oxblood-bright);
+  color: var(--bone);
   font-family: var(--ui);
   font-size: 11px;
   font-weight: 600;
