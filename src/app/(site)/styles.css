@@ -6176,3 +6176,31 @@ body:has(.contact-page__body) .contact-page__body {
     height: 4px;
   }
 }
+
+/* The first section, at Emma's request: her roles line along the top of the
+   frame, and the About / Films links along the bottom, under her name */
+.hero .hero__roles {
+  top: clamp(22px, 4vh, 40px);
+  bottom: auto;
+}
+
+.hero .hero__nav {
+  top: auto;
+  bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 6px);
+}
+
+@media (max-width: 640px) {
+  .hero .hero__roles {
+    top: 14px;
+  }
+
+  .hero .hero__nav {
+    bottom: 6px;
+  }
+
+  /* the links have 44px tap areas on phones, so her name sits a little
+     higher to stay clear of them */
+  .hero__content {
+    padding-bottom: 16%;
+  }
+}
