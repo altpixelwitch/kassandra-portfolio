@@ -281,7 +281,8 @@ body {
 /* The file is a 4000 × 4000 square with the oval at x 743-3256, y 88-3898.
    Sized and shifted so the oval fills the mark's box exactly; the empty
    sides of the square hang outside it without taking up any room. */
-.ks-mark__img {
+.ks-mark__img,
+.ks-mark__light {
   position: absolute;
   top: -2.3097%; /* -88 / 3810 */
   left: -29.5663%; /* -743 / 2513 */
@@ -290,6 +291,28 @@ body {
   max-width: none;
   height: 104.9869%; /* 4000 / 3810 */
   user-select: none;
+}
+
+/* ------------------------------------------------------------
+   Light on the KS XIII logo's sun, moon, stars and constellation
+   (CelestialLight.tsx). A canvas laid exactly over the logo image,
+   lit only through the symbols' own pixels. It never takes clicks.
+   ------------------------------------------------------------ */
+.celestial-light {
+  display: block;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+.celestial-light.is-off {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial-light {
+    display: none;
+  }
 }
 
 .placeholder-tag,
@@ -2143,6 +2166,7 @@ main {
    its width each side), which negative margins take out of the layout so
    ENTER and the centring follow the drawing itself. */
 .garden__float {
+  position: relative;
   display: block;
   line-height: 0;
   animation: garden-float 9s ease-in-out infinite;
@@ -2164,6 +2188,17 @@ main {
 
 .garden__logo.is-ready {
   opacity: 1;
+}
+
+/* The celestial light over the opening logo: the same square as the image
+   (which is pulled in by its negative margins), floating with it */
+.garden__light {
+  --logo-w: min(130vw, 62svh, 1400px);
+  position: absolute;
+  top: 0;
+  left: calc(var(--logo-w) * -0.186);
+  width: var(--logo-w);
+  height: var(--logo-w);
 }
 
 /* The whole logo drifts a few pixels up and down as one piece */

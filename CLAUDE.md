@@ -152,7 +152,11 @@ refuses a standalone build and the service crash-loops.
   nothing else changed) so phones don't download 5 MB; if the original is ever replaced,
   regenerate them from it. Show it with a plain `<img>` and `srcset` (not `next/image`, which
   re-encodes it lossily), set only its width (the empty sides are taken out of the layout with
-  negative margins), and never animate parts of it separately. The same file, scaled to `ks-xiii-logo-700.png`, is the
+  negative margins), and never move or animate parts of it separately. The only motion on it is light:
+  `CelestialLight` brightens its own sun, moon, stars and constellation through
+  `ks-xiii-celestial-mask.png` (exactly those symbols' pixels), at positions measured from the file
+  in `celestial.ts`. If the logo file is ever replaced, re-measure and rebuild the mask, then
+  re-run a screen check that every lit pixel lies on a drawn line. The same file, scaled to `ks-xiii-logo-700.png`, is the
   mark beside her name; its box is the oval alone (x 743-3256, y 88-3898 in the file), so each
   place sets only its height. The sprig and oval coordinates in
   `garden.ts` are measured from this file. The garden must never paint over it before the carpet
