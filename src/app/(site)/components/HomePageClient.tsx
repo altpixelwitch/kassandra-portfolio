@@ -401,23 +401,39 @@ export default function HomePageClient({
           </section>
 
           {/* ---------- Festivals & Awards ---------- */}
-          {/* Filled from the featured film's "Festivals & awards" list in the CMS */}
-          {/* Hidden until there is something to show */}
-          {festivalItems.length > 0 && (
-            <section id="festivals" className="block block--narrow" data-zoom>
-              <SectionTitle>Festivals &amp; Awards</SectionTitle>
+          {/* Filled from the featured film's "Festivals & awards" list in the CMS.
+              Always shown (Emma's request); until there is something in it, a
+              quiet line and a way through to the full page, like Films */}
+          <section id="festivals" className="block block--narrow" data-zoom>
+            <SectionTitle>Festivals &amp; Awards</SectionTitle>
+            {festivalItems.length > 0 ? (
               <ul className="awards awards--home">
                 {festivalItems.map((text, index) => (
                   <li key={index}>{text}</li>
                 ))}
               </ul>
-            </section>
-          )}
+            ) : (
+              <div className="work-empty">
+                <p>Festival news will appear here.</p>
+                <Link className="btn btn--ghost" href="/awards">
+                  Festivals &amp; Awards <Chevron />
+                </Link>
+              </div>
+            )}
+          </section>
 
           {/* ---------- News ---------- */}
-          {news.length > 0 && (
-            <section id="news" className="block block--narrow" data-zoom>
-              <SectionTitle>News</SectionTitle>
+          {/* Always shown, with the same quiet empty state until there is news */}
+          <section id="news" className="block block--narrow" data-zoom>
+            <SectionTitle>News</SectionTitle>
+            {news.length === 0 ? (
+              <div className="work-empty">
+                <p>News will appear here.</p>
+                <Link className="btn btn--ghost" href="/news">
+                  News <Chevron />
+                </Link>
+              </div>
+            ) : (
               <div className="news">
                 {news.map((item, i) => (
                   <details key={i} className="news__item">
@@ -432,8 +448,8 @@ export default function HomePageClient({
                   </details>
                 ))}
               </div>
-            </section>
-          )}
+            )}
+          </section>
         </main>
         <HomepageFooter />
       </div>
