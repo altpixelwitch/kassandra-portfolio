@@ -50,8 +50,11 @@ export default function ScrollLine() {
         upThumb.style.transform = `translate3d(0, ${progress * (vh - length)}px, 0)`
       }
     }
+    // drawn straight away on every scroll (a few small sums), like the
+    // homepage scenes, so it keeps exact pace with the page
     const queue = () => {
-      if (!frame) frame = window.requestAnimationFrame(draw)
+      window.cancelAnimationFrame(frame)
+      draw()
     }
     draw()
     window.addEventListener('scroll', queue, { passive: true })
