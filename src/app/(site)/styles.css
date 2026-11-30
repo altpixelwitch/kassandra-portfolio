@@ -10089,3 +10089,75 @@ body::-webkit-scrollbar {
     min-height: 150px;
   }
 }
+
+/* Footer: AFTER THE CREDITS sits on the top line only on phones */
+.cinematic-footer__masthead-credits {
+  display: none;
+}
+
+/* Phones: the footer emblem centred without the XIII beside it; AFTER THE
+   CREDITS replaces PARIS · FRANCE on the line; ELSEWHERE and OFFICIAL
+   CHANNELS lined up over the two columns of icons (Emma) */
+@media (max-width: 640px) {
+  .cinematic-footer__masthead .cinematic-footer__masthead-place,
+  .cinematic-footer__credits .cinematic-footer__eyebrow,
+  .cinematic-footer__plate {
+    display: none;
+  }
+
+  .cinematic-footer__masthead .cinematic-footer__masthead-credits {
+    display: inline;
+  }
+
+  .cinematic-footer__illustration {
+    justify-content: center;
+    justify-items: center;
+    justify-self: stretch;
+    margin-inline: 0;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer__crest,
+  .cinematic-footer__crest {
+    margin-inline: auto;
+  }
+
+  .cinematic-footer__credits .cinematic-footer__elsewhere-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    justify-content: stretch;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .cinematic-footer__credits .cinematic-footer__elsewhere-heading > span {
+    margin: 0;
+    text-align: left;
+  }
+}
+
+/* Phones and tablets, About me: the heading large, the frame close beneath
+   it with TOUCH ME under the frame, and every red word coming out below
+   (Emma) */
+@media (max-width: 899px) {
+  .about-stage {
+    grid-template-areas:
+      'portrait portrait'
+      'prompt prompt'
+      'filmmaker filmmaker'
+      'screenwriter screenwriter'
+      'producer actress'
+      'poet performance';
+  }
+}
+
+@media (max-width: 640px) {
+  #profile .section-title h2 {
+    font-size: min(20vw, 92px);
+    line-height: 1;
+  }
+
+  #profile .section-title {
+    margin-bottom: 6px;
+  }
+}
