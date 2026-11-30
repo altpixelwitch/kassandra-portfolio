@@ -5,6 +5,7 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Scroll": "Défiler",
     "Short film · 11 min · 2024": "Court métrage · 11 min · 2024",
     "Still from Vamp Ink": "Image extraite de Vamp Ink",
     "More films": "Plus de films",
@@ -188,6 +189,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Scroll": "Листать",
     "Short film · 11 min · 2024": "Короткометражный фильм · 11 мин · 2024",
     "Still from Vamp Ink": "Кадр из фильма Vamp Ink",
     "More films": "Больше фильмов",
@@ -371,6 +373,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Scroll": "Desplazar",
     "Short film · 11 min · 2024": "Cortometraje · 11 min · 2024",
     "Still from Vamp Ink": "Fotograma de Vamp Ink",
     "More films": "Más películas",
@@ -554,6 +557,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Scroll": "Scrollen",
     "Short film · 11 min · 2024": "Kurzfilm · 11 Min. · 2024",
     "Still from Vamp Ink": "Standbild aus Vamp Ink",
     "More films": "Weitere Filme",
@@ -737,6 +741,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Scroll": "Scorri",
     "Short film · 11 min · 2024": "Cortometraggio · 11 min · 2024",
     "Still from Vamp Ink": "Fotogramma di Vamp Ink",
     "More films": "Altri film",
@@ -920,6 +925,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Scroll": "スクロール",
     "Short film · 11 min · 2024": "短編映画 · 11分 · 2024",
     "Still from Vamp Ink": "『Vamp Ink』のスチル",
     "More films": "その他の作品",
@@ -1103,6 +1109,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Scroll": "스크롤",
     "Short film · 11 min · 2024": "단편 영화 · 11분 · 2024",
     "Still from Vamp Ink": "Vamp Ink 스틸컷",
     "More films": "더 많은 영화",
@@ -1286,6 +1293,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Scroll": "滚动",
     "Short film · 11 min · 2024": "短片 · 11分钟 · 2024",
     "Still from Vamp Ink": "《Vamp Ink》剧照",
     "More films": "更多影片",

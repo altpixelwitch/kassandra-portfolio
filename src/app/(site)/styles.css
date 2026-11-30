@@ -6462,3 +6462,84 @@ body:has(.contact-page__body) .contact-page__body {
     line-height: 1;
   }
 }
+
+/* ============================================================
+   Cinematic scrolling (Emma's request; CinematicScroll.tsx)
+   ============================================================ */
+
+/* No visible scroll bars anywhere; the pages and the menu still scroll by
+   wheel, trackpad, touch and keyboard as normal */
+html,
+body,
+.drawer {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.drawer::-webkit-scrollbar {
+  display: none;
+}
+
+/* The SCROLL circle that follows the mouse while there is more below.
+   Its centre sits on the pointer; the arrow is hidden while it shows, and
+   links and buttons keep their own cursor (the rose) */
+.scroll-cursor {
+  position: fixed;
+  z-index: 2147483001;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  place-items: center;
+  border: 1px solid rgb(181 170 153 / 55%);
+  border-radius: 50%;
+  background: rgb(3 3 3 / 28%);
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  scale: 0.6;
+  transition:
+    opacity 260ms ease,
+    scale 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.scroll-cursor.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+html.is-scroll-cursor,
+html.is-scroll-cursor body {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .scroll-cursor {
+    display: none;
+  }
+}
+
+/* Phones: the first section is a little shorter than the screen, with the
+   film's frame at the top, so the start of the next section shows beneath
+   it as a hint that the page goes on */
+@media (max-width: 640px) {
+  #home.hero {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+    padding-top: 64px;
+    padding-bottom: 3svh;
+  }
+}

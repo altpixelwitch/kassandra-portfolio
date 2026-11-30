@@ -174,7 +174,8 @@ export default function SmoothCursor() {
         const over = (event.target as Element | null)?.closest?.(
           'a, button, [role="button"], input, textarea, select, label, summary',
         )
-        hoverTarget = over ? 1 : 0
+        // the dot also steps aside while the SCROLL circle shows (CinematicScroll)
+        hoverTarget = over || document.documentElement.classList.contains('is-scroll-cursor') ? 1 : 0
       }
       root.classList.add('is-on')
       wake()
