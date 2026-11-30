@@ -540,7 +540,13 @@ function growCarpet(oval: Oval, w: number, h: number) {
 
   for (const { x, y, t } of spots) {
     const out = leaveAt(x, y)
-    const dense = density(x, y)
+    /* Over the logo and round it the carpet is always a dense cluster: it is
+       the last thing to close and sits in the middle of the screen, and on
+       phones and tablets it is a large share of the screen, so a loose patch
+       there read as sparse */
+    const ring = Math.hypot((x - oval.cx) / oval.rx, (y - oval.cy) / oval.ry)
+    const lift = ring <= 1.15 ? 1 : ring >= 1.6 ? 0 : (1.6 - ring) / 0.45
+    const dense = density(x, y) * (1 - lift) + (0.78 + density(x, y) * 0.22) * lift
     patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
     /* dark, pointed leaves over the patch: more of them where there are no
        roses, so the looser places read as foliage rather than gaps */
