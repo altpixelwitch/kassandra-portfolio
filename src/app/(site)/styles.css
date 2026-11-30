@@ -60,9 +60,12 @@
 
   --ink: #151311;
   --ink-raised: #1e1a18;
-  --bone: #efe8dd;
-  --bone-dim: #b9b0a3;
-  --line: rgb(239 232 221 / 16%);
+  /* Off-white, like aged paper: the colour of all the site's lettering and
+     of the KS XIII logo (about 8:1 contrast on --ink). Its quieter partner
+     for captions and dates sits a clear step below (about 5.4:1). */
+  --bone: #b5aa99;
+  --bone-dim: #938a7c;
+  --line: rgb(181 170 153 / 16%);
 
   --oxblood: #3d0b12;
   --oxblood-deep: #200407;
@@ -426,7 +429,7 @@ summary::-webkit-details-marker {
 }
 
 .menu-button:hover {
-  background: rgb(239 232 221 / 8%);
+  background: rgb(181 170 153 / 8%);
 }
 
 /* Only keyboard users see a ring, a discreet emerald one */
@@ -437,7 +440,7 @@ summary::-webkit-details-marker {
 }
 
 .language-selector__button {
-  border-color: rgb(239 232 221 / 40%);
+  border-color: rgb(181 170 153 / 40%);
   background: transparent;
   color: var(--emerald-bright);
 }
@@ -445,7 +448,7 @@ summary::-webkit-details-marker {
 .language-selector__button:hover,
 .language-selector__button:focus-visible {
   border-color: var(--bone);
-  background: rgb(239 232 221 / 8%);
+  background: rgb(181 170 153 / 8%);
 }
 
 .language-selector__code {
@@ -548,7 +551,7 @@ summary::-webkit-details-marker {
   line-height: 0.95;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #efe8dd;
+  color: var(--bone);
   text-shadow: 0 6px 30px rgb(14 12 11 / 75%);
 }
 
@@ -678,9 +681,10 @@ summary::-webkit-details-marker {
   color: var(--bone);
 }
 
+/* The deeper emerald keeps the bone lettering readable (about 4.5:1) */
 .analytics-consent button:last-child {
   border-color: var(--emerald-bright);
-  background: var(--emerald);
+  background: var(--emerald-deep);
 }
 
 .hero__roles {
@@ -1036,13 +1040,13 @@ main {
 }
 
 .btn--ghost {
-  border-color: rgb(239 232 221 / 40%);
+  border-color: rgb(181 170 153 / 40%);
   color: var(--bone);
 }
 
 .btn--ghost:hover {
   border-color: var(--bone);
-  background: rgb(239 232 221 / 10%);
+  background: rgb(181 170 153 / 10%);
   transform: translateY(-2px);
 }
 
@@ -1428,7 +1432,7 @@ main {
 }
 
 .to-top:hover {
-  background: var(--emerald);
+  background: var(--emerald-deep);
 }
 
 .to-top.is-visible {
@@ -1540,7 +1544,7 @@ main {
 
 .menu__close {
   padding: 12px 20px;
-  border: 1px solid rgb(239 232 221 / 40%);
+  border: 1px solid rgb(181 170 153 / 40%);
   border-radius: 999px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1642,7 +1646,7 @@ main {
   width: 28px;
   height: 28px;
   padding: 6px;
-  border: 1px solid rgb(239 232 221 / 28%);
+  border: 1px solid rgb(181 170 153 / 28%);
   color: var(--bone);
   transition:
     border-color 200ms ease,
@@ -1823,7 +1827,7 @@ main {
 
 .drawer__bottom {
   padding-top: 16px;
-  border-top: 1px solid rgb(239 232 221 / 14%);
+  border-top: 1px solid rgb(181 170 153 / 14%);
 }
 
 /* Social icons: centred under the menu, in emerald */
@@ -2424,7 +2428,7 @@ main {
 }
 
 .works-page__menu:hover {
-  background: rgb(239 232 221 / 8%);
+  background: rgb(181 170 153 / 8%);
 }
 
 .works-page__back {
@@ -4266,7 +4270,7 @@ select,
 
 #works .button-row .btn:hover,
 #works .button-row .btn:focus-visible {
-  background: rgb(239 232 221 / 8%);
+  background: rgb(181 170 153 / 8%);
   color: var(--emerald-bright);
   transform: none;
 }
@@ -4892,7 +4896,7 @@ main:has(.contact-page__body) .works-page__intro {
 
 .contact-form .btn:hover,
 .contact-form .btn:focus-visible {
-  background: rgb(239 232 221 / 8%);
+  background: rgb(181 170 153 / 8%);
   color: var(--emerald-bright);
   transform: none;
 }
@@ -5196,7 +5200,7 @@ body:has(.contact-page__body) .contact-page__body {
 .writing-entry:hover,
 .writing-entry:focus-visible {
   padding-left: 14px;
-  background: rgb(239 232 221 / 3%);
+  background: rgb(181 170 153 / 3%);
 }
 
 .writing-entry:hover .writing-entry__title,
@@ -5411,7 +5415,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 .writing .writing__button:hover,
 .writing .writing__button:focus-visible {
-  background: rgb(239 232 221 / 8%);
+  background: rgb(181 170 153 / 8%);
   transform: none;
 }
 
@@ -5807,7 +5811,7 @@ body:has(.contact-page__body) .contact-page__body {
   flex: none;
   overflow: hidden;
   border-radius: 3px;
-  box-shadow: 0 0 0 1px rgb(239 232 221 / 22%);
+  box-shadow: 0 0 0 1px rgb(181 170 153 / 22%);
 }
 
 .language-selector__flag {

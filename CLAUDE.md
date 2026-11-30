@@ -106,7 +106,8 @@ health check on `/`.
 ## Design rules (Kass's decisions; don't change them without asking)
 
 - **Three colours only:** warm black (`--ink #151311`, never pure `#000`), **oxblood**
-  (`--oxblood*`) and **emerald** (`--emerald*`), plus bone text (`--bone`, `--bone-dim`).
+  (`--oxblood*`) and **emerald** (`--emerald*`), plus off-white text (`--bone` #b5aa99 for all lettering and the KS XIII logo, `--bone-dim`
+  #938a7c for captions and dates; never the old bright cream #efe8dd).
   **No gold, no pure white, no other accent.** Use the CSS variables in `:root` and never raw hex.
   **The one approved exception** is the ornate baroque frame around her portrait
   (`ornate-gold-baroque-frame.webp`) and its light sweep. Emma wants it kept. Don't remove or
