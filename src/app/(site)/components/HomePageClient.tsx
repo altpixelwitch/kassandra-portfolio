@@ -509,6 +509,7 @@ function AboutScene({ children }: { children: ReactNode }) {
 export default function HomePageClient({
   awards,
   biography,
+  contactEmail,
   featuredVideo,
   featuredWork,
   heroImages,
@@ -517,6 +518,7 @@ export default function HomePageClient({
 }: {
   awards: AwardRow[]
   biography: HomeBiography
+  contactEmail?: string | null
   featuredVideo?: string | null
   featuredWork: HomeWork | null
   heroImages: string[]
@@ -822,7 +824,7 @@ export default function HomePageClient({
           </section>
           </FestNewsScene>
         </main>
-        <HomepageFooter />
+        <HomepageFooter contactEmail={contactEmail} />
       </div>
 
       {/* ---------- Full-screen menu ---------- */}
