@@ -157,7 +157,7 @@ refuses a standalone build and the service crash-loops.
   and a carpet of foliage and oxblood roses blooms outward until **every pixel** is covered, then
   the garden un-grows the way it grew (roses and leaves close and shrink away from the edges in towards the middle, vines draw back), uncovering the homepage; the logo does not come back. There is no Skip button or Escape shortcut (Emma removed them;
   the opening lasts about six seconds); reduced motion goes straight in. The flowers are original drawings (`gardenArt.ts`: four kinds of rose in three hand-varied
-  versions, pointed leaves in three greens; less repetitive and less perfectly graphic, at Emma's
+  versions, pointed leaves in the jade of the links (#50c878) and two shades of it; less repetitive and less perfectly graphic, at Emma's
   request). Don't copy roses from references.
 - **The KS XIII logo** (`public/images/ks-xiii-logo.png`, 4000 × 4000, transparent) is Emma's
   Procreate export with the thicker Sagittarius constellation, approved by Kass. At Emma's
