@@ -9913,3 +9913,35 @@ body::-webkit-scrollbar {
     line-height: 1;
   }
 }
+
+/* Phones: the footer's green icons smaller and closer together, in one row
+   (two rows of four on the very smallest phones), and the emblem under her
+   name larger (Emma's request). Each icon keeps a 40px area to tap. */
+@media (max-width: 700px) {
+  .legal-footer .legal-footer__socials {
+    grid-template-columns: repeat(8, 40px);
+    gap: 4px;
+  }
+
+  .legal-footer .legal-footer__socials a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .legal-footer .legal-footer__socials .drawer__social-logo {
+    width: 18px;
+  }
+}
+
+@media (max-width: 359px) {
+  .legal-footer .legal-footer__socials {
+    grid-template-columns: repeat(4, 40px);
+    gap: 4px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinematic-footer__logo .emblem-mark {
+    height: calc(4em + 26px);
+  }
+}
