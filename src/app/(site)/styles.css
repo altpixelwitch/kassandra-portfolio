@@ -6822,3 +6822,43 @@ main > #works.is-held {
     padding-bottom: 56px;
   }
 }
+
+/* The language button (Emma's request): an outlined jade globe and the
+   language's short name, the same jade, line weight and height as the menu
+   button on the right; no box, border, background or glow */
+.language-selector__button,
+.language-selector__button:hover,
+.language-selector__button:focus-visible {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--emerald-bright);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.language-selector__button:hover,
+.language-selector__button:focus-visible {
+  opacity: 0.8;
+}
+
+.language-selector__button:focus-visible {
+  outline: 1px solid var(--emerald-bright);
+  outline-offset: 2px;
+}
+
+.language-selector__globe {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.language-selector__button .language-selector__code {
+  color: var(--emerald-bright);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}

@@ -9,10 +9,38 @@ import {
   onLanguageChange,
   type LanguageCode,
 } from '../i18n/pageTranslator'
-import LanguageFlag from './LanguageFlag'
 
-/* The flag button: picks the language for the whole site using the built-in
-   translations in i18n/. Kassandra's name and film titles stay as written. */
+/* The language button: a small outlined globe with the current language's
+   short name beside it, in the menu button's jade (Emma's request; no
+   flags). It picks the language for the whole site using the built-in
+   translations in i18n/, listing each language in its own writing.
+   Kassandra's name and film titles stay as written. */
+
+/* The globe: a circle with an equator, two curved lines of latitude and a
+   curved meridian, drawn with the same 1.2px line as the menu button */
+function Globe() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="language-selector__globe"
+      fill="none"
+      height="15"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.2"
+      viewBox="0 0 16 16"
+      width="15"
+    >
+      <circle cx="8" cy="8" r="6.6" vectorEffect="non-scaling-stroke" />
+      <ellipse cx="8" cy="8" rx="2.9" ry="6.6" vectorEffect="non-scaling-stroke" />
+      <path d="M1.4 8h13.2" vectorEffect="non-scaling-stroke" />
+      <path d="M2.4 4.9Q8 6.3 13.6 4.9M2.4 11.1Q8 9.7 13.6 11.1" vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
+
+/* The short name shown beside the globe: EN, FR, ZH... */
+const shortName = (code: string) => code.split('-')[0].toUpperCase()
 
 export default function LanguageSelector({ fixed = false }: { fixed?: boolean }) {
   const [language, setLanguage] = useState<LanguageCode>('en')
@@ -23,7 +51,7 @@ export default function LanguageSelector({ fixed = false }: { fixed?: boolean })
   const selected = languages.find((item) => item.code === language) ?? languages[0]
 
   useEffect(() => {
-    // Show the flag for the language already in use (SiteLanguage applies it to the page)
+    // Show the language already in use (SiteLanguage applies it to the page)
     const active = getLanguage()
     setLanguage(active !== 'en' ? active : getSavedLanguage())
     return onLanguageChange(setLanguage)
@@ -107,13 +135,14 @@ export default function LanguageSelector({ fixed = false }: { fixed?: boolean })
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`Change language. Current language: ${selected.name}`}
-        className={`language-selector__button grid place-items-center rounded-xl border text-lg leading-none shadow-[0_8px_30px_rgb(0_0_0_/_25%)] backdrop-blur-md transition-colors ${
-          fixed ? 'size-[46px]' : 'size-10'
+        className={`language-selector__button inline-flex items-center gap-[6px] leading-none ${
+          fixed ? 'h-[46px]' : 'h-10'
         }`}
         onClick={() => setOpen((current) => !current)}
         type="button"
       >
-        <LanguageFlag className="language-selector__flag" code={language} />
+        <Globe />
+        <span className="language-selector__code">{shortName(language)}</span>
       </button>
 
       {open && (
@@ -138,7 +167,6 @@ export default function LanguageSelector({ fixed = false }: { fixed?: boolean })
               tabIndex={item.code === language ? 0 : -1}
               type="button"
             >
-              <LanguageFlag className="language-selector__item-flag" code={item.code} />
               <span>{item.name}</span>
               {item.code === language && (
                 <span aria-hidden="true" className="ml-auto text-[var(--emerald-bright)]">
