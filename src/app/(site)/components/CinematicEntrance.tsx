@@ -70,6 +70,8 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
     if (logoRef.current?.complete) setLogoReady(true)
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
+      // The entrance has left the screen: restore the hand cursor.
+      document.documentElement.classList.remove('garden-cursor-hidden')
     }
   }, [])
 
@@ -83,6 +85,9 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
 
   const enterSite = () => {
     if (phase !== 'idle') return
+    // Hide the hand and its decorative trail immediately when ENTER is clicked.
+    // It returns only after the final flowers vanish and this screen unmounts.
+    document.documentElement.classList.add('garden-cursor-hidden')
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       finish()
