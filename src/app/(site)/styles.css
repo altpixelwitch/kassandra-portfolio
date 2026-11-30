@@ -10320,3 +10320,35 @@ body::-webkit-scrollbar {
     z-index: 1;
   }
 }
+
+/* Phones: "fin." sits on the top line of the footer, dead centre between
+   AFTER THE CREDITS and THE FINAL FRAME / XIII, its foot on the line; the
+   footer drawn up closer under ALL NEWS and the emblem straight beneath
+   the line (Emma) */
+@media (max-width: 640px) {
+  body:has(.cinematic-footer) .cinematic-footer {
+    padding-top: 0;
+  }
+
+  .cinematic-footer .cinematic-footer__masthead {
+    position: relative;
+    min-height: 76px;
+    margin-top: -12px;
+    padding-top: 0;
+    align-items: flex-end;
+  }
+
+  /* placed from the scene, which starts just above the line */
+  .cinematic-footer .cinematic-footer__fin {
+    position: absolute;
+    z-index: 2;
+    top: -61px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .cinematic-footer .cinematic-footer__illustration {
+    margin-top: -6px;
+  }
+}
