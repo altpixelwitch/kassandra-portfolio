@@ -6482,23 +6482,11 @@ body::-webkit-scrollbar,
   display: none;
 }
 
-/* The glove (CinematicScroll.tsx): where the page can scroll, the mouse
-   pointer is an open off-white glove; click and hold closes it to drag the
-   page. Links, buttons and fields keep their own cursor (the rose), and the
-   words keep the plain arrow so text can be selected */
-html.is-glove,
-html.is-glove body {
-  cursor:
-    url('/cursors/glove-open.svg') 16 14,
-    grab;
-}
-
+/* Keep the scroll-drag behaviour without overriding the site's cat-paw
+   cursor. The previous white glove is intentionally no longer used. */
 html.is-grabbing,
 html.is-grabbing body,
 html.is-grabbing body * {
-  cursor:
-    url('/cursors/glove-closed.svg') 16 16,
-    grabbing !important;
   user-select: none;
 }
 
