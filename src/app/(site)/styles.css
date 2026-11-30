@@ -6711,6 +6711,7 @@ html.is-grabbing body * {
   box-sizing: border-box;
   flex: 0 0 100vw;
   width: 100vw;
+  max-width: none;
   height: 100%;
   min-height: 0;
   flex-direction: column;
