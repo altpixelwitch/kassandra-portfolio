@@ -6204,3 +6204,10 @@ body:has(.contact-page__body) .contact-page__body {
     padding-bottom: 16%;
   }
 }
+
+/* The first section: her roles line in emerald, at Emma's request (the same
+   green as the section headings), so the name, surname and roles each take
+   one of the site's three colours */
+.hero .hero__roles {
+  color: var(--emerald-bright);
+}
