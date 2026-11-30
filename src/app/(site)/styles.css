@@ -9180,3 +9180,62 @@ body::-webkit-scrollbar {
     display: none;
   }
 }
+
+/* Mobile wordmarks: compact, left-aligned as a unit; retain the original
+   centred surname, fonts and colours. Desktop is deliberately unchanged. */
+@media (max-width: 700px) {
+  .works-page__header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .works-page__header .works-page__actions {
+    order: 0;
+    align-self: flex-start;
+  }
+
+  .works-page__header .works-page__name.kass-logo {
+    align-self: flex-start;
+    flex-shrink: 0;
+    margin: 0;
+    font-size: clamp(17px, 4.5vw, 22px);
+  }
+
+  .hero .hero__name.kass-logo {
+    position: absolute;
+    top: 16px;
+    left: 14px;
+    margin: 0;
+    font-size: clamp(17px, 4.5vw, 22px);
+  }
+
+  .hero .hero__nav {
+    top: 8px;
+    left: auto;
+    right: 12px;
+    transform: none;
+    gap: 8px;
+  }
+
+  .drawer .drawer__top {
+    align-items: flex-start;
+    padding-inline: 0;
+  }
+
+  .drawer .drawer__top .drawer__name.kass-logo {
+    margin: 0;
+    transform: none;
+    font-size: clamp(20px, 5.4vw, 26px);
+  }
+
+  #bio .profile--bio .profile__name--logo.kass-logo,
+  #profile .profile__name--logo.kass-logo,
+  .about__name.kass-logo {
+    justify-self: start;
+    align-self: flex-start;
+    margin: 0 auto 10px 0;
+    font-size: clamp(22px, 6vw, 28px);
+  }
+}
