@@ -58,7 +58,8 @@ const SAMPLE_WORK: HomeWork = {
     'A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.',
   description:
     'Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.',
-  poster: null,
+  /* a still from Vamp Ink, supplied by Emma */
+  poster: { url: '/images/vamp-ink-still.jpg', alt: 'Still from Vamp Ink' },
   credits: [
     { label: 'Director', value: 'Kassandra Stanley Shostle' },
     { label: 'Writer', value: 'Kassandra Stanley Shostle' },
@@ -315,24 +316,17 @@ export default function HomePageClient({
                     ) : (
                       <div className="work__poster-empty" aria-hidden="true" />
                     )}
-                    <figcaption>
-                      <span className="work__poster-credit">
-                        A film by{' '}
-                        <span className="notranslate" translate="no">
-                          <span className="name--kassandra">Kassandra</span> Stanley Shostle
-                        </span>
-                        {film.year ? ` · ${film.year}` : ''}
-                      </span>
-                    </figcaption>
                   </figure>
 
                   <div className="work__info">
                     <h3 className="work__title notranslate" translate="no">
                       {film.title}
                     </h3>
-                    {/* the green line (type, status, running time) sits under the title */}
+                    {/* the green line (type, status, running time, year) sits under the
+                        title; "A film by…" under the poster was dropped, since the
+                        credits already name her as director (Emma's request) */}
                     <p className="work__eyebrow">
-                      {[film.type, film.status, film.duration]
+                      {[film.type, film.status, film.duration, film.year]
                         .filter(Boolean)
                         .join(' · ')}
                     </p>
