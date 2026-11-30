@@ -9375,25 +9375,40 @@ body::-webkit-scrollbar {
   cursor: grabbing;
 }
 
-/* Desktop featured film: match the poster's top edge to the film title
-   while keeping its bottom edge aligned with the credits. */
+/* Desktop featured film: reduce the poster further and align the two
+   headings on a shared grid row. The poster and button remain centred
+   beneath Selected Works. Keep the right-hand film copy in place. */
 @media (min-width: 900px) {
+  #works .work {
+    --poster-inset: 112px;
+    grid-template-rows: auto auto;
+  }
+
   #works .work__poster {
-    width: calc(100% - 48px);
+    width: calc(100% - var(--poster-inset));
     justify-self: start;
     align-self: end;
   }
-}
 
-/* Align the final S of SELECTED WORKS with the poster's right edge.
-   The heading shares the first grid column's width, minus the poster inset. */
-@media (min-width: 900px) {
+  #works .work__actions {
+    width: calc(100% - var(--poster-inset));
+    justify-self: start;
+  }
+
   #works .section-title {
-    width: calc((100% - clamp(42px, 7vw, 92px)) * 0.54 - 48px);
+    width: calc((100% - clamp(42px, 7vw, 92px)) * 0.54 - 112px);
     text-align: center;
     translate: 0 8px;
+    top: auto;
+    transform: none;
+    margin-bottom: 12px;
   }
+
   #works .section-title h2 {
     letter-spacing: 0;
+  }
+
+  #works .work__info {
+    align-self: start;
   }
 }
