@@ -7,7 +7,10 @@
    the file: x 743 to 3256, y 88 to 3898), and the image is positioned inside
    it so the oval fills the box exactly. That way each place only sets the
    mark's height, and the name sits against the drawing, not the empty space.
-   The numbers live in styles.css (.ks-mark__img). */
+   The numbers live in styles.css (.ks-mark__img). The celestial light sits
+   over the image in exactly the same box. */
+import CelestialLight from './CelestialLight'
+
 const FILE = 4000
 
 const SRC = '/images/ks-xiii-logo-700.png'
@@ -34,6 +37,7 @@ export default function KsXiiiMark({ className = '' }: { className?: string }) {
         decoding="async"
         draggable={false}
       />
+      <CelestialLight className="ks-mark__light" />
     </span>
   )
 }

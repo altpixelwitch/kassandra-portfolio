@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import CelestialLight from './CelestialLight'
 import {
   COVER_END,
   END,
@@ -227,6 +228,8 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
               translate="no"
               width={4000}
             />
+            {/* light on the logo's own sun, moon and stars, until Enter is pressed */}
+            <CelestialLight className="garden__light" active={logoReady && !started} />
           </span>
 
           {/* Stays in place once pressed (just hidden), so the logo never shifts */}
