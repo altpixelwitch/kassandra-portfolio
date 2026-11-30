@@ -197,11 +197,11 @@ function HeroSlideshow({
   )
 }
 
-/* About me as a sideways scene (Emma's request). On laptops the screen holds
-   still while you scroll, and her name and words slide in from the right,
-   pushing the heading and portrait off to the left: the page's downward
-   scroll drives the slide, so it moves exactly as far and as fast as the
-   visitor scrolls. On phones, and for visitors who ask for less motion,
+/* About me as one held scene (Emma's request). On laptops the screen holds
+   still for a short scroll while the heading and portrait fade away to the
+   left and her name and words fade in from the right: the page's downward
+   scroll drives it, so it moves exactly as far and as fast as the visitor
+   scrolls. On phones, and for visitors who ask for less motion,
    the two screens simply follow one another down the page. */
 function AboutScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
@@ -215,6 +215,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       const travel = scene.offsetHeight - window.innerHeight
       const progress = Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / Math.max(1, travel)))
       scene.style.setProperty('--about-progress', progress.toFixed(4))
+      scene.classList.toggle('is-bio', progress > 0.5)
     }
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page

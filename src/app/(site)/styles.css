@@ -6675,16 +6675,16 @@ html.is-grabbing body * {
 }
 
 /* ============================================================
-   About me sideways (Emma's request; AboutScene in HomePageClient).
-   On laptops the scene is two screens tall: its inner window stays fixed
-   to the screen while the page scrolls through it, and the two panels
-   (heading and portrait, then name and words) slide from right to left
-   with the scroll. Full width, so the name and words enter from the edge
-   of the screen.
+   About me on laptops (Emma's request; AboutScene in HomePageClient).
+   The scene is a little taller than the screen: its window stays fixed
+   while the page scrolls through it, and over that short scroll the
+   heading and portrait fade away to the left as her name and words fade
+   in from the right, quick and seamless, like the showreel giving way to
+   the films.
    ============================================================ */
 .about-scene.is-sideways {
-  height: 200vh;
-  height: 200dvh;
+  height: 165vh;
+  height: 165dvh;
 }
 
 .about-scene.is-sideways .about-scene__pin {
@@ -6698,31 +6698,98 @@ html.is-grabbing body * {
 }
 
 .about-scene.is-sideways .about-scene__track {
-  display: flex;
-  width: 200vw;
+  position: relative;
+  width: 100vw;
   height: 100%;
-  transform: translate3d(calc(var(--about-progress, 0) * -100vw), 0, 0);
-  will-change: transform;
 }
 
 .about-scene.is-sideways #profile,
 .about-scene.is-sideways #bio {
+  position: absolute;
   display: flex;
   box-sizing: border-box;
-  flex: 0 0 100vw;
+  inset: 0;
   width: 100vw;
   max-width: none;
   height: 100%;
   min-height: 0;
   flex-direction: column;
-  justify-content: center;
   margin: 0;
-  padding: 24px max(9vw, calc((100vw - 1140px) / 2));
+  padding: 24px max(9vw, calc((100vw - 1180px) / 2));
+  will-change: opacity, transform;
 }
 
-/* the portrait fades a little as it leaves, the words settle as they arrive */
+/* the portrait: "About me" near the top and the frame as large as the
+   screen allows; it fades and drifts left as the words arrive */
 .about-scene.is-sideways #profile {
-  opacity: calc(1 - var(--about-progress, 0) * 0.6);
+  justify-content: flex-start;
+  padding-top: 18px;
+  opacity: clamp(0, calc(1 - var(--about-progress, 0) * 1.7), 1);
+  transform: translate3d(calc(var(--about-progress, 0) * -8vw), 0, 0);
+}
+
+.about-scene.is-sideways #profile .section-title {
+  margin-bottom: 14px;
+}
+
+.about-scene.is-sideways #profile .profile--portrait .profile__photo {
+  width: min(600px, 78svh);
+}
+
+/* her name and words fade in from the right */
+.about-scene.is-sideways #bio {
+  justify-content: center;
+  opacity: clamp(0, calc((var(--about-progress, 0) - 0.3) * 1.75), 1);
+  transform: translate3d(calc((1 - var(--about-progress, 0)) * 10vw), 0, 0);
+  pointer-events: none;
+}
+
+/* only the screen in front can be clicked or selected */
+.about-scene.is-sideways.is-bio #bio {
+  pointer-events: auto;
+}
+
+.about-scene.is-sideways.is-bio #profile {
+  pointer-events: none;
+}
+
+/* The name and words, laid out as a page of their own: a large name, the
+   first line as a big italic opening, and the rest in three columns */
+@media (min-width: 900px) {
+  #bio .profile--bio {
+    width: min(100%, 1180px);
+  }
+
+  #bio .profile--bio .profile__name--logo {
+    margin: 0 auto 6px;
+    font-size: clamp(52px, 5vw, 78px);
+  }
+
+  #bio .profile__text {
+    column-count: 3;
+    column-gap: 40px;
+  }
+
+  #bio .profile__text .profile__roles {
+    margin: 0 0 18px;
+    font-size: 13px;
+  }
+
+  #bio .profile__text .lede {
+    max-width: 900px;
+    margin: 0 auto 26px;
+    color: var(--bone);
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-style: italic;
+    line-height: 1.25;
+  }
+
+  #bio .profile__text p:not(.lede):not(.profile__roles) {
+    margin: 0 0 12px;
+    color: var(--bone);
+    font-size: 16.5px;
+    line-height: 1.55;
+  }
 }
 
 /* Phones (and reduced motion): the two screens one after the other, each
