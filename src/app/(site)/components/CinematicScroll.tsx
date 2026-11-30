@@ -59,8 +59,10 @@ export default function CinematicScroll() {
     let gliding = false
     let raf = 0
     let last = 0
+    let lastFrame = 0
 
     const glide = (now: number) => {
+      lastFrame = performance.now()
       const dt = last ? Math.min(3, (now - last) / 16.667) : 1
       last = now
       // someone scrolled another way (scroll bar, keys, a link): let them
@@ -97,6 +99,19 @@ export default function CinematicScroll() {
       const max = root.scrollHeight - window.innerHeight
       target = Math.max(0, Math.min(max, target + dy))
       if (!raf) raf = requestAnimationFrame(glide)
+      /* safety net: if the browser isn't drawing frames (a hidden or paused
+         window), the wheel must still move the page, so jump straight there */
+      const asked = performance.now()
+      window.setTimeout(() => {
+        if (gliding && lastFrame < asked) {
+          cancelAnimationFrame(raf)
+          raf = 0
+          gliding = false
+          last = 0
+          current = target
+          window.scrollTo({ top: target, behavior: 'instant' })
+        }
+      }, 150)
     }
     window.addEventListener('wheel', onWheel, { passive: false })
 
