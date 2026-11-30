@@ -10273,3 +10273,22 @@ body::-webkit-scrollbar {
     justify-self: center;
   }
 }
+
+/* Phones: Selected Works larger, dead centre across the screen and midway
+   between the first film and the Vamp Ink still (Emma). The laptop nudge
+   sideways and down is taken off here. */
+@media (max-width: 640px) {
+  main #works.block {
+    padding-top: 34px;
+  }
+
+  main #works .section-title {
+    margin-bottom: 34px;
+    transform: none;
+  }
+
+  main #works .section-title h2 {
+    font-size: min(15vw, 9svh);
+    line-height: 1.05;
+  }
+}
