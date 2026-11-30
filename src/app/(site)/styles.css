@@ -8660,7 +8660,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 
   .about-scene.is-sideways #profile .section-title {
     position: relative;
-    top: 60px;
+    top: 45px; /* 15px higher than before (Emma) */
     margin-bottom: 30px;
   }
 
@@ -8717,7 +8717,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 
 @media (min-width: 701px) {
   #profile .section-title h2 {
-    font-size: clamp(3rem, 5.4vw, 5rem);
+    font-size: clamp(2.6rem, 4.6vw, 4.25rem); /* 15% smaller (Emma) */
   }
 }
 
