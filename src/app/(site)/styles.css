@@ -9738,3 +9738,13 @@ body::-webkit-scrollbar {
     margin-bottom: 4px;
   }
 }
+
+/* Match the Kassandra wordmark's licensed face and mixed-case glyphs. */
+.site #profile .section-title h2 {
+  font-family: 'Candelabra', 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
