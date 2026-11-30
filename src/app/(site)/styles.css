@@ -7634,3 +7634,24 @@ body:has(.cinematic-footer) .legal-footer__bar {
     margin-bottom: 40px;
   }
 }
+
+/* Drawer menu refinement: name 2cm lower on desktop, navigation lettering
+   slightly larger, keeping the original Candelabra font and left alignment.
+   Only affects the slide-out menu, not the page headers or footer. */
+.drawer .drawer__links a {
+  font-size: clamp(25px, calc(1.7vw + 3px), 30px);
+}
+
+@media (min-width: 701px) {
+  .drawer .drawer__top .drawer__name.kass-logo {
+    transform: translateY(76px);
+  }
+}
+
+/* The centred phone drawer is shorter: protect the links and social row
+   from overlap while nudging the name lower here as well. */
+@media (max-width: 700px) {
+  .drawer .drawer__top .drawer__name.kass-logo {
+    transform: translateY(36px);
+  }
+}
