@@ -447,7 +447,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
    varied size and a few bright leaves are layered over each patch, so what
    the eye sees is dense, mixed vegetation rather than flat colour. */
 const CARPET_JITTER = 0.07 // how far a spot is nudged, as a share of the spacing, on each axis
-const PATCH = 0.72 // the foliage patch at each spot, as a share of the spacing
+const PATCH = 0.8 // slight overlap for denser foliage coverage at every screen size
 
 function growCarpet(oval: Oval, w: number, h: number) {
   const rand = makeRandom(2611)
@@ -550,7 +550,7 @@ function growCarpet(oval: Oval, w: number, h: number) {
     patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
     /* dark, pointed leaves over the patch: more of them where there are no
        roses, so the looser places read as foliage rather than gaps */
-    const nLeaves = dense < 0.35 ? 3 : 2
+    const nLeaves = dense < 0.35 ? 4 : 3
     for (let j = 0; j < nLeaves; j++)
       leaves.push({
         x: x + (rand() - 0.5) * s * 0.4,
@@ -562,9 +562,9 @@ function growCarpet(oval: Oval, w: number, h: number) {
         out: out + 0.04,
       })
     /* roses gather where the field is dense and thin out where it is not */
-    if (rand() < 0.2 + dense * 0.85) {
+    if (rand() < 0.36 + dense * 0.85) {
       const pic = pickRose(rand, dense > 0.6 ? [0.08, 0.32, 0.5, 0.1] : [0.26, 0.28, 0.24, 0.22])
-      const size = s * (0.42 + rand() * 0.3 + dense * 0.18) * (isBud(pic) ? 0.75 : 1)
+      const size = s * (0.5 + rand() * 0.32 + dense * 0.2) * (isBud(pic) ? 0.75 : 1)
       roses.push({
         x: x + (rand() - 0.5) * s * 0.25,
         y: y + (rand() - 0.5) * s * 0.25,
@@ -575,7 +575,7 @@ function growCarpet(oval: Oval, w: number, h: number) {
         out: out + 0.12,
       })
       /* in the densest clusters a second, smaller rose tucks in beside it */
-      if (dense > 0.72 && rand() < 0.45)
+      if (dense > 0.72 && rand() < 0.55)
         roses.push({
           x: x + (rand() - 0.5) * s * 0.7,
           y: y + (rand() - 0.5) * s * 0.7,
