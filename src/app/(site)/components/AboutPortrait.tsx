@@ -22,7 +22,7 @@ type Phrase = {
   id: string
   small?: string
   lines: string[]
-  side: 'left' | 'right' | 'below'
+  side: 'left' | 'right'
   turn: number // the angle it bursts out at, in degrees, before it settles
 }
 
@@ -34,7 +34,6 @@ const PHRASES: Phrase[] = [
   { id: 'actress', lines: ['Actress'], side: 'right', turn: 10 },
   { id: 'poet', lines: ['Poet'], side: 'left', turn: -20 },
   { id: 'performance', lines: ['Performance', 'Artist'], side: 'right', turn: 15 },
-  { id: 'paris', lines: ['Based in Paris'], side: 'below', turn: -4 },
 ]
 const ORDER = PHRASES.map((phrase) => phrase.id)
 // how far the pointer travels across the portrait before the next word goes
@@ -423,8 +422,6 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
       <div className="about-stage__column about-stage__column--right">
         {PHRASES.filter((p) => p.side === 'right').map(word)}
       </div>
-
-      <div className="about-stage__below">{PHRASES.filter((p) => p.side === 'below').map(word)}</div>
 
       <p aria-live="polite" className="about-stage__prompt">
         <span aria-hidden={prompt !== 'touch'} className={prompt === 'touch' ? 'is-on' : ''}>
