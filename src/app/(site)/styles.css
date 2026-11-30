@@ -5916,3 +5916,36 @@ body:has(.contact-page__body) .contact-page__body {
   justify-content: center;
   margin: clamp(28px, 4vw, 48px) auto clamp(80px, 10vw, 140px);
 }
+
+/* ============================================================
+   Homepage on phones: one section to a screen. Her name with the film
+   behind fills the first screen; Films, Profile, Festivals & Awards and
+   News each fill the next, their content centred, so the sections never
+   run into each other. Her framed portrait is smaller, so the whole
+   profile fits on one screen.
+   ============================================================ */
+@media (max-width: 640px) {
+  #home.hero {
+    min-height: 100svh;
+    padding-bottom: 20px;
+  }
+
+  #home .hero__frame {
+    aspect-ratio: auto;
+    height: calc(100svh - 72px - 20px);
+    max-height: none;
+  }
+
+  main > section.block {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .profile--home .profile__photo {
+    width: min(62vw, 240px);
+  }
+}
