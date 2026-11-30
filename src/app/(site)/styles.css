@@ -9431,7 +9431,7 @@ body::-webkit-scrollbar {
   #works:has(.work) > .section-title {
     grid-column: 1;
     grid-row: 1;
-    width: calc(100% - 92px);
+    width: calc(100% - 52px);
     margin: 0;
     position: static;
     transform: none;
@@ -9446,8 +9446,10 @@ body::-webkit-scrollbar {
   }
   #works:has(.work) .work__info {
     grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: start;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     padding-top: 0;
   }
   #works:has(.work) .work__info > .work__title {
@@ -9457,13 +9459,15 @@ body::-webkit-scrollbar {
   #works:has(.work) .work__poster {
     grid-column: 1;
     grid-row: 2;
-    width: calc(100% - 92px);
-    align-self: start;
+    width: calc(100% - 52px);
+    aspect-ratio: 16 / 10;
+    height: auto;
+    align-self: end;
   }
   #works:has(.work) .work__actions {
     grid-column: 1;
     grid-row: 3;
-    width: calc(100% - 92px);
+    width: calc(100% - 52px);
     margin-top: 0;
   }
 }
@@ -9474,5 +9478,15 @@ body::-webkit-scrollbar {
   .scroll-line.is-on {
     pointer-events: none;
     touch-action: auto;
+  }
+}
+
+/* Keep the credits at the poster's lower edge, not the button row. */
+@media (min-width: 900px) {
+  #works:has(.work) .work__info .credits {
+    margin-top: auto;
+    padding-top: 16px;
+    padding-bottom: 0;
+    margin-bottom: 0;
   }
 }
