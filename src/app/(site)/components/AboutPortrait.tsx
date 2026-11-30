@@ -6,36 +6,41 @@ import { onLanguageChange } from '../i18n/pageTranslator'
 /* The About me portrait as a living poster (Emma's request).
 
    The photograph (only the photograph: the gold frame stays still and sharp)
-   ripples like liquid glass where the mouse passes, or where a finger
-   touches. Each touch of the portrait releases more of her roles from
-   behind the frame: they shoot outwards to their places around it, in
-   turn, and settle. Beneath the frame a small line asks to TOUCH ME, then
-   AGAIN, then, once every phrase is out, to SCROLL ON. Nothing has to be
-   touched to scroll on.
+   ripples like liquid glass where the mouse or a finger passes. Moving across
+   it also releases her roles from behind the frame, one at a time: each
+   bursts out in its own direction, fast at first, and slows to a stop in its
+   place. Nothing has to be clicked. Beneath, a line in jade asks to TOUCH ME,
+   then AGAIN, then, once every phrase is out, to SCROLL ON. Nothing has to be
+   touched to scroll on, and touch never blocks scrolling.
 
-   Words sit in two columns either side of the frame on larger screens, and
-   beneath it on phones; each is shrunk to fit its column in every language.
-   With reduced motion there is no ripple, and every phrase is simply shown
-   in place. */
+   On laptops the words hang either side of the frame in a loose, asymmetric
+   arrangement; phones have their own vertical arrangement above and below it.
+   Each word is shrunk if it needs to be so it fits in every language. With
+   reduced motion there is no ripple and every phrase is simply in place. */
 
-type Phrase = { id: string; small?: string; lines: string[]; size: number; side: 'left' | 'right' | 'below' }
+type Phrase = {
+  id: string
+  small?: string
+  lines: string[]
+  side: 'left' | 'right' | 'below'
+  turn: number // the angle it bursts out at, in degrees, before it settles
+}
 
-// the batches each touch releases, in order
+// in the order moving across the portrait releases them
 const PHRASES: Phrase[] = [
-  { id: 'filmmaker', small: 'Award-winning', lines: ['Filmmaker'], size: 2.1, side: 'left' },
-  { id: 'screenwriter', lines: ['Screenwriter'], size: 1.25, side: 'right' },
-  { id: 'producer', lines: ['Producer'], size: 1.2, side: 'left' },
-  { id: 'actress', lines: ['Actress'], size: 1.55, side: 'right' },
-  { id: 'poet', lines: ['Poet'], size: 3.1, side: 'left' },
-  { id: 'performance', lines: ['Performance', 'Artist'], size: 1.3, side: 'right' },
-  { id: 'paris', lines: ['Based in Paris'], size: 1.1, side: 'below' },
+  { id: 'filmmaker', small: 'Award-winning', lines: ['Filmmaker'], side: 'left', turn: -16 },
+  { id: 'screenwriter', lines: ['Screenwriter'], side: 'right', turn: 12 },
+  { id: 'producer', lines: ['Producer'], side: 'left', turn: -8 },
+  { id: 'actress', lines: ['Actress'], side: 'right', turn: 10 },
+  { id: 'poet', lines: ['Poet'], side: 'left', turn: -20 },
+  { id: 'performance', lines: ['Performance', 'Artist'], side: 'right', turn: 15 },
+  { id: 'paris', lines: ['Based in Paris'], side: 'below', turn: -4 },
 ]
-const BATCHES = [
-  ['filmmaker', 'screenwriter'],
-  ['producer', 'actress'],
-  ['poet', 'performance'],
-  ['paris'],
-]
+const ORDER = PHRASES.map((phrase) => phrase.id)
+// how far the pointer travels across the portrait before the next word goes
+const FIRST_STEP = 8
+const STEP = 42
+const MIN_GAP = 150 // ms between two words, so they always come out in turn
 
 /* ---------- the liquid-glass ripple, drawn with WebGL over the photo ---------- */
 const MAX_RIPPLES = 12
@@ -205,8 +210,11 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
   const figureRef = useRef<HTMLDivElement>(null)
   const windowRef = useRef<HTMLElement | null>(null)
   const [calm, setCalm] = useState(false)
-  const [released, setReleased] = useState(0) // how many batches are out
-  const done = released >= BATCHES.length
+  const [released, setReleased] = useState(0) // how many words are out
+  const countRef = useRef(0)
+  const travelRef = useRef(0)
+  const lastReleaseRef = useRef(0)
+  const done = released >= ORDER.length
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -220,36 +228,58 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
   const poke = useRipple(windowRef, !calm)
 
   /* Each phrase starts behind the middle of the frame: the distance from its
-     resting place to the frame's centre is measured, so it travels exactly
-     out from behind the frame to where it belongs */
+     resting place to the frame's centre is measured (layout positions, which
+     ignore the words' own movement), so it bursts out from behind the frame
+     to exactly where it belongs */
   const measure = () => {
     const stage = stageRef.current
     const figure = figureRef.current
     if (!stage || !figure) return
-    // layout positions (offsets ignore the words' own movement)
-    const cx = figure.offsetLeft + figure.offsetWidth / 2
-    const cy = figure.offsetTop + figure.offsetHeight / 2
+    const within = (el: HTMLElement) => {
+      let x = 0
+      let y = 0
+      let node: HTMLElement | null = el
+      while (node && node !== stage) {
+        x += node.offsetLeft
+        y += node.offsetTop
+        node = node.offsetParent as HTMLElement | null
+      }
+      return { x, y }
+    }
+    const f = within(figure)
+    const cx = f.x + figure.offsetWidth / 2
+    const cy = f.y + figure.offsetHeight / 2
     stage.querySelectorAll<HTMLElement>('.about-word').forEach((word) => {
-      word.style.setProperty('--from-x', `${cx - (word.offsetLeft + word.offsetWidth / 2)}px`)
-      word.style.setProperty('--from-y', `${cy - (word.offsetTop + word.offsetHeight / 2)}px`)
+      const w = within(word)
+      word.style.setProperty('--from-x', `${cx - (w.x + word.offsetWidth / 2)}px`)
+      word.style.setProperty('--from-y', `${cy - (w.y + word.offsetHeight / 2)}px`)
     })
   }
 
-  /* Each phrase is shrunk, if it needs to be, to fit its column: the same
-     composition then works in every language */
+  /* Each phrase is shrunk, if it needs to be, to fit its place, so the same
+     composition works in every language. FILMMAKER is fitted first and its
+     size becomes --lead, of which every other title is a set fraction: the
+     hierarchy holds however much anything had to shrink */
   const fit = () => {
     const stage = stageRef.current
     if (!stage) return
-    stage.querySelectorAll<HTMLElement>('.about-word__line, .about-word__small').forEach((line) => {
-      line.style.fontSize = ''
-      const room = line.parentElement?.clientWidth ?? 0
-      let size = parseFloat(getComputedStyle(line).fontSize)
+    const shrink = (word: HTMLElement) => {
+      word.style.fontSize = ''
+      const room = word.clientWidth
+      const widest = () =>
+        Math.max(...Array.from(word.children, (line) => (line as HTMLElement).scrollWidth))
+      let size = parseFloat(getComputedStyle(word).fontSize)
       let guard = 0
-      while (room > 0 && line.scrollWidth > room && size > 12 && guard++ < 40) {
-        size *= 0.95
-        line.style.fontSize = `${size}px`
+      while (room > 0 && widest() > room + 0.5 && size > 11 && guard++ < 50) {
+        size = Math.max(11, size * 0.96)
+        word.style.fontSize = `${size}px`
       }
-    })
+      return size
+    }
+    const lead = stage.querySelector<HTMLElement>('.about-word--filmmaker')
+    stage.style.removeProperty('--lead')
+    if (lead) stage.style.setProperty('--lead', `${shrink(lead)}px`)
+    stage.querySelectorAll<HTMLElement>('.about-word:not(.about-word--filmmaker)').forEach(shrink)
     measure()
   }
 
@@ -267,7 +297,18 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
   }, [])
 
   const release = () => {
-    setReleased((count) => Math.min(BATCHES.length, count + 1))
+    const now = performance.now()
+    if (countRef.current >= ORDER.length || now - lastReleaseRef.current < MIN_GAP) return
+    lastReleaseRef.current = now
+    countRef.current += 1
+    travelRef.current = 0
+    setReleased(countRef.current)
+  }
+
+  // movement across the portrait adds up; every so often another word goes
+  const travel = (distance: number) => {
+    travelRef.current += distance
+    if (travelRef.current >= (countRef.current === 0 ? FIRST_STEP : STEP)) release()
   }
 
   const pointAt = (clientX: number, clientY: number) => {
@@ -278,15 +319,26 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
     return x >= 0 && x <= 1 && y >= 0 && y <= 1 ? { x, y } : null
   }
 
-  let lastMove = 0
+  /* The mouse: every movement over the portrait ripples it and counts
+     towards the next word */
+  const lastMouse = useRef<{ x: number; y: number; t: number } | null>(null)
   const onPointerMove = (event: React.PointerEvent) => {
     if (event.pointerType !== 'mouse') return
+    const prev = lastMouse.current
     const now = performance.now()
-    if (now - lastMove < 70) return
-    lastMove = now
-    const at = pointAt(event.clientX, event.clientY)
-    if (at) poke.current(at.x, at.y, 0.35)
+    if (prev) travel(Math.hypot(event.clientX - prev.x, event.clientY - prev.y))
+    if (!prev || now - prev.t >= 70) {
+      const at = pointAt(event.clientX, event.clientY)
+      if (at) poke.current(at.x, at.y, 0.35)
+      lastMouse.current = { x: event.clientX, y: event.clientY, t: now }
+    } else {
+      lastMouse.current = { x: event.clientX, y: event.clientY, t: prev.t }
+    }
   }
+  const onPointerLeave = () => {
+    lastMouse.current = null
+  }
+  // a tap or click still works too, but is never needed
   const onPointerDown = (event: React.PointerEvent) => {
     const at = pointAt(event.clientX, event.clientY)
     poke.current(at?.x ?? 0.5, at?.y ?? 0.45, 1)
@@ -299,19 +351,45 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
     release()
   }
 
-  const isOut = (id: string) =>
-    calm || BATCHES.slice(0, released).some((batch) => batch.includes(id))
-  const delayOf = (id: string) => {
-    const batch = BATCHES.find((b) => b.includes(id)) ?? []
-    return batch.indexOf(id) * 140
-  }
+  /* A finger: touchmove is listened to passively, so it keeps arriving while
+     the page scrolls under the finger and never holds the scroll back */
+  useEffect(() => {
+    const figure = figureRef.current
+    if (!figure || calm) return
+    let last: { x: number; y: number; t: number } | null = null
+    const onStart = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      last = touch ? { x: touch.clientX, y: touch.clientY, t: 0 } : null
+    }
+    const onMove = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      if (!touch) return
+      const now = performance.now()
+      if (last) travel(Math.hypot(touch.clientX - last.x, touch.clientY - last.y))
+      if (!last || now - last.t >= 90) {
+        const at = pointAt(touch.clientX, touch.clientY)
+        if (at) poke.current(at.x, at.y, 0.5)
+        last = { x: touch.clientX, y: touch.clientY, t: now }
+      } else {
+        last = { x: touch.clientX, y: touch.clientY, t: last.t }
+      }
+    }
+    figure.addEventListener('touchstart', onStart, { passive: true })
+    figure.addEventListener('touchmove', onMove, { passive: true })
+    return () => {
+      figure.removeEventListener('touchstart', onStart)
+      figure.removeEventListener('touchmove', onMove)
+    }
+  }, [calm])
+
+  const isOut = (id: string) => calm || ORDER.indexOf(id) < released
   const prompt = calm || done ? 'scroll' : released === 0 ? 'touch' : 'again'
 
   const word = (phrase: Phrase) => (
     <p
       className={`about-word about-word--${phrase.id}${isOut(phrase.id) ? ' is-out' : ''}`}
       key={phrase.id}
-      style={{ '--size': phrase.size, '--delay': `${delayOf(phrase.id)}ms` } as React.CSSProperties}
+      style={{ '--turn': `${phrase.turn}deg` } as React.CSSProperties}
     >
       {phrase.small && <span className="about-word__small">{phrase.small}</span>}
       {phrase.lines.map((line) => (
@@ -333,6 +411,7 @@ export default function AboutPortrait({ children }: { children: ReactNode }) {
         className="about-stage__portrait"
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
+        onPointerLeave={onPointerLeave}
         onPointerMove={onPointerMove}
         ref={figureRef}
         role="button"

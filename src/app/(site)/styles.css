@@ -6937,23 +6937,26 @@ html:lang(ar) body * {
 
 /* ============================================================
    About me: the living poster (AboutPortrait.tsx, Emma's request).
-   Her roles stand around the gold frame in the red and lettering of
-   STANLEY SHOSTLE: two columns either side of it on laptops, beneath it on
-   phones and tablets. Each phrase waits behind the middle of the frame and
-   shoots out to its place, slowing to a stop, when the portrait is
-   touched. The photograph ripples; the frame never moves.
+   Her roles hang around the gold frame in the red and lettering of
+   STANLEY SHOSTLE. Each waits behind the middle of the frame and bursts
+   out, at its own angle, when the cursor or a finger moves across the
+   portrait: fast at first, then slowing to a stop. FILMMAKER is the largest,
+   POET next, then the rest at deliberately different sizes; BASED IN PARIS
+   is the smallest, centred beneath the frame. Laptops: a loose, asymmetric
+   arrangement either side of the frame, every word placed by hand. Phones:
+   their own vertical arrangement above and below it.
    ============================================================ */
 .about-stage {
   position: relative;
   display: grid;
   width: 100%;
+  container-type: inline-size;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas:
     'left portrait right'
     'below below below'
     'prompt prompt prompt';
   column-gap: clamp(18px, 2.4vw, 40px);
-  align-items: stretch;
 }
 
 .about-stage__portrait {
@@ -6990,109 +6993,142 @@ html:lang(ar) body * {
   pointer-events: none;
 }
 
+/* each side is its own measuring box: word sizes are fractions of its width
+   (cqw), so the hierarchy holds at every laptop size */
 .about-stage__column {
-  position: static;
+  position: relative;
   z-index: 1;
-  display: flex;
   min-width: 0;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-block: 7% 9%;
+  container-type: inline-size;
 }
 
 .about-stage__column--left {
   grid-area: left;
-  align-items: flex-end;
   text-align: right;
 }
 
 .about-stage__column--right {
   grid-area: right;
-  align-items: flex-start;
   text-align: left;
 }
 
-/* an asymmetric hang: each phrase set a little in or out from the frame */
-.about-word--producer {
-  margin-right: 14%;
-}
-
-.about-word--poet {
-  margin-right: 3%;
-}
-
-.about-word--screenwriter {
-  margin-left: 4%;
-}
-
-.about-word--actress {
-  margin-left: 16%;
-}
-
-.about-word--performance {
-  margin-left: 2%;
-}
-
-.about-stage__below {
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  padding-right: 16%;
-  grid-area: below;
-  margin-top: clamp(4px, 1.2vh, 12px);
-}
-
 .about-word {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  max-width: 100%;
+  width: max-content;
   margin: 0;
   color: var(--oxblood-bright);
   font-family: var(--display);
-  font-size: calc(var(--size, 1) * clamp(18px, 2.15vw, 34px));
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 0.92;
+  line-height: 0.9;
   text-transform: uppercase;
   white-space: nowrap;
+  /* every title is a set fraction of FILMMAKER's size as fitted (--lead,
+     measured in AboutPortrait), so FILMMAKER always stays the largest */
+  font-size: calc(var(--lead, 44px) * var(--ratio, 0.5));
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) scale(0.3);
+  filter: blur(7px);
+  transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) rotate(var(--turn, 0deg)) scale(0.2);
+  /* a hard launch that spends most of its time slowing down */
   transition:
-    transform 1.5s cubic-bezier(0.1, 0.85, 0.15, 1) var(--delay, 0ms),
-    opacity 0.6s ease calc(var(--delay, 0ms) + 120ms);
+    transform 1.7s cubic-bezier(0.03, 0.98, 0.12, 1),
+    filter 0.9s ease-out,
+    opacity 0.35s ease-out;
 }
 
 .about-word.is-out {
   opacity: 1;
+  filter: none;
   transform: none;
 }
 
 .about-word__small,
 .about-word__line {
   display: block;
-  overflow: visible;
   transform: skewX(-6deg);
 }
 
 .about-word__small {
-  margin-bottom: 0.08em;
-  /* never under the site's 11px floor; on the narrowest phones it may break
-     at its hyphen rather than spill out of its column */
-  font-size: max(11px, 0.42em);
-  letter-spacing: 0.01em;
+  margin-bottom: 0.1em;
+  font-size: max(11px, 0.3em);
+  letter-spacing: 0.02em;
 }
 
-/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading, in the
-   off-white lettering colour (Emma's request) */
+/* Laptops: hand-placed, as fractions of each side's width and height.
+   Left side, set towards the frame: FILMMAKER high, PRODUCER in close to the
+   frame halfway down, POET low and further out. Right side: SCREENWRITER
+   a little lower than FILMMAKER, ACTRESS higher than PRODUCER and further
+   out, PERFORMANCE ARTIST low. */
+.about-word--filmmaker {
+  top: 1%;
+  right: 8%;
+  max-width: 92%;
+  font-size: 14cqw;
+}
+
+.about-word--producer {
+  top: 47%;
+  right: 0;
+  max-width: 100%;
+  --ratio: 0.46;
+}
+
+.about-word--poet {
+  right: 17%;
+  bottom: 2%;
+  max-width: 83%;
+  --ratio: 0.86;
+}
+
+.about-word--screenwriter {
+  top: 12%;
+  left: 3%;
+  max-width: 97%;
+  --ratio: 0.4;
+}
+
+.about-word--actress {
+  top: 33%;
+  left: 18%;
+  max-width: 82%;
+  --ratio: 0.6;
+}
+
+.about-word--performance {
+  bottom: 12%;
+  left: 1%;
+  max-width: 99%;
+  --ratio: 0.48;
+}
+
+/* BASED IN PARIS: precisely centred under the frame, smaller than every title */
+.about-stage__below {
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  grid-area: below;
+  margin-top: clamp(10px, 1.8vh, 18px);
+}
+
+.about-word--paris {
+  position: relative;
+  max-width: 100%;
+  font-size: clamp(13px, 1.15cqw, 20px);
+  letter-spacing: 0.04em;
+}
+
+/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading, in the jade
+   of the menu button */
 .about-stage__prompt {
   position: relative;
   height: 2.2em;
-  margin: clamp(6px, 1.4vh, 14px) 0 0;
+  margin: clamp(8px, 1.6vh, 16px) 0 0;
   grid-area: prompt;
-  color: var(--bone);
+  color: var(--emerald-bright);
   font-family: var(--ui);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.46em;
   text-align: center;
@@ -7117,67 +7153,110 @@ html:lang(ar) body * {
   transition: none;
 }
 
-/* Phones and tablets: the portrait first, then the phrases beneath it in
-   two columns (left set to the left, right to the right), then Paris and
-   the prompt; sized for the screen and still shrunk to fit */
+/* Laptops: the stage reaches past the panel's narrower reading width, so the
+   two sides have room for the large words */
+@media (min-width: 900px) {
+  .about-stage {
+    width: min(calc(100vw - 2 * var(--gutter)), 1560px);
+    flex-shrink: 0;
+  }
+}
+
+/* Phones and tablets: a vertical poster of its own. FILMMAKER and
+   SCREENWRITER above the frame, the rest beneath it, set off-centre and at
+   staggered heights, sized from the stage's width */
 @media (max-width: 899px) {
   .about-stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
+      'filmmaker filmmaker'
+      'screenwriter screenwriter'
       'portrait portrait'
-      'left right'
+      'producer actress'
+      'poet performance'
       'below below'
       'prompt prompt';
-    column-gap: 18px;
-    row-gap: 18px;
+    column-gap: 14px;
+  }
+
+  .about-stage__column {
+    display: contents;
   }
 
   .about-stage__portrait {
     width: min(78vw, 360px);
+    margin: 14px 0 6px;
     justify-self: center;
   }
 
-  .about-stage__column {
-    justify-content: flex-start;
-    gap: 16px;
-    padding-block: 0;
+  .about-word {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
   }
 
-  .about-stage__column--left {
-    align-items: flex-start;
+  .about-word--filmmaker {
+    grid-area: filmmaker;
+    justify-self: start;
+    margin-left: 2%;
+    font-size: min(13.5cqw, 84px);
     text-align: left;
   }
 
-  .about-stage__column--right {
-    align-items: flex-end;
+  .about-word--screenwriter {
+    grid-area: screenwriter;
+    justify-self: end;
+    margin: 12px 4% 0 0;
+    --ratio: 0.5;
     text-align: right;
   }
 
-  .about-word {
-    font-size: calc(var(--size, 1) * clamp(12px, 3.9vw, 22px));
+  .about-word--producer {
+    grid-area: producer;
+    align-self: start;
+    justify-self: start;
+    margin: 30px 0 0 8%;
+    --ratio: 0.5;
+    text-align: left;
   }
 
-  /* the right column hangs a little lower, so the two sides interleave */
-  .about-stage__column--right {
-    padding-top: 14px;
+  .about-word--actress {
+    grid-area: actress;
+    align-self: start;
+    justify-self: end;
+    margin: 8px 0 0;
+    --ratio: 0.62;
+    text-align: right;
   }
 
-  .about-word--producer,
-  .about-word--poet,
-  .about-word--screenwriter,
-  .about-word--actress,
+  .about-word--poet {
+    grid-area: poet;
+    align-self: end;
+    justify-self: start;
+    margin: 18px 0 0;
+    --ratio: 0.88;
+    text-align: left;
+  }
+
   .about-word--performance {
-    margin-inline: 0;
+    grid-area: performance;
+    align-self: start;
+    justify-self: end;
+    margin: 14px 3% 0 0;
+    --ratio: 0.42;
+    text-align: right;
   }
-
 
   .about-stage__below {
-    margin-top: 2px;
-    padding-right: 0;
+    margin-top: 22px;
+  }
+
+  .about-word--paris {
+    font-size: max(13px, min(4.2cqw, 24px));
   }
 
   .about-stage__prompt {
-    margin-top: 2px;
+    margin-top: 12px;
   }
 }
 
