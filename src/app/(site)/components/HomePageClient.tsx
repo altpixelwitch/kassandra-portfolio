@@ -197,6 +197,63 @@ function HeroSlideshow({
   )
 }
 
+/* About me as a sideways scene (Emma's request). On laptops the screen holds
+   still while you scroll, and her name and words slide in from the right,
+   pushing the heading and portrait off to the left: the page's downward
+   scroll drives the slide, so it moves exactly as far and as fast as the
+   visitor scrolls. On phones, and for visitors who ask for less motion,
+   the two screens simply follow one another down the page. */
+function AboutScene({ children }: { children: ReactNode }) {
+  const sceneRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const scene = sceneRef.current
+    if (!scene) return
+    const wide = window.matchMedia('(min-width: 900px)')
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    const place = () => {
+      frame = 0
+      const travel = scene.offsetHeight - window.innerHeight
+      const progress = Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / Math.max(1, travel)))
+      scene.style.setProperty('--about-progress', progress.toFixed(4))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(place)
+    }
+    const setUp = () => {
+      const sideways = wide.matches && !calm.matches
+      scene.classList.toggle('is-sideways', sideways)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (sideways) {
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll)
+        place()
+      }
+    }
+    setUp()
+    wide.addEventListener('change', setUp)
+    calm.addEventListener('change', setUp)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      wide.removeEventListener('change', setUp)
+      calm.removeEventListener('change', setUp)
+    }
+  }, [])
+
+  return (
+    <section ref={sceneRef} className="about-scene" aria-label="About me">
+      <div className="about-scene__pin">
+        <div className="about-scene__track">{children}</div>
+      </div>
+    </section>
+  )
+}
+
 export default function HomePageClient({
   biography,
   featuredVideo,
@@ -402,9 +459,10 @@ export default function HomePageClient({
           </section>
 
           {/* ---------- About ---------- */}
-          {/* About me is two screens (Emma's request): first the heading and her
-              framed portrait, then, as the page moves on, her name and words */}
-          <section id="profile" className="block" data-zoom>
+          {/* About me: the heading and her framed portrait, then her name and
+              words, which slide in from the right on laptops (AboutScene) */}
+          <AboutScene>
+          <section id="profile" className="block about-scene__panel">
             <SectionTitle>About me</SectionTitle>
 
             <div className="panel panel--emerald">
@@ -437,7 +495,7 @@ export default function HomePageClient({
             </div>
           </section>
 
-          <section id="bio" className="block" data-zoom>
+          <section id="bio" className="block about-scene__panel">
             <div className="profile profile--home profile--bio">
               <KassandraLogo as="h3" className="profile__name profile__name--logo" />
               <div className="profile__text">
@@ -449,6 +507,7 @@ export default function HomePageClient({
               </div>
             </div>
           </section>
+          </AboutScene>
 
           {/* ---------- Festivals & Awards ---------- */}
           {/* Filled from the featured film's "Festivals & awards" list in the CMS.
