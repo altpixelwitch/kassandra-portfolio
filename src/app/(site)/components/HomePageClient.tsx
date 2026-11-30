@@ -322,6 +322,78 @@ function useBioFit() {
   }, [])
 }
 
+/* Festivals & Awards, then News, then the footer, on laptops (Emma's
+   request), each a screen of its own:
+   - Festivals fades in where About me has faded out (the scene starts one
+     screen early, under About me's last screen, and holds still);
+   - scrolling on, Festivals drifts away to the left as News comes in from
+     the right, like the portrait giving way to her words;
+   - last, News fades into the dark as the footer rises up over it.
+   Phones and reduced motion keep the plain page. */
+function FestNewsScene({ children }: { children: ReactNode }) {
+  const sceneRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const scene = sceneRef.current
+    if (!scene) return
+    const pin = scene.querySelector<HTMLElement>('.fest-scene__pin')
+    const footer = document.querySelector<HTMLElement>('.cinematic-footer')
+    const wide = window.matchMedia('(min-width: 900px)')
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // in screens of scroll once the scene reaches the top
+    const HOLD = 0.25
+    const CROSS = 0.65
+
+    const place = () => {
+      const vh = window.innerHeight
+      const top = scene.getBoundingClientRect().top
+      // while it comes up under About me's last screen it stays put, fading in
+      if (pin) pin.style.transform = top > 0 ? `translate3d(0, ${-top}px, 0)` : ''
+      const enter = Math.min(1, Math.max(0, 1 - top / vh))
+      scene.style.setProperty('--fest-in', Math.min(1, Math.max(0, (enter - 0.5) * 2)).toFixed(4))
+      const scrolled = Math.max(0, -top)
+      const progress = Math.min(1, Math.max(0, (scrolled - HOLD * vh) / (CROSS * vh)))
+      scene.style.setProperty('--scene-progress', progress.toFixed(4))
+      scene.classList.toggle('is-news', progress > 0.5)
+      const exit = Math.min(1, Math.max(0, (scrolled - (2 * HOLD + CROSS) * vh) / vh))
+      scene.style.setProperty('--scene-exit', exit.toFixed(4))
+      footer?.style.setProperty('--footer-in', exit.toFixed(4))
+    }
+    const onScroll = () => place()
+    const setUp = () => {
+      const sideways = wide.matches && !calm.matches
+      scene.classList.toggle('is-sideways', sideways)
+      footer?.classList.toggle('is-rising', sideways)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (pin && !sideways) pin.style.transform = ''
+      if (sideways) {
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll)
+        place()
+      }
+    }
+    setUp()
+    wide.addEventListener('change', setUp)
+    calm.addEventListener('change', setUp)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      footer?.classList.remove('is-rising')
+      wide.removeEventListener('change', setUp)
+      calm.removeEventListener('change', setUp)
+    }
+  }, [])
+
+  return (
+    <section ref={sceneRef} className="fest-scene" aria-label="Festivals & Awards and News">
+      <div className="fest-scene__pin">
+        <div className="fest-scene__track">{children}</div>
+      </div>
+    </section>
+  )
+}
+
 function AboutScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
 
@@ -343,11 +415,9 @@ function AboutScene({ children }: { children: ReactNode }) {
        and once the crossfade is over the words carry on scrolling up by
        that much before the page moves on */
     const bio = scene.querySelector<HTMLElement>('#bio')
-    /* Festivals & Awards rises over About me as it fades into the dark, the
-       same way About me rises over Selected Works (Emma's request): the
-       scene keeps one more screen at its end for this, and Festivals starts
-       a screen early so it comes up over the fading words */
-    const festivals = document.getElementById('festivals')
+    /* The scene keeps one more screen at its end: About me fades into the
+       dark over its first half, and Festivals & Awards (FestNewsScene, which
+       starts a screen early) fades in over the second (Emma's request) */
     const bioBody = bio?.querySelector<HTMLElement>('.profile--bio')
     let overflow = 0
     const measure = () => {
@@ -375,7 +445,6 @@ function AboutScene({ children }: { children: ReactNode }) {
       scene.classList.toggle('is-bio', progress > 0.5)
       const exit = Math.min(1, Math.max(0, (-top - fade - overflow) / window.innerHeight))
       scene.style.setProperty('--about-exit', exit.toFixed(4))
-      festivals?.style.setProperty('--festivals-in', exit.toFixed(4))
     }
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page
@@ -391,7 +460,6 @@ function AboutScene({ children }: { children: ReactNode }) {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
       works?.classList.toggle('is-held', sideways)
-      festivals?.classList.toggle('is-rising', sideways)
       if (!sideways && works) works.style.top = ''
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
@@ -420,7 +488,6 @@ function AboutScene({ children }: { children: ReactNode }) {
       window.removeEventListener('resize', onResize)
       watch?.disconnect()
       works?.classList.remove('is-held')
-      festivals?.classList.remove('is-rising')
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
     }
@@ -700,6 +767,7 @@ export default function HomePageClient({
           </section>
           </AboutScene>
 
+          <FestNewsScene>
           {/* ---------- Festivals & Awards ---------- */}
           {/* The top five from the dashboard's Festivals & Awards list, as a
               table; until any are published, the two awards from Kass's
@@ -740,6 +808,7 @@ export default function HomePageClient({
               </div>
             )}
           </section>
+          </FestNewsScene>
         </main>
         <HomepageFooter />
       </div>
