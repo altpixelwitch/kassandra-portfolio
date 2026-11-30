@@ -70,6 +70,10 @@ const SAMPLE_WORK: HomeWork = {
 /* The homepage About me text: Kass's own words, word for word, given by Emma.
    (The dashboard biography is no longer shown here; to edit this, change it
    here and its entry in every language in i18n/translations.ts.) */
+const PORTRAIT_CAPTION =
+  'Kassandra Stanley Shostle is an international, award-winning filmmaker, screenwriter, producer, actress and poet based in Paris.'
+
+/* (the first line is now the caption beneath her portrait, PORTRAIT_CAPTION) */
 const ABOUT_KASS = [
   'Kassandra Stanley is an international, award-winning filmmaker, screenwriter, producer, actress, and poet based in Paris.',
   'Working across cinema, literature, visual and performing arts, her creative practice explores the complexities of human nature, identity, desire, memory, and the relationship between the individual and society. Her cinematic sensibility draws upon European art cinema, Gothic romanticism, historical narratives, and psychological realism, with a particular interest in female authorship and the right to one’s own narrative.',
@@ -509,6 +513,8 @@ export default function HomePageClient({
                     unoptimized
                   />
                 </figure>
+                {/* the opening line of her biography, beneath the portrait (Emma's wording) */}
+                <p className="profile__caption">{PORTRAIT_CAPTION}</p>
               </div>
             </div>
           </section>
@@ -518,7 +524,6 @@ export default function HomePageClient({
               <KassandraLogo as="h3" className="profile__name profile__name--logo" />
               <div className="profile__text">
                 <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
-                <p className="lede">{ABOUT_KASS[0]}</p>
                 {ABOUT_KASS.slice(1).map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
