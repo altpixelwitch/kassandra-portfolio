@@ -25,12 +25,13 @@ const ROSE_LINE = '#4f0e19' // pen lines
 const ROSE_DEEP = '#3d0a13' // the darkest hollows
 const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
 
-/* Restrained gothic foliage: dark emerald, ink and subdued bronze.
-   Keep every rose in its original oxblood #761725 and do not touch the
-   separately supplied cream KS XIII emblem. */
-export const VINE = '#3b5b48' // blackened botanical jade
-const LEAF_GREENS = ['#3e5d47', '#2e4837', '#20362b']
-const LEAF_RIB = ['#77664d', '#5d604c', '#3b4c3e']
+/* Foliage, in Emma's exact colours: leaves in a muted jade (#519B80) and
+   stems and vines in a deep jade (#28634F). Leaves further back are the
+   same jade in shade and the veins darker still, so the foliage keeps its
+   depth; nothing in the garden is a brighter or bluer green than #519B80. */
+export const VINE = '#28634F' // deep jade, for stems and vines
+const LEAF_GREENS = ['#519B80', '#44826c', '#376957'] // muted jade, then the same in shade
+const LEAF_RIB = ['#315d4d', '#2a5143', '#28634F']
 
 /* Each rose picture is a square; the rose itself is ROSE_R from its centre
    to its widest petal, which is how garden.ts sizes it */
@@ -437,61 +438,4 @@ export function drawLeaves(): HTMLCanvasElement[] {
       out.push(c)
     }
   return out
-}
-
-/* The foliage beneath the flowers is assembled exclusively from the
-   project's own existing hand-drawn leaf illustrations. These little
-   botanical mats replace the flat green circles used to fill the screen.
-   Their almost-black underlay keeps the transition opaque, while their
-   pointed leaves give it a detailed, irregular botanical edge. */
-export const FOLIAGE_MAT_SIZE = 256
-export const FOLIAGE_MAT_RADIUS = 114
-
-export function drawFoliageMats(leaves: HTMLCanvasElement[]): HTMLCanvasElement[] {
-  const mats: HTMLCanvasElement[] = []
-  for (let variation = 0; variation < 6; variation++) {
-    const canvas = document.createElement('canvas')
-    canvas.width = FOLIAGE_MAT_SIZE
-    canvas.height = FOLIAGE_MAT_SIZE
-    const g = canvas.getContext('2d')
-    if (!g) {
-      mats.push(canvas)
-      continue
-    }
-    const rand = makeRandom(6187 + variation * 101)
-    g.translate(FOLIAGE_MAT_SIZE / 2, FOLIAGE_MAT_SIZE / 2)
-
-    /* Nearly black, uneven undergrowth: no large emerald discs. The
-       overlapping mats remain opaque even on wide desktop displays. */
-    g.beginPath()
-    for (let i = 0; i < 60; i++) {
-      const a = (i / 60) * Math.PI * 2
-      const r = 110 + 4 * Math.sin(7 * a + variation) + 3 * Math.sin(13 * a + variation * 1.7)
-      const x = Math.cos(a) * r
-      const y = Math.sin(a) * r
-      if (i === 0) g.moveTo(x, y)
-      else g.lineTo(x, y)
-    }
-    g.closePath()
-    g.fillStyle = '#151b17'
-    g.fill()
-
-    /* Reuse the ORIGINAL three pointed leaf drawings, never substitute
-       borrowed flowers or scatter leaves across the foreground roses. */
-    for (let i = 0; i < 22; i++) {
-      const angle = (i / 22) * Math.PI * 2 + variation * 0.21 + (rand() - 0.5) * 0.12
-      const length = 96 + rand() * 29
-      const scale = length / (LEAF_W - 4)
-      const shade = i % 4 === 0 ? 1 : i % 3 === 0 ? 2 : 0
-      const shape = (i + variation) % LEAF_SHAPES
-      g.save()
-      g.rotate(angle)
-      g.scale(scale, scale)
-      g.globalAlpha = 0.92
-      g.drawImage(leaves[shade * LEAF_SHAPES + shape], -2, -LEAF_H / 2)
-      g.restore()
-    }
-    mats.push(canvas)
-  }
-  return mats
 }

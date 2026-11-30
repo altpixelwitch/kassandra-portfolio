@@ -60,7 +60,6 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   const settledRef = useRef<HTMLCanvasElement>(null)
   const carpetRef = useRef<HTMLCanvasElement>(null)
   const vinesRef = useRef<HTMLCanvasElement>(null)
-  const flowersRef = useRef<HTMLCanvasElement>(null)
   const rafRef = useRef<number | null>(null)
   const doneRef = useRef(false)
 
@@ -108,11 +107,10 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
     const settled = settledRef.current
     const carpet = carpetRef.current
     const vines = vinesRef.current
-    const flowers = flowersRef.current
     const plants = plantsRef.current
     const logo = logoRef.current
     const section = sectionRef.current
-    if (!ground || !settled || !carpet || !vines || !flowers || !plants || !logo || !section) {
+    if (!ground || !settled || !carpet || !vines || !plants || !logo || !section) {
       finish()
       return
     }
@@ -130,7 +128,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
          a phone's full 3× while giving the browser four times fewer pixels to
          move every frame, which is what kept the opening from running smoothly */
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      for (const c of [ground, settled, carpet, vines, flowers]) {
+      for (const c of [ground, settled, carpet, vines]) {
         c.width = Math.round(w * dpr)
         c.height = Math.round(h * dpr)
       }
@@ -141,7 +139,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
         width: r.width,
         height: r.height,
       })
-      painter = createPainter(ground, settled, carpet, vines, flowers, growGarden(seeds, oval, w, h), w, h, dpr)
+      painter = createPainter(ground, settled, carpet, vines, growGarden(seeds, oval, w, h), w, h, dpr)
       lastClock = -1
     }
     setup()
@@ -242,15 +240,12 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
         </div>
 
         <div ref={plantsRef} className="garden__plants" aria-hidden="true">
-          {/* Botanical compositing, back to front: dark undergrowth,
-              intertwining vines, resting and opening leaves, then ALL
-              original roses on their own foreground layer. Nothing is
-              allowed to draw a leaf through a rose. */}
+          {/* bottom to top: foliage ground, vines, settled flowers, opening flowers,
+              so the vines pass behind the roses rather than across them */}
           <canvas ref={groundRef} className="garden__canvas" />
           <canvas ref={vinesRef} className="garden__canvas" />
           <canvas ref={settledRef} className="garden__canvas" />
           <canvas ref={carpetRef} className="garden__canvas" />
-          <canvas ref={flowersRef} className="garden__canvas" />
         </div>
       </div>
     </section>
