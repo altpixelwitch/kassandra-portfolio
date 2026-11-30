@@ -32,8 +32,8 @@ type CinematicEntranceProps = {
    underneath all along. The logo does not come back.
 
    The drawing and timing live in garden.ts. Visitors who prefer reduced
-   motion go straight in, and Skip (or Escape) leaves the animation at any
-   point.
+   motion go straight in. There is no Skip: at Emma's request the opening
+   always plays through (it lasts about six seconds).
    ------------------------------------------------------------------ */
 
 /* Emma's 4000 × 4000 logo, plus the same drawing scaled down (and nothing
@@ -48,15 +48,13 @@ const LOGO_SRCSET = [
 ].join(', ')
 /* Matches the logo's width in styles.css (.garden__logo) */
 const LOGO_SIZES = 'min(130vw, 62vh, 1400px)'
-const SKIP_FADE = 0.4 // seconds
 
 export default function CinematicEntrance({ onComplete }: CinematicEntranceProps) {
-  const [phase, setPhase] = useState<'idle' | 'growing' | 'revealing' | 'skipping'>('idle')
+  const [phase, setPhase] = useState<'idle' | 'growing' | 'revealing'>('idle')
   const [logoReady, setLogoReady] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const logoRef = useRef<HTMLImageElement>(null)
   const enterButtonRef = useRef<HTMLButtonElement>(null)
-  const skipButtonRef = useRef<HTMLButtonElement>(null)
   const plantsRef = useRef<HTMLDivElement>(null)
   const settledRef = useRef<HTMLCanvasElement>(null)
   const carpetRef = useRef<HTMLCanvasElement>(null)
@@ -93,25 +91,12 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
     setPhase('growing')
   }
 
-  /* Skip: the whole opening fades away evenly, never in patches */
-  const skip = () => {
-    if (doneRef.current || phase === 'skipping') return
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
-    setPhase('skipping')
-    window.setTimeout(finish, SKIP_FADE * 1000)
-  }
-
   const started = phase !== 'idle'
 
+  /* Once Enter is pressed and hidden, keep keyboard focus on the opening
+     itself rather than on a button that has gone */
   useEffect(() => {
-    if (!started) return
-    skipButtonRef.current?.focus({ preventScroll: true })
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') skip()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (started) sectionRef.current?.focus({ preventScroll: true })
   }, [started])
 
   /* Runs once, when Enter is pressed. Moving on to 'revealing' doesn't restart it. */
@@ -209,12 +194,11 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   return (
     <section
       ref={sectionRef}
-      className={`garden ${started ? 'is-growing' : ''} ${phase === 'revealing' ? 'is-revealing' : ''} ${
-        phase === 'skipping' ? 'is-skipping' : ''
-      }`}
+      className={`garden ${started ? 'is-growing' : ''} ${phase === 'revealing' ? 'is-revealing' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="Enter Kassandra Stanley Shostle's portfolio"
+      tabIndex={-1}
     >
       <div className="garden__layer">
         <div className="garden__inner">
@@ -258,12 +242,6 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
           <canvas ref={carpetRef} className="garden__canvas" />
           <canvas ref={vinesRef} className="garden__canvas" />
         </div>
-
-        {(phase === 'growing' || phase === 'revealing') && (
-          <button ref={skipButtonRef} type="button" className="garden__skip" onClick={skip}>
-            Skip
-          </button>
-        )}
       </div>
     </section>
   )
