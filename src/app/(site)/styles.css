@@ -9431,7 +9431,7 @@ body::-webkit-scrollbar {
   #works:has(.work) > .section-title {
     grid-column: 1;
     grid-row: 1;
-    width: calc(100% - 52px);
+    width: calc(100% - 42px);
     margin: 0;
     position: static;
     transform: none;
@@ -9459,7 +9459,7 @@ body::-webkit-scrollbar {
   #works:has(.work) .work__poster {
     grid-column: 1;
     grid-row: 2;
-    width: calc(100% - 52px);
+    width: calc(100% - 42px);
     aspect-ratio: 16 / 10;
     height: auto;
     align-self: end;
@@ -9467,7 +9467,7 @@ body::-webkit-scrollbar {
   #works:has(.work) .work__actions {
     grid-column: 1;
     grid-row: 3;
-    width: calc(100% - 52px);
+    width: calc(100% - 42px);
     margin-top: 0;
   }
 }
