@@ -222,15 +222,35 @@ function AboutScene({ children }: { children: ReactNode }) {
       if (works) works.style.top = `${Math.min(0, window.innerHeight - works.offsetHeight)}px`
     }
 
+    /* Her words are never squeezed into one screen (Emma's request): when
+       they are taller than the screen, the scene grows by the difference,
+       and once the crossfade is over the words carry on scrolling up by
+       that much before the page moves on */
+    const bio = scene.querySelector<HTMLElement>('#bio')
+    const bioBody = bio?.querySelector<HTMLElement>('.profile--bio')
+    let overflow = 0
+    const measure = () => {
+      if (!bio || !bioBody) return
+      const style = getComputedStyle(bio)
+      const need =
+        bioBody.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+      overflow = Math.max(0, Math.ceil(need - window.innerHeight))
+      scene.style.height = overflow ? `calc(165dvh + ${overflow}px)` : ''
+      scene.classList.toggle('is-tall', overflow > 0)
+    }
+
     const place = () => {
       const top = scene.getBoundingClientRect().top
       // 0 while About me is below the screen, 1 once it has risen to the top
       const enter = Math.min(1, Math.max(0, 1 - top / window.innerHeight))
       scene.style.setProperty('--about-enter', enter.toFixed(4))
       works?.style.setProperty('--works-cover', enter.toFixed(4))
-      const travel = scene.offsetHeight - window.innerHeight
-      const progress = Math.min(1, Math.max(0, -top / Math.max(1, travel)))
+      // the crossfade takes the same scroll as before; any extra is the words'
+      const fade = Math.max(1, scene.offsetHeight - window.innerHeight - overflow)
+      const progress = Math.min(1, Math.max(0, -top / fade))
       scene.style.setProperty('--about-progress', progress.toFixed(4))
+      const shift = Math.min(overflow, Math.max(0, -top - fade))
+      scene.style.setProperty('--bio-shift', `${-shift}px`)
       scene.classList.toggle('is-bio', progress > 0.5)
     }
     // placed straight away on every scroll (it is one small calculation), so
@@ -238,8 +258,11 @@ function AboutScene({ children }: { children: ReactNode }) {
     const onScroll = () => place()
     const onResize = () => {
       holdWorks()
+      measure()
       place()
     }
+    // the words change height with the fonts arriving and with the language
+    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => onResize())
     const setUp = () => {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
@@ -247,10 +270,18 @@ function AboutScene({ children }: { children: ReactNode }) {
       if (!sideways && works) works.style.top = ''
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      watch?.disconnect()
+      if (!sideways) {
+        overflow = 0
+        scene.style.height = ''
+        scene.classList.remove('is-tall')
+      }
       if (sideways) {
         window.addEventListener('scroll', onScroll, { passive: true })
         window.addEventListener('resize', onResize)
+        if (bioBody) watch?.observe(bioBody)
         holdWorks()
+        measure()
         place()
       }
     }
@@ -260,6 +291,7 @@ function AboutScene({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      watch?.disconnect()
       works?.classList.remove('is-held')
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
@@ -521,25 +553,20 @@ export default function HomePageClient({
           </section>
 
           <section id="bio" className="block about-scene__panel">
-            {/* Laid out like a magazine spread (Emma's request): her name upper
-                left with BASED IN PARIS far right on the surname's line, then
-                her words in two columns, 45:55 */}
+            {/* Laid out like a magazine spread (Emma's request), on one shared
+                grid so everything lines up: her name over the first column,
+                BASED IN PARIS over the second on the surname's baseline, then
+                two equal columns, the first paragraph set large on its own */}
             <div className="profile profile--home profile--bio">
-              <header className="bio-masthead">
-                <KassandraLogo as="h3" className="profile__name profile__name--logo" />
-                <p className="bio-masthead__place">Based in Paris</p>
-              </header>
-              <div className="bio-columns">
-                <div className="bio-columns__col">
-                  {ABOUT_KASS.slice(1, 3).map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-                <div className="bio-columns__col">
-                  {ABOUT_KASS.slice(3).map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+              <KassandraLogo as="h3" className="profile__name profile__name--logo" />
+              <p className="bio-place">Based in Paris</p>
+              <div className="bio-col bio-col--first">
+                <p className="bio-lede">{ABOUT_KASS[1]}</p>
+              </div>
+              <div className="bio-col bio-col--second">
+                {ABOUT_KASS.slice(2).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </div>
           </section>
