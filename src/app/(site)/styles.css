@@ -9945,3 +9945,79 @@ body::-webkit-scrollbar {
     height: calc(4em + 26px);
   }
 }
+
+/* /* Phones: the closing footer laid out for the small screen (Emma). The
+   PARIS · FRANCE line high up, no side rules or rings, the KS XIII emblem
+   to the left under the line, and "fin." with the text to the right. */
+@media (max-width: 640px) {
+  body:has(.cinematic-footer) .cinematic-footer {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 28px;
+  }
+
+  .cinematic-footer__engraving,
+  .cinematic-footer__halo,
+  .cinematic-footer__illustration::before,
+  .cinematic-footer__illustration::after {
+    display: none;
+  }
+
+  .cinematic-footer__scene {
+    align-items: stretch;
+  }
+
+  .cinematic-footer__illustration {
+    justify-content: flex-start;
+    justify-self: start;
+    align-self: flex-start;
+    margin-inline: 0 auto;
+    margin-top: 18px;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer__crest,
+  .cinematic-footer__crest {
+    margin-inline: 0 auto;
+  }
+
+  .cinematic-footer__credits {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .cinematic-footer__credits > *,
+  .cinematic-footer__elsewhere-heading,
+  .cinematic-footer__networks {
+    margin-left: auto;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .cinematic-footer__invitation {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  /* BEGIN A CONVERSATION centred under "fin." (Emma) */
+  body:has(.cinematic-footer) .cinematic-footer .cinematic-footer__credits .cinematic-footer__invitation {
+    display: flex;
+    width: max-content;
+    margin-right: auto;
+    justify-self: center;
+    align-self: center;
+    margin-inline: auto;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Phones: ABOUT and FILMS centred at the top of the film, a little apart */
+@media (max-width: 640px) {
+  .hero .hero__nav {
+    right: 0;
+    left: 0;
+    justify-content: center;
+    gap: 34px;
+  }
+}
