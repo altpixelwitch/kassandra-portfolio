@@ -8647,7 +8647,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   /* Keep Selected Works clear of the fixed navigation line; no other elements move. */
   #works .section-title {
     position: relative;
-    top: 55px;
+    top: 58px;
   }
 
   .about-scene.is-sideways #profile .section-title {
