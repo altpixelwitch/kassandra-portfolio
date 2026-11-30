@@ -95,10 +95,11 @@ refuses a standalone build and the service crash-loops.
 - Social links live only in `components/SocialLinks.tsx`. Don't copy them anywhere else.
 - Kass's name, film titles and credits are wrapped in `notranslate` / `translate="no"` so the
   built-in translator leaves them alone. Keep that on anything that is a name or title.
-- **Translations:** the site has nine languages (en, fr, ru, es, de, it, ja, ko, zh-CN).
+- **Translations:** the site has ten languages (en, fr, ru, es, de, it, ja, ko, zh-CN, ar; Arabic
+  text runs right to left via `:lang(ar)` in styles.css, the layout is not mirrored).
   `i18n/pageTranslator.ts` swaps visible text and `aria-label`/`title`/`alt`/`placeholder` for
   entries in `i18n/translations.ts`, keyed by the exact English sentence. **Whenever you add or
-  reword visible English text, add or update its entry in all eight non-English languages**, or it
+  reword visible English text, add or update its entry in all nine non-English languages**, or it
   will show in English. Never add Google Translate or any external translation service, and never
   send page text off the site. Text from the CMS is not translated unless its exact sentence is in
   the dictionary.
