@@ -8728,3 +8728,173 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 .kass-logo {
   column-gap: 0;
 }
+
+/* ============================================================
+   About page: the questions (AboutQuestions.tsx, Emma's request). Her
+   portrait in the gold frame, rippling like liquid glass; moving across it
+   brings the questions out from behind the frame one by one, alternating
+   left and right, each question in the red of STANLEY SHOSTLE with its
+   answer in off-white beneath. TOUCH ME / AGAIN / FIN below the frame.
+   Phones: the portrait, then the questions beneath it, still alternating.
+   ============================================================ */
+.about-qs__wrap {
+  width: min(100% - 2 * var(--gutter), 1320px);
+  margin: 0 auto clamp(48px, 8vh, 96px);
+}
+
+.about-qs {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    'left portrait right'
+    'prompt prompt prompt';
+  column-gap: clamp(24px, 3vw, 56px);
+}
+
+.about-qs__portrait {
+  position: relative;
+  z-index: 2;
+  width: min(440px, calc(100svh - 260px), 80vw);
+  grid-area: portrait;
+  cursor:
+    url('/dark-red-rose.png') 15 11,
+    pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-qs__portrait:focus-visible {
+  outline: 1px solid var(--emerald-bright);
+  outline-offset: 6px;
+}
+
+.about-qs__portrait .profile__photo {
+  width: 100%;
+  margin: 0;
+}
+
+.about-qs__column {
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 24px;
+}
+
+.about-qs__column--left {
+  grid-area: left;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.about-qs__column--right {
+  grid-area: right;
+  align-items: flex-start;
+  text-align: left;
+  padding-block: 12% 6%;
+}
+
+/* a loose hang: each in or out a little from the frame */
+.about-qs__column--left .about-q:nth-child(2) {
+  margin-right: 14%;
+}
+
+.about-qs__column--right .about-q:nth-child(2) {
+  margin-left: 12%;
+}
+
+.about-q {
+  max-width: 340px;
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+  transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) rotate(var(--turn, 0deg)) scale(0.25);
+  transition:
+    transform 1.6s cubic-bezier(0.03, 0.98, 0.12, 1),
+    filter 0.9s ease-out,
+    opacity 0.4s ease-out;
+}
+
+.about-q.is-out {
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+  transform: none;
+}
+
+.about-q__question {
+  margin: 0 0 8px;
+  color: var(--oxblood-bright);
+  font-family: var(--display);
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.about-q__answer {
+  margin: 0;
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.about-qs__prompt {
+  grid-area: prompt;
+  margin-top: 18px;
+}
+
+.about-qs.is-calm .about-q {
+  transition: none;
+}
+
+@media (max-width: 899px) {
+  /* one column in the order they come out: first, second, third… */
+  .about-qs {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-qs__portrait {
+    order: -1;
+  }
+
+  .about-qs__prompt {
+    order: 99;
+  }
+
+  .about-qs__portrait {
+    width: min(78vw, 360px);
+    align-self: center;
+    margin-bottom: 20px;
+  }
+
+  /* on phones the questions take turns down the page: left, right, left… */
+  .about-qs__column {
+    display: contents;
+  }
+
+  .about-q {
+    max-width: 82%;
+    margin: 14px 0;
+  }
+
+  .about-q--left {
+    align-self: flex-start;
+    text-align: left;
+  }
+
+  .about-q--right {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .about-qs__column--left .about-q:nth-child(2),
+  .about-qs__column--right .about-q:nth-child(2) {
+    margin-inline: 0;
+  }
+}

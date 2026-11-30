@@ -75,7 +75,7 @@ void main() {
   gl_FragColor = vec4(colour, 1.0);
 }`
 
-function useRipple(windowRef: React.RefObject<HTMLElement | null>, enabled: boolean) {
+export function useRipple(windowRef: React.RefObject<HTMLElement | null>, enabled: boolean) {
   const pokeRef = useRef<(x: number, y: number, strength: number) => void>(() => {})
 
   useEffect(() => {
