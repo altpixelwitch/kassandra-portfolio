@@ -50,9 +50,9 @@ const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
 
 /* Flat colours, like cut paper. The roses and leaves are drawn in
    gardenArt.ts (every rose filled with exactly the red of "STANLEY
-   SHOSTLE", #761725); the vines and the foliage under the carpet are the
-   jade of the site's links (#50c878) in shade */
-const VINE_DEEP = '#235f39' // the jade in deep shade, under the carpet
+   SHOSTLE", #761725); the vines and the foliage under the carpet are a
+   soft muted jade in shade */
+const VINE_DEEP = '#2a4b33' // the muted jade in deep shade, under the carpet
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
