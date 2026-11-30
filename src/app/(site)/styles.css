@@ -7781,28 +7781,106 @@ main.awards-page .works-page__intro {
   padding-bottom: clamp(28px, 4vh, 40px);
 }
 
-/* Laptops: Festivals & Awards rises over About me as it fades (AboutScene
-   sets --about-exit and --festivals-in), its title close to the top of the
-   screen and the table just beneath it (Emma) */
+/* ============================================================
+   Laptops: About me, then Festivals & Awards, then News, then the footer,
+   each a screen of its own (Emma's request; AboutScene and FestNewsScene).
+   About me fades out completely over the first half of its last screen;
+   Festivals fades in, in place, over the second half. Then Festivals drifts
+   left as News comes in from the right, and last News fades into the dark
+   as the footer rises up over it.
+   ============================================================ */
 @media (min-width: 900px) {
   .about-scene.is-sideways .about-scene__pin {
-    opacity: calc(1 - var(--about-exit, 0));
+    opacity: clamp(0, calc(1 - var(--about-exit, 0) * 2), 1);
   }
 
-  #festivals.is-rising {
+  .fest-scene {
     position: relative;
     z-index: 2;
+  }
+
+  .fest-scene.is-sideways {
+    /* starts under About me's last screen; then a screen held, the hold,
+       the crossfade and the hold again (1.15 screens), and the footer's
+       screen */
+    height: 315vh;
+    height: 315dvh;
     margin-top: -100vh;
     margin-top: -100dvh;
-    opacity: clamp(0, calc(var(--festivals-in, 1) * 1.4), 1);
-    transform: translate3d(0, calc((1 - var(--festivals-in, 1)) * 24px), 0);
   }
 
-  #festivals {
-    padding-top: 40px;
+  .fest-scene.is-sideways .fest-scene__pin {
+    position: sticky;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    opacity: clamp(0, calc(1 - var(--scene-exit, 0) * 1.25), 1);
   }
 
-  #festivals .section-title {
+  .fest-scene.is-sideways .fest-scene__track {
+    position: relative;
+    width: 100vw;
+    height: 100%;
+  }
+
+  .fest-scene.is-sideways #festivals,
+  .fest-scene.is-sideways #news {
+    position: absolute;
+    display: flex;
+    box-sizing: border-box;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin: 0;
+    padding: clamp(40px, 7vh, 72px) max(var(--gutter), calc((100vw - 900px) / 2)) 40px;
+    clip-path: none;
+    will-change: opacity, transform;
+  }
+
+  .fest-scene.is-sideways [data-zoom]::before {
+    display: none;
+  }
+
+  .fest-scene.is-sideways #festivals {
+    opacity: clamp(
+      0,
+      min(var(--fest-in, 1), 1 - var(--scene-progress, 0) * 1.7),
+      1
+    );
+    transform: translate3d(calc(var(--scene-progress, 0) * -8vw), 0, 0);
+  }
+
+  .fest-scene.is-sideways #news {
+    opacity: clamp(0, calc((var(--scene-progress, 0) - 0.3) * 1.75), 1);
+    transform: translate3d(calc((1 - var(--scene-progress, 0)) * 10vw), 0, 0);
+    pointer-events: none;
+  }
+
+  .fest-scene.is-sideways.is-news #news {
+    pointer-events: auto;
+  }
+
+  .fest-scene.is-sideways.is-news #festivals {
+    pointer-events: none;
+  }
+
+  #festivals .section-title,
+  #news .section-title {
     margin-bottom: 36px;
+  }
+
+  /* the footer rises over the fading News */
+  .cinematic-footer.is-rising {
+    position: relative;
+    z-index: 3;
+    margin-top: -100vh;
+    margin-top: -100dvh;
+    opacity: clamp(0, calc((var(--footer-in, 1) - 0.25) * 1.6), 1);
   }
 }
