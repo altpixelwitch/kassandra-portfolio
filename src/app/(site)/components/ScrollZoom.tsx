@@ -30,8 +30,7 @@ const TARGETS = [
   '.about__quote',
   '.about__chapter',
   '.legal-page > section',
-  '.contact-page__methods',
-  '.contact-page__form',
+  // Contact form stays fully visible; no sliding window or fade when scrolling.
   '.works-page__empty',
 ].join(',')
 
