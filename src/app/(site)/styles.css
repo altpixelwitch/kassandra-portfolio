@@ -10178,3 +10178,20 @@ body::-webkit-scrollbar {
     padding-top: 12px;
   }
 }
+
+/* Her portrait and its frame can't be pressed and held, dragged or selected
+   to save the picture (Emma). Touches pass through to the frame, so the
+   ripple and the words still answer them. */
+.profile__portrait,
+.profile__frame {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-stage__portrait,
+.about-qs__portrait {
+  -webkit-touch-callout: none;
+  user-select: none;
+}

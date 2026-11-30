@@ -85,6 +85,9 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
             <span className="profile__photo-window">
               <Image
                 alt="Kassandra Stanley Shostle"
+                draggable={false}
+                fetchPriority="high"
+                loading="eager"
                 className={`profile__portrait profile__portrait--${biography.portraitPosition || 'center'}`}
                 height="686"
                 sizes="(min-width: 900px) 300px, 60vw"

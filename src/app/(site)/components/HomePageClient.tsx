@@ -752,6 +752,8 @@ export default function HomePageClient({
                   <figure className="profile__photo">
                     <span className="profile__photo-window">
                       <Image
+                        draggable={false}
+                        loading="eager"
                         className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
                         src={
                           biography.portrait?.url || '/images/kassandra-stanley-shostle-headshot.jpeg'
