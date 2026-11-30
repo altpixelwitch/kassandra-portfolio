@@ -6003,3 +6003,35 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
+/* ============================================================
+   About me on the homepage, on phones: her logo and name lead the
+   section, then her framed picture, then the "About me" heading under
+   the picture, then her roles and words. The panel and profile boxes
+   step aside (display: contents) so all four can be put in this order.
+   ============================================================ */
+@media (max-width: 640px) {
+  #profile .panel,
+  #profile .profile--home {
+    display: contents;
+  }
+
+  #profile .profile__name--logo {
+    order: 1;
+    margin: 0 auto 26px;
+  }
+
+  #profile .profile__photo {
+    order: 2;
+    margin: 0 auto;
+  }
+
+  #profile .section-title {
+    order: 3;
+    margin: 26px 0 14px;
+  }
+
+  #profile .profile__text {
+    order: 4;
+  }
+}
+
