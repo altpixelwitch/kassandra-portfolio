@@ -340,7 +340,6 @@ function FestNewsScene({ children }: { children: ReactNode }) {
   useEffect(() => {
     const scene = sceneRef.current
     if (!scene) return
-    const pin = scene.querySelector<HTMLElement>('.fest-scene__pin')
     const footer = document.querySelector<HTMLElement>('.cinematic-footer')
     const wide = window.matchMedia('(min-width: 900px)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -357,9 +356,8 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       const top = scene.getBoundingClientRect().top
       // while it comes up under About me's last screen it stays put; until
       // it is shown it is hidden and lets the mouse through to the portrait
-      // it sits a whole screen under About me's last stretch (whose pinned
-      // screen is a whole screen tall), and shows as About me goes
-      if (pin) pin.style.transform = top > 0 && top < vh ? `translate3d(0, ${-top}px, 0)` : ''
+      // its screen is fixed to the window (styles.css), so nothing has to
+      // chase the scroll; it shows as About me goes
       scene.classList.toggle('is-shown', top < EXIT * 0.65 * vh)
       const scrolled = Math.max(0, -top)
       scene.classList.toggle('is-news', scrolled > SWAP * vh)
@@ -374,7 +372,6 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       footer?.classList.toggle('is-rising', sideways)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
-      if (pin && !sideways) pin.style.transform = ''
       if (sideways) {
         window.addEventListener('scroll', onScroll, { passive: true })
         window.addEventListener('resize', onScroll)
