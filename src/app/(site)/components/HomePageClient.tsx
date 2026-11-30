@@ -231,9 +231,8 @@ function AboutScene({ children }: { children: ReactNode }) {
     let overflow = 0
     const measure = () => {
       if (!bio || !bioBody) return
-      const style = getComputedStyle(bio)
-      const need =
-        bioBody.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+      // 48px above and below, as the tall layout sets in styles.css
+      const need = bioBody.offsetHeight + 96
       overflow = Math.max(0, Math.ceil(need - window.innerHeight))
       scene.style.height = overflow ? `calc(165dvh + ${overflow}px)` : ''
       scene.classList.toggle('is-tall', overflow > 0)
