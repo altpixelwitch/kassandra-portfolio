@@ -2190,6 +2190,8 @@ main {
   align-items: center;
   justify-content: center;
   padding: 24px max(16px, 3vw);
+  /* One size for the image, celestial overlay and measured spacing. */
+  --entrance-logo-w: min(130vw, 62svh, 1400px);
 }
 
 /* The KS XIII logo, exactly as supplied. Only its size is set; the file
@@ -2199,19 +2201,21 @@ main {
 .garden__float {
   position: relative;
   display: block;
+  /* The source PNG has 2.6% transparent space under the oval.
+     Remove that from the layout, not by pulling ENTER over the drawing. */
+  margin-bottom: calc(var(--entrance-logo-w) * -0.026);
   line-height: 0;
   animation: garden-float 9s ease-in-out infinite;
   will-change: transform;
 }
 
 .garden__logo {
-  --logo-w: min(130vw, 62svh, 1400px);
+  --logo-w: var(--entrance-logo-w);
   display: block;
   width: var(--logo-w);
   max-width: none;
   height: auto;
   margin-inline: calc(var(--logo-w) * -0.186);
-  filter: url('#garden-bone-ink');
   opacity: 0;
   transition: opacity 900ms ease;
   user-select: none;
@@ -2225,7 +2229,7 @@ main {
 /* The celestial light over the opening logo: the same square as the image
    (which is pulled in by its negative margins), floating with it */
 .garden__light {
-  --logo-w: min(130vw, 62svh, 1400px);
+  --logo-w: var(--entrance-logo-w);
   position: absolute;
   top: 0;
   left: calc(var(--logo-w) * -0.186);
@@ -2259,7 +2263,7 @@ main {
   }
 }
 
-/* Enter: plain white lettering with a small oxblood dot either side */
+/* Enter: Morpheus from the original opening preview, without red dots. */
 .garden__enter {
   position: relative;
   display: inline-flex;
@@ -2269,14 +2273,15 @@ main {
   padding: 6px 4px;
   border: 0;
   background: none;
-  color: #b5aa99;
-  font-family: var(--name);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
+  color: var(--bone);
+  font-family: 'Morpheus', Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
   text-transform: uppercase;
-  margin-top: 0px;
+  /* A consistent visible gap below the actual oval, not its transparent PNG box. */
+  margin-top: 16px;
   cursor:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 16c-.2 5-2.5 9.2-6.5 13' fill='none' stroke='%231b6b50' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M12 23c-3-1.5-4.7.4-4.8 2.4 2.8.3 4.5-.6 5.6-2.1' fill='%230b3d2e'/%3E%3Cpath d='M16 5c2.8-3.3 7.1-1.3 6.8 2.6 4.2.2 5.1 4.6 1.8 7-1 4-5.2 5.1-8.2 2.7-3 3-7.7 1.3-7.9-2.6-4-1.5-3.2-6.2.6-7C9.3 3.8 13.3 2 16 5Z' fill='%23761725' stroke='%23430a13' stroke-width='.8'/%3E%3Cpath d='M16 7c2-2 4.7-.2 3.8 2.2 2.8-.2 3.5 2.8 1.3 4.2-.4 2.5-3.2 2.7-4.7 1-1.8 1.7-4.4.3-3.8-2.1-2.2-1.3-.9-4 1.4-3.7.2-1.2.9-1.8 2-1.6Z' fill='%23912a38'/%3E%3Ccircle cx='16.2' cy='11.2' r='1.6' fill='%23430a13'/%3E%3C/svg%3E")
       16 12,
@@ -2333,13 +2338,12 @@ main {
    width rather than four-fifths), and Enter a fraction further below it.
    The light over the logo takes the same size, so it stays on the drawing. */
 @media (max-width: 640px) {
-  .garden__logo,
-  .garden__light {
-    --logo-w: min(105vw, 54svh, 1400px);
+  .garden__inner {
+    --entrance-logo-w: min(105vw, 54svh, 1400px);
   }
 
   .garden__enter {
-    margin-top: 4px;
+    font-size: 18px;
   }
 }
 
@@ -6164,30 +6168,10 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* Laptops and larger: on the opening screen the logo a little smaller, and
-   Enter larger and in Candelabra, like her first name (Emma's request). The
-   light over the logo takes the same size, so it stays on the drawing. */
+/* Desktop opening: Claude preview's crest scale with legible Morpheus ENTER. */
 @media (min-width: 1024px) {
-  .garden__logo,
-  .garden__light {
-    --logo-w: min(130vw, 52svh, 1400px);
-  }
-
   .garden__enter {
-    gap: 0.7em;
-    margin-top: -10px;
-    font-family: 'Candelabra', var(--name);
-    font-size: 30px;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-indent: 0.06em;
-    text-transform: none;
-  }
-
-  .garden__enter::before,
-  .garden__enter::after {
-    width: 4px;
-    height: 4px;
+    font-size: 22px;
   }
 }
 
@@ -6286,18 +6270,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* Phones and tablets: the opening screen's Enter in Candelabra too, in
-   ordinary capitals, at a size it can be read (laptops are set above) */
-@media (max-width: 1023px) {
-  .garden__enter {
-    gap: 0.7em;
-    font-size: 22px;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-indent: 0.06em;
-    text-transform: none;
-  }
-}
+/* Phones and tablets retain the same Morpheus lettering and measured gap. */
 
 /* Homepage section titles (Films, About me, Festivals & Awards, News)
    larger, and Films sits higher in its section (Emma's request) */
