@@ -779,6 +779,7 @@ main {
 #works .section-title {
   margin-bottom: 28px;
   transform: translateY(-10%);
+  text-align: left;
 }
 
 .section-title__kicker {
