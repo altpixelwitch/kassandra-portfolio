@@ -39,20 +39,18 @@ import {
 
 /* Timeline, in seconds after Enter */
 export const GROW = 2.7 // the vines reach the edges of the screen
-export const POP = 0.5 // a rose takes this long to open
-export const COVER_START = 0.45 // the carpet begins to bloom, close behind the vines
-export const COVER_END = 3.9 // every pixel is covered by now
-export const HOLD = 0.45 // the screen stays fully engulfed for a moment
-export const REVEAL = 1.9 // the garden un-grows, uncovering the homepage
+export const POP = 0.65 // deliberate unfolding, not a springy pop
+export const COVER_START = 0.65 // first let stems reach out from the oval
+export const COVER_END = 3.95 // full coverage before the homepage is revealed
+export const HOLD = 0.45 // a brief held tableau
+export const REVEAL = 2.2 // roses close and vines withdraw to reveal the homepage
 export const END = COVER_END + HOLD + REVEAL
 const REVEAL_AT = COVER_END + HOLD
-const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
+const WILT = 0.65 // slower, natural closing rather than sudden disappearance
 
-/* Flat colours, like cut paper. The roses and leaves are drawn in
-   gardenArt.ts (every rose filled with exactly the red of "STANLEY
-   SHOSTLE", #761725); the vines are deep jade (#28634F) and the foliage
-   under the carpet the same jade in shade */
-const VINE_DEEP = '#1d4739' // the deep jade (#28634F) in shade, under the carpet
+/* Original roses stay exactly #761725, the site's surname oxblood.
+   The coverage behind them is dark woodland ink rather than saturated jade. */
+const VINE_DEEP = '#172f27'
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
@@ -106,11 +104,10 @@ export { makeRandom }
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 export const easeInOut = (p: number) =>
   p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
-/* Springs a little past full size, then settles: the pop of a rose opening */
-const popOut = (p: number) => {
-  const c1 = 1.9
-  const c3 = c1 + 1
-  return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2)
+/* A petal unfurls without the elastic overshoot or toy-like bounce. */
+const unfold = (p: number) => {
+  const u = clamp01(p)
+  return u * u * (3 - 2 * u)
 }
 
 /* Turns the logo's box on screen into seeds and an oval for the garden.
@@ -280,7 +277,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
         len: cell * (0.55 + rand() * 0.3),
         rot: a + side * (0.7 + rand() * 0.4),
         t: t + 0.06,
-        look: leafLook(rand() < 0.7 ? 0 : 1, rand),
+        look: leafLook(rand() < 0.65 ? 1 : 2, rand),
       })
     return true
   }
@@ -385,15 +382,15 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
       addCurl(tip.x, tip.y, tip.a + (rand() < 0.5 ? 1 : -1) * (0.9 + rand() * 0.4), tip.t, 0.75)
 
     /* leaves either side of the stem */
-    if (tip.steps % 2 === 0 && rand() < 0.6 && !insideOval(tip.x, tip.y, oval, 1, cell * 0.9)) {
+    if (tip.steps % 3 === 0 && rand() < 0.55 && !insideOval(tip.x, tip.y, oval, 1, cell * 0.9)) {
       tip.side = -tip.side
       leaves.push({
         x: tip.x,
         y: tip.y,
-        len: cell * (0.7 + rand() * 0.45),
+        len: cell * (0.58 + rand() * 0.38),
         rot: tip.a + tip.side * (0.6 + rand() * 0.45),
         t: tip.t,
-        look: leafLook(rand() < 0.75 ? 0 : 1, rand),
+        look: leafLook(rand() < 0.5 ? 1 : 2, rand),
       })
     }
 
@@ -548,22 +545,24 @@ function growCarpet(oval: Oval, w: number, h: number) {
     const lift = ring <= 1.15 ? 1 : ring >= 1.6 ? 0 : (1.6 - ring) / 0.45
     const dense = density(x, y) * (1 - lift) + (0.78 + density(x, y) * 0.22) * lift
     patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
-    /* dark, pointed leaves over the patch: more of them where there are no
-       roses, so the looser places read as foliage rather than gaps */
-    const nLeaves = dense < 0.35 ? 3 : 2
-    for (let j = 0; j < nLeaves; j++)
+    /* Leaves emerge as paired shoots from one concealed base, rather than
+       individual bright fragments randomly scattered across the rose faces. */
+    const baseX = x + (rand() - 0.5) * s * 0.14
+    const baseY = y + (rand() - 0.5) * s * 0.14
+    const spray = rand() * Math.PI * 2
+    for (const side of [-1, 1])
       leaves.push({
-        x: x + (rand() - 0.5) * s * 0.4,
-        y: y + (rand() - 0.5) * s * 0.4,
-        len: s * (0.75 + rand() * 0.45),
-        rot: rand() * Math.PI * 2,
-        t: t - 0.1 + rand() * 0.06,
-        look: leafLook(rand() < 0.4 ? 2 : 1, rand),
+        x: baseX,
+        y: baseY,
+        len: s * (0.56 + rand() * 0.32),
+        rot: spray + side * (0.55 + rand() * 0.18),
+        t: t - 0.12 + rand() * 0.03,
+        look: leafLook(rand() < 0.45 ? 1 : 2, rand),
         out: out + 0.04,
       })
     /* roses gather where the field is dense and thin out where it is not */
     if (rand() < 0.2 + dense * 0.85) {
-      const pic = pickRose(rand, dense > 0.6 ? [0.08, 0.32, 0.5, 0.1] : [0.26, 0.28, 0.24, 0.22])
+      const pic = pickRose(rand, dense > 0.6 ? [0.12, 0.42, 0.38, 0.08] : [0.26, 0.4, 0.26, 0.08])
       const size = s * (0.42 + rand() * 0.3 + dense * 0.18) * (isBud(pic) ? 0.75 : 1)
       roses.push({
         x: x + (rand() - 0.5) * s * 0.25,
@@ -586,17 +585,6 @@ function growCarpet(oval: Oval, w: number, h: number) {
           out: out + 0.14,
         })
     }
-    /* and a brighter leaf now and then, laid over a rose's edge */
-    if (rand() < 0.4)
-      leaves.push({
-        x: x + (rand() - 0.5) * s * 0.6,
-        y: y + (rand() - 0.5) * s * 0.6,
-        len: s * (0.5 + rand() * 0.35),
-        rot: rand() * Math.PI * 2,
-        t: t + 0.12 + rand() * 0.1,
-        look: leafLook(0, rand),
-        out: out + 0.08,
-      })
   }
   /* later blooms land on top of earlier ones */
   const byTime = <T extends { t: number }>(a: T, b: T) => a.t - b.t
@@ -633,7 +621,7 @@ const wilt = (out: number | undefined, c: number) =>
   out === undefined ? 0 : easeInOut(clamp01((c - out) / WILT))
 
 function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number, img: CanvasImageSource) {
-  const s = popOut(clamp01((c - l.t) / 0.32)) * (1 - wilt(l.out, c))
+  const s = unfold((c - l.t) / 0.4) * (1 - wilt(l.out, c))
   const len = l.len * s
   if (len <= 0.5) return
   const cos = Math.cos(l.rot)
@@ -646,10 +634,11 @@ function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number,
 function paintRose(g: CanvasRenderingContext2D, r: Bloom, c: number, dpr: number) {
   const p = clamp01((c - r.t) / POP)
   const q = wilt(r.out, c)
-  const s = popOut(p) * (1 - q)
+  const s = unfold(p) * (1 - q)
   if (s <= 0.01) return
-  /* it turns as it opens, and turns back the same way as it closes */
-  const rot = r.rot - (1 - p) * 1.4 - q * 1.4
+  /* Only a slight natural twist as the bud opens; no rotating/swirling
+     backwards when petals close. The shrink is the reverse of the bloom. */
+  const rot = r.rot - (1 - p) * 0.12
   /* the sprite's rose is ROSE_R across its widest scallop */
   const k = (r.r / ROSE_R) * s
   const cos = Math.cos(rot)
@@ -722,7 +711,7 @@ export function createPainter(
   garden.carpet.leaves.forEach((l) =>
     items.push({
       t: l.t,
-      settle: l.t + 0.32,
+      settle: l.t + 0.4,
       gone: (l.out ?? Infinity) + WILT,
       paint: (ctx, c) => paintLeaf(ctx, l, c, dpr, getArt().leaves[l.look]),
     }),
@@ -743,7 +732,7 @@ export function createPainter(
   /* When the last vine, leaf or rose on the vines has finished growing */
   let vinesDone = 0
   for (const vn of garden.vines) vinesDone = Math.max(vinesDone, vn.pts[vn.pts.length - 1]?.t ?? 0)
-  for (const l of garden.leaves) vinesDone = Math.max(vinesDone, l.t + 0.32)
+  for (const l of garden.leaves) vinesDone = Math.max(vinesDone, l.t + 0.4)
   for (const r of garden.roses) vinesDone = Math.max(vinesDone, r.t + POP)
   for (const th of garden.thorns) vinesDone = Math.max(vinesDone, th.t + 0.25)
 
