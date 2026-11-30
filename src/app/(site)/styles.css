@@ -9862,3 +9862,20 @@ body::-webkit-scrollbar {
     margin-top: 14px;
   }
 }
+
+/* Phones: the green line moves from the top of the Festivals table to the
+   end of her bio, closing it before Festivals & Awards begins (Emma) */
+@media (max-width: 700px) {
+  .awards-table tr:first-child {
+    border-top: 0;
+  }
+
+  #bio.about-scene__panel::after {
+    display: block;
+    align-self: stretch;
+    height: 1px;
+    margin: 40px 22px 0;
+    background: color-mix(in srgb, var(--emerald-bright) 45%, transparent);
+    content: '';
+  }
+}
