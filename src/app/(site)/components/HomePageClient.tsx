@@ -676,8 +676,8 @@ export default function HomePageClient({
                 two equal columns, the first paragraph set large on its own */}
             <div className="profile profile--home profile--bio">
               <KassandraLogo as="h3" className="profile__name profile__name--logo" />
-              <p className="bio-place">Based in Paris</p>
               <div className="bio-col bio-col--first">
+                <p className="bio-place">Based in Paris</p>
                 <p className="bio-lede">{ABOUT_KASS[1]}</p>
               </div>
               <div className="bio-col bio-col--second">
