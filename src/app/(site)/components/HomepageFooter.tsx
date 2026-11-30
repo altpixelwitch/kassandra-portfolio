@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { socialLinks } from './SocialLinks'
+import { navigateHome } from './homeNavigation'
 
 /* The final screen is its own closing-credit scene. The original KS XIII
    illustration is used untouched; only its surroundings animate. */
@@ -131,16 +132,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
         <nav className="cinematic-footer__legal" aria-label="Legal information">
           {legalLinks.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
         </nav>
-        <a
-          className="cinematic-footer__rewind"
-          href="#home"
-          onClick={(event) => {
-            // Go straight back to the opening film frame, rather than rely on
-            // the hash anchor inside the homepage's sticky scroll scenes.
-            event.preventDefault()
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-          }}
-        >
+        <a className="cinematic-footer__rewind" href="/#home" onClick={navigateHome}>
           REWIND <span aria-hidden="true">↑</span>
         </a>
       </div>
