@@ -9269,3 +9269,12 @@ body::-webkit-scrollbar {
     z-index: 61;
   }
 }
+
+/* The showreel at the top of the homepage gets the same oxblood glow as the
+   Selected Works film (Emma): a faint red edge and a soft red light
+   spreading below it */
+.hero .hero__frame {
+  box-shadow:
+    0 0 0 1px rgb(163 40 58 / 35%),
+    0 30px 120px rgb(122 24 38 / 45%);
+}
