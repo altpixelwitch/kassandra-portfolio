@@ -7248,7 +7248,8 @@ html:lang(ar) body * {
    it all lines up on two lines: her name (STANLEY SHOSTLE centred under
    Kassandra) top left with BASED IN PARIS top right on the surname's
    baseline; then both columns of her words starting on the same line,
-   the first paragraph (19px) on the left, the rest (16px) on the right. All in Inter (the face of
+   the large first paragraph (17.1px) and the next (16px) on the left, the
+   rest (16px) on the right. All in Inter (the face of
    the old green roles line), regular, off-white. Phones: one column,
    BASED IN PARIS under her name.
    ============================================================ */
@@ -7278,7 +7279,7 @@ html:lang(ar) body * {
   grid-row: 1;
   justify-self: start;
   align-self: last baseline;
-  font-size: 38px;
+  font-size: 45.6px;
 }
 
 /* STANLEY SHOSTLE centred under the width of "Kassandra" */
@@ -7334,7 +7335,7 @@ html:lang(ar) body * {
 }
 
 .bio-col p.bio-lede {
-  font-size: 19px;
+  font-size: 17.1px;
   line-height: 1.5;
 }
 
@@ -7344,7 +7345,7 @@ html:lang(ar) body * {
 
 @media (min-width: 900px) {
   #bio .profile--bio .profile__name--logo {
-    font-size: clamp(32px, 3.125vw, 49px); /* half the earlier size (Emma) */
+    font-size: clamp(38.4px, 3.75vw, 58.8px); /* 20% up (Emma) */
   }
 
   /* when her words are taller than the screen they start at the top and,
@@ -7397,6 +7398,6 @@ html:lang(ar) body * {
   }
 
   .bio-col p.bio-lede {
-    font-size: 18px;
+    font-size: 16.2px;
   }
 }
