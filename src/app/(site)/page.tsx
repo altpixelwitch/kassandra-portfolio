@@ -3,7 +3,8 @@ import HomePageClient, {
   type HomeNews,
   type HomeWork,
 } from './components/HomePageClient'
-import { getBiography, getHomepage, getPublishedNews } from '@/lib/content'
+import { getBiography, getHomepage, getPublishedAwards, getPublishedNews } from '@/lib/content'
+import { toAwardRow } from './components/AwardsTable'
 import { getPublishedWorks } from '@/lib/works'
 import type { Media, Work } from '@/payload-types'
 
@@ -17,12 +18,15 @@ function serializeMedia(value: number | string | Media | null | undefined) {
 }
 
 export default async function HomePage() {
-  const [works, homepage, biography, publishedNews] = await Promise.all([
+  const [works, homepage, biography, publishedNews, publishedAwards] = await Promise.all([
     getPublishedWorks(),
     getHomepage(),
     getBiography(),
     getPublishedNews(),
+    getPublishedAwards(),
   ])
+  // the homepage shows the top five; the Festivals & Awards page shows all
+  const awards = publishedAwards.slice(0, 5).map(toAwardRow)
   const selectedFilm =
     homepage.featuredFilm && typeof homepage.featuredFilm === 'object'
       ? (homepage.featuredFilm as Work)
@@ -74,6 +78,7 @@ export default async function HomePage() {
 
   return (
     <HomePageClient
+      awards={awards}
       biography={biographyData}
       featuredVideo={featuredVideo}
       featuredWork={featuredWork}

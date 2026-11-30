@@ -7655,3 +7655,118 @@ body:has(.cinematic-footer) .legal-footer__bar {
     transform: translateY(36px);
   }
 }
+
+/* ============================================================
+   Festivals & Awards as a table (AwardsTable.tsx, Emma's request): the top
+   five on the homepage, all of them on the Festivals & Awards page. Quiet
+   hairlines between rows, jade column headings, the festival's name in
+   the off-white of the lettering. Phones: each row stacks.
+   ============================================================ */
+.awards-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.awards-table thead th {
+  padding: 0 18px 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--emerald-bright) 45%, transparent);
+  color: var(--emerald-bright);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.awards-table tbody th,
+.awards-table tbody td {
+  padding: 16px 18px 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--bone) 16%, transparent);
+  vertical-align: top;
+}
+
+.awards-table tbody th {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.awards-table tbody td:first-child,
+.awards-table tbody td:nth-child(3),
+.awards-table tbody td:last-child {
+  color: var(--bone-dim);
+}
+
+.awards-table__more {
+  margin-top: 28px;
+}
+
+.awards-page__table {
+  width: min(100% - 2 * var(--gutter), 1080px);
+  margin: 0 auto clamp(64px, 10vh, 120px);
+}
+
+@media (max-width: 700px) {
+  .awards-table thead {
+    display: none;
+  }
+
+  .awards-table,
+  .awards-table tbody,
+  .awards-table tr {
+    display: block;
+  }
+
+  .awards-table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--bone) 16%, transparent);
+  }
+
+  .awards-table tr:first-child {
+    border-top: 1px solid color-mix(in srgb, var(--emerald-bright) 45%, transparent);
+  }
+
+  .awards-table tbody th,
+  .awards-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .awards-table tbody td:empty {
+    display: none;
+  }
+
+  /* festival first and largest, then the award, then the details */
+  .awards-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .awards-table tbody th {
+    order: 1;
+    font-size: 16px;
+  }
+
+  .awards-table tbody td:nth-child(4) {
+    order: 2;
+  }
+
+  .awards-table tbody td:nth-child(3) {
+    order: 3;
+  }
+
+  .awards-table tbody td:first-child {
+    order: 4;
+  }
+
+  .awards-table tbody td:last-child {
+    order: 5;
+  }
+}

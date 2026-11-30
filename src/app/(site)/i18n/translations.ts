@@ -5,6 +5,15 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Year": "Année",
+    "Festival": "Festival",
+    "Award": "Prix",
+    "Location": "Lieu",
+    "Winner": "Lauréate",
+    "Official Selection": "Sélection officielle",
+    "Nominee": "Nommée",
+    "Honourable Mention": "Mention honorable",
+    "All festivals & awards": "Tous les festivals et prix",
     "Award-winning": "Primée",
     "Filmmaker": "Cinéaste",
     "Screenwriter": "Scénariste",
@@ -210,6 +219,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Year": "Год",
+    "Festival": "Фестиваль",
+    "Award": "Награда",
+    "Location": "Место",
+    "Winner": "Победитель",
+    "Official Selection": "Официальный отбор",
+    "Nominee": "Номинант",
+    "Honourable Mention": "Почётное упоминание",
+    "All festivals & awards": "Все фестивали и награды",
     "Award-winning": "Отмеченная наградами",
     "Filmmaker": "Режиссёр",
     "Screenwriter": "Сценарист",
@@ -415,6 +433,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Year": "Año",
+    "Festival": "Festival",
+    "Award": "Premio",
+    "Location": "Lugar",
+    "Winner": "Ganadora",
+    "Official Selection": "Selección oficial",
+    "Nominee": "Nominada",
+    "Honourable Mention": "Mención honorífica",
+    "All festivals & awards": "Todos los festivales y premios",
     "Award-winning": "Premiada",
     "Filmmaker": "Cineasta",
     "Screenwriter": "Guionista",
@@ -620,6 +647,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Year": "Jahr",
+    "Festival": "Festival",
+    "Award": "Preis",
+    "Location": "Ort",
+    "Winner": "Gewinnerin",
+    "Official Selection": "Offizielle Auswahl",
+    "Nominee": "Nominiert",
+    "Honourable Mention": "Lobende Erwähnung",
+    "All festivals & awards": "Alle Festivals und Preise",
     "Award-winning": "Preisgekrönte",
     "Filmmaker": "Filmemacherin",
     "Screenwriter": "Drehbuchautorin",
@@ -825,6 +861,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Year": "Anno",
+    "Festival": "Festival",
+    "Award": "Premio",
+    "Location": "Luogo",
+    "Winner": "Vincitrice",
+    "Official Selection": "Selezione ufficiale",
+    "Nominee": "Candidata",
+    "Honourable Mention": "Menzione d’onore",
+    "All festivals & awards": "Tutti i festival e premi",
     "Award-winning": "Pluripremiata",
     "Filmmaker": "Regista",
     "Screenwriter": "Sceneggiatrice",
@@ -1030,6 +1075,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Year": "年",
+    "Festival": "映画祭",
+    "Award": "賞",
+    "Location": "開催地",
+    "Winner": "受賞",
+    "Official Selection": "正式出品",
+    "Nominee": "ノミネート",
+    "Honourable Mention": "特別賞",
+    "All festivals & awards": "すべての映画祭と受賞",
     "Award-winning": "受賞歴のある",
     "Filmmaker": "映画監督",
     "Screenwriter": "脚本家",
@@ -1235,6 +1289,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Year": "연도",
+    "Festival": "영화제",
+    "Award": "수상",
+    "Location": "장소",
+    "Winner": "수상",
+    "Official Selection": "공식 초청",
+    "Nominee": "후보",
+    "Honourable Mention": "특별 언급",
+    "All festivals & awards": "모든 영화제와 수상",
     "Award-winning": "수상 경력의",
     "Filmmaker": "영화감독",
     "Screenwriter": "시나리오 작가",
@@ -1440,6 +1503,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Year": "年份",
+    "Festival": "电影节",
+    "Award": "奖项",
+    "Location": "地点",
+    "Winner": "获奖",
+    "Official Selection": "官方入选",
+    "Nominee": "提名",
+    "Honourable Mention": "荣誉提名",
+    "All festivals & awards": "全部电影节与奖项",
     "Award-winning": "屡获殊荣的",
     "Filmmaker": "电影导演",
     "Screenwriter": "编剧",
@@ -1645,6 +1717,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    "Year": "السنة",
+    "Festival": "المهرجان",
+    "Award": "الجائزة",
+    "Location": "المكان",
+    "Winner": "فائزة",
+    "Official Selection": "الاختيار الرسمي",
+    "Nominee": "مرشحة",
+    "Honourable Mention": "تنويه شرفي",
+    "All festivals & awards": "كل المهرجانات والجوائز",
     "Award-winning": "حائزة على جوائز",
     "Filmmaker": "مخرجة",
     "Screenwriter": "كاتبة سيناريو",
