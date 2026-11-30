@@ -13,8 +13,8 @@
 
    Colour stays flat, like cut paper. Every rose is filled with exactly the
    red of "STANLEY SHOSTLE" (#761725) and its lines and inner shadows are
-   only darker shades of it. Leaves are long and pointed, in a soft muted jade
-   and two shades of it, with a midrib.
+   only darker shades of it. Leaves are long and pointed, in a muted jade
+   (#519B80) and two shades of it, with a midrib.
    ------------------------------------------------------------------ */
 
 import { makeRandom } from './garden-random'
@@ -25,13 +25,13 @@ const ROSE_LINE = '#4f0e19' // pen lines
 const ROSE_DEEP = '#3d0a13' // the darkest hollows
 const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
 
-/* Foliage is a soft, muted jade (Emma's request): the site's jade (#50c878)
-   with its saturation and brightness taken down and turned a touch away
-   from turquoise, so the red roses stay dominant. The same green in shade
-   for leaves further back, and darker veins, keep its depth. */
-export const VINE = '#43744f' // the muted jade in shade, for stems
-const LEAF_GREENS = ['#55a768', '#4e865b', '#3d6a48']
-const LEAF_RIB = ['#365d40', '#305238', '#43744f']
+/* Foliage, in Emma's exact colours: leaves in a muted jade (#519B80) and
+   stems and vines in a deep jade (#28634F). Leaves further back are the
+   same jade in shade and the veins darker still, so the foliage keeps its
+   depth; nothing in the garden is a brighter or bluer green than #519B80. */
+export const VINE = '#28634F' // deep jade, for stems and vines
+const LEAF_GREENS = ['#519B80', '#44826c', '#376957'] // muted jade, then the same in shade
+const LEAF_RIB = ['#315d4d', '#2a5143', '#28634F']
 
 /* Each rose picture is a square; the rose itself is ROSE_R from its centre
    to its widest petal, which is how garden.ts sizes it */
