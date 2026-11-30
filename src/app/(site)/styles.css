@@ -7530,12 +7530,18 @@ body:has(.cinematic-footer) .legal-footer .legal-footer__socials .drawer__social
   width: 23px;
 }
 
-/* The closing frame remains a distinct final scene after the films/news.
-   Separate the two scenes with deliberate scroll space; compress only the
-   contents INSIDE the footer, not the boundary between sections. */
+/* Final scene is a full viewport, not a short footer below News.
+   Its legal/social bar is rendered immediately after this emblem section,
+   so reserve that bar's minimum 112px height within the final screen.
+   When scrolled fully down, News is therefore above the viewport. */
 body:has(.cinematic-footer) .cinematic-footer {
   position: relative;
-  margin-top: clamp(96px, 12vw, 160px);
+  box-sizing: border-box;
+  display: flex;
+  min-height: calc(100svh - 112px);
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
   padding-top: clamp(18px, 2.4vw, 30px);
   padding-bottom: 4px;
   border-top: 0;
@@ -7556,6 +7562,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 }
 
 body:has(.cinematic-footer) .legal-footer {
+  min-height: 112px;
   row-gap: clamp(8px, 1.5vw, 16px);
   padding-top: 0;
   padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
@@ -7568,7 +7575,6 @@ body:has(.cinematic-footer) .legal-footer__bar {
 
 @media (max-width: 700px) {
   body:has(.cinematic-footer) .cinematic-footer {
-    margin-top: clamp(80px, 18vw, 120px);
     padding-top: 16px;
   }
 
