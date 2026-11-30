@@ -668,11 +668,8 @@ function paintPatch(
   g.drawImage(getArt().mats[p.variant], -FOLIAGE_MAT_SIZE / 2, -FOLIAGE_MAT_SIZE / 2)
 }
 
-/* Returns a painter for the four canvases, bottom to top:
-   - ground: the dark foliage patches that guarantee full coverage
-   - vines: so stems run over the foliage but pass behind the roses
-   - settled: roses and leaves that have finished opening, painted once
-   - carpet: roses and leaves still opening, redrawn each frame */
+/* Five compositing canvases, from ground to flowers. The project's own
+   rose artwork is always above every leaf, stem and foliage mat. */
 export function createPainter(
   groundCanvas: HTMLCanvasElement,
   settledCanvas: HTMLCanvasElement,
@@ -699,13 +696,11 @@ export function createPainter(
     ctx.clearRect(0, 0, cv.width, cv.height)
   }
 
-  /* The ground patches only ever grow while the garden grows, and they are
-     all one colour, so each frame simply paints the growing ones again,
-     larger, over themselves: nothing on the ground canvas is ever cleared */
+  /* The dark foliage mats settle completely before being cached. */
   const patches = garden.carpet.patches // already in time order
   let groundFrom = 0
   const paintGround = (c: number) => {
-    while (groundFrom < patches.length && patches[groundFrom].t + 0.3 <= c) {
+    while (groundFrom < patches.length && patches[groundFrom].t + 0.35 <= c) {
       paintPatch(gr, patches[groundFrom], c, dpr, garden.center)
       groundFrom++
     }
@@ -713,7 +708,7 @@ export function createPainter(
     gr.setTransform(1, 0, 0, 1, 0, 0)
   }
 
-  /* The carpet's leaves and roses in drawing order, in time order */
+  /* Leaves are cached separately; roses use the topmost flower layer. */
   type Item = {
     t: number
     settle: number
@@ -724,7 +719,7 @@ export function createPainter(
   garden.carpet.leaves.forEach((l) =>
     items.push({
       t: l.t,
-      settle: l.t + 0.32,
+      settle: l.t + 0.36,
       gone: (l.out ?? Infinity) + WILT,
       paint: (ctx, c) => paintLeaf(ctx, l, c, dpr, getArt().leaves[l.look]),
     }),
@@ -822,8 +817,7 @@ export function createPainter(
      each frame repaints whatever is still there, in the same order */
   let settledCleared = false
   const paintWilting = (c: number) => {
-    /* from here on every item changes each frame, so the settled flowers are
-       handed back to the carpet canvas and their own canvas is emptied */
+    /* During retreat the leaves shrink and the settled-leaf layer clears. */
     if (!settledCleared) {
       settledCleared = true
       d.setTransform(1, 0, 0, 1, 0, 0)
