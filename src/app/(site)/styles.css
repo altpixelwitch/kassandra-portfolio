@@ -9791,3 +9791,74 @@ body::-webkit-scrollbar {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* Phones, 30 November evening (Emma, from her screenshots) */
+@media (max-width: 640px) {
+  /* her name at the bottom of the film, centred, just above the roles */
+  .hero .hero__content .hero__name {
+    top: auto;
+    right: 0;
+    bottom: 34px;
+    left: 0;
+    width: max-content;
+    max-width: calc(100% - 28px);
+    margin-inline: auto;
+  }
+
+  /* the film on the first screen and the Vamp Ink still the same width,
+     dead centre on the screen */
+  #home.hero {
+    padding-inline: 12px;
+  }
+
+  #works .work__poster {
+    width: calc(100vw - 24px);
+    max-width: none;
+    margin-inline: calc(50% - 50vw + 12px);
+  }
+
+  /* "Selected Works" the size of "Kassandra" on the first screen, centred */
+  #works .section-title,
+  #works .section-title h2 {
+    text-align: center;
+  }
+
+  #works .section-title h2 {
+    font-size: min(11vw, 7svh);
+  }
+
+  /* no empty stretch between the film's details and its synopsis */
+  #works .work {
+    row-gap: 24px;
+  }
+
+  #works .work__eyebrow {
+    margin-bottom: 0;
+  }
+
+  #works .work__info .label-heading {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* (outranks the older film layout rules) */
+  main #works .work .work__info .work__eyebrow {
+    margin-bottom: 0;
+  }
+
+  /* her name in the bio the same size as on the first screen, and her
+     words straight beneath BASED IN PARIS */
+  #bio .profile--bio .profile__name--logo.kass-logo {
+    font-size: min(11vw, 7svh);
+  }
+
+  #bio .profile--bio .bio-col p.bio-place,
+  #bio .profile--bio .bio-col--first .bio-col p.bio-place {
+    margin-bottom: 16px;
+  }
+
+  #bio .profile--bio .bio-col--first {
+    margin-top: 14px;
+  }
+}
