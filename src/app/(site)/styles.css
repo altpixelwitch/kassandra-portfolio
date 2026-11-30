@@ -9720,3 +9720,21 @@ body::-webkit-scrollbar {
   font-family: 'Candelabra', 'Cormorant Garamond', Georgia, serif;
   font-synthesis: none;
 }
+
+/* Laptop: lift only the left column and tighten the film metadata gap. */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    translate: 0 -17px;
+  }
+  #works:has(.work) .work__poster,
+  #works:has(.work) .work__actions {
+    translate: 0 -20px;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__eyebrow {
+    margin: 0 0 6px;
+  }
+  #works:has(.work) .work__info .label-heading {
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+}
