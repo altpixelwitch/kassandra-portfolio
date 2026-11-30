@@ -75,8 +75,9 @@
 
   /* the site's background black, #030303 at Emma's request (was #151311) */
   --ink: #030303;
-  /* The opening screen's warm near-black, chosen for the oxblood KS XIII logo */
-  --entrance-ink: #151113;
+  /* The opening screen's black: the same #030303 as the rest of the site,
+     at Emma's request, so the reveal has no change of black */
+  --entrance-ink: #030303;
   --ink-raised: #1e1a18;
   /* Off-white, like aged paper: the colour of all the site's lettering and
      of the KS XIII logo (about 8:1 contrast on --ink). Its quieter partner
@@ -6180,22 +6181,24 @@ body:has(.contact-page__body) .contact-page__body {
 /* The first section, at Emma's request: her roles line along the top of the
    frame, and the About / Films links along the bottom, under her name */
 .hero .hero__roles {
-  top: clamp(8px, 1.5vh, 16px);
+  top: 5px;
   bottom: auto;
 }
 
 .hero .hero__nav {
   top: auto;
-  bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  bottom: -2px;
 }
 
 @media (max-width: 640px) {
   .hero .hero__roles {
-    top: 6px;
+    top: 3px;
   }
 
+  /* each link's 44px tap area may hang below the frame; the lettering
+     itself sits just inside the bottom edge */
   .hero .hero__nav {
-    bottom: 0;
+    bottom: -8px;
   }
 
   /* the links have 44px tap areas on phones, so her name sits a little

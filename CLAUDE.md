@@ -151,7 +151,7 @@ refuses a standalone build and the service crash-loops.
   homepage's first section (her name over the film) there is no emblem, and the name sits low in the frame above the roles line. The professional name stays Kassandra Stanley
   Shostle until Kass decides otherwise.
 - **The opening screen** (`CinematicEntrance.tsx` + `garden.ts`): only the KS XIII logo, floating
-  a few pixels, with a small ENTER beneath it on warm near-black (`--entrance-ink`). No name
+  a few pixels, with a small ENTER beneath it on the same #030303 black as the site (`--entrance-ink`). No name
   lettering, no other text. After ENTER, emerald vines grow out of the sprigs drawn in the logo
   and a carpet of foliage and oxblood roses blooms outward until **every pixel** is covered, then
   the garden un-grows the way it grew (roses and leaves close and shrink away from the edges in towards the middle, vines draw back), uncovering the homepage; the logo does not come back. There is no Skip button or Escape shortcut (Emma removed them;
