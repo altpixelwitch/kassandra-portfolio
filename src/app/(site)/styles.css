@@ -10171,3 +10171,10 @@ body::-webkit-scrollbar {
     margin-bottom: 6px;
   }
 }
+
+/* Phones, About page: ABOUT closer under the name (Emma) */
+@media (max-width: 700px) {
+  main.inner-page .works-page__intro.about__intro {
+    padding-top: 12px;
+  }
+}
