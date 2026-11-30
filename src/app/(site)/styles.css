@@ -8980,3 +8980,26 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
     text-align: right;
   }
 }
+
+/* The About page fits on one screen (Emma): a compact heading and the
+   portrait sized to leave room for it and the prompt */
+main.works-page .about__intro {
+  padding-top: 0;
+  padding-bottom: 8px;
+}
+
+main.works-page .about__intro h1 {
+  margin-bottom: 2px;
+}
+
+.about-qs__wrap {
+  margin-bottom: 24px;
+}
+
+.about-qs__portrait {
+  width: min(440px, calc(100svh - 270px), 80vw);
+}
+
+.about-qs__prompt {
+  margin-top: 10px;
+}

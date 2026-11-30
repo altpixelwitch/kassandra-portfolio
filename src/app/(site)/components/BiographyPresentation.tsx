@@ -79,7 +79,7 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
         <span>{standfirst}</span>
       </section>
 
-      <div className="about-qs__wrap">
+      <div className="about-qs__wrap" data-no-scroll-cursor>
         <AboutQuestions questions={chapters}>
           <figure className="profile__photo">
             <span className="profile__photo-window">
