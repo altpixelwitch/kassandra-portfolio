@@ -131,7 +131,9 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
       /* The flowers are soft painted shapes, so 1.5× sharpness looks the same as
          a phone's full 3× while giving the browser four times fewer pixels to
          move every frame, which is what kept the opening from running smoothly */
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const dpr = window.matchMedia('(max-width: 899px)').matches
+        ? 1
+        : Math.min(window.devicePixelRatio || 1, 1.5)
       for (const c of [ground, settled, carpet, vines]) {
         c.width = Math.round(w * dpr)
         c.height = Math.round(h * dpr)
