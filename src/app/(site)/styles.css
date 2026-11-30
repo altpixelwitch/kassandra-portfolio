@@ -7936,7 +7936,7 @@ body:has(.cinematic-footer) .cinematic-footer {
   flex-direction: column;
   justify-content: space-between;
   margin: 0;
-  padding: max(78px, env(safe-area-inset-top, 0px))
+  padding: max(132px, env(safe-area-inset-top, 0px))
     max(clamp(24px, 5vw, 84px), env(safe-area-inset-right, 0px))
     max(24px, env(safe-area-inset-bottom, 0px))
     max(clamp(24px, 5vw, 84px), env(safe-area-inset-left, 0px));
@@ -8400,7 +8400,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 @media (max-width: 899px) {
   body:has(.cinematic-footer) .cinematic-footer {
     min-height: 100svh;
-    padding: max(74px, env(safe-area-inset-top, 0px)) 22px max(26px, env(safe-area-inset-bottom, 0px));
+    padding: max(116px, env(safe-area-inset-top, 0px)) 22px max(26px, env(safe-area-inset-bottom, 0px));
   }
 
   .cinematic-footer__masthead {
