@@ -4967,6 +4967,13 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
+/* Move the Contact heading and entire form panel together up by 10px.
+   The site navigation and footer remain in place. */
+main:has(.contact-page__body) > .works-page__intro,
+main:has(.contact-page__body) > .contact-page__body {
+  translate: 0 -10px;
+}
+
 /* Contact page: the icons follow the form closely */
 main:has(.contact-page__body) {
   padding-bottom: 0;
