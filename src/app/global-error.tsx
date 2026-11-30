@@ -7,7 +7,7 @@ export default function GlobalError({ unstable_retry }: { unstable_retry: () => 
         <main
           style={{
             alignItems: 'center',
-            background: '#151311',
+            background: '#030303',
             color: '#b5aa99',
             display: 'flex',
             flexDirection: 'column',
