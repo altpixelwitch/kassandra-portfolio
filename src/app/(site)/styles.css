@@ -175,7 +175,7 @@ button,
 summary,
 [role='button'] {
   cursor:
-    url('/dark-red-rose.png') 15 11,
+    url('/cursors/dark-red-rose-40.png') 20 15,
     pointer;
 }
 
@@ -2285,7 +2285,7 @@ main {
 /* A layered rose cursor replaces the standard hand over Enter. */
 .garden__enter {
   cursor:
-    url('/dark-red-rose.png') 15 11,
+    url('/cursors/dark-red-rose-40.png') 20 15,
     default;
 }
 
@@ -6958,7 +6958,7 @@ html:lang(ar) body * {
   width: min(500px, calc(100svh - 250px));
   grid-area: portrait;
   cursor:
-    url('/dark-red-rose.png') 15 11,
+    url('/cursors/dark-red-rose-40.png') 20 15,
     pointer;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
