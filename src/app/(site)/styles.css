@@ -6132,7 +6132,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 .hero__name .kass-logo__last {
   /* tucked up close under "Kassandra" */
-  margin-top: -0.22em;
+  margin-top: -0.32em;
   font-size: 0.36em;
 }
 
@@ -6205,9 +6205,9 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* The first section: her roles line in emerald, at Emma's request (the same
-   green as the section headings), so the name, surname and roles each take
-   one of the site's three colours */
-.hero .hero__roles {
+/* The first section: her roles line and the About / Films links in emerald,
+   at Emma's request (the same green as the section headings) */
+.hero .hero__roles,
+.hero .hero__nav a {
   color: var(--emerald-bright);
 }
