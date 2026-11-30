@@ -7079,7 +7079,7 @@ html:lang(ar) body * {
   right: 24%;
   bottom: 9%;
   max-width: 76%;
-  --ratio: 0.875; /* 42px */
+  --ratio: 1.05; /* larger POET, same placement */
 }
 
 .about-word--screenwriter {
@@ -8682,7 +8682,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   .about-word--poet {
     right: 30%;
     bottom: 6%;
-    --ratio: 0.82;
+    --ratio: 1.05;
     --rest: -8deg;
   }
 
@@ -8719,7 +8719,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 /* "About me" larger so the frame doesn't drown it (its own lettering and
    colour unchanged) */
 #profile .section-title h2 {
-  font-size: clamp(34px, 4.4vw, 64px);
+  font-size: clamp(40px, 5.4vw, 78px);
 }
 
 /* TOUCH ME, AGAIN, SCROLL ON in the bold lettering of STANLEY SHOSTLE, still
