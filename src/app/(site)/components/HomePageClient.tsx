@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import AboutPortrait from './AboutPortrait'
@@ -11,7 +11,7 @@ import KassandraLogo from './KassandraLogo'
 import LanguageSelector from './LanguageSelector'
 import SocialLinks from './SocialLinks'
 import { onLanguageChange } from '../i18n/pageTranslator'
-import { HOME_RETURN_FLAG, navigateHome } from './homeNavigation'
+import { navigateHome } from './homeNavigation'
 
 /* Only Kass's own images are shown. With no hero stills in the CMS, the hero
    uses the featured film's poster; with neither, the frame stays a quiet black. */
@@ -554,24 +554,17 @@ export default function HomePageClient({
   const trailerUrl = featuredWork?.trailerUrl?.trim() || null
   const trailerVideo = featuredWork?.trailerVideo || null
 
-  useEffect(() => {
-    const returningHome = window.sessionStorage.getItem(HOME_RETURN_FLAG) === '1'
-    if (returningHome) window.sessionStorage.removeItem(HOME_RETURN_FLAG)
-    if (window.location.hash !== '#home' && !returningHome) return
+  useLayoutEffect(() => {
+    if (window.location.hash !== '#home') return
 
-    // HOME and REWIND go to the film at the top, not back through the
-    // crest entrance or to the saved scroll position in a sticky scene.
+    // Inner-page HOME links use a client-side transition to the first film,
+    // bypassing the opening crest without a flash or a full-page refresh.
     setEntranceVisible(false)
-    const resetScroll = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    const frame = window.requestAnimationFrame(() => {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-    }
-    resetScroll()
-    const frame = window.requestAnimationFrame(resetScroll)
-    const timer = window.setTimeout(resetScroll, 120)
-    return () => {
-      window.cancelAnimationFrame(frame)
-      window.clearTimeout(timer)
-    }
+    })
+    return () => window.cancelAnimationFrame(frame)
   }, [])
 
   useEffect(() => {
@@ -878,7 +871,10 @@ export default function HomePageClient({
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={item.href === '/#home' ? navigateHome : () => setMenuOpen(false)}
+                onClick={(event) => {
+                  setMenuOpen(false)
+                  if (item.href === '/#home') navigateHome(event)
+                }}
               >
                 {item.label}
               </Link>
