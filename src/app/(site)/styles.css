@@ -2274,7 +2274,7 @@ main {
   letter-spacing: 0.34em;
   text-indent: 0.34em;
   text-transform: uppercase;
-  margin-top: clamp(28px, 5svh, 56px);
+  margin-top: clamp(48px, 7svh, 80px);
   cursor:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 16c-.2 5-2.5 9.2-6.5 13' fill='none' stroke='%231b6b50' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M12 23c-3-1.5-4.7.4-4.8 2.4 2.8.3 4.5-.6 5.6-2.1' fill='%230b3d2e'/%3E%3Cpath d='M16 5c2.8-3.3 7.1-1.3 6.8 2.6 4.2.2 5.1 4.6 1.8 7-1 4-5.2 5.1-8.2 2.7-3 3-7.7 1.3-7.9-2.6-4-1.5-3.2-6.2.6-7C9.3 3.8 13.3 2 16 5Z' fill='%23761725' stroke='%23430a13' stroke-width='.8'/%3E%3Cpath d='M16 7c2-2 4.7-.2 3.8 2.2 2.8-.2 3.5 2.8 1.3 4.2-.4 2.5-3.2 2.7-4.7 1-1.8 1.7-4.4.3-3.8-2.1-2.2-1.3-.9-4 1.4-3.7.2-1.2.9-1.8 2-1.6Z' fill='%23912a38'/%3E%3Ccircle cx='16.2' cy='11.2' r='1.6' fill='%23430a13'/%3E%3C/svg%3E")
       16 12,
@@ -2289,14 +2289,10 @@ main {
     default;
 }
 
+/* The entrance title stands alone, without decorative red dots. */
 .garden__enter::before,
 .garden__enter::after {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--oxblood-bright);
-  content: '';
-  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  content: none;
 }
 
 /* Hover: the dots ease outwards a touch */
@@ -2311,8 +2307,9 @@ main {
 }
 
 /* Keyboard focus is shown by the dots easing outwards, so no box appears around Enter */
-.garden__enter:focus-visible {
-  outline: none;
+ .garden__enter:focus-visible {
+  outline: 1px solid var(--bone);
+  outline-offset: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2332,7 +2329,7 @@ main {
   }
 
   .garden__enter {
-    margin-top: clamp(40px, 8svh, 76px);
+    margin-top: clamp(58px, 10svh, 96px);
   }
 }
 
@@ -6168,9 +6165,9 @@ body:has(.contact-page__body) .contact-page__body {
 
   .garden__enter {
     gap: 0.7em;
-    margin-top: clamp(22px, 4svh, 44px);
+    margin-top: clamp(48px, 7svh, 78px);
     font-family: 'Candelabra', var(--name);
-    font-size: 30px;
+    font-size: 36px;
     font-weight: 400;
     letter-spacing: 0.06em;
     text-indent: 0.06em;
@@ -6284,7 +6281,7 @@ body:has(.contact-page__body) .contact-page__body {
 @media (max-width: 1023px) {
   .garden__enter {
     gap: 0.7em;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 400;
     letter-spacing: 0.06em;
     text-indent: 0.06em;
