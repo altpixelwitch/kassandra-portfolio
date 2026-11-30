@@ -10161,3 +10161,13 @@ body::-webkit-scrollbar {
     margin-bottom: 6px;
   }
 }
+
+/* Phones and tablets, About page: TOUCH ME / AGAIN / FIN directly under the
+   frame, before the questions (Emma) */
+@media (max-width: 899px) {
+  .about-qs .about-qs__prompt {
+    order: 0;
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+}
