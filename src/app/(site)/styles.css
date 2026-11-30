@@ -7245,12 +7245,12 @@ html:lang(ar) body * {
 /* ============================================================
    About me, second screen (#bio): a magazine spread (Emma's request).
    One shared grid of two equal columns (80px apart) holds everything, so
-   it all lines up: her name (25% larger, STANLEY SHOSTLE centred under
-   Kassandra) over the first column; BASED IN PARIS over the second, its
-   baseline on the surname's and its right edge on the column's; 48px
-   below, her words, the first paragraph large on its own (24px) and the
-   rest at 16px, all in Inter (the face of the old green roles line),
-   regular, off-white. Phones: one column, BASED IN PARIS under her name.
+   it all lines up: BASED IN PARIS at the top right; her name (STANLEY
+   SHOSTLE centred under Kassandra) at the top of the first column, level
+   with the start of the second; the first paragraph (19px) under her
+   name; the rest (16px) in the second column. All in Inter (the face of
+   the old green roles line), regular, off-white. Phones: one column,
+   BASED IN PARIS under her name.
    ============================================================ */
 #bio .profile--bio {
   display: grid;
@@ -7262,9 +7262,9 @@ html:lang(ar) body * {
   /* clear the older profile layout's rows and areas */
   grid-template-areas: none;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-rows: auto auto 1fr;
   column-gap: 80px;
-  row-gap: 48px;
+  row-gap: 0;
   align-content: start;
   align-items: start;
 }
@@ -7275,10 +7275,10 @@ html:lang(ar) body * {
   max-width: 100%;
   margin: 0;
   grid-column: 1;
-  grid-row: 1;
+  grid-row: 2;
   justify-self: start;
-  align-self: last baseline;
-  font-size: clamp(47.5px, 4.25vw, 65px); /* 25% up on phones and tablets */
+  align-self: start;
+  font-size: 38px;
 }
 
 /* STANLEY SHOSTLE centred under the width of "Kassandra" */
@@ -7290,11 +7290,11 @@ html:lang(ar) body * {
 }
 
 .bio-place {
-  margin: 0 -3px 0 0; /* the last letter's spacing hangs past the column edge */
+  margin: 0 -3px 28px 0; /* the last letter's spacing hangs past the column edge */
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
-  align-self: last baseline;
+  align-self: end;
   color: var(--emerald-bright);
   font-family: var(--ui);
   font-size: 14px;
@@ -7306,33 +7306,37 @@ html:lang(ar) body * {
 }
 
 .bio-col {
-  grid-row: 2;
   min-width: 0;
 }
 
+/* her name and the second column start on the same line (Emma's request);
+   the first paragraph sits under her name */
 .bio-col--first {
+  margin-top: 36px;
   grid-column: 1;
+  grid-row: 3;
 }
 
 .bio-col--second {
   grid-column: 2;
+  grid-row: 2 / span 2;
 }
 
 .bio-col p {
-  margin: 0 0 28px;
+  margin: 0 0 16px;
   color: var(--bone);
   font-family: var(--ui);
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.7;
+  line-height: 1.55;
   text-align: left;
   text-transform: none;
 }
 
 .bio-col p.bio-lede {
-  font-size: 24px;
+  font-size: 19px;
   line-height: 1.5;
 }
 
@@ -7342,7 +7346,7 @@ html:lang(ar) body * {
 
 @media (min-width: 900px) {
   #bio .profile--bio .profile__name--logo {
-    font-size: clamp(65px, 6.25vw, 97.5px); /* 25% up from 52-78px */
+    font-size: clamp(32px, 3.125vw, 49px); /* half the earlier size (Emma) */
   }
 
   /* when her words are taller than the screen they start at the top and,
@@ -7387,10 +7391,14 @@ html:lang(ar) body * {
   }
 
   .bio-col--second {
-    margin-top: 28px;
+    margin-top: 16px;
+  }
+
+  .bio-place {
+    margin-bottom: 0;
   }
 
   .bio-col p.bio-lede {
-    font-size: clamp(20px, 5.4vw, 24px);
+    font-size: 18px;
   }
 }
