@@ -8702,10 +8702,15 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   }
 }
 
-/* "About me" larger so the frame doesn't drown it (its own lettering and
-   colour unchanged) */
+/* Match the homepage ABOUT ME heading size to the About page title. */
 #profile .section-title h2 {
-  font-size: clamp(48px, 8.2vw, 120px);
+  font-size: clamp(3.5rem, 11vw, 9rem);
+}
+
+@media (min-width: 701px) {
+  #profile .section-title h2 {
+    font-size: clamp(3rem, 5.4vw, 5rem);
+  }
 }
 
 /* TOUCH ME, AGAIN, SCROLL ON in the bold lettering of STANLEY SHOSTLE, still
