@@ -9467,3 +9467,12 @@ body::-webkit-scrollbar {
     margin-top: 0;
   }
 }
+
+/* On touch screens the scroll line is only a line: it never takes the
+   finger, so a swipe starting at the screen's edge still scrolls */
+@media (hover: none), (pointer: coarse) {
+  .scroll-line.is-on {
+    pointer-events: none;
+    touch-action: auto;
+  }
+}
