@@ -2292,6 +2292,20 @@ main {
   }
 }
 
+/* Phones: the logo a little smaller (its oval about two-thirds of the screen
+   width rather than four-fifths), and Enter a fraction further below it.
+   The light over the logo takes the same size, so it stays on the drawing. */
+@media (max-width: 640px) {
+  .garden__logo,
+  .garden__light {
+    --logo-w: min(105vw, 54svh, 1400px);
+  }
+
+  .garden__enter {
+    margin-top: clamp(40px, 8svh, 76px);
+  }
+}
+
 /* ---------- The garden ---------- */
 
 /* Vines, leaves and roses, drawn over the logo so they grow out of it.
@@ -2326,47 +2340,9 @@ main {
   visibility: hidden;
 }
 
-/* Skip fades the whole opening away evenly */
-.garden {
-  transition: opacity 400ms ease;
-}
-
-.garden.is-skipping {
-  opacity: 0;
-}
-
-/* Skip: small and quiet, in the corner, for anyone who'd rather go straight in */
-.garden__skip {
-  position: absolute;
-  z-index: 3;
-  right: max(clamp(16px, 3vw, 36px), env(safe-area-inset-right, 0px));
-  bottom: max(clamp(16px, 3vh, 32px), env(safe-area-inset-bottom, 0px));
-  min-width: 44px;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(21 17 19 / 55%);
-  color: var(--bone-dim);
-  font-family: var(--ui);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-indent: 0.24em;
-  text-transform: uppercase;
-  backdrop-filter: blur(4px);
-  transition: color 300ms ease;
-}
-
-.garden__skip:hover,
-.garden__skip:focus-visible {
-  color: var(--bone);
-}
-
-/* A quiet focus ring, so it doesn't outshine the logo but still shows */
-.garden__skip:focus-visible {
-  outline: 1px solid rgb(239 232 221 / 40%);
-  outline-offset: 3px;
+/* The opening itself takes keyboard focus once Enter has gone; it needs no ring */
+.garden:focus {
+  outline: none;
 }
 
 .figma-custom-code-fragment {
