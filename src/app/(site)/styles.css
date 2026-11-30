@@ -10021,3 +10021,15 @@ body::-webkit-scrollbar {
     gap: 34px;
   }
 }
+
+/* Phones: tighter gaps from the festivals button down to the footer (Emma),
+   and nothing wider than the screen so the page can't slide sideways */
+@media (max-width: 640px) {
+  html, body { overflow-x: clip; }
+  main .section-title, main .section-title h2 { max-width: 100%; }
+  main .fest-scene #news { padding-top: 6px; }
+  main .fest-scene #news .section-title { margin-bottom: 6px; }
+  main .fest-scene #news .section-title h2 { line-height: 0.95; }
+  main .fest-scene .awards-table__more { margin-top: 16px; }
+  body:has(.cinematic-footer) .cinematic-footer { padding-top: 6px; }
+}
