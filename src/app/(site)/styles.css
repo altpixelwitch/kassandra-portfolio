@@ -9440,7 +9440,7 @@ body::-webkit-scrollbar {
     align-self: start;
   }
   #works:has(.work) > .section-title h2 {
-    font-size: clamp(1.15rem, 1.85vw, 1.75rem);
+    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
     line-height: 1;
     white-space: nowrap;
   }
@@ -9533,5 +9533,18 @@ body::-webkit-scrollbar {
     margin-inline: auto;
     padding-block: 64px;
     align-content: center;
+  }
+}
+
+/* Match the film title's type size and line metrics on their shared row. */
+@media (min-width: 900px) {
+  #works:has(.work) > .section-title h2 {
+    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  #works:has(.work) > .section-title {
+    align-self: start;
   }
 }
