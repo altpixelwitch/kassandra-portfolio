@@ -304,8 +304,8 @@ function useBioFit() {
         else big = mid
       }
       size(small)
-      // then 13px higher (Emma)
-      name.style.marginTop = `${parseFloat(name.style.marginTop) - 13}px`
+      // then 23px higher (Emma)
+      name.style.marginTop = `${parseFloat(name.style.marginTop) - 23}px`
     }
 
     fit()
