@@ -6123,8 +6123,8 @@ body:has(.contact-page__body) .contact-page__body {
 }
 
 /* The first section (her name over the film), at Emma's request: no emblem
-   here, the surname smaller, closer under "Kassandra" and in the same
-   off-white, and the name low in the frame, just above her roles line, so
+   here, the surname smaller and closer under "Kassandra" (still in
+   oxblood), and the name low in the frame, just above her roles line, so
    the film shows. Everywhere else the logo is unchanged. */
 .hero__name .emblem-mark {
   display: none;
@@ -6132,7 +6132,6 @@ body:has(.contact-page__body) .contact-page__body {
 
 .hero__name .kass-logo__last {
   margin-top: 0.12em;
-  color: var(--bone);
   font-size: 0.36em;
 }
 
