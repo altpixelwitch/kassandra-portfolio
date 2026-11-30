@@ -25,13 +25,11 @@ const ROSE_LINE = '#4f0e19' // pen lines
 const ROSE_DEEP = '#3d0a13' // the darkest hollows
 const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
 
-/* Foliage, in Emma's exact colours: leaves in a muted jade (#519B80) and
-   stems and vines in a deep jade (#28634F). Leaves further back are the
-   same jade in shade and the veins darker still, so the foliage keeps its
-   depth; nothing in the garden is a brighter or bluer green than #519B80. */
-export const VINE = '#28634F' // deep jade, for stems and vines
-const LEAF_GREENS = ['#519B80', '#44826c', '#376957'] // muted jade, then the same in shade
-const LEAF_RIB = ['#315d4d', '#2a5143', '#28634F']
+/* Blackened ivy, deep jade and restrained antique-bronze leaf veins.
+   The cream KS XIII original remains untouched and visually distinct. */
+export const VINE = '#456b54' // visible hand-inked stems, not neon green
+const LEAF_GREENS = ['#425f4c', '#34523f', '#263f33']
+const LEAF_RIB = ['#806a50', '#60715a', '#465c4b']
 
 /* Each rose picture is a square; the rose itself is ROSE_R from its centre
    to its widest petal, which is how garden.ts sizes it */
@@ -438,4 +436,81 @@ export function drawLeaves(): HTMLCanvasElement[] {
       out.push(c)
     }
   return out
+}
+
+/* Full-screen undergrowth is made from overlapping, pointed botanical
+   leaves, NEVER circles. Each image is a hand-drawn spray of ivy/briar
+   foliage. The staggered sprays overlap enough to cover the entire view
+   while the detailed vines and rose blooms remain visible above them.
+   Keeping the sprays as pre-rendered images avoids redrawing thousands
+   of Bézier paths every animation frame. */
+export const CANOPY_SIZE = 256
+export const CANOPY_R = 120
+
+export function drawCanopies(): HTMLCanvasElement[] {
+  const variants: HTMLCanvasElement[] = []
+  const inks = ['#172a22', '#21372b', '#2b4434', '#282b29', '#203a2e', '#31292b']
+  for (let variant = 0; variant < 6; variant++) {
+    const canvas = document.createElement('canvas')
+    canvas.width = CANOPY_SIZE
+    canvas.height = CANOPY_SIZE
+    const g = canvas.getContext('2d')
+    if (!g) {
+      variants.push(canvas)
+      continue
+    }
+    const rand = makeRandom(9113 + variant * 73)
+    g.translate(CANOPY_SIZE / 2, CANOPY_SIZE / 2)
+
+    /* Outside first, inner leaves across their bases. Each spray is a
+       lacy many-pointed botanical silhouette, not a circular paint daub. */
+    for (const [ring, count] of [[0, 13], [1, 9]] as const) {
+      const offset = rand() * Math.PI * 2
+      for (let i = 0; i < count; i++) {
+        const a = offset + (i * Math.PI * 2) / count + (rand() - 0.5) * 0.08
+        const length = CANOPY_R * (ring === 0 ? 0.95 + rand() * 0.12 : 0.68 + rand() * 0.15)
+        const broad = CANOPY_R * (ring === 0 ? 0.35 : 0.26)
+        const bend = (rand() - 0.5) * broad * 0.36
+        g.save()
+        g.rotate(a)
+        g.beginPath()
+        g.moveTo(-CANOPY_R * 0.11, 0)
+        g.bezierCurveTo(
+          length * 0.22, -broad * 1.14,
+          length * 0.56, -broad + bend,
+          length, bend * 0.25,
+        )
+        g.bezierCurveTo(
+          length * 0.62, broad * 0.98 + bend,
+          length * 0.25, broad * 0.95,
+          -CANOPY_R * 0.11, 0,
+        )
+        g.closePath()
+        g.fillStyle = inks[(i + variant * 2 + ring * 3) % inks.length]
+        g.fill()
+
+        /* Faint antique-metal veins, closer to an engraved specimen than
+           luminous green leaves. Only lines, no circular highlights. */
+        if ((i + variant) % 3 !== 1) {
+          g.strokeStyle = ring === 0 ? '#786449' : '#59705a'
+          g.globalAlpha = ring === 0 ? 0.32 : 0.24
+          g.lineCap = 'round'
+          g.lineWidth = 0.75
+          g.beginPath()
+          g.moveTo(0, 0)
+          g.quadraticCurveTo(length * 0.5, bend * 0.12, length * 0.89, bend * 0.21)
+          g.stroke()
+          for (const side of [-1, 1]) {
+            g.beginPath()
+            g.moveTo(length * 0.47, bend * 0.08)
+            g.lineTo(length * 0.61, side * broad * 0.38)
+            g.stroke()
+          }
+        }
+        g.restore()
+      }
+    }
+    variants.push(canvas)
+  }
+  return variants
 }
