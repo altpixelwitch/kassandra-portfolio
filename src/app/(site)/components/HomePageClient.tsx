@@ -44,9 +44,9 @@ export type HomeWork = {
 }
 
 /* Emma's request: until a real film is published in the dashboard, the
-   Films section shows this film (title, year, running time and credits as
-   Emma gave them; the synopsis is still the site's original example text),
-   so the whole layout can be shown. A published film replaces it automatically. */
+   Films section shows this film (title, year, running time, credits and
+   synopsis word for word as Emma gave them), so the whole layout can be
+   shown. A published film replaces it automatically. */
 const SAMPLE_WORK: HomeWork = {
   slug: null,
   title: 'Vamp Ink',
@@ -55,9 +55,9 @@ const SAMPLE_WORK: HomeWork = {
   status: null,
   duration: '11 min',
   synopsis:
-    'A daughter returns to a tidal town and discovers that what the sea gives back is not always what was lost.',
+    'A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.',
   description:
-    'Mara comes home after a decade away to clear her late mother’s house. As a storm closes the only road out, a series of objects begin washing ashore, each one tied to a version of the past her family agreed to forget.',
+    'Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.',
   poster: null,
   credits: [
     { label: 'Director', value: 'Kassandra Stanley Shostle' },
@@ -378,11 +378,9 @@ export default function HomePageClient({
                         Watch the trailer <Chevron />
                       </button>
                     ) : null}
-                    <Link
-                      className="btn btn--ghost"
-                      href={film.slug ? `/films/${film.slug}` : '/films'}
-                    >
-                      Film details <Chevron />
+                    {/* to the full films page (Emma's request) */}
+                    <Link className="btn btn--ghost" href="/films">
+                      More films <Chevron />
                     </Link>
                   </div>
                 </div>
