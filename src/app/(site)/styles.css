@@ -6862,3 +6862,29 @@ main > #works.is-held {
   letter-spacing: 0.12em;
   line-height: 1;
 }
+
+/* ============================================================
+   Arabic (Emma's request). The layout stays as it is; the words run right
+   to left, and each line takes its direction from its own first letters,
+   so English names and film titles inside Arabic still read correctly.
+   Arabic letters come from the visitor's own Arabic serif (none of the
+   site's fonts draw them; nothing is loaded from elsewhere), and letter
+   spacing is taken off because spaced-out Arabic letters can't join.
+   ============================================================ */
+:root:lang(ar) {
+  --name:
+    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri',
+    'Times New Roman', serif;
+  --body:
+    'Cormorant Garamond', 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri', 'Times New Roman', serif;
+}
+
+html:lang(ar) :is(p, li, dd, dt, h1, h2, h3, h4, blockquote, label, figcaption, summary, legend) {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
+html:lang(ar) body,
+html:lang(ar) body * {
+  letter-spacing: 0 !important;
+}

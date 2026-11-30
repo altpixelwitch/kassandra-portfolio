@@ -17,6 +17,7 @@ export const languages = [
   { code: 'ja', flag: '🇯🇵', name: '日本語' },
   { code: 'ko', flag: '🇰🇷', name: '한국어' },
   { code: 'zh-CN', flag: '🇨🇳', name: '中文' },
+  { code: 'ar', flag: '', name: 'العربية' },
 ] as const
 
 export type LanguageCode = (typeof languages)[number]['code']
