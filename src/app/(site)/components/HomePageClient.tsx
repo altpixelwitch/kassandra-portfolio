@@ -357,9 +357,10 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       const top = scene.getBoundingClientRect().top
       // while it comes up under About me's last screen it stays put; until
       // it is shown it is hidden and lets the mouse through to the portrait
-      const overlap = EXIT * vh
-      if (pin) pin.style.transform = top > 0 && top < overlap ? `translate3d(0, ${-top}px, 0)` : ''
-      scene.classList.toggle('is-shown', top < overlap * 0.65)
+      // it sits a whole screen under About me's last stretch (whose pinned
+      // screen is a whole screen tall), and shows as About me goes
+      if (pin) pin.style.transform = top > 0 && top < vh ? `translate3d(0, ${-top}px, 0)` : ''
+      scene.classList.toggle('is-shown', top < EXIT * 0.65 * vh)
       const scrolled = Math.max(0, -top)
       scene.classList.toggle('is-news', scrolled > SWAP * vh)
       const leaving = scrolled > LEAVE * vh
