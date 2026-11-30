@@ -8123,6 +8123,26 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   color: #8a3744;
 }
 
+/* The final title uncovers letter by letter as the last scene arrives. */
+.cinematic-footer__fin {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1150ms cubic-bezier(0.2, 0.78, 0.2, 1);
+  transition-delay: 260ms;
+}
+
+.cinematic-footer--waiting .cinematic-footer__fin {
+  clip-path: inset(0 100% 0 0);
+}
+
+.cinematic-footer__masthead::after {
+  transform-origin: left center;
+  transition: transform 1200ms cubic-bezier(0.15, 0.8, 0.2, 1);
+}
+
+.cinematic-footer--waiting .cinematic-footer__masthead::after {
+  transform: scaleX(0);
+}
+
 .cinematic-footer__invitation {
   display: inline-flex;
   min-height: 52px;
