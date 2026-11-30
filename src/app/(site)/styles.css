@@ -5969,7 +5969,13 @@ body:has(.contact-page__body) .contact-page__body {
     text-wrap: balance;
     white-space: normal;
   }
+}
 
+/* Phones: every section after the first fills a screen of its own, its
+   content centred, so the sections never run into each other; her framed
+   portrait is smaller so About me fits on one screen. (These must stay in
+   the phone block, not the small-phone one above.) */
+@media (max-width: 640px) {
   main > section.block {
     display: flex;
     min-height: 100svh;
