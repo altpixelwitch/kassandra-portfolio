@@ -6230,3 +6230,53 @@ body:has(.contact-page__body) .contact-page__body {
     padding-bottom: 15%;
   }
 }
+
+/* ============================================================
+   The slide-out menu, every screen size (Emma's request): no emblem, her
+   name alone and centred (a little larger to fill the space the emblem
+   left), and the links centred beneath it, closer together. On phones
+   each link keeps its 44px tap area, so they sit edge to edge.
+   ============================================================ */
+.drawer .drawer__name .emblem-mark {
+  display: none;
+}
+
+.drawer .drawer__top {
+  font-size: min(clamp(2.4rem, 4.6vw, 4.2rem), calc((100cqi - 76px) / 6));
+}
+
+.drawer .drawer__top .drawer__name.kass-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drawer .drawer__links {
+  align-items: center;
+  gap: clamp(12px, 2.2vh, 22px);
+  text-align: center;
+}
+
+/* the hover line grows from the middle, and the link no longer shifts
+   sideways, now that the links are centred */
+.drawer .drawer__links a::after {
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+}
+
+.drawer .drawer__links a:hover::after,
+.drawer .drawer__links a:focus-visible::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.drawer .drawer__links a:hover,
+.drawer .drawer__links a:focus-visible {
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .drawer .drawer__links {
+    gap: 0;
+  }
+}
