@@ -347,10 +347,14 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     const place = () => {
       const vh = window.innerHeight
       const top = scene.getBoundingClientRect().top
-      // while it comes up under About me's last screen it stays put, fading in
-      if (pin) pin.style.transform = top > 0 ? `translate3d(0, ${-top}px, 0)` : ''
+      // while it comes up under About me's last screen it stays put, fading
+      // in; until then it is out of the way entirely, so it never covers
+      // the portrait (or catches the mouse meant for it)
+      if (pin) pin.style.transform = top > 0 && top < vh ? `translate3d(0, ${-top}px, 0)` : ''
       const enter = Math.min(1, Math.max(0, 1 - top / vh))
-      scene.style.setProperty('--fest-in', Math.min(1, Math.max(0, (enter - 0.5) * 2)).toFixed(4))
+      const fadeIn = Math.min(1, Math.max(0, (enter - 0.5) * 2))
+      scene.style.setProperty('--fest-in', fadeIn.toFixed(4))
+      scene.classList.toggle('is-waiting', fadeIn < 0.5)
       const scrolled = Math.max(0, -top)
       const progress = Math.min(1, Math.max(0, (scrolled - HOLD * vh) / (CROSS * vh)))
       scene.style.setProperty('--scene-progress', progress.toFixed(4))
@@ -784,29 +788,37 @@ export default function HomePageClient({
           {/* Always shown, with the same quiet empty state until there is news */}
           <section id="news" className="block block--narrow" data-zoom>
             <SectionTitle>News</SectionTitle>
-            {news.length === 0 ? (
-              <div className="work-empty">
-                <p>News will appear here.</p>
-                <Link className="btn btn--ghost" href="/news">
-                  News <Chevron />
-                </Link>
-              </div>
-            ) : (
-              <div className="news">
-                {news.map((item, i) => (
-                  <details key={i} className="news__item">
-                    <summary>
-                      <span className="news__date">{item.date}</span>
-                      <span className="news__title">
+            {/* a table like Festivals & Awards (Emma's request): the newest
+                three, each headline opening its story */}
+            <table className="awards-table news-table">
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col">News</th>
+                </tr>
+              </thead>
+              <tbody>
+                {news.length === 0 ? (
+                  <tr>
+                    <td className="news-table__empty" colSpan={2}>
+                      News will appear here.
+                    </td>
+                  </tr>
+                ) : (
+                  news.map((item, i) => (
+                    <tr key={i}>
+                      <td className="awards-table__year">{item.date}</td>
+                      <th scope="row">
                         {item.href ? <Link href={item.href}>{item.title}</Link> : item.title}
-                      </span>
-                      <Chevron className="news__chevron" />
-                    </summary>
-                    {item.body && <p>{item.body}</p>}
-                  </details>
-                ))}
-              </div>
-            )}
+                      </th>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+            <Link className="btn btn--ghost awards-table__more" href="/news">
+              All news <Chevron />
+            </Link>
           </section>
           </FestNewsScene>
         </main>
