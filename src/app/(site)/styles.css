@@ -7256,9 +7256,15 @@ html:lang(ar) body * {
   display: grid;
   width: min(100%, 1180px);
   margin: 0 auto;
+  height: auto;
+  min-height: 0;
+  /* clear the older profile layout's rows and areas */
+  grid-template-areas: none;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
   column-gap: 80px;
   row-gap: 48px;
+  align-content: start;
   align-items: start;
 }
 
@@ -7357,6 +7363,7 @@ html:lang(ar) body * {
     box-sizing: border-box;
     padding-inline: 22px;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     row-gap: 0;
   }
 
