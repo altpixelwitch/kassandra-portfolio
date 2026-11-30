@@ -4,14 +4,12 @@ import AnalyticsConsent from './components/AnalyticsConsent'
 import LegalFooter from './components/LegalFooter'
 import SiteParticles from './components/SiteParticles'
 import SmoothCursor from './components/SmoothCursor'
-import AnimatedPawCursor from './components/AnimatedPawCursor'
 import CinematicScroll from './components/CinematicScroll'
 import SiteLanguage from './components/SiteLanguage'
 import ScrollZoom from './components/ScrollZoom'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
 import './styles.css'
-import './paw-cursor.css'
 
 const defaultTitle = 'Kassandra Stanley Shostle'
 const title = makeSiteSettings.title ?? defaultTitle
@@ -68,7 +66,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BodyCustomCode html={customScripts?.bodyStart} />
         <SiteParticles />
         <SmoothCursor />
-        <AnimatedPawCursor />
         <CinematicScroll />
         <SiteLanguage />
         <ScrollZoom />
