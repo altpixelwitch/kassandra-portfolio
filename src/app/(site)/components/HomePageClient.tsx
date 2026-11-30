@@ -43,6 +43,29 @@ export type HomeWork = {
   trailerVideo?: string | null
 }
 
+/* Emma's request: until a real film is published in the dashboard, the
+   Films section shows this sample film (the site's original example, whose
+   wording is already in every language in i18n/translations.ts), so the
+   whole layout can be shown. A published film replaces it automatically. */
+const SAMPLE_WORK: HomeWork = {
+  slug: null,
+  title: 'The Water Remembers',
+  year: '2026',
+  type: 'Short film',
+  status: 'In development',
+  duration: '18 min',
+  synopsis:
+    'A daughter returns to a tidal town and discovers that what the sea gives back is not always what was lost.',
+  description:
+    'Mara comes home after a decade away to clear her late mother’s house. As a storm closes the only road out, a series of objects begin washing ashore, each one tied to a version of the past her family agreed to forget.',
+  poster: null,
+  credits: [
+    { label: 'Director', value: 'Kassandra Stanley Shostle' },
+    { label: 'Format', value: 'Short film' },
+    { label: 'Status', value: 'In development' },
+  ],
+}
+
 export type HomeBiography = {
   fullBiography: string
   portrait?: { alt: string; url: string } | null
@@ -193,6 +216,7 @@ export default function HomePageClient({
   const pageLocked = overlayOpen || entranceVisible
   const heroStills =
     heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
+  const film = featuredWork ?? SAMPLE_WORK
   const trailerUrl = featuredWork?.trailerUrl?.trim() || null
   const trailerVideo = featuredWork?.trailerVideo || null
 
@@ -278,13 +302,13 @@ export default function HomePageClient({
             <SectionTitle>Films</SectionTitle>
 
             <div className="panel panel--oxblood">
-              {featuredWork ? (
+              {film ? (
                 <div className="work">
                   <figure className="work__poster">
-                    {featuredWork.poster ? (
+                    {film.poster ? (
                       <Image
-                        src={featuredWork.poster.url}
-                        alt={featuredWork.poster.alt}
+                        src={film.poster.url}
+                        alt={film.poster.alt}
                         fill
                         sizes="(min-width: 900px) 55vw, 100vw"
                       />
@@ -297,31 +321,31 @@ export default function HomePageClient({
                         <span className="notranslate" translate="no">
                           <span className="name--kassandra">Kassandra</span> Stanley Shostle
                         </span>
-                        {featuredWork.year ? ` · ${featuredWork.year}` : ''}
+                        {film.year ? ` · ${film.year}` : ''}
                       </span>
                     </figcaption>
                   </figure>
 
                   <div className="work__info">
                     <p className="work__eyebrow">
-                      {[featuredWork.type, featuredWork.status, featuredWork.duration]
+                      {[film.type, film.status, film.duration]
                         .filter(Boolean)
                         .join(' · ')}
                     </p>
                     <h3 className="work__title notranslate" translate="no">
-                      {featuredWork.title}
+                      {film.title}
                     </h3>
-                    {featuredWork.synopsis && (
+                    {film.synopsis && (
                       <>
                         <h4 className="label-heading">Synopsis</h4>
-                        <p className="lede">{featuredWork.synopsis}</p>
+                        <p className="lede">{film.synopsis}</p>
                       </>
                     )}
-                    {featuredWork.description && <p>{featuredWork.description}</p>}
+                    {film.description && <p>{film.description}</p>}
 
-                    {featuredWork.credits && featuredWork.credits.length > 0 && (
+                    {film.credits && film.credits.length > 0 && (
                       <dl className="credits">
-                        {featuredWork.credits.map((credit, index) => (
+                        {film.credits.map((credit, index) => (
                           <div key={index}>
                             <dt>{credit.label}</dt>
                             <dd>{credit.value}</dd>
@@ -355,7 +379,7 @@ export default function HomePageClient({
                     ) : null}
                     <Link
                       className="btn btn--ghost"
-                      href={featuredWork.slug ? `/films/${featuredWork.slug}` : '/films'}
+                      href={film.slug ? `/films/${film.slug}` : '/films'}
                     >
                       Film details <Chevron />
                     </Link>

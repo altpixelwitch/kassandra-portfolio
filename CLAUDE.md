@@ -179,6 +179,9 @@ refuses a standalone build and the service crash-loops.
   radius 0.72 × spacing on a staggered grid cover every point. If you change spacing, jitter or
   patch size, re-run a pixel check of the carpet canvas at `COVER_END` at phone, tablet,
   landscape-phone and 4K sizes, and confirm zero pixels below full opacity.
+- **The one sample exception, at Emma's request:** until a real film is published, the homepage
+  Films section shows the original sample film "The Water Remembers" (`SAMPLE_WORK` in
+  `HomePageClient.tsx`) so the full layout can be shown. A published film replaces it.
 - **No placeholder or review text on the public site** ("TBA", "goes here", "coming soon",
   "temporary"). If there's no content yet, hide the section or show a quiet empty state.
 - **No stock photos of other people.** Only Kass's own images, from the CMS.

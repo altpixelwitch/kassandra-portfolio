@@ -5,6 +5,7 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Short film": "Court métrage",
     "Poetry & Writing": "Poésie & écriture",
     "Selected writing by Kassandra Stanley Shostle": "Textes choisis de Kassandra Stanley Shostle",
     "Poetry": "Poésie",
@@ -180,6 +181,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Short film": "Короткометражный фильм",
     "Poetry & Writing": "Поэзия и проза",
     "Selected writing by Kassandra Stanley Shostle": "Избранные тексты Кассандры Стэнли Шостл",
     "Poetry": "Поэзия",
@@ -355,6 +357,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Short film": "Cortometraje",
     "Poetry & Writing": "Poesía y escritura",
     "Selected writing by Kassandra Stanley Shostle": "Textos escogidos de Kassandra Stanley Shostle",
     "Poetry": "Poesía",
@@ -530,6 +533,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Short film": "Kurzfilm",
     "Poetry & Writing": "Lyrik & Texte",
     "Selected writing by Kassandra Stanley Shostle": "Ausgewählte Texte von Kassandra Stanley Shostle",
     "Poetry": "Lyrik",
@@ -705,6 +709,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Short film": "Cortometraggio",
     "Poetry & Writing": "Poesia e scrittura",
     "Selected writing by Kassandra Stanley Shostle": "Testi scelti di Kassandra Stanley Shostle",
     "Poetry": "Poesia",
@@ -880,6 +885,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Short film": "短編映画",
     "Poetry & Writing": "詩と文章",
     "Selected writing by Kassandra Stanley Shostle": "カッサンドラ・スタンリー・ショストル 作品選",
     "Poetry": "詩",
@@ -1055,6 +1061,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Short film": "단편 영화",
     "Poetry & Writing": "시와 글",
     "Selected writing by Kassandra Stanley Shostle": "카산드라 스탠리 쇼스틀 작품 선집",
     "Poetry": "시",
@@ -1230,6 +1237,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Short film": "短片",
     "Poetry & Writing": "诗歌与写作",
     "Selected writing by Kassandra Stanley Shostle": "卡桑德拉·斯坦利·肖斯托作品选",
     "Poetry": "诗歌",
