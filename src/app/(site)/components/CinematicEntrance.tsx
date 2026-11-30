@@ -5,10 +5,7 @@ import {
   COVER_END,
   END,
   HOLD,
-  REVEAL,
-  clamp01,
   createPainter,
-  easeInOut,
   growGarden,
   seedsFromLogo,
 } from './garden'
@@ -27,8 +24,10 @@ type CinematicEntranceProps = {
    After Enter: vines grow out of the sprigs drawn in the logo and spread
    across the screen, while a carpet of leaves and oxblood roses blooms
    outward behind them until every pixel is covered, closing over the logo
-   last. The vegetation holds for a moment, then fades away as one piece
-   onto the homepage, which has been loading underneath all along.
+   last. The vegetation holds for a moment, then un-grows the way it grew:
+   the roses and leaves close and shrink away from the edges inwards and the
+   vines draw back, uncovering the homepage, which has been loading
+   underneath all along. The logo does not come back.
 
    The drawing and timing live in garden.ts. Visitors who prefer reduced
    motion go straight in, and Skip (or Escape) leaves the animation at any
@@ -165,8 +164,9 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
     const t0 = performance.now()
     const frame = (now: number) => {
       const t = (now - t0) / 1000
-      /* once everything has bloomed the picture is still, so stop repainting it */
-      const clock = Math.min(t, COVER_END + 0.05)
+      /* once everything has bloomed the picture is still, so stop repainting it
+         until the reveal, when the garden starts closing up again */
+      const clock = t < revealAt ? Math.min(t, COVER_END + 0.05) : Math.min(t, END)
       if (clock !== lastClock) {
         painter?.paint(clock)
         lastClock = clock
@@ -177,9 +177,6 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
           /* the screen is fully covered now, so the black and the logo can go */
           setPhase('revealing')
         }
-        const p = easeInOut(clamp01((t - revealAt) / REVEAL))
-        plants.style.opacity = (1 - p).toFixed(3)
-        plants.style.transform = `scale(${(1 + 0.03 * p).toFixed(4)})`
       }
       if (t >= END) {
         finish()

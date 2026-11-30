@@ -2305,7 +2305,7 @@ main {
 /* ---------- The garden ---------- */
 
 /* Vines, leaves and roses, drawn over the logo so they grow out of it.
-   The carpet canvas sits under the vine canvas; both fade away together. */
+   The carpet canvas sits under the vine canvas; both un-grow together (garden.ts). */
 .garden__plants {
   position: absolute;
   z-index: 2;

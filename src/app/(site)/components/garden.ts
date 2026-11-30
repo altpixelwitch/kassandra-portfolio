@@ -10,7 +10,9 @@
    last. It is laid out on an overlapping grid sized for the screen, so by
    COVER_END every pixel of every screen is covered by an opaque rose, with
    no gaps for the homepage to show through. Only then is the homepage
-   revealed.
+   revealed: the garden un-grows the way it grew, each rose and leaf closing
+   and shrinking away, from the edges of the screen back in towards the
+   middle, while the vines draw back along the paths they grew on.
 
    Everything comes from one clock and a fixed seed, so it grows the same
    way on every visit. The logo itself is never drawn here.
@@ -22,8 +24,10 @@ export const POP = 0.5 // a rose takes this long to open
 export const COVER_START = 0.9 // the carpet begins to bloom out from the logo
 export const COVER_END = 3.9 // every pixel is covered by now
 export const HOLD = 0.45 // the screen stays fully engulfed for a moment
-export const REVEAL = 1.15 // the vegetation fades away onto the homepage
+export const REVEAL = 1.9 // the garden un-grows, uncovering the homepage
 export const END = COVER_END + HOLD + REVEAL
+const REVEAL_AT = COVER_END + HOLD
+const WILT = 0.5 // a rose or leaf takes this long to close and shrink away
 
 /* Flat colours, like cut paper, kept as dark as the logo itself so nothing
    outshines it: the roses are the logo's own oxblood (#651928, measured from
@@ -38,9 +42,9 @@ const ROSE_DEEP = '#3b0c16'
 
 type Pt = { x: number; y: number; t: number }
 type Vine = { pts: Pt[]; w: number }
-type Bloom = { x: number; y: number; r: number; rot: number; t: number; kind: number }
-type Leaf = { x: number; y: number; len: number; rot: number; t: number; dark?: boolean }
-type Patch = { x: number; y: number; r: number; t: number }
+type Bloom = { x: number; y: number; r: number; rot: number; t: number; kind: number; out?: number }
+type Leaf = { x: number; y: number; len: number; rot: number; t: number; dark?: boolean; out?: number }
+type Patch = { x: number; y: number; r: number; t: number; out: number }
 
 /* Where a vine sets out from: a point on the logo and a direction */
 export type Seed = { x: number; y: number; a: number }
@@ -384,6 +388,25 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
 
   const lastBloom = COVER_END - POP
   const span = lastBloom - COVER_START - 0.35
+
+  /* When each spot un-grows: the edges of the screen first, the middle (where
+     the logo was) last, so the garden draws back the way it came. Within a
+     spot the dark green underneath melts first, then the leaves, and the
+     rose closes last, so the last thing to go anywhere is a flower. */
+  let farC = 1
+  for (const [x, y] of [
+    [0, 0],
+    [w, 0],
+    [0, h],
+    [w, h],
+  ])
+    farC = Math.max(farC, Math.hypot(x - oval.cx, y - oval.cy))
+  const outSpan = REVEAL - WILT - 0.12 - 0.1
+  /* the far corners all start together, so the edges begin to clear at once */
+  const leaveAt = (x: number, y: number) =>
+    REVEAL_AT +
+    (1 - Math.min(1, Math.hypot(x - oval.cx, y - oval.cy) / (farC * 0.8))) * outSpan +
+    rand() * 0.1
   for (let row = -1; row * rowH < h + rowH; row++) {
     for (let col = -1; col * s < w + s; col++) {
       const gx = col * s + (row % 2 ? s * 0.5 : 0)
@@ -399,7 +422,8 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
         t = Math.max(t, lastBloom - 0.45 + (1 - Math.min(1, rim)) * 0.4 + rand() * 0.05)
       }
       t = Math.min(lastBloom, Math.max(COVER_START, t))
-      patches.push({ x, y, r: s * PATCH, t: t - 0.12 })
+      const out = leaveAt(x, y)
+      patches.push({ x, y, r: s * PATCH, t: t - 0.12, out })
       /* dark leaves fanning out over the patch */
       for (let j = 0; j < 3; j++)
         leaves.push({
@@ -409,6 +433,7 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
           rot: rand() * Math.PI * 2,
           t: t - 0.1 + rand() * 0.06,
           dark: true,
+          out: out + 0.04,
         })
       /* most spots open a rose, of varied size */
       if (rand() < 0.82)
@@ -419,6 +444,7 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
           rot: rand() * Math.PI * 2,
           t,
           kind: Math.floor(rand() * 6),
+          out: out + 0.12,
         })
       /* and a bright leaf now and then, laid over the rose's edge */
       if (rand() < 0.45)
@@ -429,6 +455,7 @@ function growCarpet(seeds: Seed[], oval: Oval, w: number, h: number) {
           rot: rand() * Math.PI * 2,
           t: t + 0.12 + rand() * 0.1,
           dark: false,
+          out: out + 0.08,
         })
     }
   }
@@ -545,8 +572,12 @@ const getArt = (): Art =>
     darkLeaf: drawLeaf(LEAF_DARK),
   })
 
+/* How far a carpet item has closed up during the reveal: 0 = still open, 1 = gone */
+const wilt = (out: number | undefined, c: number) =>
+  out === undefined ? 0 : easeInOut(clamp01((c - out) / WILT))
+
 function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number, img: HTMLCanvasElement) {
-  const s = popOut(clamp01((c - l.t) / 0.32))
+  const s = popOut(clamp01((c - l.t) / 0.32)) * (1 - wilt(l.out, c))
   const len = l.len * s
   if (len <= 0.5) return
   const cos = Math.cos(l.rot)
@@ -558,9 +589,11 @@ function paintLeaf(g: CanvasRenderingContext2D, l: Leaf, c: number, dpr: number,
 
 function paintRose(g: CanvasRenderingContext2D, r: Bloom, c: number, dpr: number) {
   const p = clamp01((c - r.t) / POP)
-  const s = popOut(p)
+  const q = wilt(r.out, c)
+  const s = popOut(p) * (1 - q)
   if (s <= 0.01) return
-  const rot = r.rot - (1 - p) * 1.4
+  /* it turns as it opens, and turns back the same way as it closes */
+  const rot = r.rot - (1 - p) * 1.4 - q * 1.4
   /* the sprite's rose is ROSE_R across its widest scallop */
   const k = (r.r / ROSE_R) * s
   const cos = Math.cos(rot)
@@ -570,7 +603,7 @@ function paintRose(g: CanvasRenderingContext2D, r: Bloom, c: number, dpr: number
 }
 
 function paintPatch(g: CanvasRenderingContext2D, p: Patch, c: number, dpr: number) {
-  const s = easeInOut(clamp01((c - p.t) / 0.3))
+  const s = easeInOut(clamp01((c - p.t) / 0.3)) * (1 - wilt(p.out, c))
   if (s <= 0) return
   g.setTransform(dpr, 0, 0, dpr, 0, 0)
   g.beginPath()
@@ -601,26 +634,43 @@ export function createPainter(
   const a = getArt()
 
   /* The carpet in drawing order: patch, then leaves, then rose, in time order */
-  type Item = { t: number; settle: number; paint: (ctx: CanvasRenderingContext2D, c: number) => void }
+  type Item = {
+    t: number
+    settle: number
+    gone: number
+    paint: (ctx: CanvasRenderingContext2D, c: number) => void
+  }
   const items: Item[] = []
   garden.carpet.patches.forEach((p) =>
-    items.push({ t: p.t, settle: p.t + 0.3, paint: (ctx, c) => paintPatch(ctx, p, c, dpr) }),
+    items.push({ t: p.t, settle: p.t + 0.3, gone: p.out + WILT, paint: (ctx, c) => paintPatch(ctx, p, c, dpr) }),
   )
   garden.carpet.leaves.forEach((l) =>
     items.push({
       t: l.t,
       settle: l.t + 0.32,
+      gone: (l.out ?? Infinity) + WILT,
       paint: (ctx, c) => paintLeaf(ctx, l, c, dpr, l.dark ? a.darkLeaf : a.leaf),
     }),
   )
   garden.carpet.roses.forEach((r) =>
-    items.push({ t: r.t, settle: r.t + POP, paint: (ctx, c) => paintRose(ctx, r, c, dpr) }),
+    items.push({
+      t: r.t,
+      settle: r.t + POP,
+      gone: (r.out ?? Infinity) + WILT,
+      paint: (ctx, c) => paintRose(ctx, r, c, dpr),
+    }),
   )
   /* Stable order by start time; an item never starts before one under it */
   items.sort((x, y) => x.t - y.t)
   let cached = 0
 
   const widths = Array.from(new Set(garden.vines.map((vn) => vn.w))).sort((x, y) => y - x)
+
+  /* When the last vine, leaf or rose on the vines has finished growing */
+  let vinesDone = 0
+  for (const vn of garden.vines) vinesDone = Math.max(vinesDone, vn.pts[vn.pts.length - 1]?.t ?? 0)
+  for (const l of garden.leaves) vinesDone = Math.max(vinesDone, l.t + 0.32)
+  for (const r of garden.roses) vinesDone = Math.max(vinesDone, r.t + POP)
 
   const paintVines = (c: number) => {
     v.setTransform(1, 0, 0, 1, 0, 0)
@@ -662,6 +712,15 @@ export function createPainter(
     v.setTransform(1, 0, 0, 1, 0, 0)
   }
 
+  /* During the reveal everything is closing at once, so the cache is no use:
+     each frame repaints whatever is still there, in the same order */
+  const paintWilting = (c: number) => {
+    g.setTransform(1, 0, 0, 1, 0, 0)
+    g.clearRect(0, 0, carpetCanvas.width, carpetCanvas.height)
+    for (const it of items) if (it.gone > c) it.paint(g, c)
+    g.setTransform(1, 0, 0, 1, 0, 0)
+  }
+
   const paintCarpet = (c: number) => {
     /* Move every item that has finished opening, and everything under it, into the cache */
     let settledUpTo = cached
@@ -682,8 +741,16 @@ export function createPainter(
 
   return {
     paint(c: number) {
-      paintCarpet(c)
-      paintVines(c)
+      if (c <= REVEAL_AT) {
+        paintCarpet(c)
+        paintVines(c)
+        return
+      }
+      paintWilting(c)
+      /* the vines draw back along the paths they grew on, in the first
+         three quarters of the reveal, so they are gone before the last roses */
+      const back = easeInOut(clamp01((c - REVEAL_AT) / (REVEAL * 0.75)))
+      paintVines(vinesDone * (1 - back))
     },
     size: { w, h },
   }
