@@ -9798,7 +9798,7 @@ body::-webkit-scrollbar {
   .hero .hero__content .hero__name {
     top: auto;
     right: 0;
-    bottom: 34px;
+    bottom: 39px; /* 5px higher (Emma) */
     left: 0;
     width: max-content;
     max-width: calc(100% - 28px);
