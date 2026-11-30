@@ -1,8 +1,8 @@
 import type { ComponentPropsWithoutRef, ElementType } from 'react'
 
 /* The one KASSANDRA / STANLEY SHOSTLE logo used across the site, matching the
-   approved homepage version: "Kassandra" in Morpheus with the surname centred
-   beneath it in oxblood capitals. Emma's emblem is no longer shown beside it
+   approved homepage version: "Kassandra" in licensed Candelabra with the
+   surname centred beneath it in oxblood capitals. The emblem is not shown beside it
    anywhere (her request, 30 November). Its
    proportions are fixed in styles.css (.kass-logo); each place only sets the
    overall size, so it scales as a whole. */
