@@ -7770,3 +7770,24 @@ body:has(.cinematic-footer) .legal-footer__bar {
     order: 5;
   }
 }
+
+/* Entrance polish. Keep the approved Candelabra lettering and original oval
+   KS XIII artwork. Position the Enter text without moving the logo itself:
+   translating the button avoids shifting the centred logo/button flex group. */
+.garden__enter {
+  color: #ded0bd;
+  translate: 0 clamp(22px, 3svh, 32px);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+}
+
+@media (min-width: 1024px) {
+  .garden__enter {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .garden__enter {
+    font-size: 19px;
+  }
+}
