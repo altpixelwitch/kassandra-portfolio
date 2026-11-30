@@ -9748,3 +9748,36 @@ body::-webkit-scrollbar {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Compact the entire desktop film copy, without changing the left column. */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
+    align-self: start;
+    margin: 0 0 3px;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__eyebrow {
+    margin: 0 0 10px;
+  }
+  #works:has(.work) .work__info > .label-heading {
+    margin: 0 0 3px;
+  }
+  #works:has(.work) .work__info > .lede {
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  #works:has(.work) .work__info > .lede + p {
+    margin: 0;
+    line-height: 1.4;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .credits {
+    margin: 10px 0 0;
+    padding-top: 8px;
+  }
+}
