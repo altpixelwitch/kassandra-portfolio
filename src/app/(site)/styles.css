@@ -4291,7 +4291,9 @@ select,
 
   #works .work__info {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
+    /* Sit the credits at the bottom of the film image, not the button row. */
+    align-self: end;
   }
 
   #works .work__actions {
@@ -6422,7 +6424,8 @@ body:has(.contact-page__body) .contact-page__body {
   #works .work__info .credits {
     margin-top: 24px;
     padding-top: 16px;
-    padding-bottom: 16px;
+    /* Let the final Shostle line finish level with the poster's bottom. */
+    padding-bottom: 0;
   }
 }
 
