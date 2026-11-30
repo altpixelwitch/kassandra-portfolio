@@ -79,7 +79,11 @@ const pageLocked = () =>
   document.body.style.overflow === 'hidden' ||
   !!document.querySelector('.garden, .drawer-backdrop.is-open')
 
-const canScroll = () => document.documentElement.scrollHeight > window.innerHeight + 4
+// a page that fits on one screen asks for no scroll hand (the About page,
+// marked data-no-scroll-cursor, Emma's request)
+const canScroll = () =>
+  !document.querySelector('[data-no-scroll-cursor]') &&
+  document.documentElement.scrollHeight > window.innerHeight + 4
 
 const moreBelow = () =>
   window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 4

@@ -17,9 +17,11 @@ import { onLanguageChange } from '../i18n/pageTranslator'
 
 export type AboutQuestion = { heading: string; body: string }
 
-const FIRST_STEP = 8
-const STEP = 46
-const MIN_GAP = 180
+// slower than the homepage roles (Emma): a good sweep across the portrait
+// for each question, and never two within most of a second
+const FIRST_STEP = 24
+const STEP = 150
+const MIN_GAP = 750
 
 export default function AboutQuestions({
   children,
