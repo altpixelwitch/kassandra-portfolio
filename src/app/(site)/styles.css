@@ -6929,11 +6929,8 @@ html:lang(ar) body * {
     margin: 0 0 22px;
   }
 
-  .about-scene #profile .profile__photo {
+  /* the portrait and its caption share one box, which comes second */
+  .about-scene #profile .profile--portrait {
     order: 2;
-  }
-
-  .about-scene #profile .profile__caption {
-    order: 3;
   }
 }
