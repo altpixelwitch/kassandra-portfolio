@@ -20,21 +20,37 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
 
   useEffect(() => {
     const footer = footerRef.current
-    if (!footer || !('IntersectionObserver' in window)) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!footer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    /* Wait until the actual last frame has risen over News. Simply
+       intersecting the viewport is not enough on laptops: the sticky News
+       screen overlaps the initially transparent footer by a full viewport. */
+    let frame = 0
+    let finished = false
     footer.classList.add('cinematic-footer--waiting')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
-        footer.classList.remove('cinematic-footer--waiting')
-        footer.classList.add('cinematic-footer--entered')
-        observer.disconnect()
-      },
-      { threshold: 0.12 },
-    )
-    observer.observe(footer)
-    return () => observer.disconnect()
+    const check = () => {
+      frame = 0
+      if (finished) return
+      const box = footer.getBoundingClientRect()
+      if (box.top > window.innerHeight * 0.85 || box.bottom < window.innerHeight * 0.15) return
+      if (Number.parseFloat(getComputedStyle(footer).opacity) < 0.28) return
+      finished = true
+      footer.classList.remove('cinematic-footer--waiting')
+      footer.classList.add('cinematic-footer--entered')
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+    }
+    const request = () => {
+      if (!frame && !finished) frame = requestAnimationFrame(check)
+    }
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    request()
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+    }
   }, [])
 
   return (
