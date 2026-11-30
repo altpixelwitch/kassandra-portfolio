@@ -362,6 +362,9 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       scene.classList.toggle('is-shown', top < EXIT * 0.65 * vh)
       const scrolled = Math.max(0, -top)
       scene.classList.toggle('is-news', scrolled > SWAP * vh)
+      // Festivals and News as places to jump to, for the scroll line
+      scene.dataset.sideStart = String(Math.round(top + window.scrollY))
+      scene.dataset.sideEnd = String(Math.round(top + window.scrollY + (SWAP + 0.06) * vh))
       const leaving = scrolled > LEAVE * vh
       scene.classList.toggle('is-leaving', leaving)
       footer?.classList.toggle('is-in', leaving)
@@ -454,6 +457,9 @@ function AboutScene({ children }: { children: ReactNode }) {
       const shift = Math.min(overflow, Math.max(0, -top - fade))
       scene.style.setProperty('--bio-shift', `${-shift}px`)
       scene.classList.toggle('is-bio', progress > 0.5)
+      // where the sideways move starts and ends, for the scroll line
+      scene.dataset.sideStart = String(Math.round(top + window.scrollY))
+      scene.dataset.sideEnd = String(Math.round(top + window.scrollY + fade))
       const exit = Math.min(1, Math.max(0, (-top - fade - overflow) / (EXIT * window.innerHeight)))
       scene.style.setProperty('--about-exit', exit.toFixed(4))
       // halfway through its last screen About me fades away, in its own

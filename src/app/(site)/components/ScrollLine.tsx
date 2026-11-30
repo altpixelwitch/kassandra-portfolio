@@ -6,8 +6,11 @@ import { useEffect, useRef } from 'react'
    Normally it runs down the right-hand edge and shows where you are on the
    page. Wherever the homepage moves sideways (her portrait giving way to
    her words, Festivals giving way to News) it moves to the bottom edge and
-   shows how far across you are instead. It never catches the mouse, and it
-   is hidden on a page that has nothing to scroll. */
+   shows how far across you are instead. It is hidden on a page that has
+   nothing to scroll.
+   It can be used too: drag the line, or click anywhere along it to glide
+   there. Along the bottom, the left end is before the sideways move and
+   the right end after it. */
 export default function ScrollLine() {
   const upRef = useRef<HTMLDivElement>(null)
   const acrossRef = useRef<HTMLDivElement>(null)
@@ -57,6 +60,84 @@ export default function ScrollLine() {
       draw()
     }
     draw()
+
+    /* ---------- using the line ---------- */
+    const scrollTo = (top: number, smooth: boolean) => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      window.scrollTo({ top: Math.max(0, Math.min(max, top)), behavior: smooth ? 'smooth' : 'instant' })
+    }
+    // down the right: the thumb follows the pointer; a click on the track
+    // glides there
+    let grab: number | null = null
+    const upTarget = (clientY: number, offset: number) => {
+      const vh = window.innerHeight
+      const total = document.documentElement.scrollHeight
+      const length = upThumb.offsetHeight
+      const fraction = (clientY - offset) / Math.max(1, vh - length)
+      return fraction * (total - vh)
+    }
+    const onUpDown = (event: PointerEvent) => {
+      if (event.button !== 0) return
+      event.preventDefault()
+      event.stopPropagation()
+      const box = upThumb.getBoundingClientRect()
+      if (event.clientY >= box.top && event.clientY <= box.bottom) {
+        grab = event.clientY - box.top
+        up.setPointerCapture(event.pointerId)
+        up.classList.add('is-dragging')
+      } else {
+        scrollTo(upTarget(event.clientY, upThumb.offsetHeight / 2), true)
+      }
+    }
+    const onUpMove = (event: PointerEvent) => {
+      if (grab === null) return
+      scrollTo(upTarget(event.clientY, grab), false)
+    }
+    const onUpEnd = () => {
+      grab = null
+      up.classList.remove('is-dragging')
+    }
+    // along the bottom: the scene's own start and end
+    const sideScene = () =>
+      document.querySelector<HTMLElement>('.fest-scene.is-sideways.is-shown:not(.is-leaving)') ??
+      document.querySelector<HTMLElement>('.about-scene.is-sideways:not(.is-gone)')
+    let sliding = false
+    const acrossTo = (clientX: number, smooth: boolean) => {
+      const scene = sideScene()
+      if (!scene) return
+      const start = Number(scene.dataset.sideStart)
+      const end = Number(scene.dataset.sideEnd)
+      if (!Number.isFinite(start) || !Number.isFinite(end)) return
+      let fraction = Math.min(1, Math.max(0, clientX / window.innerWidth))
+      // Festivals or News: one or the other
+      if (scene.classList.contains('fest-scene')) fraction = fraction < 0.5 ? 0 : 1
+      scrollTo(start + fraction * (end - start), smooth)
+    }
+    const onAcrossDown = (event: PointerEvent) => {
+      if (event.button !== 0) return
+      event.preventDefault()
+      event.stopPropagation()
+      sliding = true
+      across.setPointerCapture(event.pointerId)
+      across.classList.add('is-dragging')
+      acrossTo(event.clientX, true)
+    }
+    const onAcrossMove = (event: PointerEvent) => {
+      if (sliding) acrossTo(event.clientX, false)
+    }
+    const onAcrossEnd = () => {
+      sliding = false
+      across.classList.remove('is-dragging')
+    }
+    up.addEventListener('pointerdown', onUpDown)
+    up.addEventListener('pointermove', onUpMove)
+    up.addEventListener('pointerup', onUpEnd)
+    up.addEventListener('pointercancel', onUpEnd)
+    across.addEventListener('pointerdown', onAcrossDown)
+    across.addEventListener('pointermove', onAcrossMove)
+    across.addEventListener('pointerup', onAcrossEnd)
+    across.addEventListener('pointercancel', onAcrossEnd)
+
     window.addEventListener('scroll', queue, { passive: true })
     window.addEventListener('resize', queue)
     // the homepage scenes change state on scroll; catch class changes too
@@ -69,6 +150,14 @@ export default function ScrollLine() {
       window.removeEventListener('scroll', queue)
       window.removeEventListener('resize', queue)
       watch.disconnect()
+      up.removeEventListener('pointerdown', onUpDown)
+      up.removeEventListener('pointermove', onUpMove)
+      up.removeEventListener('pointerup', onUpEnd)
+      up.removeEventListener('pointercancel', onUpEnd)
+      across.removeEventListener('pointerdown', onAcrossDown)
+      across.removeEventListener('pointermove', onAcrossMove)
+      across.removeEventListener('pointerup', onAcrossEnd)
+      across.removeEventListener('pointercancel', onAcrossEnd)
     }
   }, [])
 
