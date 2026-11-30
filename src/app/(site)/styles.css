@@ -10391,3 +10391,37 @@ body::-webkit-scrollbar {
 body:has(.cinematic-footer) .cinematic-footer__crest {
   opacity: 0.8;
 }
+
+/* Inner pages: the language and menu buttons, and the black band behind
+   them, slip away while scrolling down and come back on scrolling up
+   (PortfolioHeader.tsx, Emma) */
+.works-page__header .works-page__actions,
+body::after {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+html[data-bar-hidden] .works-page__header .works-page__actions {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-110%);
+}
+
+html[data-bar-hidden] body::after {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-page__header .works-page__actions,
+  body::after {
+    transition: none;
+  }
+}
+
+/* a keyboard user tabbing to them brings them back */
+html[data-bar-hidden] .works-page__header .works-page__actions:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}

@@ -37,6 +37,25 @@ export default function PortfolioHeader({
     wasOpen.current = menuOpen
   }, [menuOpen])
 
+  /* The language and menu buttons (and the black band behind them on phones)
+     slip away while the page is scrolled down, so they never sit over the
+     page like a bar, and come back as soon as it is scrolled up (Emma) */
+  useEffect(() => {
+    const root = document.documentElement
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < 40 || y < last - 4) delete root.dataset.barHidden
+      else if (y > last + 4) root.dataset.barHidden = ''
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      delete root.dataset.barHidden
+    }
+  }, [])
+
   useEffect(() => {
     if (!menuOpen) return
 
