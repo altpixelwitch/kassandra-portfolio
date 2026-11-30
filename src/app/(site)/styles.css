@@ -6030,8 +6030,11 @@ body:has(.contact-page__body) .contact-page__body {
     margin: 26px 0 14px;
   }
 
+  /* her roles and words keep a wider margin from the screen's edges
+     (42px each side on an iPhone, was 20px) */
   #profile .profile__text {
     order: 4;
+    padding-inline: 22px;
   }
 }
 
