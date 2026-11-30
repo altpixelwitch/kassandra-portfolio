@@ -402,13 +402,13 @@ export default function HomePageClient({
           </section>
 
           {/* ---------- About ---------- */}
+          {/* About me is two screens (Emma's request): first the heading and her
+              framed portrait, then, as the page moves on, her name and words */}
           <section id="profile" className="block" data-zoom>
-            {/* On phones this heading sits under her picture (styles.css) */}
             <SectionTitle>About me</SectionTitle>
 
             <div className="panel panel--emerald">
-              <div className="profile profile--home">
-                <KassandraLogo as="h3" className="profile__name profile__name--logo" />
+              <div className="profile profile--home profile--portrait">
                 <figure className="profile__photo">
                   <span className="profile__photo-window">
                     <Image
@@ -433,13 +433,19 @@ export default function HomePageClient({
                     unoptimized
                   />
                 </figure>
-                <div className="profile__text">
-                  <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
-                  <p className="lede">{ABOUT_KASS[0]}</p>
-                  {ABOUT_KASS.slice(1).map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="bio" className="block" data-zoom>
+            <div className="profile profile--home profile--bio">
+              <KassandraLogo as="h3" className="profile__name profile__name--logo" />
+              <div className="profile__text">
+                <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
+                <p className="lede">{ABOUT_KASS[0]}</p>
+                {ABOUT_KASS.slice(1).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </div>
           </section>
