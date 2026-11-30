@@ -230,7 +230,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
     })
   }
 
-  const tryRose = (x: number, y: number, r: number, t: number) => {
+  const tryRose = (x: number, y: number, r: number, t: number, weights?: number[]) => {
     if (insideOval(x, y, oval, 1, r * 1.05)) return false
     const span = Math.ceil(r / cell)
     const c0 = Math.floor(x / cell) + 2
@@ -249,8 +249,57 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
         const rr = r0 + dy
         if (c >= 0 && rr >= 0 && c < cols && rr < rows) roseOcc[rr * cols + c] = 1
       }
-    const pic = pickRose(rand)
+    const pic = pickRose(rand, weights)
     roses.push({ x, y, r: isBud(pic) ? r * 0.7 : r, rot: rand() * Math.PI * 2, t, kind: pic })
+    return true
+  }
+
+  /* A rose on its own short stalk, curving off the stem at (x, y), with a
+     pair of leaves at its base, so every rose on a vine is visibly held by
+     it rather than floating beside it */
+  const stalkRose = (x: number, y: number, a: number, dist: number, r: number, t: number, weights?: number[]) => {
+    const bend = (rand() - 0.5) * 0.6
+    const ex = x + Math.cos(a + bend * 0.5) * dist
+    const ey = y + Math.sin(a + bend * 0.5) * dist
+    if (!tryRose(ex, ey, r, t + 0.12, weights)) return false
+    const pts: Pt[] = []
+    for (let i = 0; i <= 5; i++) {
+      const u = i / 5
+      const sway = Math.sin(Math.PI * u) * dist * 0.18 * Math.sign(bend || 1)
+      pts.push({
+        x: x + (ex - x) * u - Math.sin(a) * sway,
+        y: y + (ey - y) * u + Math.cos(a) * sway,
+        t: t + u * 0.12,
+      })
+    }
+    vines.push({ pts, w: Math.max(0.9, vmin * 0.0022) * (0.85 + rand() * 0.3) })
+    for (const side of [1, -1])
+      leaves.push({
+        x: pts[2].x,
+        y: pts[2].y,
+        len: cell * (0.55 + rand() * 0.3),
+        rot: a + side * (0.7 + rand() * 0.4),
+        t: t + 0.06,
+        look: leafLook(rand() < 0.7 ? 0 : 1, rand),
+      })
+    return true
+  }
+
+  /* Where a vine ends: a rose, with one or two smaller ones (often buds)
+     gathered round it on their own stalks */
+  const endCluster = (tip: { x: number; y: number; a: number; t: number }) => {
+    if (!tryRose(tip.x, tip.y, cell * (1.15 + rand() * 0.6), tip.t)) return false
+    const n = 1 + (rand() < 0.5 ? 1 : 0)
+    for (let k = 0; k < n; k++)
+      stalkRose(
+        tip.x,
+        tip.y,
+        tip.a + (k ? -1 : 1) * (0.9 + rand() * 0.6),
+        cell * (1.1 + rand() * 0.4),
+        cell * (0.75 + rand() * 0.3),
+        tip.t + 0.05,
+        [0.45, 0.32, 0.13, 0.1],
+      )
     return true
   }
 
@@ -316,7 +365,7 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
 
     if (!placed || tip.steps > 90) {
       if (rand() < 0.72) {
-        if (!tryRose(tip.x, tip.y, cell * (1.15 + rand() * 0.6), tip.t)) addCurl(tip.x, tip.y, tip.a, tip.t)
+        if (!endCluster(tip)) addCurl(tip.x, tip.y, tip.a, tip.t)
       } else addCurl(tip.x, tip.y, tip.a, tip.t)
       continue
     }
@@ -348,16 +397,16 @@ export function growGarden(seeds: Seed[], oval: Oval, w: number, h: number): Gar
       })
     }
 
-    /* roses along the way, set just off the stem */
-    if (tip.steps > 3 && rand() < 0.2) {
-      const off = cell * 0.5 * (rand() < 0.5 ? 1 : -1)
-      tryRose(
-        tip.x - Math.sin(tip.a) * off,
-        tip.y + Math.cos(tip.a) * off,
+    /* roses along the way, each on a stalk curving off the stem */
+    if (tip.steps > 3 && rand() < 0.14)
+      stalkRose(
+        tip.x,
+        tip.y,
+        tip.a + (rand() < 0.5 ? 1 : -1) * (0.7 + rand() * 0.4),
+        cell * (0.9 + rand() * 0.4),
         cell * (0.9 + rand() * 0.5),
-        tip.t + 0.05,
+        tip.t,
       )
-    }
 
     /* branch */
     if (tip.steps > 2 && tips.length < 480 && rand() < 0.12 + (tip.depth === 0 ? 0.05 : 0)) {
@@ -613,10 +662,13 @@ function paintPatch(g: CanvasRenderingContext2D, p: Patch, c: number, dpr: numbe
   g.fill()
 }
 
-/* Returns a painter for the three canvases. Items in the carpet that have
-   finished opening are painted once onto the bottom canvas and left there,
-   so each frame the carpet canvas above it only draws what is still moving. */
+/* Returns a painter for the four canvases, bottom to top:
+   - ground: the dark foliage patches that guarantee full coverage
+   - vines: so stems run over the foliage but pass behind the roses
+   - settled: roses and leaves that have finished opening, painted once
+   - carpet: roses and leaves still opening, redrawn each frame */
 export function createPainter(
+  groundCanvas: HTMLCanvasElement,
   settledCanvas: HTMLCanvasElement,
   carpetCanvas: HTMLCanvasElement,
   vineCanvas: HTMLCanvasElement,
@@ -629,11 +681,31 @@ export function createPainter(
   const v = vineCanvas.getContext('2d')
   if (!g || !v) return null
   const d = settledCanvas.getContext('2d')
-  if (!d) return null
-  d.setTransform(1, 0, 0, 1, 0, 0)
-  d.clearRect(0, 0, settledCanvas.width, settledCanvas.height)
+  const gr = groundCanvas.getContext('2d')
+  if (!d || !gr) return null
+  for (const [ctx, cv] of [
+    [d, settledCanvas],
+    [gr, groundCanvas],
+  ] as const) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, cv.width, cv.height)
+  }
 
-  /* The carpet in drawing order: patch, then leaves, then rose, in time order */
+  /* The ground patches only ever grow while the garden grows, and they are
+     all one colour, so each frame simply paints the growing ones again,
+     larger, over themselves: nothing on the ground canvas is ever cleared */
+  const patches = garden.carpet.patches // already in time order
+  let groundFrom = 0
+  const paintGround = (c: number) => {
+    while (groundFrom < patches.length && patches[groundFrom].t + 0.3 <= c) {
+      paintPatch(gr, patches[groundFrom], c, dpr)
+      groundFrom++
+    }
+    for (let i = groundFrom; i < patches.length && patches[i].t < c; i++) paintPatch(gr, patches[i], c, dpr)
+    gr.setTransform(1, 0, 0, 1, 0, 0)
+  }
+
+  /* The carpet's leaves and roses in drawing order, in time order */
   type Item = {
     t: number
     settle: number
@@ -641,9 +713,6 @@ export function createPainter(
     paint: (ctx: CanvasRenderingContext2D, c: number) => void
   }
   const items: Item[] = []
-  garden.carpet.patches.forEach((p) =>
-    items.push({ t: p.t, settle: p.t + 0.3, gone: p.out + WILT, paint: (ctx, c) => paintPatch(ctx, p, c, dpr) }),
-  )
   garden.carpet.leaves.forEach((l) =>
     items.push({
       t: l.t,
@@ -758,6 +827,11 @@ export function createPainter(
       d.setTransform(1, 0, 0, 1, 0, 0)
       d.clearRect(0, 0, settledCanvas.width, settledCanvas.height)
     }
+    /* the ground shrinks away with the rest, so it is repainted each frame too */
+    gr.setTransform(1, 0, 0, 1, 0, 0)
+    gr.clearRect(0, 0, groundCanvas.width, groundCanvas.height)
+    for (const p of patches) if (p.out + WILT > c) paintPatch(gr, p, c, dpr)
+    gr.setTransform(1, 0, 0, 1, 0, 0)
     g.setTransform(1, 0, 0, 1, 0, 0)
     g.clearRect(0, 0, carpetCanvas.width, carpetCanvas.height)
     for (const it of items) if (it.gone > c) it.paint(g, c)
@@ -785,6 +859,7 @@ export function createPainter(
   return {
     paint(c: number) {
       if (c <= REVEAL_AT) {
+        paintGround(c)
         paintCarpet(c)
         paintVines(c)
         return

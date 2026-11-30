@@ -23,6 +23,7 @@ export const ROSE = '#761725' // exactly --oxblood-bright, the red of "STANLEY S
 const ROSE_MID = '#67131f' // the same red in shadow, for petals further back
 const ROSE_LINE = '#4f0e19' // pen lines
 const ROSE_DEEP = '#3d0a13' // the darkest hollows
+const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
 
 export const VINE = '#114a37'
 const LEAF_GREENS = ['#0f4231', '#0b3326', '#072519']
@@ -103,6 +104,17 @@ function fillPath(g: G, pts: P[], color: string) {
   g.closePath()
   g.fillStyle = color
   g.fill()
+}
+
+/* The same petal shape shifted a little down and across, filled dark:
+   drawn just before the petal itself, it leaves a thin crescent of shadow
+   showing beneath one side, so the rings of petals sit on top of each other */
+function shadowUnder(g: G, pts: P[], dx: number, dy: number) {
+  fillPath(
+    g,
+    pts.map(([x, y]) => [x + dx, y + dy] as P),
+    ROSE_SHADOW,
+  )
 }
 
 /* Draws an outline in broken pen strokes, leaving some of it undrawn */
@@ -186,10 +198,13 @@ function fullRose(g: G, cx: number, cy: number, R: number, rand: R, v: number) {
   const ox = (rand() - 0.5) * R * 0.14
   const oy = (rand() - 0.5) * R * 0.12
   const mid = petalRing(cx + ox, cy + oy, R * (0.6 + rand() * 0.08), 4 + Math.floor(rand() * 3), rand, squash, 0.08)
+  const light = rand() * Math.PI * 2 // the side the shadows fall towards
+  shadowUnder(g, mid, Math.cos(light) * R * 0.07, Math.sin(light) * R * 0.07)
   fillPath(g, mid, ROSE_MID)
   brokenOutline(g, mid, R * 0.045, rand, 0.8)
   /* the inner cup */
   const cup = petalRing(cx + ox * 1.3, cy + oy * 1.3, R * (0.34 + rand() * 0.06), 3 + Math.floor(rand() * 2), rand, squash, 0.1)
+  shadowUnder(g, cup, Math.cos(light) * R * 0.06, Math.sin(light) * R * 0.06)
   fillPath(g, cup, ROSE)
   brokenOutline(g, cup, R * 0.04, rand, 0.85)
   heart(g, cx + ox * 1.5, cy + oy * 1.5, R * 0.3, [0, 1, 2][v] ?? 0, rand)
@@ -229,6 +244,8 @@ function halfOpenRose(g: G, cx: number, cy: number, R: number, rand: R, v: numbe
       const th = u * Math.PI
       pts.push([Math.cos(th) * (x1 - x0) * 0.5 + (x0 + x1) * 0.5, top + Math.sin(th) * (bottom - top) * (0.95 + rand() * 0.06)])
     }
+    /* each front petal throws a little shadow up onto what lies behind it */
+    shadowUnder(g, pts, R * (rand() - 0.5) * 0.04, -R * 0.06)
     fillPath(g, pts, ROSE)
     pen(g, pts.slice(0, 17), R * 0.05, R * 0.03, ROSE_LINE, rand)
     if (rand() < 0.7) brokenOutline(g, pts.slice(17), R * 0.04, rand, 0.6)

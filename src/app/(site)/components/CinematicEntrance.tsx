@@ -56,6 +56,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   const logoRef = useRef<HTMLImageElement>(null)
   const enterButtonRef = useRef<HTMLButtonElement>(null)
   const plantsRef = useRef<HTMLDivElement>(null)
+  const groundRef = useRef<HTMLCanvasElement>(null)
   const settledRef = useRef<HTMLCanvasElement>(null)
   const carpetRef = useRef<HTMLCanvasElement>(null)
   const vinesRef = useRef<HTMLCanvasElement>(null)
@@ -102,13 +103,14 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
   /* Runs once, when Enter is pressed. Moving on to 'revealing' doesn't restart it. */
   useLayoutEffect(() => {
     if (!started) return
+    const ground = groundRef.current
     const settled = settledRef.current
     const carpet = carpetRef.current
     const vines = vinesRef.current
     const plants = plantsRef.current
     const logo = logoRef.current
     const section = sectionRef.current
-    if (!settled || !carpet || !vines || !plants || !logo || !section) {
+    if (!ground || !settled || !carpet || !vines || !plants || !logo || !section) {
       finish()
       return
     }
@@ -126,7 +128,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
          a phone's full 3× while giving the browser four times fewer pixels to
          move every frame, which is what kept the opening from running smoothly */
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      for (const c of [settled, carpet, vines]) {
+      for (const c of [ground, settled, carpet, vines]) {
         c.width = Math.round(w * dpr)
         c.height = Math.round(h * dpr)
       }
@@ -137,7 +139,7 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
         width: r.width,
         height: r.height,
       })
-      painter = createPainter(settled, carpet, vines, growGarden(seeds, oval, w, h), w, h, dpr)
+      painter = createPainter(ground, settled, carpet, vines, growGarden(seeds, oval, w, h), w, h, dpr)
       lastClock = -1
     }
     setup()
@@ -238,9 +240,12 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
         </div>
 
         <div ref={plantsRef} className="garden__plants" aria-hidden="true">
+          {/* bottom to top: foliage ground, vines, settled flowers, opening flowers,
+              so the vines pass behind the roses rather than across them */}
+          <canvas ref={groundRef} className="garden__canvas" />
+          <canvas ref={vinesRef} className="garden__canvas" />
           <canvas ref={settledRef} className="garden__canvas" />
           <canvas ref={carpetRef} className="garden__canvas" />
-          <canvas ref={vinesRef} className="garden__canvas" />
         </div>
       </div>
     </section>
