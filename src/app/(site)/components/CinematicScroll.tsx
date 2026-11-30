@@ -156,6 +156,48 @@ export default function CinematicScroll() {
     }
     window.addEventListener('wheel', onWheel, { passive: false })
 
+    /* ---------- the same glide for the arrow keys (Emma) ----------
+       A tap moves a short step; holding the key down moves the page at a
+       steady, unhurried pace instead of racing, because the glide is never
+       allowed to fall more than a step behind. Page Down and the space bar
+       glide most of a screen. Typing in a field is left alone. */
+    const ARROW_STEP = 80
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+      const el = event.target as HTMLElement | null
+      if (el?.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"]')) return
+      const page = window.innerHeight * 0.85
+      const step =
+        event.key === 'ArrowDown' ? ARROW_STEP
+        : event.key === 'ArrowUp' ? -ARROW_STEP
+        : event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey) ? page
+        : event.key === 'PageUp' || (event.key === ' ' && event.shiftKey) ? -page
+        : 0
+      if (!step || pageLocked() || scrollsInside(el, step)) return
+      event.preventDefault()
+      if (!gliding) {
+        target = current = window.scrollY
+        gliding = true
+      }
+      const lead = Math.abs(step) === ARROW_STEP ? ARROW_STEP * 1.2 : page
+      const max = root.scrollHeight - window.innerHeight
+      const ahead = Math.max(-lead, Math.min(lead, target + step - current))
+      target = Math.max(0, Math.min(max, current + ahead))
+      if (!raf) raf = requestAnimationFrame(glide)
+      const asked = performance.now()
+      window.setTimeout(() => {
+        if (gliding && lastFrame < asked) {
+          cancelAnimationFrame(raf)
+          raf = 0
+          gliding = false
+          last = 0
+          current = target
+          window.scrollTo({ top: target, behavior: 'instant' })
+        }
+      }, 150)
+    }
+    window.addEventListener('keydown', onKey)
+
     /* ---------- the glove, its label, and dragging ---------- */
     let x = -200
     let y = -200
@@ -248,6 +290,7 @@ export default function CinematicScroll() {
       cancelAnimationFrame(raf)
       window.clearTimeout(settle)
       window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onKey)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', endDrag)
