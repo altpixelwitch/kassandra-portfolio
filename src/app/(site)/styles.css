@@ -9290,6 +9290,8 @@ body::-webkit-scrollbar {
 /* Homepage Selected Works: match the surname typeface. */
 #works .section-title h2 {
   font-family: var(--display);
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  letter-spacing: 0.02em;
 }
 
 /* The scroll line can be used (Emma): a wider, invisible strip along each
