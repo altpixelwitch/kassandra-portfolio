@@ -7244,100 +7244,145 @@ html:lang(ar) body * {
 
 /* ============================================================
    About me, second screen (#bio): a magazine spread (Emma's request).
-   Her name upper left, stacked as everywhere else; BASED IN PARIS far
-   right on the surname's line, in jade. Then her words in two columns,
-   45:55 with a 64px gutter, both starting on the same line, in Inter
-   (the face of the old green roles line), regular, off-white, 17px.
-   Phones: one column, BASED IN PARIS beneath her name.
+   One shared grid of two equal columns (80px apart) holds everything, so
+   it all lines up: her name (25% larger, STANLEY SHOSTLE centred under
+   Kassandra) over the first column; BASED IN PARIS over the second, its
+   baseline on the surname's and its right edge on the column's; 48px
+   below, her words, the first paragraph large on its own (24px) and the
+   rest at 16px, all in Inter (the face of the old green roles line),
+   regular, off-white. Phones: one column, BASED IN PARIS under her name.
    ============================================================ */
 #bio .profile--bio {
-  display: block;
+  display: grid;
   width: min(100%, 1180px);
   margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 80px;
+  row-gap: 48px;
+  align-items: start;
 }
 
-.bio-masthead {
-  display: flex;
-  align-items: flex-end;
-  align-items: last baseline;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 0 0 40px;
-}
-
-#bio .bio-masthead .profile__name--logo {
+#bio .profile--bio .profile__name--logo {
   order: 0;
+  width: max-content;
+  max-width: 100%;
   margin: 0;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: last baseline;
+  font-size: clamp(47.5px, 4.25vw, 65px); /* 25% up on phones and tablets */
 }
 
-/* the spread always spans the full width of the page, whatever layout the
-   older phone rules give the profile around it */
-#bio .bio-masthead,
-#bio .bio-columns {
-  width: 100%;
-  box-sizing: border-box;
-  align-self: stretch;
-  justify-self: stretch;
+/* STANLEY SHOSTLE centred under the width of "Kassandra" */
+#bio .profile--bio .profile__name--logo.kass-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-#bio .bio-masthead .profile__name--logo.kass-logo {
-  align-items: flex-start;
-  text-align: left;
-}
-
-.bio-masthead__place {
-  flex: 0 0 auto;
-  margin: 0;
+.bio-place {
+  margin: 0 -3px 0 0; /* the last letter's spacing hangs past the column edge */
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: last baseline;
   color: var(--emerald-bright);
   font-family: var(--ui);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 2px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 3px;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
-.bio-columns {
-  display: grid;
-  align-items: start;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  column-gap: 64px;
+.bio-col {
+  grid-row: 2;
+  min-width: 0;
 }
 
-.bio-columns__col p {
-  margin: 0 0 20px;
+.bio-col--first {
+  grid-column: 1;
+}
+
+.bio-col--second {
+  grid-column: 2;
+}
+
+.bio-col p {
+  margin: 0 0 28px;
   color: var(--bone);
   font-family: var(--ui);
-  font-size: 17px;
+  font-size: 16px;
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.65;
+  line-height: 1.7;
   text-align: left;
   text-transform: none;
 }
 
-.bio-columns__col p:last-child {
+.bio-col p.bio-lede {
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.bio-col p:last-child {
   margin-bottom: 0;
+}
+
+@media (min-width: 900px) {
+  #bio .profile--bio .profile__name--logo {
+    font-size: clamp(65px, 6.25vw, 97.5px); /* 25% up from 52-78px */
+  }
+
+  /* when her words are taller than the screen they start at the top and,
+     after the crossfade, scroll up by the difference (AboutScene) */
+  .about-scene.is-sideways.is-tall #bio {
+    justify-content: flex-start;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .about-scene.is-sideways #bio .profile--bio {
+    transform: translate3d(0, var(--bio-shift, 0px), 0);
+  }
 }
 
 /* Phones and tablets: one readable column, BASED IN PARIS under her name */
 @media (max-width: 899px) {
   #bio .profile--bio {
+    box-sizing: border-box;
     padding-inline: 22px;
-  }
-
-  .bio-masthead {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .bio-columns {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
   }
 
-  .bio-columns__col + .bio-columns__col {
-    margin-top: 20px;
+  #bio .profile--bio .profile__name--logo,
+  .bio-place,
+  .bio-col--first,
+  .bio-col--second {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+
+  .bio-place {
+    margin: 14px 0 0;
+    justify-self: start;
+  }
+
+  .bio-col--first {
+    margin-top: 40px;
+  }
+
+  .bio-col--second {
+    margin-top: 28px;
+  }
+
+  .bio-col p.bio-lede {
+    font-size: clamp(20px, 5.4vw, 24px);
   }
 }
