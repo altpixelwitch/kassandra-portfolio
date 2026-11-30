@@ -149,7 +149,8 @@ refuses a standalone build and the service crash-loops.
   celestial light as the opening logo, through its own `kassandra-emblem-celestial-mask.png`
   (its symbols sit at the same positions as in the KS XIII file, so `celestial.ts` applies). It is used everywhere except the opening screen and is
   identical everywhere; places only set its size. The one exception, at Emma's request: on the
-  homepage's first section (her name over the film) there is no emblem, and the name sits low in the frame above the roles line. The professional name stays Kassandra Stanley
+  homepage's first section (her name over the film) there is no emblem, and the name sits low in the frame. On phones that first frame fills about 78% of the
+  screen's height and its full width (the film cropped to fill, never stretched). The professional name stays Kassandra Stanley
   Shostle until Kass decides otherwise.
 - **The opening screen** (`CinematicEntrance.tsx` + `garden.ts`): only the KS XIII logo, floating
   a few pixels, with a small ENTER beneath it on the same #030303 black as the site (`--entrance-ink`). No name
