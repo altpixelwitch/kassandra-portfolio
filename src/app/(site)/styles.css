@@ -7875,8 +7875,9 @@ main.awards-page .works-page__intro {
     margin-bottom: 36px;
   }
 
-  /* the footer rises over the fading News */
-  .cinematic-footer.is-rising {
+  /* the footer rises over the fading News (outranks the full-screen
+     footer's own margin rule) */
+  body:has(.cinematic-footer) .cinematic-footer.is-rising {
     position: relative;
     z-index: 3;
     margin-top: -100vh;
