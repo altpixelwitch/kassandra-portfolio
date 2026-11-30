@@ -38,10 +38,10 @@ import {
    ------------------------------------------------------------------ */
 
 /* Timeline, in seconds after Enter */
-export const GROW = 2.7 // the vines reach the edges of the screen
+export const GROW = 2.2 // the vines reach the edges of the screen sooner
 export const POP = 0.5 // a rose takes this long to open
-export const COVER_START = 0.45 // the carpet begins to bloom, close behind the vines
-export const COVER_END = 3.9 // every pixel is covered by now
+export const COVER_START = 0.3 // the carpet starts blooming sooner
+export const COVER_END = 3.1 // flowers cover the screen sooner
 export const HOLD = 0.45 // the screen stays fully engulfed for a moment
 export const REVEAL = 1.9 // the garden un-grows, uncovering the homepage
 export const END = COVER_END + HOLD + REVEAL
