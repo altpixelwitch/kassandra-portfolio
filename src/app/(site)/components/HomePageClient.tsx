@@ -67,6 +67,18 @@ const SAMPLE_WORK: HomeWork = {
   ],
 }
 
+/* The homepage About me text: Kass's own words, word for word, given by Emma.
+   (The dashboard biography is no longer shown here; to edit this, change it
+   here and its entry in every language in i18n/translations.ts.) */
+const ABOUT_KASS = [
+  'Kassandra Stanley is an international, award-winning filmmaker, screenwriter, producer, actress, and poet based in Paris.',
+  'Working across cinema, literature, visual and performing arts, her creative practice explores the complexities of human nature, identity, desire, memory, and the relationship between the individual and society. Her cinematic sensibility draws upon European art cinema, Gothic romanticism, historical narratives, and psychological realism, with a particular interest in female authorship and the right to one’s own narrative.',
+  'Her directorial works include the short films Alive (2023) and Vamp Ink (2024). Her achievements include the DALI Best Woman Filmmaker Award at the Barcelona Planet Film Festival and the Best Experimental Short Award at the Independent Shorts Awards in Los Angeles, alongside international festival selections.',
+  'Beyond her directorial work, Kassandra’s experience extends to acting, film production, screenwriting, voice performance, and audiovisual media.',
+  'She holds a Bachelor of Arts in Film, with honors, and a double minor in Fine Arts and Theatre Arts, as well as a Master of Arts in Global Communications from The American University of Paris.',
+  'At the heart of her artistic practice lies a belief in cinema as a means of preserving human complexity, challenging inherited narratives, and giving expression to that which is too often misunderstood or left unspoken.',
+]
+
 export type HomeBiography = {
   fullBiography: string
   portrait?: { alt: string; url: string } | null
@@ -423,8 +435,10 @@ export default function HomePageClient({
                 </figure>
                 <div className="profile__text">
                   <p className="profile__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
-                  <p className="lede">{biography.shortBiography}</p>
-                  {biography.fullBiography && <p>{biography.fullBiography}</p>}
+                  <p className="lede">{ABOUT_KASS[0]}</p>
+                  {ABOUT_KASS.slice(1).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                 </div>
               </div>
             </div>
