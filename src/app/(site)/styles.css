@@ -9282,6 +9282,8 @@ body::-webkit-scrollbar {
 /* Homepage portrait heading: surname typeface, jade, 4px higher. */
 #profile .section-title h2 {
   font-family: var(--display);
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  letter-spacing: 0.02em;
   color: var(--emerald-bright);
   position: relative;
   top: -4px;
