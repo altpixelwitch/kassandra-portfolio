@@ -82,8 +82,27 @@ function SectionTitle({ children, kicker }: { children: ReactNode; kicker?: stri
   )
 }
 
-function HeroSlideshow({ images, video }: { images: string[]; video?: string | null }) {
+/* `playing` is false while the opening covers the page: the hidden video and
+   slideshow would only take work away from the flowers, so they start when
+   the homepage is uncovered */
+function HeroSlideshow({
+  images,
+  video,
+  playing,
+}: {
+  images: string[]
+  video?: string | null
+  playing: boolean
+}) {
   const [active, setActive] = useState(0)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    if (playing) el.play().catch(() => {})
+    else el.pause()
+  }, [playing])
   /* Only the first still loads straight away; each next one loads just before it shows */
   const [loaded, setLoaded] = useState(1)
 
@@ -93,19 +112,19 @@ function HeroSlideshow({ images, video }: { images: string[]; video?: string | n
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce || images.length < 2) return
+    if (reduce || images.length < 2 || !playing) return
     const timer = window.setInterval(() => setActive((i) => (i + 1) % images.length), 5500)
     return () => window.clearInterval(timer)
-  }, [images.length])
+  }, [images.length, playing])
 
   if (video) {
     return (
       <div className="hero__slides" aria-hidden="true">
         <video
+          ref={videoRef}
           className="hero__video"
           src={video}
           poster={images[0]}
-          autoPlay
           muted
           loop
           playsInline
@@ -227,7 +246,7 @@ export default function HomePageClient({
         <section id="home" className="hero">
           <div className="hero__frame">
             {(heroStills.length > 0 || featuredVideo) && (
-              <HeroSlideshow images={heroStills} video={featuredVideo} />
+              <HeroSlideshow images={heroStills} video={featuredVideo} playing={!entranceVisible} />
             )}
             <div className="hero__shade" />
             <div className="hero__content">
