@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import AboutPortrait from './AboutPortrait'
+import AwardsTable, { SAMPLE_AWARDS, type AwardRow } from './AwardsTable'
 import CinematicEntrance from './CinematicEntrance'
 import HomepageFooter from './HomepageFooter'
 import KassandraLogo from './KassandraLogo'
@@ -424,6 +425,7 @@ function AboutScene({ children }: { children: ReactNode }) {
 }
 
 export default function HomePageClient({
+  awards,
   biography,
   featuredVideo,
   featuredWork,
@@ -431,6 +433,7 @@ export default function HomePageClient({
   news,
   skipEntrance = false,
 }: {
+  awards: AwardRow[]
   biography: HomeBiography
   featuredVideo?: string | null
   featuredWork: HomeWork | null
@@ -450,9 +453,6 @@ export default function HomePageClient({
   const mounted = useRef(false)
 
   const overlayOpen = menuOpen || previewOpen
-  const festivalItems = (featuredWork?.awards ?? [])
-    .map((award) => award.text?.trim())
-    .filter((text): text is string => Boolean(text))
   const pageLocked = overlayOpen || entranceVisible
   const heroStills =
     heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
@@ -690,25 +690,15 @@ export default function HomePageClient({
           </AboutScene>
 
           {/* ---------- Festivals & Awards ---------- */}
-          {/* Filled from the featured film's "Festivals & awards" list in the CMS.
-              Always shown (Emma's request); until there is something in it, a
-              quiet line and a way through to the full page, like Films */}
+          {/* The top five from the dashboard's Festivals & Awards list, as a
+              table; until any are published, the two awards from Kass's
+              biography (Emma's request, so Kass can see it) */}
           <section id="festivals" className="block block--narrow" data-zoom>
             <SectionTitle>Festivals &amp; Awards</SectionTitle>
-            {festivalItems.length > 0 ? (
-              <ul className="awards awards--home">
-                {festivalItems.map((text, index) => (
-                  <li key={index}>{text}</li>
-                ))}
-              </ul>
-            ) : (
-              <div className="work-empty">
-                <p>Festival news will appear here.</p>
-                <Link className="btn btn--ghost" href="/awards">
-                  Festivals &amp; Awards <Chevron />
-                </Link>
-              </div>
-            )}
+            <AwardsTable rows={awards.length > 0 ? awards : SAMPLE_AWARDS} />
+            <Link className="btn btn--ghost awards-table__more" href="/awards">
+              All festivals &amp; awards <Chevron />
+            </Link>
           </section>
 
           {/* ---------- News ---------- */}
