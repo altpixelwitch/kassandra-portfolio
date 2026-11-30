@@ -2263,7 +2263,7 @@ main {
   }
 }
 
-/* Enter: Morpheus from the original opening preview, without red dots. */
+/* Enter: Morpheus with the original small oxblood dots on either side. */
 .garden__enter {
   position: relative;
   display: inline-flex;
@@ -2275,7 +2275,7 @@ main {
   background: none;
   color: var(--bone);
   font-family: 'Morpheus', Georgia, serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-indent: 0.14em;
@@ -2296,10 +2296,17 @@ main {
     default;
 }
 
-/* The entrance title stands alone, without decorative red dots. */
+/* Two small oxblood dots, centred with the ENTER lettering. */
 .garden__enter::before,
 .garden__enter::after {
-  content: none;
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--oxblood-bright);
+  transition: transform 250ms ease;
 }
 
 /* Hover: the dots ease outwards a touch */
@@ -2343,7 +2350,7 @@ main {
   }
 
   .garden__enter {
-    font-size: 18px;
+    font-size: 17px;
   }
 }
 
@@ -6168,10 +6175,10 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* Desktop opening: Claude preview's crest scale with legible Morpheus ENTER. */
+/* Desktop opening: Claude preview's crest scale with slightly smaller Morpheus ENTER. */
 @media (min-width: 1024px) {
   .garden__enter {
-    font-size: 22px;
+    font-size: 20px;
   }
 }
 
