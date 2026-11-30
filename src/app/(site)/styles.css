@@ -5963,3 +5963,43 @@ body:has(.contact-page__body) .contact-page__body {
     width: min(62vw, 240px);
   }
 }
+
+/* ============================================================
+   The slide-out menu on phones: the logo, links and icons sit together in
+   the middle of the screen, the links close together (each still a 44px
+   tap area), and the close button stays in the top corner.
+   ============================================================ */
+@media (max-width: 640px) {
+  .drawer {
+    justify-content: center;
+  }
+
+  /* the close button is placed against the menu itself, so it stays in the
+     corner while everything else moves to the middle */
+  .drawer .drawer__top {
+    position: static;
+    margin-bottom: 8px;
+  }
+
+  .drawer .drawer__top .drawer__name {
+    margin-top: 0;
+  }
+
+  .drawer__close {
+    top: max(18px, env(safe-area-inset-top, 0px));
+    right: 16px;
+  }
+
+  .drawer__links {
+    flex: 0 0 auto;
+    gap: 2px;
+    padding-block: 22px 26px;
+  }
+
+  .drawer__links a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
