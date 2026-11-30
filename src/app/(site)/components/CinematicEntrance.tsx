@@ -202,15 +202,6 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
       tabIndex={-1}
     >
       <div className="garden__layer">
-        {/* Colour only: tint the existing transparent crest to the site's bone ink. */}
-        <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
-          <filter id="garden-bone-ink" colorInterpolationFilters="sRGB">
-            <feColorMatrix
-              type="matrix"
-              values="0 0 0 0 0.709804  0 0 0 0 0.666667  0 0 0 0 0.6  0 0 0 1 0"
-            />
-          </filter>
-        </svg>
         <div className="garden__inner">
           {/* The logo exactly as supplied: no resizing service, no recolouring */}
           <span className="garden__float">
