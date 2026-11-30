@@ -563,9 +563,10 @@ export default function HomePageClient({
               <p className="bio-place">Based in Paris</p>
               <div className="bio-col bio-col--first">
                 <p className="bio-lede">{ABOUT_KASS[1]}</p>
+                <p>{ABOUT_KASS[2]}</p>
               </div>
               <div className="bio-col bio-col--second">
-                {ABOUT_KASS.slice(2).map((paragraph) => (
+                {ABOUT_KASS.slice(3).map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
