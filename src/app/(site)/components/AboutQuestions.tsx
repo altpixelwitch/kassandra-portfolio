@@ -7,7 +7,9 @@ import { onLanguageChange } from '../i18n/pageTranslator'
 /* The About page's questions (Emma's request): her portrait in the gold
    frame ripples like liquid glass under the mouse or a finger, as on the
    homepage, and moving across it brings the questions out from behind the
-   frame one at a time, each with its answer, alternating left and right.
+   frame one at a time, each with its answer, taking turns left and right:
+   there is only ever one on each side, so each new question takes the
+   place of the older one on its side while the other side stays.
    Beneath, TOUCH ME, then AGAIN, then FIN once every question is out.
    The answers are Kass's own once she writes them in the dashboard (About
    › chapters); until then the page shows what each will hold. Reduced
@@ -168,7 +170,9 @@ export default function AboutQuestions({
   // alternate: first left, second right, third left…
   const item = (question: AboutQuestion, index: number) => (
     <div
-      className={`about-q about-q--${index % 2 ? 'right' : 'left'}${calm || index < released ? ' is-out' : ''}`}
+      className={`about-q about-q--${index % 2 ? 'right' : 'left'}${
+        calm ? ' is-out' : index >= released ? '' : index >= released - 2 ? ' is-out' : ' is-past'
+      }`}
       key={`${question.heading}-${index}`}
       style={{ '--turn': `${index % 2 ? 7 : -7}deg`, order: index } as CSSProperties}
     >
