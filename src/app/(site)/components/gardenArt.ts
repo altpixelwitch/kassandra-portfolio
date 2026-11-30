@@ -11,10 +11,10 @@
    thicker and thinner along their length and broken in places, and a few
    roses carry a darker fold or two inside their petals.
 
-   Colour stays tied to the lettering: #761725 oxblood petals with darker
-   pen-shaded folds and faint aged-paper engraving in their hearts. Rose
-   foliage is dark, desaturated botanical green rather than turquoise.
-   Uneven pen lines and incomplete folds retain the imperfect drawn look.
+   Colour stays flat, like cut paper. Every rose is filled with exactly the
+   red of "STANLEY SHOSTLE" (#761725) and its lines and inner shadows are
+   only darker shades of it. Leaves are long and pointed, in a muted jade
+   (#519B80) and two shades of it, with a midrib.
    ------------------------------------------------------------------ */
 
 import { makeRandom } from './garden-random'
@@ -24,13 +24,14 @@ const ROSE_MID = '#67131f' // the same red in shadow, for petals further back
 const ROSE_LINE = '#4f0e19' // pen lines
 const ROSE_DEEP = '#3d0a13' // the darkest hollows
 const ROSE_SHADOW = '#56101c' // the shade a petal casts on the one beneath it
-const ROSE_ENGRAVING = '#b5aa99' // site's original parchment, a pale broken swirl, never white neon
 
-/* Dark rose foliage in three subdued ink washes. On a lit screen the
-   previous #519B80 read as turquoise and overwhelmed the oxblood blooms. */
-export const VINE = '#284e3f'
-const LEAF_GREENS = ['#345c4b', '#2b4e41', '#203e34']
-const LEAF_RIB = ['#213b31', '#1d332b', '#172d25']
+/* Foliage, in Emma's exact colours: leaves in a muted jade (#519B80) and
+   stems and vines in a deep jade (#28634F). Leaves further back are the
+   same jade in shade and the veins darker still, so the foliage keeps its
+   depth; nothing in the garden is a brighter or bluer green than #519B80. */
+export const VINE = '#28634F' // deep jade, for stems and vines
+const LEAF_GREENS = ['#519B80', '#44826c', '#376957'] // muted jade, then the same in shade
+const LEAF_RIB = ['#315d4d', '#2a5143', '#28634F']
 
 /* Each rose picture is a square; the rose itself is ROSE_R from its centre
    to its widest petal, which is how garden.ts sizes it */
@@ -138,17 +139,12 @@ function brokenOutline(g: G, pts: P[], w: number, rand: R, keep = 0.75) {
 /* The heart of a rose: a tight spiral, a loose one, off-centre, or just a
    few cupped strokes */
 function heart(g: G, cx: number, cy: number, r: number, style: number, rand: R) {
-  /* Restore the old hand-engraved pale interior: hairline, irregular and
-     deliberately incomplete rather than a thick dark cartoon spiral. */
-  g.save()
-  g.globalAlpha = 0.8
   if (style === 3) {
     for (let k = 0; k < 3; k++) {
       const rr = r * (0.25 + k * 0.22)
       const a0 = rand() * Math.PI * 2
-      pen(g, arc(cx + (rand() - 0.5) * r * 0.15, cy, rr, a0, a0 + 2.2 + rand() * 1.2, 14), r * 0.045, r * 0.018, ROSE_ENGRAVING, rand)
+      pen(g, arc(cx + (rand() - 0.5) * r * 0.15, cy, rr, a0, a0 + 2.2 + rand() * 1.2, 14), r * 0.11, r * 0.05, ROSE_LINE, rand)
     }
-    g.restore()
     return
   }
   const turns = style === 0 ? 2.4 + rand() * 0.5 : 1.3 + rand() * 0.4
@@ -163,8 +159,7 @@ function heart(g: G, cx: number, cy: number, r: number, style: number, rand: R) 
     const rr = r * reach * (0.06 + 0.94 * u) * (1 + 0.1 * Math.sin(u * 19 + a0))
     pts.push([cx + ox * (1 - u) + Math.cos(th) * rr, cy + oy * (1 - u) + Math.sin(th) * rr * 0.9])
   }
-  pen(g, pts, r * 0.04, r * 0.066, ROSE_ENGRAVING, rand)
-  g.restore()
+  pen(g, pts, r * 0.08, r * 0.15, ROSE_LINE, rand)
 }
 
 /* A few darker folds inside the petals: short curves that follow the
@@ -409,7 +404,7 @@ export function drawLeaves(): HTMLCanvasElement[] {
       }
       const rand = makeRandom(7001 + shade * 31 + shape * 7)
       const L = LEAF_W - 4
-      const W = LEAF_H * 0.42
+      const W = LEAF_H * 0.36
       const tipY = shape === 1 ? -LEAF_H * 0.18 : 0
       g.translate(2, LEAF_H / 2)
       const pts: P[] = []
@@ -417,13 +412,13 @@ export function drawLeaves(): HTMLCanvasElement[] {
       for (let i = 0; i <= 24; i++) {
         const u = i / 24
         const width = Math.sin(Math.PI * Math.pow(u, 0.8)) * W * (1 - u * 0.25)
-        const teeth = shape === 2 && u > 0.15 && u < 0.92 && i % 3 === 0 ? W * 0.075 : 0
+        const teeth = shape === 2 && u > 0.15 && u < 0.92 && i % 2 ? W * 0.12 : 0
         pts.push([u * L, -width - teeth + tipY * u * u])
       }
       for (let i = 24; i >= 0; i--) {
         const u = i / 24
         const width = Math.sin(Math.PI * Math.pow(u, 0.8)) * W * 0.85 * (1 - u * 0.2)
-        const teeth = shape === 2 && u > 0.15 && u < 0.92 && i % 3 === 0 ? W * 0.075 : 0
+        const teeth = shape === 2 && u > 0.15 && u < 0.92 && i % 2 ? W * 0.12 : 0
         pts.push([u * L, width + teeth + tipY * u * u])
       }
       fillPath(g, pts, LEAF_GREENS[shade])
