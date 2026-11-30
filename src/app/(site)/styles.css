@@ -7530,13 +7530,12 @@ body:has(.cinematic-footer) .legal-footer .legal-footer__socials .drawer__social
   width: 23px;
 }
 
-/* Homepage closing frame: compact editorial composition.
-   Pull its top rule closer to the floating menu, reduce the wide empty space,
-   and match both horizontal rules at the same page gutters. No other pages
-   or text/font artwork are changed. */
+/* The closing frame remains a distinct final scene after the films/news.
+   Separate the two scenes with deliberate scroll space; compress only the
+   contents INSIDE the footer, not the boundary between sections. */
 body:has(.cinematic-footer) .cinematic-footer {
   position: relative;
-  margin-top: clamp(12px, 2vw, 28px);
+  margin-top: clamp(96px, 12vw, 160px);
   padding-top: clamp(18px, 2.4vw, 30px);
   padding-bottom: 4px;
   border-top: 0;
@@ -7569,7 +7568,7 @@ body:has(.cinematic-footer) .legal-footer__bar {
 
 @media (max-width: 700px) {
   body:has(.cinematic-footer) .cinematic-footer {
-    margin-top: 16px;
+    margin-top: clamp(80px, 18vw, 120px);
     padding-top: 16px;
   }
 
