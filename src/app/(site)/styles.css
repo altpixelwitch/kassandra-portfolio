@@ -7325,7 +7325,7 @@ html:lang(ar) body * {
 /* On laptops the words are justified, so each column has a clean right
    edge and BASED IN PARIS ends exactly where the text does */
 @media (min-width: 900px) {
-  .bio-col p {
+  #bio .profile--bio .bio-col p {
     text-align: justify;
     text-align-last: left;
     -webkit-hyphens: auto;
