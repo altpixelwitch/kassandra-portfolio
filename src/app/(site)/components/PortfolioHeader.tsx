@@ -118,7 +118,10 @@ export default function PortfolioHeader({
               <Link
                 href={item.href}
                 key={item.href}
-                onClick={item.href === '/#home' ? navigateHome : () => setMenuOpen(false)}
+                onClick={(event) => {
+                  setMenuOpen(false)
+                  if (item.href === '/#home') navigateHome(event)
+                }}
               >
                 {item.label}
               </Link>
