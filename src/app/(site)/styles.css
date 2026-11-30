@@ -7963,6 +7963,7 @@ body:has(.cinematic-footer) .cinematic-footer::before {
 
 .cinematic-footer__masthead {
   position: relative;
+  top: 22px;
   z-index: 2;
   display: flex;
   width: 100%;
