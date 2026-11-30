@@ -9382,3 +9382,15 @@ body::-webkit-scrollbar {
     align-self: end;
   }
 }
+
+/* Align the final S of SELECTED WORKS with the poster's right edge.
+   The heading shares the first grid column's width, minus the poster inset. */
+@media (min-width: 900px) {
+  #works .section-title {
+    width: calc((100% - clamp(42px, 7vw, 92px)) * 0.54 - 48px - 13px);
+    text-align: right;
+  }
+  #works .section-title h2 {
+    letter-spacing: 0;
+  }
+}
