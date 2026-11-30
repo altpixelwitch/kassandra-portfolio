@@ -6237,13 +6237,14 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* The roles stay emerald; the About / Films navigation is white. */
+/* The roles stay emerald; the About / Films navigation is the bone
+   off-white of all the lettering, never pure white (Emma) */
 .hero .hero__roles {
   color: var(--emerald-bright);
 }
 
 .hero .hero__nav a {
-  color: #fff;
+  color: var(--bone);
 }
 
 /* The first section: her name larger and a little lower in the frame
@@ -10424,4 +10425,15 @@ html[data-bar-hidden] .works-page__header .works-page__actions:focus-within {
   opacity: 1;
   pointer-events: auto;
   transform: none;
+}
+
+/* The bone titles in Candelabra are written as they are typed, with only
+   the first letters capital (Contact, Films, Festivals & Awards, News,
+   About, Poetry & Writing), not all capitals (Emma) */
+main.works-page .works-page__intro h1,
+main.works-page .about__intro h1,
+body main .fest-scene .section-title h2,
+main .section-title h2 {
+  letter-spacing: 0;
+  text-transform: none;
 }
