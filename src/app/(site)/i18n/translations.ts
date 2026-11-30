@@ -5,6 +5,7 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "All news": "Toutes les actualités",
     "Year": "Année",
     "Festival": "Festival",
     "Award": "Prix",
@@ -219,6 +220,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "All news": "Все новости",
     "Year": "Год",
     "Festival": "Фестиваль",
     "Award": "Награда",
@@ -433,6 +435,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "All news": "Todas las noticias",
     "Year": "Año",
     "Festival": "Festival",
     "Award": "Premio",
@@ -647,6 +650,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "All news": "Alle Neuigkeiten",
     "Year": "Jahr",
     "Festival": "Festival",
     "Award": "Preis",
@@ -861,6 +865,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "All news": "Tutte le notizie",
     "Year": "Anno",
     "Festival": "Festival",
     "Award": "Premio",
@@ -1075,6 +1080,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "All news": "すべてのニュース",
     "Year": "年",
     "Festival": "映画祭",
     "Award": "賞",
@@ -1289,6 +1295,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "All news": "모든 소식",
     "Year": "연도",
     "Festival": "영화제",
     "Award": "수상",
@@ -1503,6 +1510,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "All news": "全部新闻",
     "Year": "年份",
     "Festival": "电影节",
     "Award": "奖项",
@@ -1717,6 +1725,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    "All news": "كل الأخبار",
     "Year": "السنة",
     "Festival": "المهرجان",
     "Award": "الجائزة",

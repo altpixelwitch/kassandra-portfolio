@@ -7836,9 +7836,9 @@ main.awards-page .works-page__intro {
     max-width: none;
     height: 100%;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     margin: 0;
-    padding: clamp(40px, 7vh, 72px) max(var(--gutter), calc((100vw - 900px) / 2)) 40px;
+    padding: 72px max(var(--gutter), calc((100vw - 900px) / 2)) 56px;
     clip-path: none;
     will-change: opacity, transform;
   }
@@ -7883,5 +7883,35 @@ main.awards-page .works-page__intro {
     margin-top: -100vh;
     margin-top: -100dvh;
     opacity: clamp(0, calc((var(--footer-in, 1) - 0.25) * 1.6), 1);
+  }
+}
+
+/* Until Festivals & Awards starts fading in, its screen is hidden and lets
+   the mouse through to the portrait and words beneath (FestNewsScene) */
+@media (min-width: 900px) {
+  .fest-scene.is-sideways.is-waiting .fest-scene__pin {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* News as a table, like Festivals & Awards */
+.news-table th a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-table th a:hover,
+.news-table th a:focus-visible {
+  color: var(--emerald-bright);
+}
+
+.news-table .news-table__empty {
+  color: var(--bone-dim);
+}
+
+@media (max-width: 700px) {
+  .news-table .news-table__empty {
+    display: block;
   }
 }
