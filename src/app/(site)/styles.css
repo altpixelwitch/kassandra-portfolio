@@ -5939,7 +5939,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 /* ============================================================
    Homepage on phones. The first section (her name with the film behind)
-   keeps its shorter upright frame; Films, Profile, Festivals & Awards and
+   has the film's own 16:9 shape (see the end of this file); Films, Profile, Festivals & Awards and
    News each fill a screen, their content centred, so the sections never
    run into each other. Her framed portrait is smaller, so the whole
    profile fits on one screen.
@@ -6093,4 +6093,52 @@ body:has(.contact-page__body) .contact-page__body {
   .cinematic-footer__logo .emblem-mark {
     height: calc(3em + 20px);
   }
+}
+
+/* Phones: the first section's frame takes the film's own shape (16:9), so the
+   whole film shows instead of a blurred close-up of its middle (Emma's
+   request). */
+@media (max-width: 640px) {
+  .hero .hero__frame {
+    aspect-ratio: 16 / 9;
+    max-height: none;
+    border-radius: 24px;
+  }
+
+  .hero__nav {
+    top: 12px;
+  }
+
+  .hero__nav a {
+    padding-bottom: 2px;
+  }
+
+  .hero__name.kass-logo {
+    font-size: min(6vw, 4vh);
+  }
+
+  .hero__roles {
+    bottom: 10px;
+  }
+}
+
+/* The first section (her name over the film), at Emma's request: no emblem
+   here, the surname smaller, closer under "Kassandra" and in the same
+   off-white, and the name low in the frame, just above her roles line, so
+   the film shows. Everywhere else the logo is unchanged. */
+.hero__name .emblem-mark {
+  display: none;
+}
+
+.hero__name .kass-logo__last {
+  margin-top: 0.12em;
+  color: var(--bone);
+  font-size: 0.36em;
+}
+
+.hero__content {
+  justify-content: flex-end;
+  /* a percentage of the frame's width, so the gap above the roles line
+     scales with the frame */
+  padding-bottom: 12%;
 }
