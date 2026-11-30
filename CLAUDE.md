@@ -121,9 +121,10 @@ refuses a standalone build and the service crash-loops.
 - **Mood:** decadent and opulent, but cool and contemporary. Not theatrical. **No curtains.**
 - **Fonts:**
   - **Candelabra** (paid, Creative Market Webfont licence bought by Emma; files and licence in
-    `public/fonts/`) only for "Kassandra" in the name logo (`.kass-logo__first`) and, on laptops, the
-    opening screen's Enter, at Emma's request
-  - **Morpheus** for large titles and text
+    `public/fonts/`) for "Kassandra" in the name logo and, at Emma's request, everywhere Morpheus
+    was used (`--name`): titles, headings, menu links. Small Candelabra text is set in ordinary
+    capitals, not all caps, so it stays readable
+  - **Morpheus** stays loaded only as the fallback for letters Candelabra lacks
   - **Dela Gothic One** only for the surname line of the logo and the intro labels
   - **Inter** (`--ui`) for small labels, buttons and footer lettering
   - **Cormorant Garamond** (`--body`) for long reading text

@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
-/* Kassandra's name and all text: Morpheus. Unused faces (Fette National Fraktur,
+/* All the site's lettering is Candelabra (Emma's request); Morpheus stays
+   loaded as the fallback for any letter Candelabra doesn't have.
+   Formerly: Kassandra's name and all text: Morpheus. Unused faces (Fette National Fraktur,
    Deutsch Gothic, Space Grotesk) were removed so the page loads less; their font
    files stay in public/fonts in case they are wanted again. */
 @font-face {
@@ -101,7 +103,7 @@
      It covers English and the Western European languages; Russian, Japanese,
      Korean and Chinese fall back to serifs in the same spirit. */
   --name:
-    'Morpheus', 'Cormorant Garamond', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif SC', Georgia,
+    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif SC', Georgia,
     'Times New Roman', serif;
   --text: var(--name);
 
@@ -221,17 +223,17 @@ button:disabled {
 /* Each language picks the serif that draws its own characters best */
 :root:lang(ja) {
   --name:
-    'Morpheus', 'Cormorant Garamond', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia,
+    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia,
     serif;
 }
 
 :root:lang(ko) {
   --name:
-    'Morpheus', 'Cormorant Garamond', 'Noto Serif KR', 'AppleMyungjo', 'Batang', Georgia, serif;
+    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif KR', 'AppleMyungjo', 'Batang', Georgia, serif;
 }
 
 :root:lang(zh-CN) {
-  --name: 'Morpheus', 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --name: 'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
 }
 
 /* Morpheus has one weight, so bold text is not smeared into a fake bold */
@@ -6238,7 +6240,7 @@ body:has(.contact-page__body) .contact-page__body {
 /* ============================================================
    The slide-out menu, every screen size (Emma's request): no emblem, her
    name alone and centred (a little larger to fill the space the emblem
-   left), and the links centred beneath it, closer together. On phones
+   left), and the links left-aligned beneath it, closer together. On phones
    each link keeps its 44px tap area, so they sit edge to edge.
    ============================================================ */
 .drawer .drawer__name .emblem-mark {
@@ -6256,31 +6258,34 @@ body:has(.contact-page__body) .contact-page__body {
 }
 
 .drawer .drawer__links {
-  align-items: center;
   gap: clamp(12px, 2.2vh, 22px);
-  text-align: center;
 }
 
-/* the hover line grows from the middle, and the link no longer shifts
-   sideways, now that the links are centred */
-.drawer .drawer__links a::after {
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: center;
-}
-
-.drawer .drawer__links a:hover::after,
-.drawer .drawer__links a:focus-visible::after {
-  transform: translateX(-50%) scaleX(1);
-}
-
-.drawer .drawer__links a:hover,
-.drawer .drawer__links a:focus-visible {
-  transform: none;
+/* the links in Candelabra, like all the site's lettering: larger, and in
+   ordinary capitals, because a blackletter set all in capitals at this size
+   can't be read */
+.drawer .drawer__links a {
+  font-size: clamp(22px, 1.7vw, 27px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
 }
 
 @media (max-width: 640px) {
   .drawer .drawer__links {
     gap: 0;
+  }
+}
+
+/* Phones and tablets: the opening screen's Enter in Candelabra too, in
+   ordinary capitals, at a size it can be read (laptops are set above) */
+@media (max-width: 1023px) {
+  .garden__enter {
+    gap: 0.7em;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
+    text-transform: none;
   }
 }
