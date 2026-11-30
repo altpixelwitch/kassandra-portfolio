@@ -1,17 +1,7 @@
 @import 'tailwindcss';
 
-/* All the site's lettering is Candelabra (Emma's request); Morpheus stays
-   loaded as the fallback for any letter Candelabra doesn't have.
-   Formerly: Kassandra's name and all text: Morpheus. Unused faces (Fette National Fraktur,
-   Deutsch Gothic, Space Grotesk) were removed so the page loads less; their font
-   files stay in public/fonts in case they are wanted again. */
-@font-face {
-  font-family: 'Morpheus';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Morpheus-Regular.ttf') format('truetype');
-}
+/* Candelabra is the licensed replacement for the previous face in the site's
+   decorative text. Unsupported characters use Cormorant or system serifs. */
 
 /* Every font is served from this site, not from Google Fonts, so no visitor's
    IP address is sent to Google (a GDPR risk in the EU). Inter, Cormorant
@@ -42,7 +32,7 @@
   src: url('/fonts/CormorantGaramond-Italic-Variable.woff') format('woff');
 }
 
-/* Candelabra (Rian Magee, Twinbrush) for "Kassandra" in the name logo only.
+/* Candelabra (Rian Magee, Twinbrush) is the licensed display typeface.
    A paid font under a Creative Market Webfont licence bought by Emma for this
    site (public/fonts/licenses/Candelabra-license.txt). Served from this site
    in the web formats it came with, unmodified. Not open-source: don't reuse
@@ -68,7 +58,7 @@
 /* ============================================================
    Kassandra Stanley Shostle
    Three colours: warm black (main), oxblood, emerald.
-   Type: Morpheus for text and the name, Dela Gothic One for small labels.
+   Type: Candelabra for decorative text and names, Dela Gothic One for small labels.
    To try another heading font, change --display below.
    ============================================================ */
 
@@ -99,11 +89,10 @@
   --emerald-bright: #50c878;
 
   --display: 'Dela Gothic One', 'Arial Black', sans-serif;
-  /* Morpheus, the serif of Kassandra's name, is used for all the site's text.
-     It covers English and the Western European languages; Russian, Japanese,
-     Korean and Chinese fall back to serifs in the same spirit. */
+  /* Candelabra is the primary name and decorative-text face.
+     Other scripts fall back to Cormorant and local system serifs. */
   --name:
-    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif SC', Georgia,
+    'Candelabra', 'Cormorant Garamond', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif SC', Georgia,
     'Times New Roman', serif;
   --text: var(--name);
 
@@ -225,20 +214,20 @@ button:disabled {
 /* Each language picks the serif that draws its own characters best */
 :root:lang(ja) {
   --name:
-    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia,
+    'Candelabra', 'Cormorant Garamond', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia,
     serif;
 }
 
 :root:lang(ko) {
   --name:
-    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif KR', 'AppleMyungjo', 'Batang', Georgia, serif;
+    'Candelabra', 'Cormorant Garamond', 'Noto Serif KR', 'AppleMyungjo', 'Batang', Georgia, serif;
 }
 
 :root:lang(zh-CN) {
-  --name: 'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --name: 'Candelabra', 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
 }
 
-/* Morpheus has one weight, so bold text is not smeared into a fake bold */
+/* Avoid synthetic bold on the licensed display font. */
 body {
   font-synthesis-weight: none;
 }
@@ -272,11 +261,9 @@ body {
 }
 
 .kass-logo__first {
-  /* her first name in Candelabra (Morpheus while it loads, and for any
-     letter Candelabra doesn't have) */
+  /* The licensed Candelabra face, with a serif glyph fallback. */
   font-family: 'Candelabra', var(--name);
-  /* Candelabra is narrower than Morpheus was at the same size, so it is set
-     larger, keeping "Kassandra" a little wider than the surname beneath it */
+  /* Keep "Kassandra" slightly wider than the surname beneath it. */
   font-size: 1.7em;
   letter-spacing: 0;
   text-transform: none;
@@ -2280,7 +2267,7 @@ html.garden-cursor-hidden .scroll-label {
   }
 }
 
-/* Enter: Morpheus with the original small oxblood dots on either side. */
+/* Enter: Candelabra with the original small oxblood dots on either side. */
 .garden__enter {
   position: relative;
   display: inline-flex;
@@ -2291,7 +2278,7 @@ html.garden-cursor-hidden .scroll-label {
   border: 0;
   background: none;
   color: var(--bone);
-  font-family: 'Morpheus', Georgia, serif;
+  font-family: 'Candelabra', 'Cormorant Garamond', Georgia, serif;
   font-size: 19px;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -3600,7 +3587,7 @@ blockquote {
 
 /* ---------- Reading text ----------
    Body text, the footer and the green lettering use Cormorant Garamond, the
-   classic serif of the news dates. Morpheus stays for her name, headings,
+   classic serif of the news dates. Candelabra is used for her name, headings,
    titles and menu links. */
 :root {
   --body:
@@ -3655,8 +3642,7 @@ select,
   font-family: var(--body);
 }
 
-/* Green lettering (the news dates stay exactly as they are: they are Morpheus's
-   own numerals, which this serif was matched to) */
+/* Green lettering uses its selected body face. */
 .profile__roles,
 .section-title__kicker,
 .work__eyebrow,
@@ -3681,7 +3667,7 @@ select,
   font-family: var(--body);
 }
 
-/* Her role line under the name keeps Morpheus, like the name itself */
+/* Her role line under the name uses the Candelabra display stack. */
 .hero__roles {
   font-family: var(--name);
 }
@@ -4403,7 +4389,7 @@ select,
 
 /* ============================================================
    Small lettering in a plain, highly readable web font (Inter).
-   Morpheus stays for her name, the large titles and the news years.
+   Candelabra is used for her name and large titles.
    ============================================================ */
 :root {
   --ui:
@@ -4751,7 +4737,7 @@ select,
 }
 
 /* About: her words and the notes beneath each question in Inter, like the
-   rest of the small lettering; the titles keep Morpheus */
+   rest of the small lettering; the titles use Candelabra */
 .about__opening p,
 .about__quote p,
 .about__body p,
@@ -5724,7 +5710,7 @@ body:has(.contact-page__body) .contact-page__body {
 }
 
 /* Phones: the "Professional email" label on the contact page, larger and
-   in Morpheus */
+   in Candelabra */
 @media (max-width: 700px) {
   .contact-page__methods a > span {
     font-family: var(--name);
@@ -6215,7 +6201,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* Desktop opening: Claude preview's crest scale with slightly smaller Morpheus ENTER. */
+/* Desktop opening: crest scale with slightly smaller Candelabra ENTER. */
 @media (min-width: 1024px) {
   .garden__enter {
     font-size: 20px;
@@ -6320,7 +6306,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-/* Phones and tablets retain the same Morpheus lettering and measured gap. */
+/* Phones and tablets retain Candelabra lettering and the measured gap. */
 
 /* Homepage section titles (Films, About me, Festivals & Awards, News)
    larger, and Films sits higher in its section (Emma's request) */
@@ -6898,7 +6884,7 @@ main > #works.is-held {
    ============================================================ */
 :root:lang(ar) {
   --name:
-    'Candelabra', 'Morpheus', 'Cormorant Garamond', 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri',
+    'Candelabra', 'Cormorant Garamond', 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri',
     'Times New Roman', serif;
   --body:
     'Cormorant Garamond', 'Noto Naskh Arabic', 'Geeza Pro', 'Amiri', 'Times New Roman', serif;
@@ -9555,14 +9541,14 @@ body::-webkit-scrollbar {
 /* Selected Works uses the purchased Kassandra wordmark typeface at a
    larger optical size for legibility. */
 #works .section-title h2 {
-  font-family: 'Candelabra', 'Morpheus', serif;
+  font-family: 'Candelabra', 'Cormorant Garamond', serif;
   font-size: clamp(2.1rem, 5.5vw, 3rem);
   text-transform: none;
   letter-spacing: 0.015em;
 }
 @media (min-width: 900px) {
   #works:has(.work) > .section-title h2 {
-    font-family: 'Candelabra', 'Morpheus', serif;
+    font-family: 'Candelabra', 'Cormorant Garamond', serif;
     font-size: clamp(64px, 7vw, 108px);
     line-height: 1;
     white-space: normal;
