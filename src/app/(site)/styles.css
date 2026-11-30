@@ -2307,8 +2307,17 @@ main {
 }
 
 /* Keyboard focus is shown by the dots easing outwards, so no box appears around Enter */
- .garden__enter:focus-visible {
+.garden__enter,
+.garden__enter:hover,
+.garden__enter:focus,
+.garden__enter:focus-visible,
+.garden__enter:active {
   outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
