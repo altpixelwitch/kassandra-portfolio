@@ -7418,3 +7418,108 @@ html:lang(ar) body * {
     font-size: 16.2px;
   }
 }
+
+/* Approved KS XIII oval closing frame (November 2026).
+   The homepage uses the SAME original image as the entrance, never a new logo.
+   Keep all existing footer fonts, links, social artwork and reveal animation. */
+.cinematic-footer {
+  padding-bottom: clamp(8px, 1.8vw, 20px);
+}
+
+.cinematic-footer__crest {
+  display: block;
+  width: clamp(220px, 28vw, 370px);
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+/* Copyright and the five legal links use the same existing emerald as the
+   social icons on every page. No changes to their typefaces or sizing. */
+.legal-footer__rights,
+.legal-footer__bar nav a {
+  color: var(--emerald-bright);
+  opacity: 1;
+}
+
+/* On the homepage the social links follow the oval crest, then the fine
+   divider and legal bottom bar. Other page footers keep their own layout. */
+body:has(.cinematic-footer) .legal-footer {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'socials'
+    'bar';
+  justify-items: center;
+  column-gap: 0;
+  row-gap: clamp(16px, 2.5vw, 28px);
+  padding-top: 0;
+  padding-bottom: clamp(20px, 3vw, 36px);
+}
+
+body:has(.cinematic-footer) .legal-footer:has(.legal-footer__contact) {
+  grid-template-areas:
+    'copy'
+    'socials'
+    'bar';
+}
+
+body:has(.cinematic-footer) .legal-footer__copy:empty {
+  display: none;
+}
+
+body:has(.cinematic-footer) .legal-footer__copy {
+  grid-area: copy;
+  grid-template-rows: auto;
+  justify-self: center;
+  margin: 0;
+}
+
+body:has(.cinematic-footer) .legal-footer__socials {
+  display: flex;
+  grid-area: socials;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  gap: 4px clamp(4px, 0.8vw, 12px);
+  width: auto;
+  margin: 0 auto;
+}
+
+body:has(.cinematic-footer) .legal-footer__bar {
+  display: flex;
+  grid-area: bar;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px clamp(20px, 3vw, 40px);
+  margin: 0;
+}
+
+body:has(.cinematic-footer) .legal-footer__bar nav {
+  justify-content: flex-end;
+  margin-left: 0;
+}
+
+@media (max-width: 700px) {
+  .cinematic-footer__crest {
+    width: clamp(200px, 60vw, 280px);
+  }
+
+  body:has(.cinematic-footer) .legal-footer__bar {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  body:has(.cinematic-footer) .legal-footer__rights {
+    text-align: center;
+  }
+
+  body:has(.cinematic-footer) .legal-footer__bar nav {
+    justify-content: center;
+    text-align: center;
+  }
+}
