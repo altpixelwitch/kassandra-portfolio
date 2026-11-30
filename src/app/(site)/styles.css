@@ -10352,3 +10352,42 @@ body::-webkit-scrollbar {
     margin-top: -6px;
   }
 }
+
+/* Phones: the name and BASED IN PARIS centred over the biography; ALL
+   FESTIVALS & AWARDS 5px higher; the footer emblem lower so it has room
+   under the line, with "fin." resting exactly on the line (Emma) */
+@media (max-width: 640px) {
+  #bio .profile--bio .profile__name--logo.kass-logo {
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  #bio .profile--bio .bio-col p.bio-place {
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  main .fest-scene #festivals .awards-table__more {
+    margin-top: 11px;
+  }
+
+  .cinematic-footer .cinematic-footer__illustration {
+    margin-top: 18px;
+  }
+
+  .cinematic-footer .cinematic-footer__fin {
+    top: -66px;
+  }
+}
+
+/* Both KS XIII logos, the opening one and the footer's, at 80% (Emma). Set
+   on the opening logo's floating wrapper so its own fade-in still runs. */
+.garden__float,
+body:has(.cinematic-footer) .cinematic-footer__crest {
+  opacity: 0.8;
+}
