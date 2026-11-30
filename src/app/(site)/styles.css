@@ -6934,3 +6934,254 @@ html:lang(ar) body * {
     order: 2;
   }
 }
+
+/* ============================================================
+   About me: the living poster (AboutPortrait.tsx, Emma's request).
+   Her roles stand around the gold frame in the red and lettering of
+   STANLEY SHOSTLE: two columns either side of it on laptops, beneath it on
+   phones and tablets. Each phrase waits behind the middle of the frame and
+   shoots out to its place, slowing to a stop, when the portrait is
+   touched. The photograph ripples; the frame never moves.
+   ============================================================ */
+.about-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    'left portrait right'
+    'below below below'
+    'prompt prompt prompt';
+  column-gap: clamp(18px, 2.4vw, 40px);
+  align-items: stretch;
+}
+
+.about-stage__portrait {
+  position: relative;
+  z-index: 2;
+  width: min(500px, calc(100svh - 250px));
+  grid-area: portrait;
+  cursor:
+    url('/dark-red-rose.png') 15 11,
+    pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-stage__portrait:focus-visible {
+  outline: 1px solid var(--emerald-bright);
+  outline-offset: 6px;
+}
+
+.about-stage__portrait .profile__photo,
+.about-scene.is-sideways #profile .about-stage__portrait .profile__photo {
+  width: 100%;
+  margin: 0;
+}
+
+/* the ripple's canvas lies exactly over the photograph, under the frame */
+.about-ripple {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.about-stage__column {
+  position: static;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 7% 9%;
+}
+
+.about-stage__column--left {
+  grid-area: left;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.about-stage__column--right {
+  grid-area: right;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* an asymmetric hang: each phrase set a little in or out from the frame */
+.about-word--producer {
+  margin-right: 14%;
+}
+
+.about-word--poet {
+  margin-right: 3%;
+}
+
+.about-word--screenwriter {
+  margin-left: 4%;
+}
+
+.about-word--actress {
+  margin-left: 16%;
+}
+
+.about-word--performance {
+  margin-left: 2%;
+}
+
+.about-stage__below {
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-right: 16%;
+  grid-area: below;
+  margin-top: clamp(4px, 1.2vh, 12px);
+}
+
+.about-word {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin: 0;
+  color: var(--oxblood-bright);
+  font-family: var(--display);
+  font-size: calc(var(--size, 1) * clamp(18px, 2.15vw, 34px));
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) scale(0.3);
+  transition:
+    transform 1.5s cubic-bezier(0.1, 0.85, 0.15, 1) var(--delay, 0ms),
+    opacity 0.6s ease calc(var(--delay, 0ms) + 120ms);
+}
+
+.about-word.is-out {
+  opacity: 1;
+  transform: none;
+}
+
+.about-word__small,
+.about-word__line {
+  display: block;
+  overflow: visible;
+  transform: skewX(-6deg);
+}
+
+.about-word__small {
+  margin-bottom: 0.08em;
+  /* never under the site's 11px floor; on the narrowest phones it may break
+     at its hyphen rather than spill out of its column */
+  font-size: max(11px, 0.42em);
+  letter-spacing: 0.01em;
+}
+
+/* TOUCH ME, then AGAIN, then SCROLL ON: one line, crossfading */
+.about-stage__prompt {
+  position: relative;
+  height: 2.2em;
+  margin: clamp(6px, 1.4vh, 14px) 0 0;
+  grid-area: prompt;
+  color: var(--oxblood-bright);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.46em;
+  text-align: center;
+  text-indent: 0.46em;
+  text-transform: uppercase;
+}
+
+.about-stage__prompt span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.about-stage__prompt span.is-on {
+  opacity: 1;
+}
+
+/* reduced motion: every phrase in place from the start, nothing moving */
+.about-stage.is-calm .about-word,
+.about-stage.is-calm .about-stage__prompt span {
+  transition: none;
+}
+
+/* Phones and tablets: the portrait first, then the phrases beneath it in
+   two columns (left set to the left, right to the right), then Paris and
+   the prompt; sized for the screen and still shrunk to fit */
+@media (max-width: 899px) {
+  .about-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'portrait portrait'
+      'left right'
+      'below below'
+      'prompt prompt';
+    column-gap: 18px;
+    row-gap: 18px;
+  }
+
+  .about-stage__portrait {
+    width: min(78vw, 360px);
+    justify-self: center;
+  }
+
+  .about-stage__column {
+    justify-content: flex-start;
+    gap: 16px;
+    padding-block: 0;
+  }
+
+  .about-stage__column--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .about-stage__column--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .about-word {
+    font-size: calc(var(--size, 1) * clamp(12px, 3.9vw, 22px));
+  }
+
+  /* the right column hangs a little lower, so the two sides interleave */
+  .about-stage__column--right {
+    padding-top: 14px;
+  }
+
+  .about-word--producer,
+  .about-word--poet,
+  .about-word--screenwriter,
+  .about-word--actress,
+  .about-word--performance {
+    margin-inline: 0;
+  }
+
+
+  .about-stage__below {
+    margin-top: 2px;
+    padding-right: 0;
+  }
+
+  .about-stage__prompt {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 359px) {
+  .about-word__small {
+    white-space: normal;
+  }
+}
