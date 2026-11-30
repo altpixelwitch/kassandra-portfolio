@@ -8749,3 +8749,9 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
     pointer-events: none;
   }
 }
+
+/* The name everywhere without the emblem beside it (Emma): the column that
+   held the emblem takes no room, so the name sits where the emblem was */
+.kass-logo {
+  column-gap: 0;
+}
