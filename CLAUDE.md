@@ -143,7 +143,9 @@ refuses a standalone build and the service crash-loops.
   lettering, no other text. After ENTER, emerald vines grow out of the sprigs drawn in the logo
   and a carpet of foliage and oxblood roses blooms outward until **every pixel** is covered, then
   the garden un-grows the way it grew (roses and leaves close and shrink away from the edges in towards the middle, vines draw back), uncovering the homepage; the logo does not come back. There is no Skip button or Escape shortcut (Emma removed them;
-  the opening lasts about six seconds); reduced motion goes straight in. The flowers are original drawings. Don't copy roses from references.
+  the opening lasts about six seconds); reduced motion goes straight in. The flowers are original drawings (`gardenArt.ts`: four kinds of rose in three hand-varied
+  versions, pointed leaves in three greens; less repetitive and less perfectly graphic, at Emma's
+  request). Don't copy roses from references.
 - **The KS XIII logo** (`public/images/ks-xiii-logo.png`, 4000 × 4000, transparent) is Emma's
   Procreate export with the thicker Sagittarius constellation, approved by Kass. At Emma's
   request it is a single colour, the site's off-white `#b5aa99` (same as `--bone`), and two
