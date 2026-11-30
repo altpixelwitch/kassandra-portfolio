@@ -6482,51 +6482,54 @@ body::-webkit-scrollbar,
   display: none;
 }
 
-/* The SCROLL circle that follows the mouse while there is more below.
-   Its centre sits on the pointer; the arrow is hidden while it shows, and
-   links and buttons keep their own cursor (the rose) */
-.scroll-cursor {
+/* The glove (CinematicScroll.tsx): where the page can scroll, the mouse
+   pointer is an open off-white glove; click and hold closes it to drag the
+   page. Links, buttons and fields keep their own cursor (the rose), and the
+   words keep the plain arrow so text can be selected */
+html.is-glove,
+html.is-glove body {
+  cursor:
+    url('/cursors/glove-open.svg') 16 14,
+    grab;
+}
+
+html.is-grabbing,
+html.is-grabbing body,
+html.is-grabbing body * {
+  cursor:
+    url('/cursors/glove-closed.svg') 16 16,
+    grabbing !important;
+  user-select: none;
+}
+
+/* A small SCROLL label in off-white beside the glove, while there is more
+   below; no circle, border, background or glow. It hides while the page
+   moves */
+.scroll-label {
   position: fixed;
   z-index: 2147483001;
   top: 0;
   left: 0;
-  display: grid;
-  width: 76px;
-  height: 76px;
-  margin: -38px 0 0 -38px;
-  place-items: center;
-  border: 1px solid rgb(181 170 153 / 55%);
-  border-radius: 50%;
-  background: rgb(3 3 3 / 28%);
+  margin: 6px 0 0 22px;
   color: var(--bone);
   font-family: var(--ui);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  scale: 0.6;
-  transition:
-    opacity 260ms ease,
-    scale 360ms cubic-bezier(0.22, 1, 0.36, 1);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  transition: opacity 220ms ease;
 }
 
-.scroll-cursor.is-on {
-  opacity: 1;
-  scale: 1;
-}
-
-html.is-scroll-cursor,
-html.is-scroll-cursor body {
-  cursor: none;
+.scroll-label.is-on {
+  opacity: 0.85;
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .scroll-cursor {
+  .scroll-label {
     display: none;
   }
 }

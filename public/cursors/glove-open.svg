@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <g fill="#b5aa99" stroke="#030303" stroke-width="2.6" stroke-linejoin="round">
+    <!-- an open cartoon glove: four puffy fingers, the thumb out to the left, a cuff -->
+    <path d="M18 31 C12 28 8 22 9 18 C10 15 14 15 16 18 L23 27 Z"/>
+    <path d="M18 27 L49 27 L49 37 C49 45 44 50 36 50 L29 50 C22 50 18 44 18 37 Z"/>
+    <rect x="40" y="13" width="9" height="27" rx="4.5"/>
+    <rect x="33" y="6" width="9" height="30" rx="4.5"/>
+    <rect x="26" y="4" width="9" height="32" rx="4.5"/>
+    <rect x="19" y="8" width="9" height="30" rx="4.5"/>
+    <rect x="22" y="49" width="24" height="9" rx="2.5"/>
+  </g>
+  <!-- the palm runs smoothly into the fingers: cover their lower outlines -->
+  <path d="M20.3 31 L47.7 31 L47.7 38 C47.7 44 43.5 48.7 36 48.7 L29 48.7 C23 48.7 19.3 44 19.3 38 L19.3 31 Z" fill="#b5aa99"/>
+  <path d="M27 53.5 L41 53.5" stroke="#030303" stroke-width="2" stroke-linecap="round"/>
+</svg>

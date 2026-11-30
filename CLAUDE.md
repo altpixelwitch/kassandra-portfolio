@@ -52,6 +52,7 @@ public/
                          (fallback portrait), the ornate frame
   brand/                 Social icons (IMDb, Vimeo, YouTube, Instagram, Letterboxd, Stage 32, X)
   dark-red-rose.png      The custom link cursor
+  cursors/               The open and closed glove cursors (drag to scroll, CinematicScroll.tsx)
 CMS-GUIDE.md             Plain-English guide to the dashboard, for Kass
 RAILWAY-DEPLOY.md        How deployment and environment variables work
 ```

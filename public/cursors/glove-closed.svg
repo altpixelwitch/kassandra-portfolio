@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <g fill="#b5aa99" stroke="#030303" stroke-width="2.6" stroke-linejoin="round">
+    <!-- the glove closed into a fist: four curled fingers, the thumb across, a cuff -->
+    <path d="M17 28 L49 28 L49 37 C49 45 44 50 36 50 L29 50 C22 50 17 44 17 37 Z"/>
+    <rect x="17" y="18" width="9" height="16" rx="4.5"/>
+    <rect x="25" y="16" width="9" height="16" rx="4.5"/>
+    <rect x="33" y="16" width="9" height="16" rx="4.5"/>
+    <rect x="41" y="19" width="8.5" height="15" rx="4.25"/>
+    <path d="M15 36 C17 31 24 30 33 33 C35 35 33 38 30 38 L19 39 C16 39 14 38 15 36 Z"/>
+    <rect x="22" y="49" width="24" height="9" rx="2.5"/>
+  </g>
+  <path d="M27 53.5 L41 53.5" stroke="#030303" stroke-width="2" stroke-linecap="round"/>
+</svg>
