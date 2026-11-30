@@ -147,9 +147,11 @@ img {
   max-width: 100%;
 }
 
-/* No text cursor over ordinary text; it stays only where you can type */
+/* Use the supplied hand as the normal cursor, matching the site's warm
+   off-white lettering. Interactive elements below retain their rose. */
+html,
 body {
-  cursor: default;
+  cursor: url('/cursors/offwhite-hand.svg') 14 2, default;
 }
 
 input,
