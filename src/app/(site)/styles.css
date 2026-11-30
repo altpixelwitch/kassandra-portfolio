@@ -7346,7 +7346,18 @@ html:lang(ar) body * {
 
 @media (min-width: 900px) {
   #bio .profile--bio .profile__name--logo {
-    font-size: clamp(38.4px, 3.75vw, 58.8px); /* 20% up (Emma) */
+    font-size: clamp(38.4px, 3.75vw, 58.8px); /* before it is measured */
+  }
+
+  /* her name sits in the left column, above the first paragraph, its size
+     and place measured by useBioFit; BASED IN PARIS keeps the top right */
+  #bio .profile--bio .profile__name--logo {
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .bio-place {
+    margin-bottom: 0;
   }
 
   /* when her words are taller than the screen they start at the top and,
