@@ -163,8 +163,10 @@ function useRipple(windowRef: React.RefObject<HTMLElement | null>, enabled: bool
       if (alive) raf = requestAnimationFrame(draw)
     }
 
+    /* if the photo had no size yet when it loaded (still off-screen, a tab in
+       the background), start again on the next resize or touch instead */
     const start = () => {
-      if (!paintPhoto()) return
+      if (ready || !img.naturalWidth || !paintPhoto()) return
       ready = true
       frame.appendChild(canvas)
       draw()
@@ -173,11 +175,13 @@ function useRipple(windowRef: React.RefObject<HTMLElement | null>, enabled: bool
     else img.addEventListener('load', start, { once: true })
 
     const onResize = () => {
-      if (ready && paintPhoto()) draw()
+      if (!ready) start()
+      else if (paintPhoto()) draw()
     }
     window.addEventListener('resize', onResize)
 
     pokeRef.current = (x, y, strength) => {
+      if (!ready) start()
       if (!ready) return
       ripples.set([x, y, seconds(), strength], next * 4)
       next = (next + 1) % MAX_RIPPLES
