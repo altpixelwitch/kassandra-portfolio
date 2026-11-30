@@ -2308,8 +2308,7 @@ main {
 
 /* Keyboard focus is shown by the dots easing outwards, so no box appears around Enter */
  .garden__enter:focus-visible {
-  outline: 1px solid var(--bone);
-  outline-offset: 8px;
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
