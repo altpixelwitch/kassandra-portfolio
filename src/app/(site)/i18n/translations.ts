@@ -5,6 +5,8 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Date": "Date",
+    "Developing feature": "Long métrage en développement",
     "All news": "Toutes les actualités",
     "Year": "Année",
     "Festival": "Festival",
@@ -220,6 +222,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Date": "Дата",
+    "Developing feature": "Полнометражный фильм в разработке",
     "All news": "Все новости",
     "Year": "Год",
     "Festival": "Фестиваль",
@@ -435,6 +439,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Date": "Fecha",
+    "Developing feature": "Largometraje en desarrollo",
     "All news": "Todas las noticias",
     "Year": "Año",
     "Festival": "Festival",
@@ -650,6 +656,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Date": "Datum",
+    "Developing feature": "Spielfilm in Entwicklung",
     "All news": "Alle Neuigkeiten",
     "Year": "Jahr",
     "Festival": "Festival",
@@ -865,6 +873,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Date": "Data",
+    "Developing feature": "Lungometraggio in sviluppo",
     "All news": "Tutte le notizie",
     "Year": "Anno",
     "Festival": "Festival",
@@ -1080,6 +1090,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Date": "日付",
+    "Developing feature": "長編映画を企画開発中",
     "All news": "すべてのニュース",
     "Year": "年",
     "Festival": "映画祭",
@@ -1295,6 +1307,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Date": "날짜",
+    "Developing feature": "장편 영화 개발 중",
     "All news": "모든 소식",
     "Year": "연도",
     "Festival": "영화제",
@@ -1510,6 +1524,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Date": "日期",
+    "Developing feature": "长片开发中",
     "All news": "全部新闻",
     "Year": "年份",
     "Festival": "电影节",
@@ -1725,6 +1741,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    "Date": "التاريخ",
+    "Developing feature": "فيلم طويل قيد التطوير",
     "All news": "كل الأخبار",
     "Year": "السنة",
     "Festival": "المهرجان",

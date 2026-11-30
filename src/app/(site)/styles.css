@@ -8521,3 +8521,27 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
     translate: none;
   }
 }
+
+/* Smoother handovers (Emma): the scenes follow the scroll, which arrives in
+   steps from a mouse wheel; a short glide between steps turns each jump
+   into a smooth fade and drift */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .about-scene.is-sideways #profile,
+  .about-scene.is-sideways #bio,
+  .fest-scene.is-sideways #festivals,
+  .fest-scene.is-sideways #news,
+  body:has(.cinematic-footer) .cinematic-footer.is-rising {
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+/* the screens themselves only glide their fade: their position must keep
+   exact pace with the page */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .about-scene.is-sideways .about-scene__pin,
+  .fest-scene.is-sideways .fest-scene__pin {
+    transition: opacity 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
