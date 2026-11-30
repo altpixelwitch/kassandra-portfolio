@@ -8719,7 +8719,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 /* "About me" larger so the frame doesn't drown it (its own lettering and
    colour unchanged) */
 #profile .section-title h2 {
-  font-size: clamp(40px, 5.4vw, 78px);
+  font-size: clamp(44px, 7.4vw, 108px);
 }
 
 /* TOUCH ME, AGAIN, SCROLL ON in the bold lettering of STANLEY SHOSTLE, still
