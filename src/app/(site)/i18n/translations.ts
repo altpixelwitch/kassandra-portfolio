@@ -5,6 +5,8 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Short film · 11 min · 2024": "Court métrage · 11 min · 2024",
+    "Still from Vamp Ink": "Image extraite de Vamp Ink",
     "More films": "Plus de films",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "Une mystérieuse tatoueuse offre à ses clients quelque chose de plus durable que l’encre : la possibilité de devenir immortels par l’art.",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "Explorant la relation plus sombre entre beauté, mortalité et obsession artistique, Vamp Ink transforme l’intimité du tatouage en quelque chose de sinistre. La chair humaine devient le support à travers lequel une artiste poursuit la permanence, brouillant la distinction entre la création et le créateur.",
@@ -186,6 +188,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Short film · 11 min · 2024": "Короткометражный фильм · 11 мин · 2024",
+    "Still from Vamp Ink": "Кадр из фильма Vamp Ink",
     "More films": "Больше фильмов",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "Таинственная татуировщица предлагает своим клиентам нечто более долговечное, чем чернила: возможность стать бессмертными благодаря искусству.",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "Исследуя тёмную связь между красотой, смертностью и художественной одержимостью, Vamp Ink превращает интимность татуировки в нечто зловещее. Человеческая плоть становится материалом, через который художница стремится к вечности, размывая границу между творением и творцом.",
@@ -367,6 +371,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Short film · 11 min · 2024": "Cortometraje · 11 min · 2024",
+    "Still from Vamp Ink": "Fotograma de Vamp Ink",
     "More films": "Más películas",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "Una misteriosa tatuadora ofrece a sus clientes algo más duradero que la tinta: la posibilidad de volverse inmortales a través del arte.",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "Explorando la relación más oscura entre la belleza, la mortalidad y la obsesión artística, Vamp Ink convierte la intimidad del tatuaje en algo siniestro. La carne humana se convierte en el medio con el que una artista persigue la permanencia, difuminando la distinción entre la creación y el creador.",
@@ -548,6 +554,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Short film · 11 min · 2024": "Kurzfilm · 11 Min. · 2024",
+    "Still from Vamp Ink": "Standbild aus Vamp Ink",
     "More films": "Weitere Filme",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "Eine geheimnisvolle Tätowiererin bietet ihren Kunden etwas Beständigeres als Tinte: die Möglichkeit, durch Kunst unsterblich zu werden.",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "Vamp Ink erkundet die dunklere Beziehung zwischen Schönheit, Sterblichkeit und künstlerischer Besessenheit und verwandelt die Intimität des Tätowierens in etwas Unheimliches. Menschliche Haut wird zum Medium, durch das eine Künstlerin nach Beständigkeit strebt, und verwischt die Grenze zwischen Schöpfung und Schöpfer.",
@@ -729,6 +737,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Short film · 11 min · 2024": "Cortometraggio · 11 min · 2024",
+    "Still from Vamp Ink": "Fotogramma di Vamp Ink",
     "More films": "Altri film",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "Una misteriosa tatuatrice offre ai suoi clienti qualcosa di più duraturo dell’inchiostro: la possibilità di diventare immortali attraverso l’arte.",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "Esplorando il rapporto più oscuro tra bellezza, mortalità e ossessione artistica, Vamp Ink trasforma l’intimità del tatuaggio in qualcosa di sinistro. La carne umana diventa il mezzo attraverso cui un’artista insegue la permanenza, sfumando la distinzione tra la creazione e il creatore.",
@@ -910,6 +920,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Short film · 11 min · 2024": "短編映画 · 11分 · 2024",
+    "Still from Vamp Ink": "『Vamp Ink』のスチル",
     "More films": "その他の作品",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "謎めいたタトゥーアーティストは、インクよりも永く残るものを客に差し出す。それは、芸術によって不滅になるという可能性だ。",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "美と死、そして芸術への執着のより暗い関係を探る『Vamp Ink』は、タトゥーの親密さを不穏なものへと変える。人の肉体は、ひとりのアーティストが永遠を追い求めるための媒体となり、創造物と創造者の境界を揺るがしていく。",
@@ -1091,6 +1103,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Short film · 11 min · 2024": "단편 영화 · 11분 · 2024",
+    "Still from Vamp Ink": "Vamp Ink 스틸컷",
     "More films": "더 많은 영화",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "신비로운 타투이스트는 고객들에게 잉크보다 더 영원한 것을 건넨다. 바로 예술을 통해 불멸이 될 수 있는 가능성이다.",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "아름다움, 죽음, 그리고 예술적 집착 사이의 더 어두운 관계를 탐구하는 Vamp Ink는 타투의 친밀함을 불길한 무언가로 바꾸어 놓는다. 인간의 살은 한 예술가가 영원을 좇는 매체가 되고, 창조물과 창조자 사이의 경계를 흔든다.",
@@ -1272,6 +1286,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Short film · 11 min · 2024": "短片 · 11分钟 · 2024",
+    "Still from Vamp Ink": "《Vamp Ink》剧照",
     "More films": "更多影片",
     "A mysterious tattoo artist offers her clients something more enduring than ink: the possibility of becoming immortal through art.": "一位神秘的纹身师为她的客人提供比墨水更持久的东西：通过艺术获得永生的可能。",
     "Exploring the darker relationship between beauty, mortality and artistic obsession, Vamp Ink transforms the intimacy of tattooing into something sinister. Human flesh becomes the medium through which an artist pursues permanence, unsettling the distinction between the creation and the creator.": "《Vamp Ink》探索美、死亡与艺术执念之间更为黑暗的关系，将纹身的亲密转化为某种阴森之物。人的血肉成为一位艺术家追求永恒的媒介，模糊了作品与创作者之间的界限。",
