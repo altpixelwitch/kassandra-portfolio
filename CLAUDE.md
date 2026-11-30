@@ -142,8 +142,10 @@ refuses a standalone build and the service crash-loops.
   the vegetation fades away onto the homepage. Skip and Escape leave at any point; reduced motion
   goes straight in. The flowers are original drawings. Don't copy roses from references.
 - **The KS XIII logo** (`public/images/ks-xiii-logo.png`, 4000 × 4000, transparent) is Emma's
-  original Procreate export, approved by Kass. **Never redraw, recolour, crop, retouch or replace
-  it.** `ks-xiii-logo-1400/2000/2800.png` are the same file scaled down (high-quality resampling,
+  Procreate export with the thicker Sagittarius constellation, approved by Kass. At Emma's
+  request it is a single colour, the site's off-white `#b5aa99` (same as `--bone`), and two
+  accidental marks were removed (a line above XIII, a dot beside the K); nothing else differs from
+  her file. **Never redraw, recolour, crop, retouch or replace it** without her asking. `ks-xiii-logo-1400/2000/2800.png` are the same file scaled down (high-quality resampling,
   nothing else changed) so phones don't download 5 MB; if the original is ever replaced,
   regenerate them from it. Show it with a plain `<img>` and `srcset` (not `next/image`, which
   re-encodes it lossily), set only its width (the empty sides are taken out of the layout with

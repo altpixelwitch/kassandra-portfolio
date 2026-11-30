@@ -2195,7 +2195,7 @@ main {
 }
 
 .garden__logo {
-  --logo-w: min(115vw, 53.6svh, 1300px);
+  --logo-w: min(130vw, 62svh, 1400px);
   display: block;
   width: var(--logo-w);
   max-width: none;

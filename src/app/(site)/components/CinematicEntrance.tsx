@@ -35,8 +35,8 @@ type CinematicEntranceProps = {
    point.
    ------------------------------------------------------------------ */
 
-/* Emma's 4000 × 4000 original, plus the same drawing scaled down (and nothing
-   else changed) so phones don't download 5 MB. The browser picks the
+/* Emma's 4000 × 4000 logo, plus the same drawing scaled down (and nothing
+   else changed) so phones don't download the full file. The browser picks the
    smallest copy that is still sharp on the screen in front of it. */
 const LOGO_SRC = '/images/ks-xiii-logo-2000.png'
 const LOGO_SRCSET = [
@@ -46,7 +46,7 @@ const LOGO_SRCSET = [
   '/images/ks-xiii-logo.png 4000w',
 ].join(', ')
 /* Matches the logo's width in styles.css (.garden__logo) */
-const LOGO_SIZES = 'min(115vw, 54vh, 1300px)'
+const LOGO_SIZES = 'min(130vw, 62vh, 1400px)'
 const SKIP_FADE = 0.4 // seconds
 
 export default function CinematicEntrance({ onComplete }: CinematicEntranceProps) {
