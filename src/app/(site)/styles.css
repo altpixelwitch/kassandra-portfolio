@@ -10216,3 +10216,60 @@ body::-webkit-scrollbar {
     margin-top: 2px;
   }
 }
+
+/* Phones: the footer emblem 5px lower, to the left, with "fin." beside it
+   on the right; the rest beneath both (Emma) */
+@media (max-width: 640px) {
+  .cinematic-footer .cinematic-footer__scene {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: 10px;
+  }
+
+  .cinematic-footer .cinematic-footer__credits {
+    display: contents;
+  }
+
+  .cinematic-footer .cinematic-footer__illustration {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    justify-content: flex-start;
+    justify-items: start;
+    margin: 23px 0 0;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer .cinematic-footer__crest {
+    width: min(64vw, 250px);
+    /* the emblem file has empty space either side of the drawing: take it
+       out so the drawing itself starts at the left edge */
+    position: relative;
+    left: calc(min(64vw, 250px) * -0.17);
+    margin-inline: 0;
+  }
+
+  .cinematic-footer .cinematic-footer__fin {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .cinematic-footer .cinematic-footer__invitation,
+  .cinematic-footer .cinematic-footer__elsewhere {
+    grid-column: 1 / -1;
+  }
+
+  .cinematic-footer .cinematic-footer__elsewhere {
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .cinematic-footer .cinematic-footer__invitation {
+    justify-self: center;
+  }
+}
