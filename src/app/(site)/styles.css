@@ -9146,3 +9146,36 @@ html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none;
 }
+
+
+/* ============================================================
+   Mobile interaction tune-up (phones and small tablets only).
+   Keep desktop layouts, transitions and imagery untouched.
+   ============================================================ */
+@media (max-width: 899px) {
+  /* Native touch scrolling feels more immediate than animating the entire
+     document on internal navigation; don't fly past every intervening title. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* The drawer previously took 720ms to slide out on a phone, with a
+     second 520ms backdrop animation. Keep the same look but respond faster. */
+  .drawer-backdrop {
+    transition: background-color 260ms ease, opacity 260ms ease;
+  }
+
+  .drawer {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* When rotating a device from desktop width to portrait, any already
+     initialised projector reveal must not clip the small-screen content. */
+  .has-zoom [data-zoom] {
+    clip-path: none;
+  }
+
+  .has-zoom [data-zoom]::before {
+    display: none;
+  }
+}
