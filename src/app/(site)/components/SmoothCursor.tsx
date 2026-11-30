@@ -174,8 +174,9 @@ export default function SmoothCursor() {
         const over = (event.target as Element | null)?.closest?.(
           'a, button, [role="button"], input, textarea, select, label, summary',
         )
-        // the dot also steps aside while the SCROLL circle shows (CinematicScroll)
-        hoverTarget = over || document.documentElement.classList.contains('is-scroll-cursor') ? 1 : 0
+        // The old glove is gone. Let the existing coloured ribbon follow
+        // the pink paw while scrolling, but fade it over clickable rose links.
+        hoverTarget = over ? 1 : 0
       }
       root.classList.add('is-on')
       wake()
