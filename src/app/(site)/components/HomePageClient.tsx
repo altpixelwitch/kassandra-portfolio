@@ -349,19 +349,20 @@ function FestNewsScene({ children }: { children: ReactNode }) {
        step of the wheel: smoother, and nothing waits on the scroll. In
        screens of scroll once the scene reaches the top: News takes over a
        quarter of the way in, and the footer rises over the last screen. */
-    const SWAP = 0.25
-    const LEAVE = 0.6
+    const SWAP = 0.12
+    const LEAVE = 0.4
 
     const place = () => {
       const vh = window.innerHeight
       const top = scene.getBoundingClientRect().top
       // while it comes up under About me's last screen it stays put; until
       // it is shown it is hidden and lets the mouse through to the portrait
-      if (pin) pin.style.transform = top > 0 && top < vh ? `translate3d(0, ${-top}px, 0)` : ''
-      scene.classList.toggle('is-shown', top < vh * 0.5)
+      const overlap = EXIT * vh
+      if (pin) pin.style.transform = top > 0 && top < overlap ? `translate3d(0, ${-top}px, 0)` : ''
+      scene.classList.toggle('is-shown', top < overlap * 0.65)
       const scrolled = Math.max(0, -top)
       scene.classList.toggle('is-news', scrolled > SWAP * vh)
-      const leaving = scrolled > (LEAVE + 0.1) * vh
+      const leaving = scrolled > LEAVE * vh
       scene.classList.toggle('is-leaving', leaving)
       footer?.classList.toggle('is-in', leaving)
     }
@@ -400,6 +401,11 @@ function FestNewsScene({ children }: { children: ReactNode }) {
   )
 }
 
+/* how much scroll (in screens) each homepage handover takes on laptops:
+   short, so a couple of turns of the wheel or taps of the arrow move on
+   (Emma). About me's last stretch and Festivals' start overlap by this */
+const EXIT = 0.4
+
 function AboutScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
 
@@ -431,7 +437,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       // 48px above and below, as the tall layout sets in styles.css
       const need = bioBody.offsetHeight + 96
       overflow = Math.max(0, Math.ceil(need - window.innerHeight))
-      scene.style.height = overflow ? `calc(265dvh + ${overflow}px)` : ''
+      scene.style.height = overflow ? `calc(185dvh + ${overflow}px)` : ''
       scene.classList.toggle('is-tall', overflow > 0)
     }
 
@@ -443,17 +449,17 @@ function AboutScene({ children }: { children: ReactNode }) {
       works?.style.setProperty('--works-cover', enter.toFixed(4))
       // the crossfade takes the same scroll as before; any extra is the
       // words', then the last screen is Festivals rising over the words
-      const fade = Math.max(1, scene.offsetHeight - 2 * window.innerHeight - overflow)
+      const fade = Math.max(1, scene.offsetHeight - (1 + EXIT) * window.innerHeight - overflow)
       const progress = Math.min(1, Math.max(0, -top / fade))
       scene.style.setProperty('--about-progress', progress.toFixed(4))
       const shift = Math.min(overflow, Math.max(0, -top - fade))
       scene.style.setProperty('--bio-shift', `${-shift}px`)
       scene.classList.toggle('is-bio', progress > 0.5)
-      const exit = Math.min(1, Math.max(0, (-top - fade - overflow) / window.innerHeight))
+      const exit = Math.min(1, Math.max(0, (-top - fade - overflow) / (EXIT * window.innerHeight)))
       scene.style.setProperty('--about-exit', exit.toFixed(4))
       // halfway through its last screen About me fades away, in its own
       // time (styles.css), as Festivals & Awards fades in
-      scene.classList.toggle('is-gone', exit >= 0.5)
+      scene.classList.toggle('is-gone', exit >= 0.35)
     }
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page

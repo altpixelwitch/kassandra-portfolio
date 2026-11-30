@@ -8626,3 +8626,96 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
     transition-delay: 0.2s;
   }
 }
+
+/* ============================================================
+   Emma's tuning, 30 November afternoon
+   ============================================================ */
+@media (min-width: 900px) {
+  /* shorter handovers: a couple of turns of the wheel each (AboutScene and
+     FestNewsScene use EXIT = 0.4 screens for the overlap) */
+  .about-scene.is-sideways {
+    height: 185vh;
+    height: 185dvh;
+  }
+
+  .fest-scene.is-sideways {
+    height: 180vh;
+    height: 180dvh;
+    margin-top: -40vh;
+    margin-top: -40dvh;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer.is-rising {
+    margin-top: -40vh;
+    margin-top: -40dvh;
+  }
+
+  /* Selected Works' title 10px lower, About me's 15px lower */
+  #works .section-title {
+    position: relative;
+    top: 10px;
+  }
+
+  .about-scene.is-sideways #profile .section-title {
+    position: relative;
+    top: 15px;
+    margin-bottom: 30px;
+  }
+
+  /* the red roles less uniform: sizes spread wider, each set at its own
+     slight angle and offset, so they no longer sit in straight rows */
+  .about-word--producer {
+    top: 41%;
+    right: 3%;
+    --ratio: 0.5;
+    --rest: -5deg;
+  }
+
+  .about-word--poet {
+    right: 30%;
+    bottom: 6%;
+    --ratio: 0.82;
+    --rest: -8deg;
+  }
+
+  .about-word--screenwriter {
+    top: 18%;
+    left: 19%;
+    --ratio: 0.7;
+    --rest: 4deg;
+  }
+
+  .about-word--actress {
+    top: 49%;
+    left: 5%;
+    --ratio: 0.95;
+    --rest: -3deg;
+  }
+
+  .about-word--performance {
+    bottom: 10%;
+    left: 15%;
+    --ratio: 0.56;
+    --rest: 6deg;
+  }
+
+  .about-word--filmmaker {
+    --rest: -3deg;
+  }
+
+  .about-word.is-out {
+    transform: rotate(var(--rest, 0deg));
+  }
+}
+
+/* "About me" in the bold lettering of STANLEY SHOSTLE, in jade, larger so
+   the frame doesn't drown it */
+#profile .section-title h2 {
+  color: var(--emerald-bright);
+  font-family: var(--display);
+  font-size: clamp(34px, 4.4vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
