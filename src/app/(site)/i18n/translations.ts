@@ -175,7 +175,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "Le formulaire de message est désactivé en aperçu. Il fonctionnera sur la page publiée.",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "Aucun moyen de contact public n’est actuellement activé. Les profils sociaux officiels restent accessibles depuis le menu principal.",
     "Too many messages have been sent. Please wait and try again.": "Trop de messages ont été envoyés. Veuillez patienter puis réessayer.",
-    "Trailer": "Bande-annonce"
+    "Trailer": "Bande-annonce",
+    "Skip": "Passer"
   },
   "ru": {
     "Poetry & Writing": "Поэзия и проза",
@@ -348,7 +349,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "Форма сообщения отключена в режиме предпросмотра. Она будет работать на опубликованной странице.",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "Публичные способы связи сейчас не включены. Официальные профили в соцсетях по-прежнему доступны в главном меню.",
     "Too many messages have been sent. Please wait and try again.": "Отправлено слишком много сообщений. Пожалуйста, подождите и попробуйте снова.",
-    "Trailer": "Трейлер"
+    "Trailer": "Трейлер",
+    "Skip": "Пропустить"
   },
   "es": {
     "Poetry & Writing": "Poesía y escritura",
@@ -521,7 +523,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "El formulario de mensajes está desactivado en la vista previa. Funcionará en la página publicada.",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "No hay ningún medio de contacto público activado en este momento. Los perfiles sociales oficiales siguen disponibles en el menú principal.",
     "Too many messages have been sent. Please wait and try again.": "Se han enviado demasiados mensajes. Espera un momento y vuelve a intentarlo.",
-    "Trailer": "Tráiler"
+    "Trailer": "Tráiler",
+    "Skip": "Saltar"
   },
   "de": {
     "Poetry & Writing": "Lyrik & Texte",
@@ -694,7 +697,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "Das Nachrichtenformular ist in der Vorschau deaktiviert. Auf der veröffentlichten Seite funktioniert es.",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "Derzeit ist keine öffentliche Kontaktmöglichkeit aktiviert. Die offiziellen Social-Media-Profile sind weiterhin über das Hauptmenü erreichbar.",
     "Too many messages have been sent. Please wait and try again.": "Es wurden zu viele Nachrichten gesendet. Bitte warten Sie und versuchen Sie es erneut.",
-    "Trailer": "Trailer"
+    "Trailer": "Trailer",
+    "Skip": "Überspringen"
   },
   "it": {
     "Poetry & Writing": "Poesia e scrittura",
@@ -867,7 +871,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "Il modulo per i messaggi è disattivato nell’anteprima. Funzionerà nella pagina pubblicata.",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "Al momento non è attivo alcun metodo di contatto pubblico. I profili social ufficiali restano disponibili dal menu principale.",
     "Too many messages have been sent. Please wait and try again.": "Sono stati inviati troppi messaggi. Attendi e riprova.",
-    "Trailer": "Trailer"
+    "Trailer": "Trailer",
+    "Skip": "Salta"
   },
   "ja": {
     "Poetry & Writing": "詩と文章",
@@ -1040,7 +1045,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "プレビューではメッセージフォームは無効です。公開ページでは利用できます。",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "現在、公開されている連絡方法はありません。公式SNSプロフィールはメインメニューからご覧いただけます。",
     "Too many messages have been sent. Please wait and try again.": "送信されたメッセージが多すぎます。しばらく待ってから、もう一度お試しください。",
-    "Trailer": "予告編"
+    "Trailer": "予告編",
+    "Skip": "スキップ"
   },
   "ko": {
     "Poetry & Writing": "시와 글",
@@ -1213,7 +1219,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "미리보기에서는 메시지 양식이 비활성화되어 있습니다. 게시된 페이지에서는 작동합니다.",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "현재 공개된 연락 방법이 없습니다. 공식 소셜 프로필은 메인 메뉴에서 계속 확인할 수 있습니다.",
     "Too many messages have been sent. Please wait and try again.": "너무 많은 메시지가 전송되었습니다. 잠시 후 다시 시도해 주세요.",
-    "Trailer": "예고편"
+    "Trailer": "예고편",
+    "Skip": "건너뛰기"
   },
   "zh-CN": {
     "Poetry & Writing": "诗歌与写作",
@@ -1386,6 +1393,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "The message form is disabled in preview. It will work on the published page.": "预览中已停用留言表单。发布后的页面上可以正常使用。",
     "No public contact method is currently enabled. Official social profiles remain available from the main menu.": "目前未启用任何公开联系方式。官方社交主页仍可通过主菜单访问。",
     "Too many messages have been sent. Please wait and try again.": "发送的消息过多。请稍候再试。",
-    "Trailer": "预告片"
+    "Trailer": "预告片",
+    "Skip": "跳过"
   }
 }
