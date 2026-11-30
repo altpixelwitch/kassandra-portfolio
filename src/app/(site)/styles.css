@@ -9879,3 +9879,37 @@ body::-webkit-scrollbar {
     content: '';
   }
 }
+
+/* Phones: News (and Festivals) headings much bigger, and the space around
+   them tightened (Emma) */
+@media (max-width: 640px) {
+  .fest-scene #festivals .section-title h2,
+  .fest-scene #news .section-title h2 {
+    font-size: min(14vw, 8svh);
+    line-height: 1.05;
+  }
+
+  .fest-scene #festivals .section-title,
+  .fest-scene #news .section-title {
+    margin-bottom: 20px;
+  }
+
+  .fest-scene #news {
+    padding-top: 36px;
+  }
+
+  .fest-scene #festivals {
+    padding-top: 48px;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer {
+    padding-top: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  main .fest-scene #news .section-title h2 {
+    font-size: 21vw; /* News much bigger on phones (Emma) */
+    line-height: 1;
+  }
+}
