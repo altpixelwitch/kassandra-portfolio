@@ -10300,3 +10300,23 @@ body::-webkit-scrollbar {
     margin-top: -24px;
   }
 }
+
+/* Phones: the footer emblem back in the centre of the screen, "fin." still
+   beside it on the right in the same row (Emma) */
+@media (max-width: 640px) {
+  .cinematic-footer .cinematic-footer__illustration {
+    grid-column: 1 / -1;
+    justify-self: center;
+    justify-content: center;
+    justify-items: center;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer .cinematic-footer__crest {
+    left: 0;
+  }
+
+  .cinematic-footer .cinematic-footer__fin {
+    position: relative;
+    z-index: 1;
+  }
+}
