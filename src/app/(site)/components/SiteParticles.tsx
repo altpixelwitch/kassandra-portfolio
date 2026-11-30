@@ -58,27 +58,30 @@ export default function SiteParticles() {
             variation={3}
             opacity={0.6}
           />
-          {/* Keep the second full-size WebGL star layer on desktop only. */}
-          {!smallScreen && <Particles
+          {/* Near: the brighter stars. On phones and tablets a lighter
+              version (fewer stars, drawn at 1× pixels, no mouse) so the specks
+              of light show there too without weighing the phone down (Emma) */}
+          <Particles
             className="site-particles__layer"
             particleColors={STARLIGHT}
-            particleCount={650}
+            particleCount={smallScreen ? 160 : 650}
             particleSpread={14}
-            speed={0.05}
+            speed={smallScreen ? 0.03 : 0.05}
             particleBaseSize={70}
             sizeRandomness={1.6}
-            maxSize={3.2}
+            maxSize={smallScreen ? 2.6 : 3.2}
+            pixelRatio={smallScreen ? 1 : undefined}
             glow={0.25}
             twinkle={0.75}
             alphaParticles
             drift="up"
             driftSpeed={0.15}
-            moveParticlesOnHover
+            moveParticlesOnHover={!smallScreen}
             hoverEffect="parallax"
             particleHoverFactor={0.6}
             clickBurst={false}
             opacity={0.85}
-          />}
+          />
         </>
       )}
     </div>
