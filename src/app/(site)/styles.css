@@ -2249,6 +2249,22 @@ main {
   }
 }
 
+/* While the flowers grow and retreat after ENTER, there is no cursor.
+   Hide both the browser hand/rose and the decorative trail/SCROLL label.
+   The class is removed only when the entrance unmounts. */
+html.garden-cursor-hidden,
+html.garden-cursor-hidden *,
+html.garden-cursor-hidden *::before,
+html.garden-cursor-hidden *::after {
+  cursor: none !important;
+}
+
+html.garden-cursor-hidden .smooth-cursor,
+html.garden-cursor-hidden .scroll-label {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
 /* Once Enter is pressed the logo holds still, so the vines leave from its sprigs */
 .garden.is-growing .garden__float {
   animation-play-state: paused;
