@@ -133,6 +133,11 @@ function SectionTitle({ children, kicker }: { children: ReactNode; kicker?: stri
    clip to a light MP4 (H.264, 1280 × 720, no sound) that every browser plays. */
 const MONTAGE = '/videos/kassandra-montage.mp4'
 const MONTAGE_POSTER = '/videos/kassandra-montage-poster.jpg'
+/* Emma's portrait (3:4) cut of the montage for phones, so the tall frame on
+   a phone isn't a wide film cropped down: H.264, 720 × 960, no sound */
+const MONTAGE_MOBILE = '/videos/kassandra-montage-mobile.mp4'
+const MONTAGE_MOBILE_POSTER = '/videos/kassandra-montage-mobile-poster.jpg'
+const PHONE_QUERY = '(max-width: 640px)'
 
 /* `playing` is false while the opening covers the page: the hidden video and
    slideshow would only take work away from the flowers, so they start when
@@ -170,6 +175,37 @@ function HeroSlideshow({
     const timer = window.setInterval(() => setActive((i) => (i + 1) % images.length), 5500)
     return () => window.clearInterval(timer)
   }, [images.length, playing])
+
+  /* phones get the portrait cut of the montage (a <source> per screen size,
+     so each device downloads only its own); a film from the dashboard is
+     the same on every screen */
+  const [phone, setPhone] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia(PHONE_QUERY)
+    const update = () => setPhone(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  if (video === MONTAGE) {
+    return (
+      <div className="hero__slides" aria-hidden="true">
+        <video
+          ref={videoRef}
+          className="hero__video"
+          poster={images[0] ?? (phone ? MONTAGE_MOBILE_POSTER : MONTAGE_POSTER)}
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source media={PHONE_QUERY} src={MONTAGE_MOBILE} type="video/mp4" />
+          <source src={MONTAGE} type="video/mp4" />
+        </video>
+      </div>
+    )
+  }
 
   if (video) {
     return (
