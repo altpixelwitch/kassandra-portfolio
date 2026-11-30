@@ -6448,3 +6448,17 @@ body:has(.contact-page__body) .contact-page__body {
     white-space: normal;
   }
 }
+
+/* Laptops: the film's red title smaller, and the top of its capitals level
+   with the top edge of the picture beside it (Emma's request) */
+@media (min-width: 900px) {
+  #works .work__info {
+    padding-top: 0;
+  }
+
+  #works .work__info > .work__title {
+    margin-top: -0.17em;
+    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+    line-height: 1;
+  }
+}
