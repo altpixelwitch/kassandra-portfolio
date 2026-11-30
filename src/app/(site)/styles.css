@@ -8907,3 +8907,76 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
     margin-inline: 0;
   }
 }
+
+/* About page questions take turns (Emma): one place on each side, every
+   question on a side sharing it, so each new one takes the place of the
+   last on its side, which drifts away outward as it fades */
+.about-qs:not(.is-calm) .about-qs__column {
+  display: grid;
+  align-items: center;
+  padding-block: 0;
+}
+
+.about-qs:not(.is-calm) .about-qs__column--right {
+  padding-top: 18%;
+}
+
+.about-qs:not(.is-calm) .about-qs__column--left {
+  justify-items: end;
+  padding-bottom: 18%;
+}
+
+.about-qs:not(.is-calm) .about-qs__column--right {
+  justify-items: start;
+}
+
+.about-qs:not(.is-calm) .about-q {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.about-q.is-past {
+  opacity: 0;
+  filter: blur(4px);
+  pointer-events: none;
+  transition:
+    transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.7s ease,
+    opacity 0.6s ease;
+}
+
+.about-q--left.is-past {
+  transform: translate3d(-48px, 0, 0);
+}
+
+.about-q--right.is-past {
+  transform: translate3d(48px, 0, 0);
+}
+
+@media (max-width: 899px) {
+  /* phones: under the portrait, the left place then the right place */
+  .about-qs:not(.is-calm) .about-qs__column {
+    display: grid;
+    width: 100%;
+    margin-top: 14px;
+    padding: 0;
+  }
+
+  .about-qs:not(.is-calm) .about-qs__column--left {
+    order: 1;
+    justify-items: start;
+  }
+
+  .about-qs:not(.is-calm) .about-qs__column--right {
+    order: 2;
+    justify-items: end;
+  }
+
+  .about-qs:not(.is-calm) .about-q--left {
+    text-align: left;
+  }
+
+  .about-qs:not(.is-calm) .about-q--right {
+    text-align: right;
+  }
+}
