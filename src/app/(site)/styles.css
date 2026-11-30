@@ -9781,3 +9781,13 @@ body::-webkit-scrollbar {
     padding-top: 8px;
   }
 }
+
+/* "About me" on the homepage in Candelabra, the lettering Emma bought for
+   "Kassandra", in the same off-white (her request, 30 November evening) */
+#profile .section-title h2 {
+  color: var(--bone);
+  font-family: var(--name);
+  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  letter-spacing: 0;
+  text-transform: none;
+}
