@@ -8266,7 +8266,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 .cinematic-footer__network:hover,
 .cinematic-footer__network:focus-visible {
   border-color: rgb(80 200 120 / 55%);
-  color: #eee0ce;
+  color: var(--bone);
 }
 
 .cinematic-footer__network:hover .drawer__social-logo,
@@ -10720,4 +10720,10 @@ main .section-title h2 {
 /* Her full name on the first film at 80% (Emma), every screen size */
 .hero .hero__content .hero__name {
   opacity: 0.8;
+}
+
+/* The roles line on the first film in the bone off-white of the lettering,
+   not emerald (Emma, 1 December) */
+.hero .hero__content .hero__roles {
+  color: var(--bone);
 }
