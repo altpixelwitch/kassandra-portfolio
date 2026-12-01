@@ -10727,3 +10727,12 @@ main .section-title h2 {
 .hero .hero__content .hero__roles {
   color: var(--bone);
 }
+
+/* Laptops: a clear space between "Vamp Ink" and SHORT FILM (Emma): about 9px
+   between the letters themselves (the old -1px left under 4px, which read
+   as touching on her screen) */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
+    margin-bottom: 4px;
+  }
+}
