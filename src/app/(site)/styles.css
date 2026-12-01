@@ -9362,11 +9362,12 @@ body::-webkit-scrollbar {
   cursor: grabbing;
 }
 
-/* Desktop featured film: use the full poster column rather than the old
-   112px inset. Keep the existing film layout and action placement. */
+/* Desktop featured film: reduce the poster further and align the two
+   headings on a shared grid row. The poster and button remain centred
+   beneath Selected Works. Keep the right-hand film copy in place. */
 @media (min-width: 900px) {
   #works .work {
-    --poster-inset: 0px;
+    --poster-inset: 112px;
     grid-template-rows: auto auto;
   }
 
@@ -9404,8 +9405,8 @@ body::-webkit-scrollbar {
 @media (min-width: 900px) {
   #works:has(.work) {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-    column-gap: clamp(30px, 3.5vw, 58px);
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    column-gap: clamp(42px, 7vw, 92px);
     grid-template-rows: auto auto auto;
     row-gap: 12px;
     align-items: start;
@@ -9415,9 +9416,9 @@ body::-webkit-scrollbar {
     display: contents;
   }
   #works:has(.work) > .section-title {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 1;
-    width: 100%;
+    width: calc(100% - 42px);
     margin: 0;
     position: static;
     transform: none;
@@ -9432,8 +9433,8 @@ body::-webkit-scrollbar {
   }
   #works:has(.work) .work__info {
     grid-column: 2;
-    grid-row: 2;
-    align-self: start;
+    grid-row: 1 / span 2;
+    align-self: stretch;
     display: flex;
     flex-direction: column;
     padding-top: 0;
@@ -9445,15 +9446,15 @@ body::-webkit-scrollbar {
   #works:has(.work) .work__poster {
     grid-column: 1;
     grid-row: 2;
-    width: 100%;
+    width: calc(100% - 42px);
     aspect-ratio: 16 / 10;
     height: auto;
-    align-self: start;
+    align-self: end;
   }
   #works:has(.work) .work__actions {
     grid-column: 1;
     grid-row: 3;
-    width: 100%;
+    width: calc(100% - 42px);
     margin-top: 0;
   }
 }
@@ -9477,31 +9478,33 @@ body::-webkit-scrollbar {
   }
 }
 
-/* On desktop, the Vamp Ink title and image begin on the same grid row.
-   The image has a natural cinema aspect ratio; don't stretch it to the
-   height of the entire synopsis and credits column. */
+/* Laptop poster shares the synopsis-to-credits rows, so its height follows
+   the actual film copy rather than a fixed aspect ratio. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) {
-    grid-template-rows: auto auto auto;
-    row-gap: 14px;
+    --film-end: 6;
+    grid-template-rows: repeat(5, auto) auto;
+    row-gap: 0;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits):has(.work__info > .lede + p) {
+    --film-end: 7;
+    grid-template-rows: repeat(6, auto) auto;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
-    display: flex;
-    flex-direction: column;
-    grid-row: 2;
-    align-self: start;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / var(--film-end);
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster {
-    grid-row: 2;
-    width: 100%;
-    aspect-ratio: 16 / 10;
+    grid-row: 3 / var(--film-end);
+    aspect-ratio: auto;
     height: auto;
     min-height: 0;
-    align-self: start;
+    align-self: stretch;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
-    grid-row: 3;
-    margin-top: 0;
+    grid-row: var(--film-end);
+    margin-top: 12px;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info .credits {
     margin-top: 16px;
@@ -9547,11 +9550,11 @@ body::-webkit-scrollbar {
 @media (min-width: 900px) {
   #works:has(.work) > .section-title h2 {
     font-family: 'Candelabra', 'Cormorant Garamond', serif;
-    font-size: clamp(72px, calc(4.6vw + 20px), 96px);
+    font-size: clamp(64px, 7vw, 108px);
     line-height: 1;
     white-space: normal;
     text-wrap: balance;
-    text-transform: capitalize;
+    text-transform: none;
     letter-spacing: 0.015em;
   }
 }
@@ -9560,8 +9563,8 @@ body::-webkit-scrollbar {
    the film title alone. Keep the right title and green metadata adjacent. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
-    grid-row: 1;
-    align-self: start;
+    grid-row: 1 / 3;
+    align-self: center;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
     align-self: end;
@@ -9695,11 +9698,11 @@ body::-webkit-scrollbar {
 /* Laptop: lift only the left column and tighten the film metadata gap. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
-    translate: 0 -37px;
+    translate: 0 -17px;
   }
   #works:has(.work) .work__poster,
   #works:has(.work) .work__actions {
-    translate: none;
+    translate: 0 -20px;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__eyebrow {
     margin: 0 0 6px;
@@ -9720,7 +9723,7 @@ body::-webkit-scrollbar {
   letter-spacing: 0;
 }
 
-/* Keep the right-hand film copy deliberately tight beside the enlarged still. */
+/* Compact the entire desktop film copy, without changing the left column. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
     display: flex;
@@ -9731,27 +9734,24 @@ body::-webkit-scrollbar {
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
     align-self: start;
-    margin: 0 0 5px;
-    font-size: clamp(32px, 3.15vw, 48px);
+    margin: 0 0 3px;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__eyebrow {
-    margin: 0 0 7px;
+    margin: 0 0 10px;
   }
   #works:has(.work) .work__info > .label-heading {
     margin: 0 0 3px;
   }
   #works:has(.work) .work__info > .lede {
-    margin: 0 0 7px;
-    font-size: clamp(18px, 1.5vw, 22px);
-    line-height: 1.34;
+    margin: 0 0 8px;
+    line-height: 1.35;
   }
   #works:has(.work) .work__info > .lede + p {
     margin: 0;
-    font-size: clamp(14px, 1.05vw, 16px);
-    line-height: 1.45;
+    line-height: 1.4;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .credits {
-    margin: 9px 0 0;
+    margin: 10px 0 0;
     padding-top: 8px;
   }
 }
@@ -10497,25 +10497,6 @@ main .section-title h2 {
   }
 }
 
-
-/* Homepage FILMS: place the existing More films action immediately beneath
-   the Director credit on desktop. Retain its previous position on phones
-   and if a published film has no Director credit. */
-#works .credits .work__director-more {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  #works .credits .work__director-more {
-    display: flex;
-    flex-wrap: nowrap;
-    margin: 12px 0 0;
-  }
-
-  #works:has(.work__director-more) .work__actions .work__more-fallback {
-    display: none;
-  }
-}
 
 /* ============================================================
    Laptops, 1 December evening: Festivals, News and the footer hand over
