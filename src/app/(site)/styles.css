@@ -9695,6 +9695,33 @@ body::-webkit-scrollbar {
 }
 
 
+/* Licensed Candelabra for all former decorative-serif headings. */
+/* Target headings rather than every text element: keep Inter/Cormorant body
+   copy and the intentionally different Dela Gothic film titles and surname.
+   This final rule also takes precedence over older heading-specific styling,
+   on both mobile and desktop, without changing placement or sizing. */
+.site .section-title h2,
+#profile .section-title h2,
+#works .section-title h2,
+#works:has(.work) > .section-title h2,
+.works-page__intro h1,
+.works-card h2,
+.news-card h2,
+.news-detail h1,
+.writing__header h1,
+.writing-entry__title,
+.writing__body h2,
+.writing__body h3,
+.writing__body h4,
+.about__chapter h3,
+.legal-page h2,
+.contact-form__success h2,
+.award-card h2,
+.works-page__empty p {
+  font-family: 'Candelabra', 'Cormorant Garamond', Georgia, serif;
+  font-synthesis: none;
+}
+
 /* Laptop: lift only the left column and tighten the film metadata gap. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
@@ -10496,8 +10523,6 @@ main .section-title h2 {
     width: min(calc(100% - 10px), calc((100svh - clamp(18px, 2.8vw, 42px) * 2 - 62px) * 16 / 9 - 10px));
   }
 }
-
-
 /* ============================================================
    Laptops, 1 December evening: Festivals, News and the footer hand over
    faster, and with some depth rather than a flat fade (Emma):
