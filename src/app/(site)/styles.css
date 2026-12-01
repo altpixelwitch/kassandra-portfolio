@@ -10643,3 +10643,17 @@ main .section-title h2 {
     grid-row: var(--film-end);
   }
 }
+
+/* Laptops (Emma, 1 December): the first film's frame 10px smaller again on
+   each side (15px each side in all), and her name dead centre in the frame;
+   About / Films stay at the top and the roles at the bottom. */
+@media (min-width: 701px) {
+  .hero .hero__frame {
+    width: min(calc(100% - 30px), calc((100svh - clamp(18px, 2.8vw, 42px) * 2 - 62px) * 16 / 9 - 30px));
+  }
+
+  .hero .hero__content {
+    justify-content: center;
+    padding-bottom: 0;
+  }
+}
