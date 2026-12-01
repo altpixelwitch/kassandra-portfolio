@@ -733,30 +733,33 @@ export default function HomePageClient({
                       </dl>
                     )}
 
-                    {/* The next action belongs with the film details and credits. */}
-                    <div className="button-row work__actions">
-                      {trailerUrl ? (
-                        <a
-                          className="btn btn--primary"
-                          href={trailerUrl}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          Watch the trailer <Chevron />
-                        </a>
-                      ) : trailerVideo ? (
-                        <button
-                          ref={previewButtonRef}
-                          className="btn btn--primary"
-                          onClick={() => setPreviewOpen(true)}
-                        >
-                          Watch the trailer <Chevron />
-                        </button>
-                      ) : null}
-                      <Link className="btn btn--ghost" href="/films">
-                        More films <Chevron />
-                      </Link>
-                    </div>
+                  </div>
+
+                  {/* Under the poster on larger screens, after the details on phones */}
+                  <div className="button-row work__actions">
+                    {/* Shown only when the film has a real trailer in the CMS */}
+                    {trailerUrl ? (
+                      <a
+                        className="btn btn--primary"
+                        href={trailerUrl}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        Watch the trailer <Chevron />
+                      </a>
+                    ) : trailerVideo ? (
+                      <button
+                        ref={previewButtonRef}
+                        className="btn btn--primary"
+                        onClick={() => setPreviewOpen(true)}
+                      >
+                        Watch the trailer <Chevron />
+                      </button>
+                    ) : null}
+                    {/* to the full films page (Emma's request) */}
+                    <Link className="btn btn--ghost" href="/films">
+                      More films <Chevron />
+                    </Link>
                   </div>
                 </div>
               ) : (
