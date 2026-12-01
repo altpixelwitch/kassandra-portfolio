@@ -10736,3 +10736,10 @@ main .section-title h2 {
     margin-bottom: 4px;
   }
 }
+
+/* Laptops: "Films" 5px lower; the picture and text below stay put (Emma) */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    margin: 5px 0 27px;
+  }
+}
