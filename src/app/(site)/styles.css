@@ -10517,3 +10517,11 @@ main .section-title h2 {
     transition: none;
   }
 }
+
+/* Laptops: the first film's frame 5px smaller on each side, still centred
+   and 16:9 (Emma) */
+@media (min-width: 701px) {
+  .hero .hero__frame {
+    width: min(calc(100% - 10px), calc((100svh - clamp(18px, 2.8vw, 42px) * 2 - 62px) * 16 / 9 - 10px));
+  }
+}
