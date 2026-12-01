@@ -9415,7 +9415,7 @@ body::-webkit-scrollbar {
     display: contents;
   }
   #works:has(.work) > .section-title {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
     width: 100%;
     margin: 0;
@@ -9547,11 +9547,11 @@ body::-webkit-scrollbar {
 @media (min-width: 900px) {
   #works:has(.work) > .section-title h2 {
     font-family: 'Candelabra', 'Cormorant Garamond', serif;
-    font-size: clamp(52px, 4.6vw, 76px);
+    font-size: clamp(72px, calc(4.6vw + 20px), 96px);
     line-height: 1;
     white-space: normal;
     text-wrap: balance;
-    text-transform: none;
+    text-transform: capitalize;
     letter-spacing: 0.015em;
   }
 }
@@ -9722,7 +9722,7 @@ body::-webkit-scrollbar {
 /* Laptop: lift only the left column and tighten the film metadata gap. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
-    translate: 0 -17px;
+    translate: 0 -37px;
   }
   #works:has(.work) .work__poster,
   #works:has(.work) .work__actions {
