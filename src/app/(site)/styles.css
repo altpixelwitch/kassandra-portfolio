@@ -9692,33 +9692,6 @@ body::-webkit-scrollbar {
 }
 
 
-/* Licensed Candelabra for all former decorative-serif headings. */
-/* Target headings rather than every text element: keep Inter/Cormorant body
-   copy and the intentionally different Dela Gothic film titles and surname.
-   This final rule also takes precedence over older heading-specific styling,
-   on both mobile and desktop, without changing placement or sizing. */
-.site .section-title h2,
-#profile .section-title h2,
-#works .section-title h2,
-#works:has(.work) > .section-title h2,
-.works-page__intro h1,
-.works-card h2,
-.news-card h2,
-.news-detail h1,
-.writing__header h1,
-.writing-entry__title,
-.writing__body h2,
-.writing__body h3,
-.writing__body h4,
-.about__chapter h3,
-.legal-page h2,
-.contact-form__success h2,
-.award-card h2,
-.works-page__empty p {
-  font-family: 'Candelabra', 'Cormorant Garamond', Georgia, serif;
-  font-synthesis: none;
-}
-
 /* Laptop: lift only the left column and tighten the film metadata gap. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
@@ -10541,16 +10514,6 @@ main .section-title h2 {
 
   #works:has(.work__director-more) .work__actions .work__more-fallback {
     display: none;
-  }
-}
-
-/* Desktop FILMS: make the actual uppercase F legible in Candelabra. */
-@media (min-width: 900px) {
-  main > #works.block .section-title h2::first-letter {
-    font-family: 'Candelabra', 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.22em;
-    font-variant-caps: normal;
-    text-transform: uppercase;
   }
 }
 
