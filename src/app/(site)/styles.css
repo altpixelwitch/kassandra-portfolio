@@ -10543,3 +10543,13 @@ main .section-title h2 {
     display: none;
   }
 }
+
+/* Desktop FILMS: make the actual uppercase F legible in Candelabra. */
+@media (min-width: 900px) {
+  main > #works.block .section-title h2::first-letter {
+    font-family: 'Candelabra', 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.22em;
+    font-variant-caps: normal;
+    text-transform: uppercase;
+  }
+}
