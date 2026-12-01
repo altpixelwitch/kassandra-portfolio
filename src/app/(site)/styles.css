@@ -10657,3 +10657,54 @@ main .section-title h2 {
     padding-bottom: 0;
   }
 }
+
+/* Laptops, homepage film (Emma, 1 December late): the film's text column
+   moved down so it sits centred against the picture, with MORE FILMS on
+   the left of that column 10px under the credits (the last line is
+   "Shostle"). Under the centred Films heading the rows run: a flexible
+   space, the text, the link, a flexible space; the picture spans all four
+   and is centred in them, so picture and text share one middle. The old
+   20px lift on the picture and link is taken off so the middles match.
+   "Vamp Ink" to SHORT FILM is 3px of visible gap between the letters: the
+   title's line box carries about 4px of empty space below its capitals,
+   hence the -1px margin. */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits),
+  #works:has(.work__info > .label-heading):has(.work__info > .credits):has(.work__info > .lede + p) {
+    grid-template-rows: auto 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster {
+    grid-column: 1;
+    grid-row: 2 / 6;
+    align-self: center;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 11;
+    translate: none;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    justify-self: start;
+    justify-content: flex-start;
+    width: auto;
+    margin-top: 10px;
+    translate: none;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
+    margin-bottom: -1px;
+  }
+}
