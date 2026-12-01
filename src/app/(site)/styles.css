@@ -10579,3 +10579,22 @@ main .section-title h2 {
     transition-delay: 0.5s;
   }
 }
+
+/* Laptops, homepage film: the Vamp Ink still larger again (Emma), with a
+   wider picture column and a taller minimum; the extra height falls below
+   the credits, so the text keeps its spacing. Title to SHORT FILM stays 3px
+   (the title's margin-bottom). */
+@media (min-width: 900px) {
+  #works:has(.work) {
+    grid-template-columns: minmax(0, 1.22fr) minmax(320px, 0.78fr);
+    column-gap: clamp(30px, 4vw, 64px);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster {
+    min-height: clamp(360px, 31vw, 560px);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
+    margin-bottom: 3px;
+  }
+}
