@@ -10708,3 +10708,11 @@ main .section-title h2 {
     margin-bottom: -1px;
   }
 }
+
+/* Laptops: the green roles line at the foot of the first film 3px higher
+   (Emma) */
+@media (min-width: 701px) {
+  .hero .hero__content .hero__roles {
+    translate: 0 -5px;
+  }
+}
