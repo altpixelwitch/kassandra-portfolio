@@ -10523,3 +10523,23 @@ main .section-title h2 {
     width: min(calc(100% - 10px), calc((100svh - clamp(18px, 2.8vw, 42px) * 2 - 62px) * 16 / 9 - 10px));
   }
 }
+
+
+/* Homepage FILMS: place the existing More films action immediately beneath
+   the Director credit on desktop. Retain its previous position on phones
+   and if a published film has no Director credit. */
+#works .credits .work__director-more {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  #works .credits .work__director-more {
+    display: flex;
+    flex-wrap: nowrap;
+    margin: 12px 0 0;
+  }
+
+  #works:has(.work__director-more) .work__actions .work__more-fallback {
+    display: none;
+  }
+}
