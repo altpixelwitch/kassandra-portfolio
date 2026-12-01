@@ -10598,3 +10598,48 @@ main .section-title h2 {
     margin-bottom: 3px;
   }
 }
+
+/* Laptops, homepage film (Emma, 1 December): "Films" centred across the
+   top of the section, above both the picture and the film's text, and the
+   Vamp Ink still larger again. Every row moves down one so the heading
+   has the top row to itself; the picture starts level with the film's
+   text and any extra height falls below the credits. */
+@media (min-width: 900px) {
+  #works:has(.work) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
+    column-gap: clamp(30px, 3.5vw, 56px);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) {
+    --film-end: 7;
+    grid-template-rows: auto repeat(5, auto) auto;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits):has(.work__info > .lede + p) {
+    --film-end: 8;
+    grid-template-rows: auto repeat(6, auto) auto;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: start;
+    width: auto;
+    margin: 0 0 32px;
+    text-align: center;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
+    grid-row: 2 / var(--film-end);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster {
+    grid-row: 2 / var(--film-end);
+    min-height: clamp(420px, 36vw, 640px);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
+    grid-row: var(--film-end);
+  }
+}
