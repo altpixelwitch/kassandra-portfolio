@@ -9563,8 +9563,8 @@ body::-webkit-scrollbar {
    the film title alone. Keep the right title and green metadata adjacent. */
 @media (min-width: 900px) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
-    grid-row: 1 / 3;
-    align-self: center;
+    grid-row: 1;
+    align-self: start;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
     align-self: end;
