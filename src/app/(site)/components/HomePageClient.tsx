@@ -728,6 +728,13 @@ export default function HomePageClient({
                           <div key={index}>
                             <dt>{credit.label}</dt>
                             <dd>{credit.value}</dd>
+                            {credit.label?.trim().toLowerCase() === 'director' && (
+                              <div className="button-row work__director-more">
+                                <Link className="btn btn--ghost" href="/films">
+                                  More films <Chevron />
+                                </Link>
+                              </div>
+                            )}
                           </div>
                         ))}
                       </dl>
@@ -757,7 +764,7 @@ export default function HomePageClient({
                       </button>
                     ) : null}
                     {/* to the full films page (Emma's request) */}
-                    <Link className="btn btn--ghost" href="/films">
+                    <Link className="btn btn--ghost work__more-fallback" href="/films">
                       More films <Chevron />
                     </Link>
                   </div>
