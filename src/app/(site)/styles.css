@@ -10386,11 +10386,11 @@ body::-webkit-scrollbar {
   }
 }
 
-/* Both KS XIII logos, the opening one and the footer's, at 80% (Emma). Set
+/* Both KS XIII logos, the opening one and the footer's, at 65% (Emma). Set
    on the opening logo's floating wrapper so its own fade-in still runs. */
 .garden__float,
 body:has(.cinematic-footer) .cinematic-footer__crest {
-  opacity: 0.8;
+  opacity: 0.65;
 }
 
 /* Inner pages: the language and menu buttons, and the black band behind
