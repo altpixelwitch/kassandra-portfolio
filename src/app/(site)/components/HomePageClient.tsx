@@ -684,7 +684,7 @@ export default function HomePageClient({
         <main>
           {/* ---------- Featured work ---------- */}
           <section id="works" className="block" data-zoom>
-            <SectionTitle>Selected Works</SectionTitle>
+            <SectionTitle>Films</SectionTitle>
 
             <div className="panel panel--oxblood">
               {film ? (
