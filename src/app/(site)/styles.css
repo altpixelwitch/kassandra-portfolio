@@ -10446,3 +10446,72 @@ main .section-title h2 {
     letter-spacing: 0.04em;
   }
 }
+
+/* ============================================================
+   Laptops, 1 December: the homepage handovers slowed down (Kass found
+   them too quick). The portrait-to-biography crossfade now runs over about
+   a screen of scroll instead of under half (About me 250dvh, the 250dvh in
+   AboutScene must match); News takes over a third of a screen in and the
+   footer rises nearly a screen later (SWAP 0.35, LEAVE 0.9 in
+   FestNewsScene); and every timed fade plays about half as slowly again.
+   ============================================================ */
+@media (min-width: 900px) {
+  .about-scene.is-sideways {
+    height: 250vh;
+    height: 250dvh;
+  }
+
+  .fest-scene.is-sideways {
+    height: 230vh;
+    height: 230dvh;
+  }
+
+  .about-scene.is-sideways .about-scene__pin {
+    transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fest-scene.is-sideways .fest-scene__pin,
+  .fest-scene.is-sideways.is-waiting .fest-scene__pin {
+    transition:
+      opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0.9s;
+  }
+
+  .fest-scene.is-sideways.is-shown .fest-scene__pin {
+    transition:
+      opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.45s,
+      visibility 0s linear 0s;
+  }
+
+  .fest-scene.is-sideways.is-shown.is-leaving .fest-scene__pin {
+    transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fest-scene.is-sideways #festivals,
+  .fest-scene.is-sideways #news {
+    transition:
+      opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .fest-scene.is-sideways.is-news #news {
+    transition-delay: 0.35s;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer.is-rising {
+    transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer.is-rising.is-in {
+    transition-delay: 0.3s;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .about-scene.is-sideways .about-scene__pin,
+  .fest-scene.is-sideways .fest-scene__pin,
+  .fest-scene.is-sideways #festivals,
+  .fest-scene.is-sideways #news {
+    transition: none;
+  }
+}

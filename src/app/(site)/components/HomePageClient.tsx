@@ -385,8 +385,8 @@ function FestNewsScene({ children }: { children: ReactNode }) {
        step of the wheel: smoother, and nothing waits on the scroll. In
        screens of scroll once the scene reaches the top: News takes over a
        quarter of the way in, and the footer rises over the last screen. */
-    const SWAP = 0.12
-    const LEAVE = 0.4
+    const SWAP = 0.35
+    const LEAVE = 0.9
 
     const place = () => {
       const vh = window.innerHeight
@@ -475,7 +475,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       // 48px above and below, as the tall layout sets in styles.css
       const need = bioBody.offsetHeight + 96
       overflow = Math.max(0, Math.ceil(need - window.innerHeight))
-      scene.style.height = overflow ? `calc(185dvh + ${overflow}px)` : ''
+      scene.style.height = overflow ? `calc(250dvh + ${overflow}px)` : ''
       scene.classList.toggle('is-tall', overflow > 0)
     }
 
