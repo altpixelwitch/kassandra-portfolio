@@ -9758,7 +9758,7 @@ body::-webkit-scrollbar {
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
     align-self: start;
-    margin: 0 0 2px;
+    margin: 0 0 5px;
     font-size: clamp(32px, 3.15vw, 48px);
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__eyebrow {
