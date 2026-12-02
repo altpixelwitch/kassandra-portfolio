@@ -1,6 +1,7 @@
 import * as migration_20261113_173755_initial from './20261113_173755_initial';
 import * as migration_20261202_040000_watch_film_link from './20261202_040000_watch_film_link';
 import * as migration_20261202_080000_homepage_about from './20261202_080000_homepage_about';
+import * as migration_20261202_090000_site_music from './20261202_090000_site_music';
 
 export const migrations = [
   {
@@ -17,5 +18,10 @@ export const migrations = [
     up: migration_20261202_080000_homepage_about.up,
     down: migration_20261202_080000_homepage_about.down,
     name: '20261202_080000_homepage_about'
+  },
+  {
+    up: migration_20261202_090000_site_music.up,
+    down: migration_20261202_090000_site_music.down,
+    name: '20261202_090000_site_music'
   },
 ];

@@ -17,6 +17,15 @@ export const Biography: GlobalConfig = {
   },
   fields: [
     {
+      name: 'portrait',
+      type: 'upload',
+      relationTo: 'media',
+      label: { en: 'My photo (in the gold frame)', ru: 'Моё фото (в золотой раме)' },
+      admin: {
+        description: { en: 'Click Upload to put a new photo in the gold frame.', ru: 'Нажмите «Загрузить», чтобы поставить новое фото в золотую раму.' },
+      },
+    },
+    {
       name: 'homepageAbout',
       type: 'textarea',
       defaultValue: HOMEPAGE_ABOUT_DEFAULT,
@@ -96,15 +105,6 @@ export const Biography: GlobalConfig = {
           admin: { description: 'Shown as a large quotation. Leave empty to hide it.' },
         },
       ],
-    },
-    {
-      name: 'portrait',
-      type: 'upload',
-      relationTo: 'media',
-      label: 'My photograph',
-      admin: {
-        description: 'Replacing this changes only the photograph inside the gold frame.',
-      },
     },
     {
       name: 'portraitPosition',

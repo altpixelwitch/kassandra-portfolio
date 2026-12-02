@@ -21,6 +21,7 @@ import { Biography } from './globals/Biography'
 import { ContactSettings } from './globals/ContactSettings'
 import { Homepage } from './globals/Homepage'
 import { WebsiteSettings } from './globals/WebsiteSettings'
+import { SiteMusic } from './globals/SiteMusic'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -121,7 +122,7 @@ export default buildConfig({
     Folders,
     Tags,
   ],
-  globals: [Homepage, Biography, ContactSettings, WebsiteSettings],
+  globals: [Homepage, Biography, ContactSettings, SiteMusic, WebsiteSettings],
   localization: {
     locales: [{ code: 'en', label: 'English' }],
     fallback: true,

@@ -37,7 +37,9 @@ function rememberOff(off: boolean) {
   }
 }
 
-export default function SiteMusic() {
+export default function SiteMusic({ src }: { src?: string | null }) {
+  // the dashboard's music if one was uploaded, else the built-in track
+  const track = src || SRC
   const ctxRef = useRef<AudioContext | null>(null)
   const gainRef = useRef<GainNode | null>(null)
   const bufferRef = useRef<Promise<AudioBuffer> | null>(null)
@@ -59,7 +61,7 @@ export default function SiteMusic() {
     gain.connect(ctx.destination)
     ctxRef.current = ctx
     gainRef.current = gain
-    bufferRef.current = fetch(SRC)
+    bufferRef.current = fetch(track)
       .then((response) => response.arrayBuffer())
       .then(
         (data) =>
@@ -69,7 +71,7 @@ export default function SiteMusic() {
       /* no track, no sound: the site carries on silently */
     })
     return ctx
-  }, [])
+  }, [track])
 
   const fadeTo = useCallback((level: number, seconds: number) => {
     const ctx = ctxRef.current
