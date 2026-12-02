@@ -504,9 +504,81 @@ function AboutScene({ children }: { children: ReactNode }) {
       // time (styles.css), as Festivals & Awards fades in
       scene.classList.toggle('is-gone', exit >= 0.35)
     }
+    // Decorative scramble overlay: never mutate the actual biography or its
+    // translated text nodes. The original paragraphs retain their layout.
+    const desktop = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
+    let played = false
+    let scrambleFrame = 0
+    const layers: Array<{ paragraph: HTMLElement; overlay: HTMLSpanElement; originalColor: string; originalPosition: string }> = []
+    const clearScramble = () => {
+      cancelAnimationFrame(scrambleFrame)
+      for (const { paragraph, overlay, originalColor, originalPosition } of layers) {
+        overlay.remove()
+        paragraph.style.color = originalColor
+        paragraph.style.position = originalPosition
+      }
+      layers.length = 0
+    }
+    const scramble = () => {
+      if (played || !desktop.matches || calm.matches || !bioBody || !scene.classList.contains('is-bio')) return
+      const progress = Number(scene.style.getPropertyValue('--about-progress'))
+      if (progress < 0.64 || scene.classList.contains('is-gone')) return
+      played = true
+      const paragraphs = Array.from(bioBody.querySelectorAll<HTMLElement>('.bio-lede, .bio-col--second > p'))
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>'
+      const originals = paragraphs.map(p => p.textContent ?? '')
+      for (const paragraph of paragraphs) {
+        const overlay = document.createElement('span')
+        overlay.setAttribute('aria-hidden', 'true')
+        overlay.setAttribute('translate', 'no')
+        overlay.className = 'notranslate'
+        Object.assign(overlay.style, {
+          position: 'absolute', inset: '0', pointerEvents: 'none',
+          color: 'var(--emerald-bright)', overflow: 'hidden',
+          textShadow: 'none', userSelect: 'none',
+        })
+        layers.push({ paragraph, overlay, originalColor: paragraph.style.color, originalPosition: paragraph.style.position })
+        paragraph.style.position = 'relative'
+        paragraph.style.color = 'transparent'
+        paragraph.appendChild(overlay)
+      }
+      const start = performance.now()
+      let last = -Infinity
+      const tick = (now: number) => {
+        if (calm.matches || !desktop.matches || !scene.classList.contains('is-bio') || scene.classList.contains('is-gone')) {
+          clearScramble()
+          return
+        }
+        const elapsed = now - start
+        if (elapsed - last >= 55) {
+          last = elapsed
+          layers.forEach(({ overlay, paragraph, originalColor }, i) => {
+            const fraction = Math.max(0, Math.min(1, (elapsed - i * 160) / 1550))
+            if (fraction >= 1) {
+              overlay.style.visibility = 'hidden'
+              paragraph.style.color = originalColor
+              return
+            }
+            const chars = Array.from(originals[i])
+            overlay.textContent = chars.map((ch, j) =>
+              !/\\p{L}|\\p{N}/u.test(ch) || j < chars.length * fraction
+                ? ch
+                : alphabet[Math.floor(Math.random() * alphabet.length)]
+            ).join('')
+          })
+        }
+        if (elapsed < 1550 + Math.max(0, layers.length - 1) * 160) scrambleFrame = requestAnimationFrame(tick)
+        else clearScramble()
+      }
+      tick(start)
+    }
+    const offScrambleLanguage = onLanguageChange(clearScramble)
+    desktop.addEventListener('change', clearScramble)
+    calm.addEventListener('change', clearScramble)
+
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page
-    const onScroll = () => place()
+    const onScroll = () => { place(); scramble() }
     const onResize = () => {
       holdWorks()
       measure()
@@ -545,6 +617,10 @@ function AboutScene({ children }: { children: ReactNode }) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
       watch?.disconnect()
+      clearScramble()
+      offScrambleLanguage()
+      desktop.removeEventListener('change', clearScramble)
+      calm.removeEventListener('change', clearScramble)
       works?.classList.remove('is-held')
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
