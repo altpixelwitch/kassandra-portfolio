@@ -504,11 +504,16 @@ function AboutScene({ children }: { children: ReactNode }) {
       // time (styles.css), as Festivals & Awards fades in
       scene.classList.toggle('is-gone', exit >= 0.35)
     }
-    // Keep real biography text in place for layout, translation and accessibility.
+    // Decode in step with the existing sideways crossfade, not a separate
+    // entrance timer. Real paragraph text stays in place for layout and translation.
     const desktop = window.matchMedia('(min-width: 900px)')
-    let played = false
+    const layers: Array<{ paragraph: HTMLElement; overlay: HTMLSpanElement; originalColor: string; originalPosition: string; chars: string[] }> = []
     let scrambleFrame = 0
-    const layers: Array<{ paragraph: HTMLElement; overlay: HTMLSpanElement; originalColor: string; originalPosition: string }> = []
+    let lastPaint = -Infinity
+    let targetProgress = 0
+    let shownProgress = 0
+    let lastFrame = 0
+    let completed = false
     const clearScramble = () => {
       cancelAnimationFrame(scrambleFrame)
       scrambleFrame = 0
@@ -519,60 +524,84 @@ function AboutScene({ children }: { children: ReactNode }) {
       }
       layers.length = 0
     }
-    const scramble = () => {
-      if (played || !desktop.matches || calm.matches || !bioBody || scene.classList.contains('is-gone')) return
-      const progress = Number(scene.style.getPropertyValue('--about-progress'))
-      if (progress < 0.8) return
-      const paragraphs = Array.from(bioBody.querySelectorAll<HTMLElement>('.bio-lede, .bio-col--second > p'))
-      if (!paragraphs.length) return
-      played = true
-      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>'
-      const originals = paragraphs.map(p => p.textContent ?? '')
-      for (const paragraph of paragraphs) {
-        const overlay = document.createElement('span')
-        overlay.setAttribute('aria-hidden', 'true')
-        overlay.setAttribute('translate', 'no')
-        overlay.className = 'notranslate'
-        Object.assign(overlay.style, {
-          position: 'absolute', inset: '0', pointerEvents: 'none',
-          color: 'var(--emerald-bright)', overflow: 'hidden',
-          textShadow: 'none', userSelect: 'none', zIndex: '2',
-          font: 'inherit', lineHeight: 'inherit', display: 'block',
-        })
-        layers.push({ paragraph, overlay, originalColor: paragraph.style.color, originalPosition: paragraph.style.position })
-        paragraph.style.position = 'relative'
-        paragraph.style.color = 'transparent'
-        paragraph.appendChild(overlay)
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>'
+    const paintScramble = (fraction: number) => {
+      layers.forEach(({ overlay, chars }, i) => {
+        // Slight stagger across paragraphs, but every paragraph finishes at alignment.
+        const reveal = Math.max(0, Math.min(1, (fraction - i * 0.045) / (1 - i * 0.045)))
+        overlay.textContent = chars.map((ch, j) =>
+          !/[\p{L}\p{N}]/u.test(ch) || j < chars.length * reveal
+            ? ch
+            : alphabet[Math.floor(Math.random() * alphabet.length)]
+        ).join('')
+      })
+    }
+    const tickScramble = (now: number) => {
+      scrambleFrame = 0
+      if (!desktop.matches || calm.matches || scene.classList.contains('is-gone')) {
+        clearScramble()
+        return
       }
-      const start = performance.now()
-      let last = -Infinity
-      const tick = (now: number) => {
-        if (calm.matches || !desktop.matches || scene.classList.contains('is-gone')) {
-          clearScramble()
+      // Follow the existing CSS transition with a brief smoothing lag.
+      const dt = Math.min(64, Math.max(0, now - lastFrame))
+      lastFrame = now
+      shownProgress += (targetProgress - shownProgress) * (1 - Math.exp(-dt / 85))
+      if (targetProgress >= 1 && shownProgress >= 0.99) {
+        completed = true
+        clearScramble()
+        return
+      }
+      if (now - lastPaint >= 50) {
+        paintScramble(shownProgress)
+        lastPaint = now
+      }
+      if (layers.length) scrambleFrame = requestAnimationFrame(tickScramble)
+    }
+    const scramble = () => {
+      if (!desktop.matches || calm.matches || !bioBody || scene.classList.contains('is-gone')) {
+        clearScramble()
+        return
+      }
+      const progress = Number(scene.style.getPropertyValue('--about-progress'))
+      if (progress <= 0.15) {
+        completed = false
+        clearScramble()
+        return
+      }
+      if (completed) return
+      // The bio starts fading in at 0.3 and reaches its final position at 1.
+      // Prepare the scrambled text before it is visible, so there is no flash.
+      targetProgress = Math.max(0, Math.min(1, (progress - 0.3) / 0.7))
+      if (!layers.length) {
+        if (progress >= 1) {
+          completed = true
           return
         }
-        const elapsed = now - start
-        if (elapsed - last >= 55) {
-          last = elapsed
-          layers.forEach(({ overlay, paragraph, originalColor }, i) => {
-            const fraction = Math.max(0, Math.min(1, (elapsed - 350 - i * 180) / 2000))
-            if (fraction >= 1) {
-              overlay.style.visibility = 'hidden'
-              paragraph.style.color = originalColor
-              return
-            }
-            const chars = Array.from(originals[i])
-            overlay.textContent = chars.map((ch, j) =>
-              !/[\p{L}\p{N}]/u.test(ch) || j < chars.length * fraction
-                ? ch
-                : alphabet[Math.floor(Math.random() * alphabet.length)]
-            ).join('')
+        const paragraphs = Array.from(bioBody.querySelectorAll<HTMLElement>('.bio-lede, .bio-col--second > p'))
+        if (!paragraphs.length) return
+        for (const paragraph of paragraphs) {
+          const chars = Array.from(paragraph.textContent ?? '')
+          const overlay = document.createElement('span')
+          overlay.setAttribute('aria-hidden', 'true')
+          overlay.setAttribute('translate', 'no')
+          overlay.className = 'notranslate'
+          Object.assign(overlay.style, {
+            position: 'absolute', inset: '0', pointerEvents: 'none',
+            color: 'var(--emerald-bright)', overflow: 'hidden',
+            textShadow: 'none', userSelect: 'none', zIndex: '2',
+            font: 'inherit', lineHeight: 'inherit', display: 'block',
           })
+          layers.push({ paragraph, overlay, chars, originalColor: paragraph.style.color, originalPosition: paragraph.style.position })
+          paragraph.style.position = 'relative'
+          paragraph.style.color = 'transparent'
+          paragraph.appendChild(overlay)
         }
-        if (elapsed < 2350 + Math.max(0, layers.length - 1) * 180) scrambleFrame = requestAnimationFrame(tick)
-        else clearScramble()
+        shownProgress = targetProgress
+        paintScramble(shownProgress)
+        lastFrame = performance.now()
+        lastPaint = lastFrame
       }
-      tick(start)
+      if (!scrambleFrame) scrambleFrame = requestAnimationFrame(tickScramble)
     }
     const offScrambleLanguage = onLanguageChange(clearScramble)
     desktop.addEventListener('change', clearScramble)
