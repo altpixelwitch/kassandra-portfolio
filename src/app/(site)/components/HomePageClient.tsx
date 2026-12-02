@@ -830,26 +830,44 @@ export default function HomePageClient({
     let held: 'ArrowUp' | 'ArrowDown' | null = null
     let frame = 0
     let last = 0
-    let fraction = 0
+    let pressedAt = 0
+    let position = 0
+    let targetY = 0
+    let velocity = 0
     const stop = () => {
       held = null
       cancelAnimationFrame(frame)
       frame = 0
       last = 0
-      fraction = 0
+      velocity = 0
     }
     const tick = (now: number) => {
-      if (!held || !desktop.matches || document.hidden) {
+      if (!desktop.matches || document.hidden) {
         stop()
         return
       }
-      const dt = Math.min(40, last ? now - last : 0)
+      const dt = Math.min(40, last ? now - last : 16.7)
       last = now
-      // A full viewport takes about 2.2 seconds of continuous key pressure.
-      fraction += dt * window.innerHeight * 0.00045 * (held === 'ArrowDown' ? 1 : -1)
-      const pixels = Math.trunc(fraction)
-      fraction -= pixels
-      if (pixels) window.scrollBy({ top: pixels, behavior: 'instant' })
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      // Ease into the movement, then maintain a deliberately slow pace.
+      // The desired position advances only while the key is held; after
+      // release the short interpolation settles without a long coast.
+      const desired = held && now - pressedAt >= 120
+        ? window.innerHeight * 0.00021 * (held === 'ArrowDown' ? 1 : -1)
+        : 0
+      velocity += (desired - velocity) * (1 - Math.exp(-dt / 180))
+      if (held) targetY = Math.max(0, Math.min(max, targetY + velocity * dt))
+      else velocity = 0
+      targetY = Math.max(0, Math.min(max, targetY))
+      position = Math.max(0, Math.min(max, position))
+      position += (targetY - position) * (1 - Math.exp(-dt / 115))
+      if (!held && Math.abs(targetY - position) < 0.75) {
+        window.scrollTo({ top: Math.round(targetY), behavior: 'instant' })
+        stop()
+        return
+      }
+      const y = Math.round(position)
+      if (Math.abs(window.scrollY - y) >= 1) window.scrollTo({ top: y, behavior: 'instant' })
       frame = requestAnimationFrame(tick)
     }
     const down = (event: KeyboardEvent) => {
@@ -859,14 +877,22 @@ export default function HomePageClient({
       if (target instanceof Element && target.closest('input, textarea, select, video, audio, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="listbox"], [role="combobox"]')) return
       event.preventDefault()
       if (held === event.key || event.repeat) return
-      stop()
+      if (!frame) {
+        position = targetY = window.scrollY
+        last = 0
+      }
       held = event.key
-      // Single taps still give an immediate, small movement.
-      window.scrollBy({ top: held === 'ArrowDown' ? 32 : -32, behavior: 'instant' })
-      frame = requestAnimationFrame(tick)
+      pressedAt = performance.now()
+      velocity = 0
+      // A tap is a small eased nudge, not an instant jump.
+      targetY = position + (held === 'ArrowDown' ? 24 : -24)
+      if (!frame) frame = requestAnimationFrame(tick)
     }
     const up = (event: KeyboardEvent) => {
-      if (event.key === held) stop()
+      if (event.key === held) {
+        held = null
+        velocity = 0
+      }
     }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
