@@ -12,12 +12,12 @@ export const getPublishedWorks = unstable_cache(
       draft: false,
       limit: 200,
       overrideAccess: false,
-      sort: ['-featured', 'sortOrder', '-createdAt'],
+      sort: ['_order', 'sortOrder', '-createdAt'],
       where: { archived: { not_equals: true } },
     })
     return result.docs
   },
-  ['published-works-v1'],
+  ['published-works-v2'],
   { tags: ['works-list'] },
 )
 
