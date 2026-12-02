@@ -478,3 +478,29 @@ html[data-theme='light'] {
 .kass-dashboard__lang:hover {
   border-color: var(--kass-wine);
 }
+
+/* English / Русский switch on the first page (LanguageToggle.tsx) */
+.kass-dashboard__lang {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--kass-cream, #f8f0e7);
+}
+
+.kass-dashboard__lang button {
+  padding: 0.45rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--kass-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.kass-dashboard__lang button[aria-pressed='true'] {
+  background: var(--kass-wine);
+  color: #fff;
+}
