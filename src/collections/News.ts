@@ -28,14 +28,14 @@ export const News: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['headline', 'date', 'featured', '_status', 'updatedAt'],
-    description: { en: 'Write an update, save it as a draft, preview it, and publish when ready.', ru: 'Напишите новость, сохраните черновик, посмотрите её и опубликуйте, когда будет готово.' },
+    description: { en: 'Edit your existing news or drag the rows to change their display order.', ru: 'Редактируйте новости или перетаскивайте строки, чтобы изменить порядок.' },
     group: 'My Website',
     listSearchableFields: ['headline', 'summary'],
     preview: (data) =>
       data?.id ? `/preview/news/${data.id}` : data?.slug ? `/news/${data.slug}` : '/news',
     useAsTitle: 'headline',
   },
-  defaultSort: ['-featured', '-date', 'sortOrder'],
+  defaultSort: '_order',
   orderable: true,
   fields: [
     {
