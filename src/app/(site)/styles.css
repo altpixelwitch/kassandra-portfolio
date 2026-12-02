@@ -11228,7 +11228,7 @@ html:has(.garden) .site-music {
   }
   15% {
     opacity: .96;
-    transform: translate(-50%, -50%) translate(calc(var(--mx) * .8), calc(var(--my) * .8)) rotate(-7deg) scale(1.12);
+    transform: translate(-50%, -50%) translate(var(--mx), var(--my)) rotate(-7deg) scale(1.12);
   }
   48% {
     opacity: 1;
@@ -11240,7 +11240,7 @@ html:has(.garden) .site-music {
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate(calc(var(--ex) * 1.2), calc(var(--ey) * 1.2)) rotate(var(--end-angle)) scale(.65);
+    transform: translate(-50%, -50%) translate(var(--ex), var(--ey)) rotate(var(--end-angle)) scale(.65);
   }
 }
 
