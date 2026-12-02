@@ -1,70 +1,30 @@
-const sections = [
-  {
-    description: 'Choose the featured film and update homepage content.',
-    href: '/admin/globals/homepage',
-    label: 'Home Page',
-    symbol: 'home',
-  },
-  {
-    description: 'Add a new film or change an existing one.',
-    href: '/admin/collections/works',
-    label: 'My Films',
-    symbol: 'film',
-  },
-  {
-    description: 'Add a poem, prose, an essay or screenwriting, and publish when ready.',
-    href: '/admin/collections/writings',
-    label: 'Poetry & Writing',
-    symbol: 'writing',
-  },
-  {
-    description: 'Start a new poem or piece of writing straight away.',
-    href: '/admin/collections/writings/create',
-    label: '+ Add New Writing',
-    symbol: 'writing',
-  },
-  {
-    description: 'Add your latest festival selections and awards.',
-    href: '/admin/collections/awards',
-    label: 'Festivals & Awards',
-    symbol: 'award',
-  },
-  {
-    description: 'Share what you have been working on.',
-    href: '/admin/collections/news',
-    label: 'News',
-    symbol: 'news',
-  },
-  {
-    description: 'Update your biography and photograph.',
-    href: '/admin/globals/biography',
-    label: 'About Me',
-    symbol: 'profile',
-  },
-  {
-    description: 'Choose how visitors can contact you.',
-    href: '/admin/globals/contact-settings',
-    label: 'Contact',
-    symbol: 'contact',
-  },
-  {
-    description: 'Upload and reuse photographs and videos.',
-    href: '/admin/collections/media',
-    label: 'Photos & Videos',
-    symbol: 'media',
-  },
-  {
-    description: 'Review website and privacy details.',
-    href: '/admin/globals/website-settings',
-    label: 'Website Settings',
-    symbol: 'settings',
-  },
-  {
-    description: 'Check your website is safe, and change your password.',
-    href: '/admin/security',
-    label: 'Security',
-    symbol: 'security',
-  },
+/* The dashboard's first page, made as simple as possible for Kass (Emma:
+   "five year old friendly"): big buttons that go straight to a new, empty
+   form, then the things she already has, then three steps, then the rarely
+   needed bits at the bottom. */
+type Card = { description: string; href: string; label: string; symbol: string }
+
+const addNew: Card[] = [
+  { label: 'Add a film', description: 'A new film, with its picture, trailer and credits.', href: '/admin/collections/works/create', symbol: 'film' },
+  { label: 'Add news', description: 'Tell people what you are doing.', href: '/admin/collections/news/create', symbol: 'news' },
+  { label: 'Add an award', description: 'A festival, a prize or a selection.', href: '/admin/collections/awards/create', symbol: 'award' },
+  { label: 'Add a poem or writing', description: 'A poem, a story or an essay.', href: '/admin/collections/writings/create', symbol: 'writing' },
+]
+
+const change: Card[] = [
+  { label: 'My films', description: 'See or change your films.', href: '/admin/collections/works', symbol: 'film' },
+  { label: 'My news', description: 'See or change your news.', href: '/admin/collections/news', symbol: 'news' },
+  { label: 'My awards', description: 'See or change your awards.', href: '/admin/collections/awards', symbol: 'award' },
+  { label: 'My writing', description: 'See or change your poems and writing.', href: '/admin/collections/writings', symbol: 'writing' },
+  { label: 'About me', description: 'Your words and your photo.', href: '/admin/globals/biography', symbol: 'profile' },
+  { label: 'Contact', description: 'How people can reach you.', href: '/admin/globals/contact-settings', symbol: 'contact' },
+]
+
+const other: Card[] = [
+  { label: 'Home page', description: 'Extra home page choices.', href: '/admin/globals/homepage', symbol: 'home' },
+  { label: 'Photos & videos', description: 'Everything you have uploaded.', href: '/admin/collections/media', symbol: 'media' },
+  { label: 'Security', description: 'Keep it safe. Change your password.', href: '/admin/security', symbol: 'security' },
+  { label: 'Website settings', description: 'Ask Emma before changing.', href: '/admin/globals/website-settings', symbol: 'settings' },
 ]
 
 function DashboardIcon({ name }: { name: string }) {
@@ -92,31 +52,56 @@ function DashboardIcon({ name }: { name: string }) {
   )
 }
 
+function Cards({ cards, big = false }: { cards: Card[]; big?: boolean }) {
+  return (
+    <div className={big ? 'kass-dashboard__grid kass-dashboard__grid--big' : 'kass-dashboard__grid'}>
+      {cards.map((card) => (
+        <a
+          className={big ? 'kass-dashboard__card kass-dashboard__card--big' : 'kass-dashboard__card'}
+          href={card.href}
+          key={card.href}
+        >
+          <span className="kass-dashboard__icon">
+            <DashboardIcon name={card.symbol} />
+          </span>
+          <span>
+            <strong>{card.label}</strong>
+            <small>{card.description}</small>
+          </span>
+        </a>
+      ))}
+    </div>
+  )
+}
+
 export default function CmsDashboard() {
   return (
     <section className="kass-dashboard">
       <header className="kass-dashboard__welcome">
-        <p>Private website manager</p>
-        <h1>Welcome, Kassandra</h1>
-        <span>Choose what you would like to change.</span>
+        <h1>Hello Kass</h1>
+        <span>What would you like to do?</span>
       </header>
-      <div className="kass-dashboard__grid">
-        {sections.map((section) => (
-          <a className="kass-dashboard__card" href={section.href} key={section.href}>
-            <span className="kass-dashboard__icon">
-              <DashboardIcon name={section.symbol} />
-            </span>
-            <span>
-              <strong>{section.label}</strong>
-              <small>{section.description}</small>
-            </span>
-          </a>
-        ))}
-      </div>
-      <p className="kass-dashboard__workflow">
-        Your editing workflow: <strong>Edit</strong> → <strong>Preview</strong> →{' '}
-        <strong>Publish</strong>
-      </p>
+
+      <h2 className="kass-dashboard__heading">Add something new</h2>
+      <Cards cards={addNew} big />
+
+      <ol className="kass-dashboard__steps">
+        <li>
+          <b>1</b> Click a big green button above.
+        </li>
+        <li>
+          <b>2</b> Fill in the boxes. Each box has an example under it. Leave empty what you don’t have.
+        </li>
+        <li>
+          <b>3</b> Click the blue <strong>Publish</strong> button at the top right. It is on your website in a minute.
+        </li>
+      </ol>
+
+      <h2 className="kass-dashboard__heading">Change what you already have</h2>
+      <Cards cards={change} />
+
+      <h2 className="kass-dashboard__heading kass-dashboard__heading--quiet">Other things</h2>
+      <Cards cards={other} />
     </section>
   )
 }
