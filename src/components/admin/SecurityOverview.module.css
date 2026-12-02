@@ -1,23 +1,35 @@
-.header {
-  margin-bottom: 1.5rem;
+/* The Security page (SecurityOverview.tsx). Its own padding and line heights,
+   so the heading lines never overlap each other inside Payload's template. */
+.page {
+  max-width: 900px;
+  padding: 2rem var(--gutter-h, 2rem) 3rem;
 }
 
-.header p {
-  margin: 0 0 0.5rem;
+.header {
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  margin: 0 0 0.6rem;
   color: #50c878;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.header h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 5vw, 4rem);
+.title {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.15;
 }
 
-.header span {
-  color: var(--theme-elevation-600);
+.intro {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--theme-elevation-700);
 }
 
 .checks {
@@ -27,11 +39,12 @@
 
 .check {
   display: grid;
-  grid-template-columns: minmax(180px, 0.45fr) 1fr;
+  grid-template-columns: minmax(170px, 0.4fr) 1fr;
   gap: 1.5rem;
-  padding: 1.25rem;
+  align-items: start;
+  padding: 1.2rem 1.3rem;
   border: 1px solid var(--theme-elevation-150);
-  border-left: 4px solid var(--theme-elevation-400);
+  border-left: 6px solid var(--theme-elevation-400);
   border-radius: 0.8rem;
   background: var(--theme-elevation-50);
 }
@@ -44,40 +57,69 @@
   border-left-color: #d9a441;
 }
 
-.check p,
-.check span {
+.label {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.status {
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.check[data-tone='good'] .status {
+  color: #50c878;
+}
+
+.check[data-tone='attention'] .status {
+  color: #d9a441;
+}
+
+.detail {
   margin: 0;
-}
-
-.check p {
-  margin-bottom: 0.3rem;
-  color: var(--theme-elevation-600);
-  font-size: 0.8rem;
-}
-
-.check span {
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .actions {
-  margin-top: 1.5rem;
-  padding: 1.5rem;
+  margin-top: 1.8rem;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--theme-elevation-150);
   border-radius: 1rem;
-  background: #151311;
-  color: #f4eee5;
+  background: var(--theme-elevation-50);
 }
 
 .actions h2 {
-  margin-top: 0;
+  margin: 0 0 0.9rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.actions ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .actions li + li {
-  margin-top: 0.65rem;
+  margin-top: 0.6rem;
+}
+
+.actions a {
+  color: #50c878;
+  text-decoration: underline;
 }
 
 @media (max-width: 720px) {
+  .page {
+    padding: 1.25rem 1rem 2rem;
+  }
+
   .check {
     grid-template-columns: 1fr;
-    gap: 0.8rem;
+    gap: 0.6rem;
   }
 }
