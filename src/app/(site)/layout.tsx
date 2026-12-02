@@ -6,6 +6,7 @@ import SiteParticles from './components/SiteParticles'
 import SmoothCursor from './components/SmoothCursor'
 import CinematicScroll from './components/CinematicScroll'
 import ScrollLine from './components/ScrollLine'
+import SiteMusic from './components/SiteMusic'
 import SiteLanguage from './components/SiteLanguage'
 import ScrollZoom from './components/ScrollZoom'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothCursor />
         <CinematicScroll />
         <ScrollLine />
+        <SiteMusic />
         <SiteLanguage />
         <ScrollZoom />
         <a className="figma-bypass-link" href="#root">

@@ -5,6 +5,7 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Music": "Musique",
     "Beyond the titles": "Au-delà des titres",
     "Who Kassandra is beyond her professional titles, in her own words.": "Qui est Kassandra au-delà de ses titres professionnels, avec ses propres mots.",
     "On making art": "Sur l’acte de créer",
@@ -233,6 +234,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Music": "Музыка",
     "Beyond the titles": "За пределами званий",
     "Who Kassandra is beyond her professional titles, in her own words.": "Кто такая Кассандра за пределами профессиональных званий — её собственными словами.",
     "On making art": "О создании искусства",
@@ -461,6 +463,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Music": "Música",
     "Beyond the titles": "Más allá de los títulos",
     "Who Kassandra is beyond her professional titles, in her own words.": "Quién es Kassandra más allá de sus títulos profesionales, en sus propias palabras.",
     "On making art": "Sobre crear arte",
@@ -689,6 +692,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Music": "Musik",
     "Beyond the titles": "Jenseits der Titel",
     "Who Kassandra is beyond her professional titles, in her own words.": "Wer Kassandra jenseits ihrer beruflichen Titel ist, in ihren eigenen Worten.",
     "On making art": "Über das Kunstschaffen",
@@ -917,6 +921,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Music": "Musica",
     "Beyond the titles": "Oltre i titoli",
     "Who Kassandra is beyond her professional titles, in her own words.": "Chi è Kassandra oltre i suoi titoli professionali, con parole sue.",
     "On making art": "Sul fare arte",
@@ -1145,6 +1150,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Music": "音楽",
     "Beyond the titles": "肩書きの向こうに",
     "Who Kassandra is beyond her professional titles, in her own words.": "肩書きを超えたカッサンドラの姿を、彼女自身の言葉で。",
     "On making art": "創作について",
@@ -1373,6 +1379,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Music": "음악",
     "Beyond the titles": "직함 너머",
     "Who Kassandra is beyond her professional titles, in her own words.": "직함 너머의 카산드라, 그녀 자신의 말로.",
     "On making art": "예술을 만든다는 것",
@@ -1601,6 +1608,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Music": "音乐",
     "Beyond the titles": "头衔之外",
     "Who Kassandra is beyond her professional titles, in her own words.": "头衔之外的卡桑德拉，用她自己的话来讲述。",
     "On making art": "关于艺术创作",
@@ -1829,6 +1837,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    "Music": "الموسيقى",
     "Beyond the titles": "ما وراء الألقاب",
     "Who Kassandra is beyond her professional titles, in her own words.": "من هي كاساندرا بعيدًا عن ألقابها المهنية، بكلماتها الخاصة.",
     "On making art": "عن صناعة الفن",

@@ -79,12 +79,17 @@ export default function CinematicEntrance({ onComplete }: CinematicEntranceProps
     if (doneRef.current) return
     doneRef.current = true
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    /* the homepage is showing: SiteMusic fades the music in */
+    window.dispatchEvent(new Event('kss:entered'))
     onComplete()
     requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }))
   }
 
   const enterSite = () => {
     if (phase !== 'idle') return
+    /* this click is what lets the browser play sound later: SiteMusic
+       readies the music now, silently, for after the opening */
+    window.dispatchEvent(new Event('kss:enter'))
     // Hide the hand and its decorative trail immediately when ENTER is clicked.
     // It returns only after the final flowers vanish and this screen unmounts.
     document.documentElement.classList.add('garden-cursor-hidden')
