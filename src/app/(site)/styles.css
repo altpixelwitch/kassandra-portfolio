@@ -11279,3 +11279,9 @@ html:has(.garden) .site-music {
     margin-top: -2px;
   }
 }
+
+/* WATCH FILM on a film (FilmPresentation.tsx): the same quiet green button
+   as MORE FILMS, a little space above it */
+.works-card .works-card__watch {
+  margin-top: 18px;
+}
