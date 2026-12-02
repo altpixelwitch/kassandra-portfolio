@@ -10,6 +10,7 @@ import SiteMusic from './components/SiteMusic'
 import SiteLanguage from './components/SiteLanguage'
 import ScrollZoom from './components/ScrollZoom'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
+import { getSiteMusicUrl } from '@/lib/content'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
 import './styles.css'
 
@@ -52,7 +53,9 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // the music uploaded in the dashboard, if any (otherwise the built-in track)
+  const musicUrl = await getSiteMusicUrl()
   const language = sanitizeHtmlAttribute(makeSiteSettings.language) || 'en'
   const customScripts = makeSiteSettings.customScripts
 
@@ -70,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothCursor />
         <CinematicScroll />
         <ScrollLine />
-        <SiteMusic />
+        <SiteMusic src={musicUrl} />
         <SiteLanguage />
         <ScrollZoom />
         <a className="figma-bypass-link" href="#root">

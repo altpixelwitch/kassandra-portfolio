@@ -21,6 +21,8 @@ const change: Card[] = [
   { label: { en: 'My awards', ru: 'Мои награды' }, description: { en: 'Edit or reorder your awards.', ru: 'Редактировать или менять порядок наград.' }, href: '/admin/collections/awards', symbol: 'award' },
   { label: { en: 'My writing', ru: 'Мои тексты' }, description: { en: 'Edit or reorder your poems and writing.', ru: 'Редактировать или менять порядок текстов.' }, href: '/admin/collections/writings', symbol: 'writing' },
   { label: { en: 'About me', ru: 'Обо мне' }, description: { en: 'Your words and your photo.', ru: 'Ваш текст и ваше фото.' }, href: '/admin/globals/biography', symbol: 'profile' },
+  { label: { en: 'My photo', ru: 'Моё фото' }, description: { en: 'The photo in the gold frame.', ru: 'Фото в золотой раме.' }, href: '/admin/globals/biography#field-portrait', symbol: 'media' },
+  { label: { en: 'Music', ru: 'Музыка' }, description: { en: 'The music on your website.', ru: 'Музыка на вашем сайте.' }, href: '/admin/globals/site-music', symbol: 'music' },
   { label: { en: 'Contact', ru: 'Контакты' }, description: { en: 'How people can reach you.', ru: 'Как с вами связаться.' }, href: '/admin/globals/contact-settings', symbol: 'contact' },
   { label: { en: 'My messages', ru: 'Мои сообщения' }, description: { en: 'What people sent you from the website.', ru: 'Что вам написали через сайт.' }, href: '/admin/collections/contact-messages', symbol: 'contact' },
 ]
@@ -45,6 +47,7 @@ function DashboardIcon({ name }: { name: string }) {
     film: <path d="M4 6h16v12H4V6Zm4 0v12m8-12v12M4 10h4m8 0h4M4 14h4m8 0h4" />,
     home: <path d="m4 11 8-7 8 7v9h-6v-6h-4v6H4v-9Z" />,
     media: <path d="M4 5h16v14H4V5Zm2 11 4-4 3 3 2-2 3 3M8 9h.01" />,
+    music: <path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />,
     news: <path d="M5 4h14v16H5V4Zm3 4h8M8 12h8M8 16h5" />,
     profile: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />,
     writing: <path d="M5 19h4L19 9l-4-4L5 15v4Zm9-13 4 4M5 21h14" />,

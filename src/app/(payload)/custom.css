@@ -637,3 +637,8 @@ html[lang^='ru'] .upload__createNewToggler .btn__label::after {
   color: var(--kass-muted);
   font-size: 0.85rem;
 }
+
+/* Music (globals/SiteMusic.ts) and My photo: their own colours */
+.nav a[href^='/admin/globals/site-music'] { --dot: #8a5a9e; --tint: #efe2f3; }
+.kass-dashboard__card[href*='/site-music'] { --tint: #efe2f3; --ink: #8a5a9e; }
+.kass-dashboard__card[href*='#field-portrait'] { --tint: var(--kass-peach); --ink: var(--kass-peach-ink); }

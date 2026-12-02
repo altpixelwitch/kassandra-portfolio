@@ -64,7 +64,8 @@ export const Media: CollectionConfig = {
   upload: {
     staticDir: path.join(process.env.UPLOADS_DIR || path.join(process.cwd(), 'uploads'), 'media'),
     allowRestrictedFileTypes: false,
-    mimeTypes: ['image/*', 'video/*'],
+    // audio too, for the website music (globals/SiteMusic.ts)
+    mimeTypes: ['image/*', 'video/*', 'audio/*'],
     modifyResponseHeaders: ({ headers }) => {
       headers.set('Cache-Control', 'public, max-age=3600, s-maxage=3600')
       return headers
