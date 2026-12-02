@@ -10951,48 +10951,63 @@ html:has(.garden) .site-music {
 }
 
 
-/* FINAL FRAME — theatrical closing cue on laptop-sized, mouse/trackpad screens only.
-   A single analogue-film-title reveal: ink lines draw, FIN descends as
-   scenery, then the oxblood full stop catches the light. The licensed font,
-   original KS XIII illustration, all framing and all mobile layouts stay as-is.
-   No animation of the crest itself; motion only in its decorative surround. */
+/* FINAL FRAME — mouse-responsive antique engraving (laptop only).
+   The original KS XIII artwork, type, positions and phone/tablet layouts
+   are unchanged. These effects decorate the artwork, never move it. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* The original left-to-right title wipe is replaced only on larger screens. */
-  .cinematic-footer .cinematic-footer__fin,
-  .cinematic-footer--waiting .cinematic-footer__fin {
-    clip-path: none;
-    transition: none;
+  /* A pair of hairline etched rings follows the visitor's cursor. This is
+     a drawing, not a full-screen glow or an overlay on the original logo. */
+  .cinematic-footer .cinematic-footer__illustration::after {
+    position: absolute;
+    z-index: 0;
+    inset: 8%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at var(--final-ink-x, 50%) var(--final-ink-y, 50%), transparent 0 56px, rgb(181 170 153 / 36%) 57px 58px, transparent 59px 89px, rgb(118 23 37 / 44%) 90px 91px, transparent 92px),
+      radial-gradient(circle at var(--final-ink-x, 50%) var(--final-ink-y, 50%), rgb(181 170 153 / 12%), transparent 42%);
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms ease;
   }
 
-  .cinematic-footer--entered .cinematic-footer__fin {
-    animation: footer-stage-fin 1250ms cubic-bezier(0.22, 0.72, 0.19, 1) 360ms both;
+  .cinematic-footer .cinematic-footer__illustration.is-ink-awake::after {
+    opacity: 1;
   }
 
-  /* The period is held back until the title has landed: one ruby glint,
-     not a looping neon pulse. The inline glyph's spacing never changes. */
-  .cinematic-footer--entered .cinematic-footer__fin span {
-    animation: footer-stage-period 1000ms ease-out 1390ms both;
+  /* The two layers of the existing oval engraving shift against one another.
+     The KS XIII PNG itself remains absolutely static. */
+  .cinematic-footer .cinematic-footer__halo {
+    translate: var(--final-halo-x, 0px) var(--final-halo-y, 0px);
+    transition: translate 350ms cubic-bezier(0.18, 0.72, 0.22, 1), border-color 450ms ease;
   }
 
-  /* Only the engraved lines and the existing ambient lighting move.
-     The approved KS XIII artwork is untouched and remains stationary. */
-  .cinematic-footer--entered .cinematic-footer__engraving {
-    animation: footer-stage-engrave 1350ms cubic-bezier(0.28, 0.74, 0.24, 1) 250ms both;
-    transform-origin: 50% 50%;
-  }
-  .cinematic-footer--entered .cinematic-footer__engraving--right {
-    animation-delay: 430ms;
-  }
-  .cinematic-footer--entered .cinematic-footer__illustration::before {
-    animation: footer-stage-lamplight 1700ms ease-out 380ms both;
+  .cinematic-footer .cinematic-footer__engraving {
+    translate: var(--final-etch-x, 0px) var(--final-etch-y, 0px);
+    transition: translate 480ms cubic-bezier(0.18, 0.72, 0.22, 1);
   }
 
-  /* An editorial hairline follows the contact link on deliberate hover or
-     keyboard focus. It never moves the link or changes its hit area. */
-  .cinematic-footer__invitation {
+  .cinematic-footer .cinematic-footer__illustration.is-ink-awake .cinematic-footer__halo {
+    border-color: rgb(181 170 153 / 32%);
+  }
+
+  /* The little oxblood period behaves as a wax seal when discovered. */
+  .cinematic-footer .cinematic-footer__fin span {
+    display: inline-block;
+    transform-origin: center bottom;
+    transition: transform 480ms cubic-bezier(0.17, 0.85, 0.2, 1), text-shadow 480ms ease;
+  }
+  .cinematic-footer .cinematic-footer__fin:hover span {
+    transform: rotate(-13deg) scale(1.22);
+    text-shadow: 0 0 15px rgb(118 23 37 / 65%);
+  }
+
+  /* A thin oxblood rule is engraved beneath the existing contact link
+     on hover/focus. No shifts in text or clickable area. */
+  .cinematic-footer .cinematic-footer__invitation {
     position: relative;
   }
-  .cinematic-footer__invitation::after {
+  .cinematic-footer .cinematic-footer__invitation::after {
     position: absolute;
     right: 0;
     bottom: -1px;
@@ -11002,44 +11017,13 @@ html:has(.garden) .site-music {
     content: '';
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 520ms cubic-bezier(0.2, 0.7, 0.18, 1);
+    transition: transform 560ms cubic-bezier(0.2, 0.7, 0.18, 1);
     pointer-events: none;
   }
-}
-
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .cinematic-footer__invitation:hover::after,
-  .cinematic-footer__invitation:focus-visible::after {
+  .cinematic-footer .cinematic-footer__invitation:hover::after,
+  .cinematic-footer .cinematic-footer__invitation:focus-visible::after {
     transform: scaleX(1);
   }
-}
-
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cinematic-footer__invitation:focus-visible::after {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes footer-stage-fin {
-  0%   { opacity: 0; transform: translate3d(0, -52px, 0); }
-  69%  { opacity: 1; transform: translate3d(0, 3px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes footer-stage-period {
-  0%, 33% { opacity: 0; text-shadow: none; }
-  62%     { opacity: 1; text-shadow: 0 0 10px rgb(138 55 68 / 80%), 0 0 24px rgb(118 23 37 / 48%); }
-  100%    { opacity: 1; text-shadow: 0 0 4px rgb(138 55 68 / 20%); }
-}
-
-@keyframes footer-stage-engrave {
-  0%   { opacity: 0; transform: scaleY(0.04); }
-  100% { opacity: 1; transform: scaleY(1); }
-}
-
-@keyframes footer-stage-lamplight {
-  0%   { opacity: 0; }
-  100% { opacity: 1; }
 }
 
 /* Laptops, the pages in the menu (Emma, 2 December): every page title the
