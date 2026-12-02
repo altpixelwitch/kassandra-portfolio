@@ -11397,18 +11397,27 @@ html:has(.garden) .site-music {
   }
 }
 
-/* Festivals -> News: a deliberately long, restrained cinematic dissolve.
-   Only these two panels change; parent and footer transitions stay as-is. */
+/* Scroll-linked Festivals -> News dissolve. Both panels follow the same
+   eased progress, with a short interpolation to soften individual wheel steps.
+   Full News is reached well before the existing footer transition. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   main .fest-scene.is-sideways #festivals,
-  main .fest-scene.is-sideways #news {
-    transition:
-      opacity 6.5s cubic-bezier(0.45, 0, 0.55, 1),
-      transform 7s cubic-bezier(0.45, 0, 0.55, 1),
-      filter 6.5s cubic-bezier(0.45, 0, 0.55, 1);
+  main .fest-scene.is-sideways #news,
+  main .fest-scene.is-sideways.is-news #festivals,
+  main .fest-scene.is-sideways.is-news #news {
+    transition: opacity 320ms ease-out, transform 320ms ease-out, filter 320ms ease-out;
     transition-delay: 0s;
   }
+  main .fest-scene.is-sideways #festivals,
+  main .fest-scene.is-sideways.is-news #festivals {
+    opacity: calc(1 - var(--fest-news-blend, 0));
+    transform: translate3d(calc(-6vw * var(--fest-news-blend, 0)), 0, 0);
+    filter: blur(calc(3px * var(--fest-news-blend, 0)));
+  }
+  main .fest-scene.is-sideways #news,
   main .fest-scene.is-sideways.is-news #news {
-    transition-delay: 0.65s;
+    opacity: var(--fest-news-blend, 0);
+    transform: translate3d(calc(8vw * (1 - var(--fest-news-blend, 0))), 0, 0);
+    filter: blur(calc(3px * (1 - var(--fest-news-blend, 0))));
   }
 }
