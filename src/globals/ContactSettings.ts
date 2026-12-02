@@ -4,7 +4,7 @@ import { isPayloadAdminGlobal } from '@/access/isPayloadAdmin'
 
 export const ContactSettings: GlobalConfig = {
   slug: 'contact-settings',
-  label: 'Contact Details',
+  label: { en: 'Contact Details', ru: 'Контакты' },
   access: {
     read: () => true,
     update: isPayloadAdminGlobal,

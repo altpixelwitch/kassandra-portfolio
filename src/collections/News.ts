@@ -17,8 +17,8 @@ const revalidateNews = ({
 export const News: CollectionConfig = {
   slug: 'news',
   labels: {
-    singular: 'News Post',
-    plural: 'News',
+    singular: { en: 'News Post', ru: 'Новость' },
+    plural: { en: 'News', ru: 'Новости' },
   },
   access: {
     create: isPayloadAdmin,
@@ -28,7 +28,7 @@ export const News: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['headline', 'date', 'featured', '_status', 'updatedAt'],
-    description: 'Write an update, save it as a draft, preview it, and publish when ready.',
+    description: { en: 'Write an update, save it as a draft, preview it, and publish when ready.', ru: 'Напишите новость, сохраните черновик, посмотрите её и опубликуйте, когда будет готово.' },
     group: 'My Website',
     listSearchableFields: ['headline', 'summary'],
     preview: (data) =>
@@ -43,7 +43,7 @@ export const News: CollectionConfig = {
       type: 'text',
       required: true,
       admin: {
-        description: 'Give your update a title.',
+        description: { en: 'Give your update a title.', ru: 'Дайте новости заголовок.' },
       },
     },
     {
@@ -55,31 +55,31 @@ export const News: CollectionConfig = {
       name: 'mainImage',
       type: 'upload',
       relationTo: 'media',
-      label: 'Main image',
+      label: { en: 'Main image', ru: 'Главное фото' },
       admin: {
-        description: 'Add a photograph if you would like.',
+        description: { en: 'Add a photograph if you would like.', ru: 'Добавьте фото, если хотите.' },
       },
     },
     {
       name: 'summary',
       type: 'textarea',
-      label: 'Short introduction',
+      label: { en: 'Short introduction', ru: 'Короткое вступление' },
       admin: {
-        description: 'A short sentence for the News page. Optional.',
+        description: { en: 'A short sentence for the News page. Optional.', ru: 'Одно короткое предложение для страницы новостей. Необязательно.' },
       },
     },
     {
       name: 'body',
       type: 'textarea',
-      label: 'Your news',
+      label: { en: 'Your news', ru: 'Ваша новость' },
       admin: {
-        description: 'Write your update here.',
+        description: { en: 'Write your update here.', ru: 'Напишите новость здесь.' },
       },
     },
     {
       name: 'date',
       type: 'date',
-      label: 'Date',
+      label: { en: 'Date', ru: 'Дата' },
       defaultValue: () => new Date().toISOString(),
       admin: {
         date: {
@@ -93,9 +93,9 @@ export const News: CollectionConfig = {
       name: 'relatedFilm',
       type: 'relationship',
       relationTo: 'works',
-      label: 'Related film',
+      label: { en: 'Related film', ru: 'Связанный фильм' },
       admin: {
-        description: 'Optional.',
+        description: { en: 'Optional.', ru: 'Необязательно.' },
         position: 'sidebar',
       },
     },
@@ -103,7 +103,7 @@ export const News: CollectionConfig = {
       name: 'featured',
       type: 'checkbox',
       defaultValue: false,
-      label: 'Feature this update',
+      label: { en: 'Feature this update', ru: 'Выделить эту новость' },
       admin: {
         position: 'sidebar',
       },
@@ -112,7 +112,7 @@ export const News: CollectionConfig = {
       name: 'sortOrder',
       type: 'number',
       defaultValue: 0,
-      label: 'Display order',
+      label: { en: 'Display order', ru: 'Порядок' },
       // hidden to keep the form simple; the value is kept
       admin: { hidden: true },
     },

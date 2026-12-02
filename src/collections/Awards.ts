@@ -10,8 +10,8 @@ const revalidateAwards = () => {
 export const Awards: CollectionConfig = {
   slug: 'awards',
   labels: {
-    singular: 'Festival or Award',
-    plural: 'Festivals & Awards',
+    singular: { en: 'Festival or Award', ru: 'Фестиваль или награда' },
+    plural: { en: 'Festivals & Awards', ru: 'Фестивали и награды' },
   },
   access: {
     create: isPayloadAdmin,
@@ -21,7 +21,7 @@ export const Awards: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['festivalName', 'year', 'recognition', 'film', '_status'],
-    description: 'Add festival selections, nominations, wins, and professional recognition.',
+    description: { en: 'Add festival selections, nominations, wins, and professional recognition.', ru: 'Добавляйте участие в фестивалях, номинации, победы и признание.' },
     group: 'My Website',
     listSearchableFields: ['festivalName', 'awardName', 'location'],
     useAsTitle: 'festivalName',
@@ -32,24 +32,24 @@ export const Awards: CollectionConfig = {
     {
       name: 'festivalName',
       type: 'text',
-      label: 'Festival or recognition',
+      label: { en: 'Festival or recognition', ru: 'Фестиваль или признание' },
       required: true,
       admin: {
-        description: 'What is the festival, organisation, or recognition called?',
+        description: { en: 'What is the festival, organisation, or recognition called?', ru: 'Как называется фестиваль, организация или награда?' },
       },
     },
     {
       name: 'location',
       type: 'text',
-      label: 'Location',
+      label: { en: 'Location', ru: 'Место' },
       admin: {
-        description: 'Where did it take place? Optional.',
+        description: { en: 'Where did it take place? Optional.', ru: 'Где это было? Необязательно.' },
       },
     },
     {
       name: 'year',
       type: 'text',
-      label: 'Year',
+      label: { en: 'Year', ru: 'Год' },
       admin: {
         position: 'sidebar',
       },
@@ -57,70 +57,70 @@ export const Awards: CollectionConfig = {
     {
       name: 'recognition',
       type: 'select',
-      label: 'Recognition',
+      label: { en: 'Recognition', ru: 'Признание' },
       options: [
-        { label: 'Official Selection', value: 'official-selection' },
-        { label: 'Nominee', value: 'nominee' },
-        { label: 'Winner', value: 'winner' },
-        { label: 'Honourable Mention', value: 'honourable-mention' },
-        { label: 'Other', value: 'other' },
+        { label: { en: 'Official Selection', ru: 'Официальный отбор' }, value: 'official-selection' },
+        { label: { en: 'Nominee', ru: 'Номинант' }, value: 'nominee' },
+        { label: { en: 'Winner', ru: 'Победитель' }, value: 'winner' },
+        { label: { en: 'Honourable Mention', ru: 'Почётное упоминание' }, value: 'honourable-mention' },
+        { label: { en: 'Other', ru: 'Другое' }, value: 'other' },
       ],
       admin: {
-        description: 'Choose the closest description.',
+        description: { en: 'Choose the closest description.', ru: 'Выберите самое близкое описание.' },
         position: 'sidebar',
       },
     },
     {
       name: 'customRecognition',
       type: 'text',
-      label: 'Custom wording',
+      label: { en: 'Custom wording', ru: 'Свой вариант' },
       admin: {
         condition: (_, siblingData) => siblingData?.recognition === 'other',
-        description: 'Use your own wording.',
+        description: { en: 'Use your own wording.', ru: 'Напишите своими словами.' },
       },
     },
     {
       name: 'awardName',
       type: 'text',
-      label: 'Award name',
+      label: { en: 'Award name', ru: 'Название награды' },
       admin: {
-        description: 'For example, Best Director. Optional.',
+        description: { en: 'For example, Best Director. Optional.', ru: 'Например: лучший режиссёр. Необязательно.' },
       },
     },
     {
       name: 'result',
       type: 'text',
-      label: 'Result or supporting detail',
+      label: { en: 'Result or supporting detail', ru: 'Результат или подробность' },
       admin: {
-        description: 'Add any result or detail you would like visitors to see.',
+        description: { en: 'Add any result or detail you would like visitors to see.', ru: 'Добавьте результат или подробность для посетителей.' },
       },
     },
     {
       name: 'laurel',
       type: 'upload',
       relationTo: 'media',
-      label: 'Festival laurel or logo',
+      label: { en: 'Festival laurel or logo', ru: 'Лавры или логотип фестиваля' },
     },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      label: 'Supporting image',
+      label: { en: 'Supporting image', ru: 'Дополнительное фото' },
     },
     {
       name: 'film',
       type: 'relationship',
       relationTo: 'works',
-      label: 'Related film',
+      label: { en: 'Related film', ru: 'Связанный фильм' },
       admin: {
-        description: 'Optional. Choose a film only when this recognition belongs to it.',
+        description: { en: 'Optional. Choose a film only when this recognition belongs to it.', ru: 'Необязательно. Выберите фильм, только если награда относится к нему.' },
       },
     },
     {
       name: 'showOnFilmPage',
       type: 'checkbox',
       defaultValue: true,
-      label: 'Show this on the related film page',
+      label: { en: 'Show this on the related film page', ru: 'Показать на странице фильма' },
       admin: {
         condition: (_, siblingData) => Boolean(siblingData?.film),
       },
@@ -128,7 +128,7 @@ export const Awards: CollectionConfig = {
     {
       name: 'website',
       type: 'text',
-      label: 'Festival website',
+      label: { en: 'Festival website', ru: 'Сайт фестиваля' },
       validate: (value: null | string | undefined) => {
         if (!value) return true
         try {
@@ -143,7 +143,7 @@ export const Awards: CollectionConfig = {
       name: 'sortOrder',
       type: 'number',
       defaultValue: 0,
-      label: 'Display order',
+      label: { en: 'Display order', ru: 'Порядок' },
       // hidden to keep the form simple; the value is kept
       admin: { hidden: true },
     },

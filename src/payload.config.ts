@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { en as adminLanguage } from '@payloadcms/translations/languages/en'
+import { ru as adminRussian } from '@payloadcms/translations/languages/ru'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -100,7 +101,8 @@ export default buildConfig({
   editor: lexicalEditor(),
   i18n: {
     fallbackLanguage: 'en',
-    supportedLanguages: { en: adminLanguage },
+    // English and Russian: the language menu at the top right of the dashboard
+    supportedLanguages: { en: adminLanguage, ru: adminRussian },
   },
   /* The order here is the order of the dashboard's menu: what Kass uses most
      first (her films, writing, awards, news), then her photo library, private
