@@ -11247,3 +11247,10 @@ html:has(.garden) .site-music {
   object-fit: cover;
   background: var(--ink);
 }
+
+/* Laptop About me: enlarge only the producer role by 30 CSS pixels. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  main #profile .about-stage .about-word--producer {
+    font-size: calc(var(--lead, 44px) * var(--ratio, 0.5) + 30px);
+  }
+}
