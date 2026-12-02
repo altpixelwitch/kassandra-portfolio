@@ -91,21 +91,24 @@ export const Awards: CollectionConfig = {
       name: 'result',
       type: 'text',
       label: { en: 'Result or supporting detail', ru: 'Результат или подробность' },
-      admin: {
-        description: { en: 'Add any result or detail you would like visitors to see.', ru: 'Добавьте результат или подробность для посетителей.' },
-      },
+      // hidden: not shown on the website, keeps the form short (Emmi)
+      admin: { hidden: true },
     },
     {
       name: 'laurel',
       type: 'upload',
       relationTo: 'media',
       label: { en: 'Festival laurel or logo', ru: 'Лавры или логотип фестиваля' },
+      // hidden: not shown on the website, keeps the form short (Emmi)
+      admin: { hidden: true },
     },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
       label: { en: 'Supporting image', ru: 'Дополнительное фото' },
+      // hidden: not shown on the website, keeps the form short (Emmi)
+      admin: { hidden: true },
     },
     {
       name: 'film',
@@ -138,6 +141,8 @@ export const Awards: CollectionConfig = {
           return 'Use a full http or https link.'
         }
       },
+      // hidden: not shown on the website, keeps the form short (Emmi)
+      admin: { hidden: true },
     },
     {
       name: 'sortOrder',

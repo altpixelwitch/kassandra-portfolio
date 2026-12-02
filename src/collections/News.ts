@@ -94,19 +94,16 @@ export const News: CollectionConfig = {
       type: 'relationship',
       relationTo: 'works',
       label: { en: 'Related film', ru: 'Связанный фильм' },
-      admin: {
-        description: { en: 'Optional.', ru: 'Необязательно.' },
-        position: 'sidebar',
-      },
+      // hidden: not shown on the website, keeps the form short (Emmi)
+      admin: { hidden: true },
     },
     {
       name: 'featured',
       type: 'checkbox',
       defaultValue: false,
       label: { en: 'Feature this update', ru: 'Выделить эту новость' },
-      admin: {
-        position: 'sidebar',
-      },
+      // hidden: not shown on the website, keeps the form short (Emmi)
+      admin: { hidden: true },
     },
     {
       name: 'sortOrder',
