@@ -39,22 +39,6 @@ export const Awards: CollectionConfig = {
       },
     },
     {
-      name: 'location',
-      type: 'text',
-      label: { en: 'Location', ru: 'Место' },
-      admin: {
-        description: { en: 'Where did it take place? Optional.', ru: 'Где это было? Необязательно.' },
-      },
-    },
-    {
-      name: 'year',
-      type: 'text',
-      label: { en: 'Year', ru: 'Год' },
-      admin: {
-        position: 'sidebar',
-      },
-    },
-    {
       name: 'recognition',
       type: 'select',
       label: { en: 'Recognition', ru: 'Признание' },
@@ -67,7 +51,6 @@ export const Awards: CollectionConfig = {
       ],
       admin: {
         description: { en: 'Choose the closest description.', ru: 'Выберите самое близкое описание.' },
-        position: 'sidebar',
       },
     },
     {
@@ -86,6 +69,21 @@ export const Awards: CollectionConfig = {
       admin: {
         description: { en: 'For example, Best Director. Optional.', ru: 'Например: лучший режиссёр. Необязательно.' },
       },
+    },
+    {
+      name: 'location',
+      type: 'text',
+      label: { en: 'Location', ru: 'Место' },
+      admin: {
+        description: { en: 'Where did it take place? Optional.', ru: 'Где это было? Необязательно.' },
+      },
+    },
+    {
+      name: 'year',
+      type: 'text',
+      label: { en: 'Year', ru: 'Год' },
+      // hidden (Emmi): the table shows festival, recognition, award, location
+      admin: { hidden: true },
     },
     {
       name: 'result',
@@ -115,18 +113,16 @@ export const Awards: CollectionConfig = {
       type: 'relationship',
       relationTo: 'works',
       label: { en: 'Related film', ru: 'Связанный фильм' },
-      admin: {
-        description: { en: 'Optional. Choose a film only when this recognition belongs to it.', ru: 'Необязательно. Выберите фильм, только если награда относится к нему.' },
-      },
+      // hidden (Emmi): the table shows festival, recognition, award, location
+      admin: { hidden: true },
     },
     {
       name: 'showOnFilmPage',
       type: 'checkbox',
       defaultValue: true,
       label: { en: 'Show this on the related film page', ru: 'Показать на странице фильма' },
-      admin: {
-        condition: (_, siblingData) => Boolean(siblingData?.film),
-      },
+      // hidden (Emmi): the table shows festival, recognition, award, location
+      admin: { hidden: true },
     },
     {
       name: 'website',
