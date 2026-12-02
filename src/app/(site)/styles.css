@@ -11339,11 +11339,11 @@ html:has(.garden) .site-music {
 /* Homepage Films: move the visible composition up together on laptops only. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
-    translate: 0 -37px;
+    translate: 0 -47px;
   }
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster,
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info,
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
-    translate: 0 -20px;
+    translate: 0 -30px;
   }
 }
