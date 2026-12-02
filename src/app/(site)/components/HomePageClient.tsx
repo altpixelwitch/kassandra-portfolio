@@ -393,7 +393,8 @@ function FestNewsScene({ children }: { children: ReactNode }) {
        quarter of the way in, and the footer rises over the last screen. */
     /* Festivals & Awards stays longer before News fades in, and News stays
        longer before the footer (Kass: the fade was far too quick) */
-    const SWAP = 1.0
+    const SWAP_START = 0.65
+    const SWAP_END = 1.8
     const LEAVE = 2.6
 
     const place = () => {
@@ -405,10 +406,15 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       // chase the scroll; it shows as About me goes
       scene.classList.toggle('is-shown', top < EXIT * 0.65 * vh)
       const scrolled = Math.max(0, -top)
-      scene.classList.toggle('is-news', scrolled > SWAP * vh)
-      // Festivals and News as places to jump to, for the scroll line
+      // The dissolve occupies a full stretch of scroll, rather than a timer
+      // that can be overtaken by the next scene. Smoothstep eases both ends.
+      const raw = Math.max(0, Math.min(1, (scrolled / vh - SWAP_START) / (SWAP_END - SWAP_START)))
+      const blend = raw * raw * (3 - 2 * raw)
+      scene.style.setProperty('--fest-news-blend', blend.toFixed(4))
+      scene.classList.toggle('is-news', raw >= 0.5)
+      // Jump directly to the fully readable News frame from the scroll line.
       scene.dataset.sideStart = String(Math.round(top + window.scrollY))
-      scene.dataset.sideEnd = String(Math.round(top + window.scrollY + (SWAP + 0.06) * vh))
+      scene.dataset.sideEnd = String(Math.round(top + window.scrollY + (SWAP_END + 0.06) * vh))
       const leaving = scrolled > LEAVE * vh
       scene.classList.toggle('is-leaving', leaving)
       footer?.classList.toggle('is-in', leaving)
