@@ -11335,3 +11335,15 @@ html:has(.garden) .site-music {
     animation: cinematic-moth-wing-right var(--swarm-flutter, 180ms) ease-in-out infinite alternate-reverse;
   }
 }
+
+/* Homepage Films: move the visible composition up together on laptops only. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    translate: 0 -37px;
+  }
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster,
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info,
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
+    translate: 0 -20px;
+  }
+}
