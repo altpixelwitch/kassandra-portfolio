@@ -516,3 +516,33 @@ html[data-theme='light'] {
 ) {
   display: none !important;
 }
+
+/* Picture and video boxes: just one "Upload" button (Emmi: no "Choose from
+   existing"). The library picker, the paste button and the "or"s are hidden;
+   "Create New" reads "Upload" (Russian: "Загрузить"). Drag and drop still works. */
+.upload__listToggler,
+.upload__pasteFromClipboard,
+.upload__dropzoneContent__orText {
+  display: none !important;
+}
+
+.upload__createNewToggler .btn__label {
+  font-size: 0;
+}
+
+.upload__createNewToggler .btn__label::after {
+  content: 'Upload';
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+html[lang^='ru'] .upload__createNewToggler .btn__label::after {
+  content: 'Загрузить';
+}
+
+.upload__createNewToggler {
+  padding-inline: 1.4rem !important;
+  border-radius: 999px !important;
+  background: var(--kass-wine) !important;
+  color: #fff !important;
+}
