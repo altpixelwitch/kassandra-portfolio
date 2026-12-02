@@ -792,7 +792,7 @@ export default function HomePageClient({
                         loading="eager"
                         className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
                         src={
-                          biography.portrait?.url || '/images/kassandra-stanley-shostle-headshot.jpeg'
+                          biography.portrait?.url || '/images/kassandra-stanley-shostle-portrait.jpg'
                         }
                         alt="Kassandra Stanley Shostle"
                         sizes="(min-width: 900px) 300px, 60vw"
