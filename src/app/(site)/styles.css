@@ -11070,3 +11070,69 @@ html:has(.garden) .site-music {
     line-height: 1;
   }
 }
+
+/* ============================================================
+   Laptops (Emma, 2 December, late): every big title, on the homepage
+   (Films, About me, Festivals & Awards, News) and on every page in the
+   menu, starts at one height, --title-top below the top of the screen:
+   about 12% of the screen's height plus 40px (117px on a 640px-high
+   laptop window, 148px on a 900px one). About me no longer floats in the
+   middle of its screen; the menu pages' small name bar is laid over the
+   page so it no longer pushes the titles down by its own height. The
+   tables under Festivals & Awards and News sit well below their titles.
+   ============================================================ */
+@media (min-width: 900px) {
+  :root {
+    --title-top: clamp(80px, calc(12svh + 40px), 150px);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    margin: calc(var(--title-top) - 47px) 0 17px;
+  }
+
+  main .about-scene.is-sideways #profile {
+    justify-content: flex-start;
+    padding-top: calc(var(--title-top) + 14px);
+  }
+
+  main .about-scene.is-sideways #profile .section-title {
+    top: 0;
+    margin-top: 0;
+  }
+
+  main .fest-scene.is-sideways #festivals,
+  main .fest-scene.is-sideways #news {
+    padding-top: var(--title-top);
+  }
+
+  main .fest-scene #festivals .section-title,
+  main .fest-scene #news .section-title {
+    margin-bottom: 56px;
+  }
+
+  main.works-page {
+    position: relative;
+  }
+
+  main.works-page > .works-page__header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+  }
+
+  /* the small green label above most titles is 18px with 10px under it */
+  main.works-page .works-page__intro {
+    margin-top: 0;
+    padding-top: calc(var(--title-top) - 66px);
+  }
+
+  main.works-page:has(.contact-page__body) .works-page__intro {
+    margin-top: 0;
+    padding-top: calc(var(--title-top) - 56px);
+  }
+
+  main.works-page .works-page__intro:not(:has(> p:first-child)) {
+    padding-top: calc(var(--title-top) - 48px);
+  }
+}
