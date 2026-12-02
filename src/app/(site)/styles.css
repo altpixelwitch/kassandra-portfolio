@@ -10951,12 +10951,12 @@ html:has(.garden) .site-music {
 }
 
 
-/* FINAL FRAME — theatrical closing cue, desktop and landscape iPad only.
+/* FINAL FRAME — theatrical closing cue on laptop-sized, mouse/trackpad screens only.
    A single analogue-film-title reveal: ink lines draw, FIN descends as
    scenery, then the oxblood full stop catches the light. The licensed font,
    original KS XIII illustration, all framing and all mobile layouts stay as-is.
    No animation of the crest itself; motion only in its decorative surround. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* The original left-to-right title wipe is replaced only on larger screens. */
   .cinematic-footer .cinematic-footer__fin,
   .cinematic-footer--waiting .cinematic-footer__fin {
@@ -11014,7 +11014,7 @@ html:has(.garden) .site-music {
   }
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cinematic-footer__invitation:focus-visible::after {
     transform: scaleX(1);
   }
