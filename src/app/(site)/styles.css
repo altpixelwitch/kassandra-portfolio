@@ -10775,3 +10775,21 @@ main .section-title h2 {
     line-height: 1.2;
   }
 }
+
+/* Laptops, homepage film (Emma, 2 December): "Films" 10px lower again
+   (the picture stays put); MORE FILMS centred under the film's text; and a
+   wide, unmistakable space between "Vamp Ink" and the green SHORT FILM line
+   (about 18px between the letters). */
+@media (min-width: 900px) {
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    margin: 15px 0 17px;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
+    margin-bottom: 14px;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__actions {
+    justify-self: center;
+  }
+}
