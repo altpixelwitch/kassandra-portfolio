@@ -10920,3 +10920,32 @@ main .section-title h2 {
 html:has(.garden) .site-music {
   display: none;
 }
+
+/* Laptops, homepage (Emma, 2 December): Films, About me, Festivals &
+   Awards and News are one size (the Films size) and each sits at the same
+   height on its screen, the height About me had: the top of each title
+   147px below the top of the screen. Festivals and News no longer sit in
+   the middle of their screen but start from the top like the others. */
+@media (min-width: 900px) {
+  main #works .section-title h2,
+  main #profile .section-title h2,
+  main .fest-scene #festivals .section-title h2,
+  main .fest-scene #news .section-title h2 {
+    font-size: clamp(64px, 7vw, 108px);
+    line-height: 1;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
+    margin: 100px 0 17px;
+  }
+
+  main #profile .section-title {
+    margin-top: 27px;
+  }
+
+  main .fest-scene.is-sideways #festivals,
+  main .fest-scene.is-sideways #news {
+    justify-content: flex-start;
+    padding-top: 147px;
+  }
+}
