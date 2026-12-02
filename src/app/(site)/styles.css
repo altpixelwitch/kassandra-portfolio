@@ -11251,7 +11251,7 @@ html:has(.garden) .site-music {
 /* Laptop About me: swap the previous producer and actress font sizes only. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   main #profile .about-stage .about-word--producer {
-    font-size: calc(var(--lead, 44px) * 0.95);
+    font-size: calc(var(--lead, 44px) * 0.95 - 10px);
   }
   main #profile .about-stage .about-word--actress {
     font-size: calc(var(--lead, 44px) * 0.5 + 30px);
