@@ -21,12 +21,12 @@ export const Awards: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['festivalName', 'year', 'recognition', 'film', '_status'],
-    description: { en: 'Add festival selections, nominations, wins, and professional recognition.', ru: 'Добавляйте участие в фестивалях, номинации, победы и признание.' },
+    description: { en: 'Edit your existing awards or drag the rows to change their display order.', ru: 'Редактируйте награды или перетаскивайте строки, чтобы изменить порядок.' },
     group: 'My Website',
     listSearchableFields: ['festivalName', 'awardName', 'location'],
     useAsTitle: 'festivalName',
   },
-  defaultSort: ['-year', 'sortOrder'],
+  defaultSort: '_order',
   orderable: true,
   fields: [
     {
