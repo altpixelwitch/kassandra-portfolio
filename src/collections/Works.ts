@@ -66,7 +66,7 @@ export const Works: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: { en: 'Picture', ru: 'Картинка' },
-      admin: { description: { en: 'A poster or a still from the film. Click Create New to upload one.', ru: 'Постер или кадр из фильма. Нажмите Create New, чтобы загрузить.' } },
+      admin: { description: { en: 'A poster or a still from the film. Click Upload.', ru: 'Постер или кадр из фильма. Нажмите «Загрузить».' } },
     },
     {
       name: 'trailerFile',
@@ -74,7 +74,7 @@ export const Works: CollectionConfig = {
       relationTo: 'media',
       label: { en: 'Trailer video', ru: 'Видео трейлера' },
       admin: {
-        description: { en: 'Upload the trailer here. It plays on the website. Click Create New to upload it.', ru: 'Загрузите трейлер сюда. Он будет играть на сайте. Нажмите Create New, чтобы загрузить.' },
+        description: { en: 'The trailer. It plays on the website. Click Upload.', ru: 'Загрузите трейлер сюда. Он будет играть на сайте. Нажмите «Загрузить».' },
       },
     },
     {
