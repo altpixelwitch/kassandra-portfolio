@@ -99,19 +99,22 @@ export default buildConfig({
     fallbackLanguage: 'en',
     supportedLanguages: { en: adminLanguage },
   },
+  /* The order here is the order of the dashboard's menu: what Kass uses most
+     first (her films, writing, awards, news), then her photo library, private
+     files, messages and settings. Reordering changes nothing in the database. */
   collections: [
-    Admins,
-    Media,
-    PrivateMedia,
-    Folders,
-    Tags,
     Works,
     Writings,
-    WritingFiles,
     Awards,
     News,
-    LegalPages,
+    Media,
+    PrivateMedia,
+    WritingFiles,
     ContactMessages,
+    LegalPages,
+    Admins,
+    Folders,
+    Tags,
   ],
   globals: [Homepage, Biography, ContactSettings, WebsiteSettings],
   localization: {

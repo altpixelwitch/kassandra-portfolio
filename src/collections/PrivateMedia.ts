@@ -18,7 +18,7 @@ export const PrivateMedia: CollectionConfig = {
   admin: {
     description:
       'Unpublished films and production materials. These files are available only to authorised administrators.',
-    group: 'Private Materials',
+    group: 'Private (not shown on the website)',
     useAsTitle: 'filename',
   },
   fields: [

@@ -28,7 +28,7 @@ export const WritingFiles: CollectionConfig = {
     defaultColumns: ['filename', 'description', 'isPublic', 'updatedAt'],
     description:
       'PDF files attached to your writing. They stay private unless a published piece is set to let visitors download them.',
-    group: 'Private Materials',
+    group: 'Private (not shown on the website)',
     useAsTitle: 'filename',
   },
   fields: [

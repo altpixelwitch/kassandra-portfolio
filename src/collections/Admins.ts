@@ -9,7 +9,13 @@ export const Admins: CollectionConfig = {
     read: isPayloadAdmin,
     update: isPayloadAdmin,
   },
+  labels: {
+    singular: 'Login',
+    plural: 'Logins',
+  },
   admin: {
+    description: 'The people who can sign in to this dashboard.',
+    group: 'Settings',
     useAsTitle: 'email',
   },
   auth: {
