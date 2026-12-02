@@ -11232,3 +11232,14 @@ html:has(.garden) .site-music {
     margin-bottom: -8px;
   }
 }
+
+/* The homepage film's picture is its uploaded trailer when it has one
+   (HomePageClient.tsx): it fills the poster's frame the way the still did */
+.work__poster .work__poster-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ink);
+}
