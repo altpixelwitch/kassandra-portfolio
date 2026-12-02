@@ -94,23 +94,16 @@ export async function getAwardsForFilm(filmID: Work['id']) {
   })
 }
 
-/* The website music uploaded in the dashboard (Music), or null to use the
-   built-in track */
-export const getSiteMusicUrl = unstable_cache(
-  async () => {
-    try {
-      const payload = await getPayloadClient()
-      const settings = (await payload.findGlobal({
-        slug: 'site-music' as 'homepage',
-        depth: 1,
-        overrideAccess: false,
-      })) as unknown as { music?: { url?: string | null } | number | null }
-      const music = settings.music
-      return music && typeof music === 'object' && music.url ? music.url : null
-    } catch {
-      return null
+/* The website music uploaded in the dashboard (Music & home page), or null
+   to use the built-in track */
+export const getSiteMusicUrl = async () => {
+  try {
+    const homepage = (await getHomepage()) as unknown as {
+      music?: { url?: string | null } | number | null
     }
-  },
-  ['site-music-v1'],
-  { tags: ['site-music'] },
-)
+    const music = homepage.music
+    return music && typeof music === 'object' && music.url ? music.url : null
+  } catch {
+    return null
+  }
+}
