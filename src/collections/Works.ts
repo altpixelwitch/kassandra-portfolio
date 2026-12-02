@@ -137,81 +137,74 @@ export const Works: CollectionConfig = {
         },
       ],
     },
-    /* the optional extras, folded away so the form looks short (Emmi);
-       a collapsible only groups boxes on screen, the data is unchanged */
     {
-      type: 'collapsible',
-      label: { en: 'More (optional): extra text and pictures', ru: 'Ещё (необязательно): текст и картинки' },
-      admin: { initCollapsed: true },
+      name: 'description',
+      type: 'textarea',
+      label: { en: 'More about the film', ru: 'Подробнее о фильме' },
+      // hidden (Emmi): the home page film shows only title, picture/trailer, type, length, year, synopsis and credits
+      admin: { hidden: true },
+    },
+    {
+      name: 'awards',
+      type: 'array',
+      label: { en: 'Awards for this film', ru: 'Награды фильма' },
+      labels: { singular: { en: 'Award', ru: 'Награда' }, plural: { en: 'Awards', ru: 'Награды' } },
+      // hidden: awards are added under Festivals & Awards (pick the film
+      // there), so the film form stays about the film (Emma). Kept, not lost.
+      admin: { hidden: true },
       fields: [
-      {
-        name: 'description',
-        type: 'textarea',
-        label: { en: 'More about the film', ru: 'Подробнее о фильме' },
-        admin: { description: { en: 'Optional. Anything longer you would like to say.', ru: 'Необязательно. Всё, что хотите рассказать подробнее.' } },
-      },
-      {
-        name: 'awards',
-        type: 'array',
-        label: { en: 'Awards for this film', ru: 'Награды фильма' },
-        labels: { singular: { en: 'Award', ru: 'Награда' }, plural: { en: 'Awards', ru: 'Награды' } },
-        // hidden: awards are added under Festivals & Awards (pick the film
-        // there), so the film form stays about the film (Emma). Kept, not lost.
-        admin: { hidden: true },
-        fields: [
-          {
-            name: 'text',
-            type: 'text',
-            required: true,
-            label: { en: 'Award', ru: 'Награда' },
-          },
-        ],
-      },
-      {
-        name: 'gallery',
-        type: 'array',
-        label: { en: 'More pictures', ru: 'Ещё картинки' },
-        labels: { singular: { en: 'Picture', ru: 'Картинка' }, plural: { en: 'Pictures', ru: 'Картинки' } },
-        admin: { description: { en: 'Optional. Extra stills from the film.', ru: 'Необязательно. Дополнительные кадры из фильма.' } },
-        fields: [
-          {
-            name: 'image',
-            type: 'upload',
-            relationTo: 'media',
-            required: true,
-            label: { en: 'Picture', ru: 'Картинка' },
-          },
-          {
-            name: 'caption',
-            type: 'text',
-            label: { en: 'Caption', ru: 'Подпись' },
-            admin: { description: { en: 'Optional.', ru: 'Необязательно.' } },
-          },
-        ],
-      },
-      {
-        name: 'trailerUrl',
-        type: 'text',
-        label: { en: 'Trailer link (instead of a video)', ru: 'Ссылка на трейлер (вместо видео)' },
-        admin: {
-          description: { en: 'Optional. Only if the trailer is on YouTube or Vimeo and you didn’t upload it above.', ru: 'Необязательно. Только если трейлер на YouTube или Vimeo и вы не загрузили его выше.' },
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          label: { en: 'Award', ru: 'Награда' },
         },
-      },
-      {
-        name: 'additionalInformation',
-        type: 'textarea',
-        label: { en: 'Anything else', ru: 'Что-нибудь ещё' },
-        admin: { description: { en: 'Optional.', ru: 'Необязательно.' } },
-      },
-      {
-        name: 'privateMaterials',
-        type: 'upload',
-        relationTo: 'private-media',
-        hasMany: true,
-        label: { en: 'Private films and production materials', ru: 'Личные фильмы и рабочие материалы' },
-        admin: { hidden: true },
-      },
       ],
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      label: { en: 'More pictures', ru: 'Ещё картинки' },
+      labels: { singular: { en: 'Picture', ru: 'Картинка' }, plural: { en: 'Pictures', ru: 'Картинки' } },
+      // hidden (Emmi): the home page film shows only title, picture/trailer, type, length, year, synopsis and credits
+      admin: { hidden: true },
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+          label: { en: 'Picture', ru: 'Картинка' },
+        },
+        {
+          name: 'caption',
+          type: 'text',
+          label: { en: 'Caption', ru: 'Подпись' },
+          admin: { description: { en: 'Optional.', ru: 'Необязательно.' } },
+        },
+      ],
+    },
+    {
+      name: 'trailerUrl',
+      type: 'text',
+      label: { en: 'Trailer link (instead of a video)', ru: 'Ссылка на трейлер (вместо видео)' },
+      // hidden (Emmi): the home page film shows only title, picture/trailer, type, length, year, synopsis and credits
+      admin: { hidden: true },
+    },
+    {
+      name: 'additionalInformation',
+      type: 'textarea',
+      label: { en: 'Anything else', ru: 'Что-нибудь ещё' },
+      // hidden (Emmi): the home page film shows only title, picture/trailer, type, length, year, synopsis and credits
+      admin: { hidden: true },
+    },
+    {
+      name: 'privateMaterials',
+      type: 'upload',
+      relationTo: 'private-media',
+      hasMany: true,
+      label: { en: 'Private films and production materials', ru: 'Личные фильмы и рабочие материалы' },
+      admin: { hidden: true },
     },
     {
       name: 'year',
@@ -240,10 +233,8 @@ export const Works: CollectionConfig = {
       type: 'checkbox',
       defaultValue: false,
       label: { en: 'Hide this film', ru: 'Скрыть фильм' },
-      admin: {
-        description: { en: 'Tick to take it off the website without deleting it.', ru: 'Отметьте, чтобы убрать фильм с сайта, не удаляя его.' },
-        position: 'sidebar',
-      },
+      // hidden (Emmi): the home page film shows only title, picture/trailer, type, length, year, synopsis and credits
+      admin: { hidden: true },
     },
   ],
   hooks: {
