@@ -39,11 +39,24 @@ export const News: CollectionConfig = {
   orderable: true,
   fields: [
     {
+      name: 'date',
+      type: 'date',
+      label: { en: 'Date', ru: 'Дата' },
+      defaultValue: () => new Date().toISOString(),
+      admin: {
+        date: {
+          displayFormat: 'dd MMMM yyyy',
+          pickerAppearance: 'dayOnly',
+        },
+      },
+    },
+    {
       name: 'headline',
       type: 'text',
       required: true,
+      label: { en: 'News', ru: 'Новость' },
       admin: {
-        description: { en: 'Give your update a title.', ru: 'Дайте новости заголовок.' },
+        description: { en: 'One line. For example: Developing feature', ru: 'Одна строка. Например: работаю над полнометражным фильмом' },
       },
     },
     {
@@ -56,9 +69,8 @@ export const News: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: { en: 'Main image', ru: 'Главное фото' },
-      admin: {
-        description: { en: 'Add a photograph if you would like.', ru: 'Добавьте фото, если хотите.' },
-      },
+      // hidden (Emmi): the News table shows only the date and the news
+      admin: { hidden: true },
     },
     {
       name: 'summary',
@@ -71,22 +83,8 @@ export const News: CollectionConfig = {
       name: 'body',
       type: 'textarea',
       label: { en: 'Your news', ru: 'Ваша новость' },
-      admin: {
-        description: { en: 'Write your update here.', ru: 'Напишите новость здесь.' },
-      },
-    },
-    {
-      name: 'date',
-      type: 'date',
-      label: { en: 'Date', ru: 'Дата' },
-      defaultValue: () => new Date().toISOString(),
-      admin: {
-        date: {
-          displayFormat: 'dd MMMM yyyy',
-          pickerAppearance: 'dayOnly',
-        },
-        position: 'sidebar',
-      },
+      // hidden (Emmi): the News table shows only the date and the news
+      admin: { hidden: true },
     },
     {
       name: 'relatedFilm',
