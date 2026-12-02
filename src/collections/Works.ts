@@ -96,7 +96,8 @@ export const Works: CollectionConfig = {
       name: 'status',
       type: 'text',
       label: { en: 'Status', ru: 'Статус' },
-      admin: { description: { en: 'For example: Completed. Leave empty if you like.', ru: 'Например: завершён. Можно оставить пустым.' } },
+      // hidden (Emmi): not needed on the film form
+      admin: { hidden: true },
     },
     {
       name: 'duration',
