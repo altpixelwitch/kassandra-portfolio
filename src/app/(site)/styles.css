@@ -11071,7 +11071,7 @@ html:has(.garden) .site-music {
     border: 0;
     border-radius: 48%;
     background: transparent;
-    cursor: pointer;
+    cursor: url('/cursors/dark-red-rose-35.png') 18 13, pointer;
   }
 
   .cinematic-footer--swarm-ready .cinematic-footer__moth-trigger:focus-visible {
