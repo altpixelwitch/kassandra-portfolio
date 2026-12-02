@@ -185,3 +185,141 @@
   background: #50c878;
   color: #151311;
 }
+
+/* ---------- Cute and colourful, and less on the screen (Emma, 2 Dec) ----------
+   The side menu shows only Kass's things; Emma's things (photo library,
+   private files, settings, logins, home page extras) are folded away in
+   "Emma's corner" on the first page. Each kind of thing has its own colour,
+   the same in the menu and on the first page. */
+
+/* hide from the side menu: the folder/tag tabs, Folders & Tags, photo
+   library, private files, settings, and the home page extras */
+.nav .sidebar-tabs__tabs,
+.nav [id='nav-group-Collections'],
+.nav [id^='nav-group-Photo'],
+.nav [id^='nav-group-Private'],
+.nav [id='nav-group-Settings'],
+.nav .nav__link-wrapper:has(a[href='/admin/globals/homepage']) {
+  display: none !important;
+}
+
+.nav .nav-group__label {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* menu links as big colourful pills */
+.nav .nav__link {
+  margin: 0.25rem 0;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1d1a22 !important;
+  background: var(--kass-pill, #cfe9ff);
+}
+
+.nav .nav__link:hover,
+.nav .nav__link.active,
+.nav .nav__link[aria-current='page'] {
+  filter: brightness(1.08);
+  outline: 3px solid #fff7;
+}
+
+.nav a[href^='/admin/collections/works'] { --kass-pill: #ffc6d9; }
+.nav a[href^='/admin/collections/writings'] { --kass-pill: #d9c8ff; }
+.nav a[href^='/admin/collections/awards'] { --kass-pill: #ffe08a; }
+.nav a[href^='/admin/collections/news'] { --kass-pill: #a8ecd0; }
+.nav a[href^='/admin/globals/biography'] { --kass-pill: #ffd0a8; }
+.nav a[href^='/admin/globals/contact-settings'] { --kass-pill: #b9e2ff; }
+.nav a[href^='/admin/collections/contact-messages'] { --kass-pill: #c8f0a8; }
+
+/* the first page: one colour per kind, matching the menu */
+.kass-dashboard__welcome {
+  background: linear-gradient(120deg, #ffc6d9, #d9c8ff 45%, #a8ecd0);
+  border: 0;
+  color: #1d1a22;
+}
+
+.kass-dashboard__welcome h1 {
+  color: #1d1a22;
+}
+
+.kass-dashboard__welcome span {
+  color: #3b3346;
+}
+
+.kass-dashboard__card {
+  border: 0;
+  border-radius: 1.5rem;
+  color: #1d1a22;
+  background: var(--kass-card, #cfe9ff);
+}
+
+.kass-dashboard__card small {
+  color: #3b3346;
+}
+
+.kass-dashboard__card .kass-dashboard__icon,
+.kass-dashboard__card--big .kass-dashboard__icon {
+  background: #ffffffaa;
+  color: #1d1a22;
+}
+
+.kass-dashboard__card:hover,
+.kass-dashboard__card:focus-visible {
+  outline: 3px solid #fff;
+}
+
+.kass-dashboard__card[href*='/works'] { --kass-card: #ffc6d9; }
+.kass-dashboard__card[href*='/writings'] { --kass-card: #d9c8ff; }
+.kass-dashboard__card[href*='/awards'] { --kass-card: #ffe08a; }
+.kass-dashboard__card[href*='/news'] { --kass-card: #a8ecd0; }
+.kass-dashboard__card[href*='/biography'] { --kass-card: #ffd0a8; }
+.kass-dashboard__card[href*='/contact-settings'] { --kass-card: #b9e2ff; }
+.kass-dashboard__card[href*='/contact-messages'] { --kass-card: #c8f0a8; }
+
+.kass-dashboard__card--big {
+  min-height: 7.5rem;
+  border: 0;
+  box-shadow: 0 6px 0 #0003;
+}
+
+.kass-dashboard__steps {
+  background: #fff3c4;
+  color: #1d1a22;
+}
+
+.kass-dashboard__steps b {
+  background: #ff8fb4;
+  color: #1d1a22;
+}
+
+.kass-dashboard__more {
+  margin-top: 2.5rem;
+}
+
+.kass-dashboard__more summary {
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--theme-elevation-600);
+}
+
+.kass-dashboard__more .kass-dashboard__card {
+  --kass-card: var(--theme-elevation-100);
+  color: var(--theme-text);
+}
+
+.kass-dashboard__more .kass-dashboard__card small {
+  color: var(--theme-elevation-600);
+}
+
+/* the Publish button big and friendly on every form */
+.doc-controls__controls .btn--style-primary {
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  background: #ff8fb4;
+  color: #1d1a22;
+}
