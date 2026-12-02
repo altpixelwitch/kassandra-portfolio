@@ -719,7 +719,11 @@ export function createPainter(
     paint: (ctx: CanvasRenderingContext2D, c: number) => void
   }
   const items: Item[] = []
-  garden.carpet.leaves.forEach((l) =>
+  // On laptops the carpet foliage is painted below every carpet rose.
+  // Use a separate layer within the existing vine canvas, without changing
+  // the seeded flower arrangement or adding another full-screen canvas.
+  const tuckLeaves = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches
+  if (!tuckLeaves) garden.carpet.leaves.forEach((l) =>
     items.push({
       t: l.t,
       settle: l.t + 0.32,
@@ -750,13 +754,22 @@ export function createPainter(
   /* Once every vine, leaf and rose on the vines has finished growing the
      picture is still, so it is painted once more and then left alone */
   let vinesPaintedAt = -1
-  const paintVines = (c: number) => {
+  const paintVines = (c: number, carpetClock = c) => {
     const settled = Math.min(c, vinesDone)
-    if (settled === vinesPaintedAt) return
+    if (!tuckLeaves && settled === vinesPaintedAt) return
     vinesPaintedAt = settled
     c = settled
     v.setTransform(1, 0, 0, 1, 0, 0)
     v.clearRect(0, 0, vineCanvas.width, vineCanvas.height)
+    if (tuckLeaves) {
+      for (const l of garden.carpet.leaves) {
+        if (l.t >= carpetClock) break
+        if ((l.out ?? Infinity) + WILT <= carpetClock) continue
+        const bright = l.look < LEAF_SHAPES
+        const leaf = bright ? { ...l, len: l.len * 0.85, look: l.look + LEAF_SHAPES } : l
+        paintLeaf(v, leaf, carpetClock, dpr, getArt().leaves[leaf.look])
+      }
+    }
     if (c <= 0) return
     v.setTransform(dpr, 0, 0, dpr, 0, 0)
     v.lineCap = 'round'
@@ -874,7 +887,7 @@ export function createPainter(
       /* the vines draw back along the paths they grew on, in the first
          three quarters of the reveal, so they are gone before the last roses */
       const back = easeInOut(clamp01((c - REVEAL_AT) / (REVEAL * 0.75)))
-      paintVines(vinesDone * (1 - back))
+      paintVines(vinesDone * (1 - back), c)
     },
     size: { w, h },
   }
