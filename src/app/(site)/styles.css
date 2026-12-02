@@ -11045,3 +11045,107 @@ html:has(.garden) .site-music {
     padding-top: calc(var(--title-top) - 48px);
   }
 }
+
+
+/* Final frame: interactive optical engraving (laptop only). */
+/* The original KS XIII picture, layout, licensed typography and mobile/iPad
+   rules are intentionally not touched. Only footer ornaments and interactive
+   feedback move, like an antique optical title card. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* An optical iris: the three engraved ovals turn independently while
+     the original emblem image remains perfectly stationary. */
+  .cinematic-footer__illustration .cinematic-footer__halo {
+    animation: none;
+    transform: rotate(-9deg) scale(1);
+    transition:
+      transform 1400ms cubic-bezier(0.18, 0.8, 0.2, 1),
+      border-color 800ms ease,
+      box-shadow 1000ms ease;
+  }
+
+  .cinematic-footer__illustration .cinematic-footer__halo::before,
+  .cinematic-footer__illustration .cinematic-footer__halo::after {
+    transition: transform 1700ms cubic-bezier(0.18, 0.8, 0.2, 1), border-color 900ms ease;
+  }
+
+  .cinematic-footer__illustration:hover .cinematic-footer__halo {
+    transform: rotate(11deg) scale(1.045);
+    border-color: rgb(181 170 153 / 48%);
+    box-shadow: 0 0 0 1px rgb(118 23 37 / 10%);
+  }
+
+  .cinematic-footer__illustration:hover .cinematic-footer__halo::before {
+    transform: rotate(-25deg);
+    border-color: rgb(118 23 37 / 45%);
+  }
+
+  .cinematic-footer__illustration:hover .cinematic-footer__halo::after {
+    transform: rotate(22deg);
+    border-color: rgb(80 200 120 / 27%);
+  }
+
+  /* The engraving appears to flex as the iris opens. */
+  .cinematic-footer__illustration .cinematic-footer__engraving {
+    transition: transform 1200ms cubic-bezier(0.18, 0.8, 0.2, 1), background 600ms ease;
+    transform-origin: center;
+  }
+
+  .cinematic-footer__illustration:hover .cinematic-footer__engraving--left {
+    transform: translateX(-7px) scaleY(1.12);
+  }
+  .cinematic-footer__illustration:hover .cinematic-footer__engraving--right {
+    transform: translateX(7px) scaleY(1.12);
+  }
+
+  .cinematic-footer__illustration::before {
+    transition: opacity 900ms ease, transform 1100ms ease;
+    opacity: 0.65;
+  }
+  .cinematic-footer__illustration:hover::before {
+    opacity: 1;
+    transform: scale(1.17);
+  }
+
+  /* A little gothic wax-seal reaction when the visitor meets 'fin.' */
+  .cinematic-footer__fin span {
+    display: inline-block;
+    transform-origin: center bottom;
+    transition: transform 600ms cubic-bezier(0.2, 0.76, 0.2, 1), text-shadow 650ms ease;
+  }
+  .cinematic-footer__fin:hover span {
+    transform: rotate(-13deg) scale(1.22);
+    text-shadow: 0 0 15px rgb(118 23 37 / 72%);
+  }
+
+  /* The contact bar the user liked: a hairline of emerald turning oxblood,
+     drawn beneath the existing link. This does not shift its text or arrow. */
+  .cinematic-footer__invitation {
+    position: relative;
+  }
+  .cinematic-footer__invitation::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--emerald-bright) 0%, var(--oxblood-light) 65%, var(--oxblood-bright) 100%);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 650ms cubic-bezier(0.16, 0.78, 0.18, 1);
+    pointer-events: none;
+  }
+  .cinematic-footer__invitation:hover::after,
+  .cinematic-footer__invitation:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Follow the optical opening with one discreet line of red at the masthead. */
+  .cinematic-footer__masthead::after {
+    transition: transform 1050ms cubic-bezier(0.18, 0.82, 0.2, 1);
+  }
+  .cinematic-footer:has(.cinematic-footer__illustration:hover) .cinematic-footer__masthead::after {
+    transform: scaleX(2.35);
+  }
+}
+
