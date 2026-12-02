@@ -10,7 +10,10 @@ export const Homepage: GlobalConfig = {
     update: isPayloadAdminGlobal,
   },
   admin: {
-    description: 'Choose the featured film and update supporting homepage content.',
+    description: {
+      en: 'The music that plays on your website. Upload an MP3, then press Publish.',
+      ru: 'Музыка на вашем сайте. Загрузите MP3 и нажмите «Опубликовать».',
+    },
     group: 'My Website',
     preview: () => '/preview/home',
   },
