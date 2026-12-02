@@ -391,8 +391,10 @@ function FestNewsScene({ children }: { children: ReactNode }) {
        step of the wheel: smoother, and nothing waits on the scroll. In
        screens of scroll once the scene reaches the top: News takes over a
        quarter of the way in, and the footer rises over the last screen. */
-    const SWAP = 0.55
-    const LEAVE = 1.4
+    /* Festivals & Awards stays longer before News fades in, and News stays
+       longer before the footer (Kass: the fade was far too quick) */
+    const SWAP = 1.0
+    const LEAVE = 2.6
 
     const place = () => {
       const vh = window.innerHeight
