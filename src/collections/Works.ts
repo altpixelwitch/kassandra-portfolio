@@ -43,9 +43,7 @@ export const Works: CollectionConfig = {
       data?.id ? `/preview/film/${data.id}` : data?.slug ? `/films/${data.slug}` : '/films',
     useAsTitle: 'title',
   },
-  /* No drag-to-reorder (orderable): in this Payload beta it left "Create new"
-     blank. The site orders by year and Sort order instead; the database's
-     unused _order column is harmless. */
+  orderable: true,
   fields: [
     {
       name: 'title',
@@ -213,8 +211,10 @@ export const Works: CollectionConfig = {
     afterDelete: [revalidateWorks],
   },
   versions: {
+    /* No autosave: with it, opening "Create new" first saves an empty draft,
+       which the database refuses (no title yet), so the page stayed blank.
+       Kass saves with Save draft or Publish instead, like Poetry & Writing. */
     drafts: {
-      autosave: true,
       validate: false,
     },
     maxPerDoc: 50,

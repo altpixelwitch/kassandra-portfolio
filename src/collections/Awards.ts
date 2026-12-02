@@ -27,9 +27,7 @@ export const Awards: CollectionConfig = {
     useAsTitle: 'festivalName',
   },
   defaultSort: ['-year', 'sortOrder'],
-  /* No drag-to-reorder (orderable): in this Payload beta it left "Create new"
-     blank. The site orders by year and Sort order instead; the database's
-     unused _order column is harmless. */
+  orderable: true,
   fields: [
     {
       name: 'festivalName',
@@ -157,8 +155,10 @@ export const Awards: CollectionConfig = {
     afterDelete: [revalidateAwards],
   },
   versions: {
+    /* No autosave: with it, opening "Create new" first saves an empty draft,
+       which the database refuses (no title yet), so the page stayed blank.
+       Kass saves with Save draft or Publish instead, like Poetry & Writing. */
     drafts: {
-      autosave: true,
       validate: false,
     },
     maxPerDoc: 50,
