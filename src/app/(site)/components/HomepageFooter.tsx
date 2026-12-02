@@ -183,38 +183,66 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     let frame = 0
     let finished = false
     let releaseTimer: ReturnType<typeof setTimeout> | undefined
+    let repeatTimer: ReturnType<typeof setInterval> | undefined
     footer.classList.add('cinematic-footer--waiting')
+    const inFooter = () => {
+      if (!isLaptopMotionAvailable() || document.hidden) return false
+      const box = footer.getBoundingClientRect()
+      const rect = footer.querySelector<HTMLElement>('.cinematic-footer__crest')?.getBoundingClientRect()
+      const origin = rect ? rect.top + rect.height * 0.43 : -1
+      return box.top <= window.innerHeight * 0.85
+        && box.bottom >= window.innerHeight * 0.15
+        && Number.parseFloat(getComputedStyle(footer).opacity) >= 0.28
+        && origin > 0 && origin < window.innerHeight
+    }
+    const stopLoop = () => {
+      if (releaseTimer !== undefined) clearTimeout(releaseTimer)
+      if (repeatTimer !== undefined) clearInterval(repeatTimer)
+      releaseTimer = undefined
+      repeatTimer = undefined
+    }
+    const burst = () => {
+      if (inFooter()) releaseMoths(true)
+      else stopLoop()
+    }
     const check = () => {
       frame = 0
-      if (finished) return
-      const box = footer.getBoundingClientRect()
-      if (box.top > window.innerHeight * 0.85 || box.bottom < window.innerHeight * 0.15) return
-      if (Number.parseFloat(getComputedStyle(footer).opacity) < 0.28) return
-      finished = true
-      footer.classList.remove('cinematic-footer--waiting')
-      footer.classList.add('cinematic-footer--entered')
-      if (isLaptopMotionAvailable()) {
-        // Let the crest entrance settle before releasing from its actual position.
-        releaseTimer = setTimeout(() => {
-          const crest = footer.querySelector<HTMLElement>('.cinematic-footer__crest')
-          const rect = crest?.getBoundingClientRect()
-          if (rect && rect.top + rect.height * 0.43 > 0 && rect.top + rect.height * 0.43 < window.innerHeight) releaseMoths(true)
-        }, 850)
+      if (!finished) {
+        const box = footer.getBoundingClientRect()
+        if (box.top > window.innerHeight * 0.85 || box.bottom < window.innerHeight * 0.15) return
+        if (Number.parseFloat(getComputedStyle(footer).opacity) < 0.28) return
+        finished = true
+        footer.classList.remove('cinematic-footer--waiting')
+        footer.classList.add('cinematic-footer--entered')
       }
-      window.removeEventListener('scroll', request)
-      window.removeEventListener('resize', request)
+      if (!inFooter()) {
+        stopLoop()
+        return
+      }
+      if (releaseTimer !== undefined || repeatTimer !== undefined) return
+      releaseTimer = setTimeout(() => {
+        releaseTimer = undefined
+        if (!inFooter()) return
+        burst()
+        repeatTimer = setInterval(burst, 10000)
+      }, 850)
     }
     const request = () => {
-      if (!frame && !finished) frame = requestAnimationFrame(check)
+      if (!frame) frame = requestAnimationFrame(check)
     }
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', request)
+    document.addEventListener('visibilitychange', request)
+    const observer = new IntersectionObserver(request, { threshold: [0, 0.15, 0.5, 1] })
+    observer.observe(footer)
     request()
     return () => {
       cancelAnimationFrame(frame)
-      if (releaseTimer) clearTimeout(releaseTimer)
+      stopLoop()
+      observer.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
+      document.removeEventListener('visibilitychange', request)
     }
   }, [])
 
