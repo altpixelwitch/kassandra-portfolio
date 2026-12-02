@@ -11378,11 +11378,11 @@ html:has(.garden) .site-music {
   }
 }
 
-/* Laptop entrance only: deepen the original painted roses and foliage,
-   and soften the vegetation as one layer. Leave the faded logo untouched. */
+/* Laptop entrance only: deepen the original painted roses and foliage.
+   Keep the plant layer opaque so the homepage stays covered until reveal. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   .garden .garden__plants {
     filter: brightness(0.70) saturate(1.12);
-    opacity: 0.8;
+    opacity: 1;
   }
 }
