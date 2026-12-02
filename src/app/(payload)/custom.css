@@ -504,3 +504,11 @@ html[data-theme='light'] {
   background: var(--kass-wine);
   color: #fff;
 }
+
+/* Existing films list: creation stays on the dashboard's Add a film card.
+   Scope to links to the film creation form, not media uploads or other lists. */
+.collection-list a[href='/admin/collections/works/create'],
+.collection-list a[href^='/admin/collections/works/create?'],
+.collection-list a[href='/admin/collections/works/create/'] {
+  display: none !important;
+}
