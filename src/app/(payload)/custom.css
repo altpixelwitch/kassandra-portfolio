@@ -392,3 +392,56 @@ html[data-theme='light'] body {
     transform: none;
   }
 }
+
+/* Warmer, less white (Emmi, 2 Dec): a deeper blush-sand page, cards and
+   boxes in cream rather than white, a richer colour wash on the welcome */
+html[data-theme='light'] {
+  --theme-bg: #efe3d6;
+  --theme-elevation-0: #f8f0e7;
+  --theme-elevation-50: #f1e6da;
+  --theme-elevation-100: #e8dacb;
+  --theme-elevation-150: #dccbb9;
+  --kass-line: #dccbb9;
+  --kass-cream: #f8f0e7;
+}
+
+.nav {
+  background: #e7d8c8;
+  border-right-color: #d6c3af;
+}
+
+.kass-dashboard__card,
+.kass-dashboard__card--big .kass-dashboard__icon,
+.field-type input,
+.field-type textarea,
+.field-type .react-select .rs__control {
+  background: var(--kass-cream);
+}
+
+.kass-dashboard__card[href*='/works'],
+.kass-dashboard__card[href*='/writings'],
+.kass-dashboard__card[href*='/awards'],
+.kass-dashboard__card[href*='/news'],
+.kass-dashboard__card[href*='/biography'],
+.kass-dashboard__card[href*='/contact-settings'],
+.kass-dashboard__card[href*='/contact-messages'] {
+  background: color-mix(in srgb, var(--tint) 45%, var(--kass-cream));
+}
+
+.kass-dashboard__card--big[href] {
+  background: color-mix(in srgb, var(--tint) 100%, var(--ink) 8%);
+}
+
+.kass-dashboard__welcome {
+  border-color: transparent;
+  background:
+    radial-gradient(120% 150% at 100% 0%, #f0c6d1 0%, transparent 55%),
+    radial-gradient(100% 130% at 0% 100%, #c9e4d3 0%, transparent 60%),
+    radial-gradient(80% 100% at 55% 50%, #e3d6f2 0%, transparent 70%),
+    #f6ead9;
+}
+
+.kass-dashboard__steps li {
+  background: color-mix(in srgb, var(--kass-gold) 40%, var(--kass-cream));
+  border-style: solid;
+}
