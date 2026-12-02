@@ -11060,3 +11060,32 @@ main .section-title h2::first-letter,
 main.works-page .works-page__intro h1::first-letter {
   font-family: 'Fette Fraktur F', var(--name);
 }
+
+/* Laptops, the pages in the menu (Emma, 2 December): every page title the
+   size of the homepage titles (the Films size), with its top 147px below
+   the top of the screen, the same height as the homepage titles. The small
+   green label above a title (Filmography, Recognition...) stays just above
+   it; pages without one get the extra space instead. */
+@media (min-width: 900px) {
+  main.works-page .works-page__intro {
+    margin-top: 0;
+    padding-top: 9px;
+  }
+
+  main.works-page .works-page__intro:not(:has(> p:first-child)) {
+    padding-top: 27px;
+  }
+
+  main.works-page:has(.contact-page__body) .works-page__intro {
+    padding-top: 19px;
+  }
+
+  main.works-page .works-page__intro h1,
+  main.works-page.awards-page .works-page__intro h1,
+  main.works-page .writing-page__intro h1,
+  main.works-page .about__intro h1 {
+    margin-top: 10px;
+    font-size: clamp(64px, 7vw, 108px);
+    line-height: 1;
+  }
+}
