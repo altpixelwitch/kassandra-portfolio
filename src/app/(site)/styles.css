@@ -11005,7 +11005,7 @@ html:has(.garden) .site-music {
 
   main .about-scene.is-sideways #profile {
     justify-content: flex-start;
-    padding-top: calc(var(--title-top) + 4px);
+    padding-top: calc(var(--title-top) - 6px);
   }
 
   main .about-scene.is-sideways #profile .section-title h2 {
