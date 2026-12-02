@@ -25,6 +25,10 @@ const revalidateWorks = ({
 
 export const Works: CollectionConfig = {
   slug: 'works',
+  labels: {
+    singular: 'Film',
+    plural: 'Films',
+  },
   access: {
     create: isPayloadAdmin,
     delete: isPayloadAdmin,

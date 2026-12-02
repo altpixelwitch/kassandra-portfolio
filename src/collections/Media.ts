@@ -11,6 +11,11 @@ export const Media: CollectionConfig = {
     singular: 'Photo or Video',
     plural: 'Photos & Videos',
   },
+  admin: {
+    description:
+      'Every photo and video you have uploaded. You can also upload straight from a film, post or award.',
+    group: 'Photo & Video Library',
+  },
   access: {
     read: () => true,
   },
