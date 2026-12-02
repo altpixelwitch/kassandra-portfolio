@@ -213,7 +213,6 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
         >
           <span className="cinematic-footer__engraving cinematic-footer__engraving--left" aria-hidden="true" />
           <span className="cinematic-footer__engraving cinematic-footer__engraving--right" aria-hidden="true" />
-          <span className="cinematic-footer__halo" aria-hidden="true" />
           <Image
             alt="KS XIII: Kassandra Stanley Shostle's original oval emblem"
             className="cinematic-footer__logo cinematic-footer__crest"
