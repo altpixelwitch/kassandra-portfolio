@@ -11042,25 +11042,6 @@ html:has(.garden) .site-music {
   100% { opacity: 1; }
 }
 
-
-/* The capital F of "Films" (Emma): Candelabra's capital F is all curls and
-   reads as a small f, so the F alone comes from Fette National Fraktur, a
-   free blackletter of the same mood (only that letter is loaded: a 2 KB
-   subset in public/fonts, licence in public/fonts/licenses). It applies to
-   any big title starting with F (Films, Festivals & Awards); other first
-   letters are untouched because the font holds only F. */
-@font-face {
-  font-family: 'Fette Fraktur F';
-  src: url('/fonts/FetteFraktur-F.woff') format('woff');
-  font-display: block;
-  unicode-range: U+0046;
-}
-
-main .section-title h2::first-letter,
-main.works-page .works-page__intro h1::first-letter {
-  font-family: 'Fette Fraktur F', var(--name);
-}
-
 /* Laptops, the pages in the menu (Emma, 2 December): every page title the
    size of the homepage titles (the Films size), with its top 147px below
    the top of the screen, the same height as the homepage titles. The small
