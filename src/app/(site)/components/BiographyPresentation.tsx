@@ -91,7 +91,7 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
                 className={`profile__portrait profile__portrait--${biography.portraitPosition || 'center'}`}
                 height="686"
                 sizes="(min-width: 900px) 300px, 60vw"
-                src={portrait?.url || '/images/kassandra-stanley-shostle-headshot.jpeg'}
+                src={portrait?.url || '/images/kassandra-stanley-shostle-portrait.jpg'}
                 unoptimized={!portrait?.url?.startsWith('/api/')}
                 width="789"
               />
