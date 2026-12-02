@@ -103,7 +103,7 @@ export default function CmsDashboard({ i18n }: { i18n?: { language?: string } })
 
       {/* folded away: Kass never needs these (Emmi's things) */}
       <details className="kass-dashboard__more">
-        <summary>{t('Emmi’s corner (you don’t need these)', 'Уголок Эмми (вам это не нужно)')}</summary>
+        <summary>{t('Nerd corner (you don’t need these at the moment)', 'Уголок гика (пока вам это не нужно)')}</summary>
         <Cards cards={other} lang={lang} />
       </details>
     </section>
