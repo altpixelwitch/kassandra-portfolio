@@ -21,6 +21,7 @@ export default function ScrollLine() {
     if (!up || !across) return
     const upThumb = up.firstElementChild as HTMLElement
     const acrossThumb = across.firstElementChild as HTMLElement
+    const roseMode = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
     let frame = 0
 
     const draw = () => {
@@ -41,16 +42,17 @@ export default function ScrollLine() {
         sideways = fest.classList.contains('is-news') ? 1 : 0
       }
 
-      const isAcross = sideways !== null && !still
+      // Desktop always uses one vertical rose handle, even in sideways scenes.
+      const isAcross = !roseMode.matches && sideways !== null && !still
       across.classList.toggle('is-on', isAcross)
       up.classList.toggle('is-on', !isAcross && !still)
       if (isAcross) {
         acrossThumb.style.transform = `translate3d(${(sideways as number) * 100}%, 0, 0)`
       } else if (!still) {
-        const length = Math.max(36, (vh * vh) / total)
+        const length = roseMode.matches ? 20 : Math.max(36, (vh * vh) / total)
         const progress = Math.min(1, Math.max(0, window.scrollY / (total - vh)))
         upThumb.style.height = `${length}px`
-        upThumb.style.transform = `translate3d(0, ${progress * (vh - length)}px, 0)`
+        upThumb.style.transform = `translate3d(0, ${progress * Math.max(0, up.clientHeight - length)}px, 0)`
       }
     }
     // drawn straight away on every scroll (a few small sums), like the
@@ -73,7 +75,8 @@ export default function ScrollLine() {
       const vh = window.innerHeight
       const total = document.documentElement.scrollHeight
       const length = upThumb.offsetHeight
-      const fraction = (clientY - offset) / Math.max(1, vh - length)
+      const box = up.getBoundingClientRect()
+      const fraction = (clientY - box.top - offset) / Math.max(1, box.height - length)
       return fraction * (total - vh)
     }
     const onUpDown = (event: PointerEvent) => {
@@ -140,6 +143,7 @@ export default function ScrollLine() {
 
     window.addEventListener('scroll', queue, { passive: true })
     window.addEventListener('resize', queue)
+    roseMode.addEventListener('change', queue)
     // the homepage scenes change state on scroll; catch class changes too
     const watch = new MutationObserver(queue)
     document.querySelectorAll('.about-scene, .fest-scene').forEach((el) =>
@@ -149,6 +153,7 @@ export default function ScrollLine() {
       window.cancelAnimationFrame(frame)
       window.removeEventListener('scroll', queue)
       window.removeEventListener('resize', queue)
+      roseMode.removeEventListener('change', queue)
       watch.disconnect()
       up.removeEventListener('pointerdown', onUpDown)
       up.removeEventListener('pointermove', onUpMove)
