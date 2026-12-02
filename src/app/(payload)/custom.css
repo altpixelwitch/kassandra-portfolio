@@ -453,3 +453,28 @@ html[data-theme='light'] {
 .field-type.slug-field-component {
   display: none !important;
 }
+
+/* The "English" menu at the top right only chose which language the
+   *content* is stored in, and the site has just one, so it did nothing and
+   looked like a language switch (Emmi). Hidden. The real language switch
+   (English / Русский) is on the account page, linked from the first page. */
+.app-header__localizer {
+  display: none !important;
+}
+
+.kass-dashboard__lang {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--kass-line);
+  border-radius: 999px;
+  background: var(--kass-cream, #f8f0e7);
+  color: var(--kass-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kass-dashboard__lang:hover {
+  border-color: var(--kass-wine);
+}
