@@ -11477,3 +11477,9 @@ html:has(.garden) .site-music {
     cursor: grabbing;
   }
 }
+
+/* Move only the crest and TAP ME down 2px wherever phone moths are enabled. */
+.cinematic-footer--phone-swarm-ready .cinematic-footer__crest,
+.cinematic-footer--phone-swarm-ready .cinematic-footer__phone-tap {
+  translate: 0 2px;
+}
