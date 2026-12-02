@@ -11049,32 +11049,20 @@ html:has(.garden) .site-music {
 }
 
 
-/* Final frame: hand-engraved moths, a hidden laptop-only interaction.
-   The approved KS XIII image remains fixed and unmodified. These are
-   carefully traced SVG insects with linework and wing hatching, not AI art.
-   Phone and touch-tablet layouts have no additional motion or visible UI. */
-.cinematic-footer__moth-flight,
+/* Finale: a dense swarm of three old natural-history style moth engravings.
+   Unlike the old six-moth footer-bound effect, the swarm is rendered in a
+   full-viewport portal: it crosses the ENTIRE laptop screen and exits.
+   The KS XIII artwork, homepage design, mobile and iPad layouts stay put.
+   The previously approved contact-bar colour shift is preserved below. */
 .cinematic-footer__moth-trigger {
   display: none;
 }
 
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cinematic-footer__illustration .cinematic-footer__halo {
-    /* Restore the original slow halo breathing: the old ring-hover experiment
-       is removed, not layered underneath the moths. */
-    animation: cinematic-footer-breathe 13s ease-in-out infinite alternate;
-  }
-
-  .cinematic-footer__moth-flight {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    display: block;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .cinematic-footer__moth-trigger {
+  /* Invisible button over the existing emblem: mouse hover releases the
+     flock automatically; clicking it creates a larger second flight.
+     Only JavaScript-enabled laptop mouse layouts get this button. */
+  .cinematic-footer--swarm-ready .cinematic-footer__moth-trigger {
     position: absolute;
     z-index: 3;
     inset: 14% 12%;
@@ -11085,89 +11073,13 @@ html:has(.garden) .site-music {
     background: transparent;
     cursor: pointer;
   }
-  .cinematic-footer__moth-trigger:focus-visible {
+
+  .cinematic-footer--swarm-ready .cinematic-footer__moth-trigger:focus-visible {
     outline: 1px solid var(--bone);
     outline-offset: 5px;
   }
 
-  .cinematic-footer__moth {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: block;
-    width: var(--moth-size, 80px);
-    height: auto;
-    color: var(--bone);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%) scale(.2);
-    will-change: opacity, transform;
-  }
-  .cinematic-footer__moth svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  /* The six flights have unequal angles and timing, not a particle system.
-     Their ink-hatched wings leave from the emblem like a tiny bookplate
-     illustration waking up, then vanish into the black. */
-  .cinematic-footer__moth--1 {
-    --moth-size: 80px; --mx: -78px; --my: -32px; --dx: -177px; --dy: -112px;
-    --ex: -224px; --ey: -188px; --angle: -30deg; --end-angle: -42deg;
-    --moth-delay: 90ms; --moth-time: 3350ms;
-  }
-  .cinematic-footer__moth--2 {
-    --moth-size: 61px; --mx: 82px; --my: -42px; --dx: 178px; --dy: -126px;
-    --ex: 228px; --ey: -210px; --angle: 25deg; --end-angle: 40deg;
-    --moth-delay: 370ms; --moth-time: 3870ms;
-  }
-  .cinematic-footer__moth--3 {
-    --moth-size: 94px; --mx: -51px; --my: 40px; --dx: -167px; --dy: 116px;
-    --ex: -206px; --ey: 178px; --angle: -15deg; --end-angle: -27deg;
-    --moth-delay: 670ms; --moth-time: 3990ms;
-  }
-  .cinematic-footer__moth--4 {
-    --moth-size: 68px; --mx: 66px; --my: 39px; --dx: 169px; --dy: 101px;
-    --ex: 215px; --ey: 181px; --angle: 19deg; --end-angle: 34deg;
-    --moth-delay: 280ms; --moth-time: 3510ms;
-  }
-  .cinematic-footer__moth--5 {
-    --moth-size: 55px; --mx: 4px; --my: -78px; --dx: -58px; --dy: -173px;
-    --ex: -118px; --ey: -253px; --angle: -19deg; --end-angle: -38deg;
-    --moth-delay: 1100ms; --moth-time: 3100ms;
-  }
-  .cinematic-footer__moth--6 {
-    --moth-size: 72px; --mx: 42px; --my: 72px; --dx: 108px; --dy: 160px;
-    --ex: 169px; --ey: 226px; --angle: 16deg; --end-angle: 29deg;
-    --moth-delay: 850ms; --moth-time: 3380ms;
-  }
-
-  .cinematic-footer__illustration:hover .cinematic-footer__moth {
-    animation: cinematic-footer-moth-flight var(--moth-time) cubic-bezier(.22, .58, .31, .97) var(--moth-delay) 1 both;
-  }
-
-  /* Clicking the centre sends all six out in a more dramatic flourish.
-     Repeated clicks replay it, and it settles back to the original design. */
-  .cinematic-footer__illustration.is-moth-burst .cinematic-footer__moth {
-    animation: cinematic-footer-moth-burst 4300ms cubic-bezier(.24, .58, .33, .96) var(--moth-delay) 1 both;
-  }
-
-  .cinematic-footer__illustration:hover .cinematic-footer__moth-wing--left,
-  .cinematic-footer__illustration.is-moth-burst .cinematic-footer__moth-wing--left {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: cinematic-footer-moth-left 190ms ease-in-out infinite alternate;
-  }
-  .cinematic-footer__illustration:hover .cinematic-footer__moth-wing--right,
-  .cinematic-footer__illustration.is-moth-burst .cinematic-footer__moth-wing--right {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: cinematic-footer-moth-right 225ms ease-in-out infinite alternate-reverse;
-  }
-
-  /* Retain the earlier wax-seal reaction on the oxblood full stop. */
+  /* The oxblood punctuation gives a quiet wink when explored. */
   .cinematic-footer__fin span {
     display: inline-block;
     transform-origin: center bottom;
@@ -11178,7 +11090,7 @@ html:has(.garden) .site-music {
     text-shadow: 0 0 15px rgb(118 23 37 / 72%);
   }
 
-  /* Retain the emerald-to-oxblood contact bar the user liked, unchanged. */
+  /* Keep the green-to-oxblood contact underline the user liked. */
   .cinematic-footer__invitation {
     position: relative;
   }
@@ -11199,59 +11111,83 @@ html:has(.garden) .site-music {
   .cinematic-footer__invitation:focus-visible::after {
     transform: scaleX(1);
   }
+
+  /* The overlay is portaled directly into <body>, beyond the footer's
+     overflow:hidden clipping. It can't intercept mouse, touch or links. */
+  .cinematic-footer__swarm {
+    position: fixed;
+    z-index: 90;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    contain: layout paint style;
+  }
+
+  .cinematic-footer__swarm-moth {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: var(--swarm-size, 45px);
+    color: var(--swarm-ink, #b5aa99);
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+    animation: cinematic-moth-fullscreen var(--swarm-duration, 5500ms) cubic-bezier(.28, .55, .26, .96) var(--swarm-delay, 0ms) 1 both;
+  }
+
+  .cinematic-footer__swarm-moth svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* The wings flap at different speeds, with the hinge at the insect body,
+     not across the entire symmetrical image. */
+  .cinematic-footer__swarm-moth .cinematic-footer__moth-wing--left {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    animation: cinematic-moth-wing-left var(--swarm-flutter, 180ms) ease-in-out infinite alternate;
+  }
+
+  .cinematic-footer__swarm-moth .cinematic-footer__moth-wing--right {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: cinematic-moth-wing-right var(--swarm-flutter, 180ms) ease-in-out infinite alternate-reverse;
+  }
 }
 
-@keyframes cinematic-footer-moth-flight {
+@keyframes cinematic-moth-fullscreen {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) rotate(0deg) scale(.20);
+    transform: translate3d(var(--swarm-start-x), var(--swarm-start-y), 0) translate(-50%, -50%) rotate(var(--swarm-rotation)) scale(.22);
   }
-  11% { opacity: 0; }
-  29% {
-    opacity: .93;
-    transform: translate(-50%, -50%) translate(var(--mx), var(--my)) rotate(var(--angle)) scale(.85);
+  11% {
+    opacity: .92;
+    transform: translate3d(var(--swarm-start-x), var(--swarm-start-y), 0) translate(-50%, -50%) rotate(var(--swarm-rotation)) scale(.71);
   }
-  66% {
-    opacity: .9;
-    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--end-angle)) scale(1);
+  55% {
+    opacity: .94;
+    transform: translate3d(var(--swarm-mid-x), var(--swarm-mid-y), 0) translate(-50%, -50%) rotate(var(--swarm-mid-rotation)) scale(1);
   }
+  82% { opacity: .88; }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate(var(--ex), var(--ey)) rotate(var(--end-angle)) scale(.8);
+    transform: translate3d(var(--swarm-exit-x), var(--swarm-exit-y), 0) translate(-50%, -50%) rotate(var(--swarm-end-rotation)) scale(.76);
   }
 }
 
-@keyframes cinematic-footer-moth-burst {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(0deg) scale(.18);
-  }
-  15% {
-    opacity: .96;
-    transform: translate(-50%, -50%) translate(var(--mx), var(--my)) rotate(-7deg) scale(1.12);
-  }
-  48% {
-    opacity: 1;
-    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--angle)) scale(1.05);
-  }
-  78% {
-    opacity: .8;
-    transform: translate(-50%, -50%) translate(var(--ex), var(--ey)) rotate(var(--end-angle)) scale(.94);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translate(var(--ex), var(--ey)) rotate(var(--end-angle)) scale(.65);
-  }
+@keyframes cinematic-moth-wing-left {
+  from { transform: rotate(-2deg) scaleX(.96); }
+  to { transform: rotate(12deg) scaleX(.47); }
 }
 
-@keyframes cinematic-footer-moth-left {
-  from { transform: scaleX(1) rotate(0); }
-  to { transform: scaleX(.72) rotate(-3deg); }
-}
-
-@keyframes cinematic-footer-moth-right {
-  from { transform: scaleX(1) rotate(0); }
-  to { transform: scaleX(.72) rotate(3deg); }
+@keyframes cinematic-moth-wing-right {
+  from { transform: rotate(2deg) scaleX(.96); }
+  to { transform: rotate(-12deg) scaleX(.47); }
 }
 
 /* Laptops (Emma, 2 December): About me's frame closer under the heading
