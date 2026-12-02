@@ -10743,3 +10743,35 @@ main .section-title h2 {
     margin: 5px 0 27px;
   }
 }
+
+/* Laptops, homepage film (Emma, 2 December): the picture a little smaller
+   and the text column wider; a clearer space under "Vamp Ink"; and the
+   film's text in one face at one size: the synopsis, the paragraph under
+   it and the credit names all Cormorant 18px, and SYNOPSIS set like the
+   DIRECTOR / WRITER / FORMAT labels. */
+@media (min-width: 900px) {
+  #works:has(.work) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
+    margin-bottom: 9px;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info .lede,
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info .lede + p,
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info .credits dd {
+    font-family: var(--body);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info .label-heading {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+  }
+}
