@@ -5,6 +5,7 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Watch film": "Voir le film",
     "Music": "Musique",
     "Beyond the titles": "Au-delà des titres",
     "Who Kassandra is beyond her professional titles, in her own words.": "Qui est Kassandra au-delà de ses titres professionnels, avec ses propres mots.",
@@ -234,6 +235,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Watch film": "Смотреть фильм",
     "Music": "Музыка",
     "Beyond the titles": "За пределами званий",
     "Who Kassandra is beyond her professional titles, in her own words.": "Кто такая Кассандра за пределами профессиональных званий — её собственными словами.",
@@ -463,6 +465,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Watch film": "Ver la película",
     "Music": "Música",
     "Beyond the titles": "Más allá de los títulos",
     "Who Kassandra is beyond her professional titles, in her own words.": "Quién es Kassandra más allá de sus títulos profesionales, en sus propias palabras.",
@@ -692,6 +695,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Watch film": "Film ansehen",
     "Music": "Musik",
     "Beyond the titles": "Jenseits der Titel",
     "Who Kassandra is beyond her professional titles, in her own words.": "Wer Kassandra jenseits ihrer beruflichen Titel ist, in ihren eigenen Worten.",
@@ -921,6 +925,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Watch film": "Guarda il film",
     "Music": "Musica",
     "Beyond the titles": "Oltre i titoli",
     "Who Kassandra is beyond her professional titles, in her own words.": "Chi è Kassandra oltre i suoi titoli professionali, con parole sue.",
@@ -1150,6 +1155,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    "Watch film": "映画を観る",
     "Music": "音楽",
     "Beyond the titles": "肩書きの向こうに",
     "Who Kassandra is beyond her professional titles, in her own words.": "肩書きを超えたカッサンドラの姿を、彼女自身の言葉で。",
@@ -1379,6 +1385,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    "Watch film": "영화 보기",
     "Music": "음악",
     "Beyond the titles": "직함 너머",
     "Who Kassandra is beyond her professional titles, in her own words.": "직함 너머의 카산드라, 그녀 자신의 말로.",
@@ -1608,6 +1615,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    "Watch film": "观看影片",
     "Music": "音乐",
     "Beyond the titles": "头衔之外",
     "Who Kassandra is beyond her professional titles, in her own words.": "头衔之外的卡桑德拉，用她自己的话来讲述。",
@@ -1837,6 +1845,7 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    "Watch film": "شاهد الفيلم",
     "Music": "الموسيقى",
     "Beyond the titles": "ما وراء الألقاب",
     "Who Kassandra is beyond her professional titles, in her own words.": "من هي كاساندرا بعيدًا عن ألقابها المهنية، بكلماتها الخاصة.",

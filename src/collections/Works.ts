@@ -145,6 +145,17 @@ export const Works: CollectionConfig = {
       },
     },
     {
+      name: 'watchUrl',
+      type: 'text',
+      label: 'Watch film link',
+      admin: {
+        description:
+          'The web address where the whole film can be watched (Vimeo, YouTube or similar). Shows a WATCH FILM button on the film. Leave empty if the film is not online.',
+      },
+      validate: (value: string | null | undefined) =>
+        !value || /^https?:\/\/\S+$/i.test(value.trim()) || 'Paste the full address, starting with https://',
+    },
+    {
       name: 'additionalInformation',
       type: 'textarea',
       label: 'Additional information',
