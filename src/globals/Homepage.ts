@@ -4,7 +4,7 @@ import { isPayloadAdminGlobal } from '@/access/isPayloadAdmin'
 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
-  label: { en: 'Music & home page', ru: 'Музыка и главная' },
+  label: { en: 'Music', ru: 'Музыка' },
   access: {
     read: () => true,
     update: isPayloadAdminGlobal,
@@ -32,7 +32,8 @@ export const Homepage: GlobalConfig = {
     {
       type: 'collapsible',
       label: { en: 'Emmi only: home page extras (leave alone)', ru: 'Только для Эмми (не трогать)' },
-      admin: { initCollapsed: true },
+      // hidden: the Music page shows only the music (Emmi). Kept, not deleted.
+      admin: { initCollapsed: true, condition: () => false },
       fields: [
       {
         name: 'featuredFilm',
