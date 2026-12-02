@@ -9797,15 +9797,17 @@ body::-webkit-scrollbar {
 
 /* Phones, 30 November evening (Emma, from her screenshots) */
 @media (max-width: 640px) {
-  /* her name at the bottom of the film, centred, just above the roles */
+  /* Her full name at the exact centre of the phone's showreel frame. */
   .hero .hero__content .hero__name {
-    top: auto;
-    right: 0;
-    bottom: 39px; /* 5px higher (Emma) */
-    left: 0;
+    position: absolute;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: max-content;
     max-width: calc(100% - 28px);
-    margin-inline: auto;
+    margin: 0;
   }
 
   /* the film on the first screen and the Vamp Ink still the same width,
