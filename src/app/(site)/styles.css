@@ -11483,3 +11483,13 @@ html:has(.garden) .site-music {
 .cinematic-footer--phone-swarm-ready .cinematic-footer__phone-tap {
   translate: 0 2px;
 }
+
+/* Phone entrance only: slightly smaller crest and larger Enter lettering. */
+@media (max-width: 640px) {
+  .garden .garden__inner {
+    --entrance-logo-w: calc(min(105vw, 54svh, 1400px) * 0.92);
+  }
+  .garden .garden__enter {
+    font-size: 28px;
+  }
+}
