@@ -1,0 +1,8 @@
+Fette National Fraktur
+Licensed under the GNU General Public License and the SIL Open Font License
+(as stated in the font's own name table):
+  http://www.fsf.org/licenses/gpl.html
+  http://scripts.sil.org/OFL
+
+FetteFraktur-F.woff is a subset of FetteNationalFraktur.ttf holding only the
+capital F, used for the first letter of the "Films" titles.
