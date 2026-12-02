@@ -504,14 +504,14 @@ function AboutScene({ children }: { children: ReactNode }) {
       // time (styles.css), as Festivals & Awards fades in
       scene.classList.toggle('is-gone', exit >= 0.35)
     }
-    // Decorative scramble overlay: never mutate the actual biography or its
-    // translated text nodes. The original paragraphs retain their layout.
-    const desktop = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
+    // Keep real biography text in place for layout, translation and accessibility.
+    const desktop = window.matchMedia('(min-width: 900px)')
     let played = false
     let scrambleFrame = 0
     const layers: Array<{ paragraph: HTMLElement; overlay: HTMLSpanElement; originalColor: string; originalPosition: string }> = []
     const clearScramble = () => {
       cancelAnimationFrame(scrambleFrame)
+      scrambleFrame = 0
       for (const { paragraph, overlay, originalColor, originalPosition } of layers) {
         overlay.remove()
         paragraph.style.color = originalColor
@@ -520,11 +520,12 @@ function AboutScene({ children }: { children: ReactNode }) {
       layers.length = 0
     }
     const scramble = () => {
-      if (played || !desktop.matches || calm.matches || !bioBody || !scene.classList.contains('is-bio')) return
+      if (played || !desktop.matches || calm.matches || !bioBody || scene.classList.contains('is-gone')) return
       const progress = Number(scene.style.getPropertyValue('--about-progress'))
-      if (progress < 0.64 || scene.classList.contains('is-gone')) return
-      played = true
+      if (progress < 0.8) return
       const paragraphs = Array.from(bioBody.querySelectorAll<HTMLElement>('.bio-lede, .bio-col--second > p'))
+      if (!paragraphs.length) return
+      played = true
       const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>'
       const originals = paragraphs.map(p => p.textContent ?? '')
       for (const paragraph of paragraphs) {
@@ -535,7 +536,8 @@ function AboutScene({ children }: { children: ReactNode }) {
         Object.assign(overlay.style, {
           position: 'absolute', inset: '0', pointerEvents: 'none',
           color: 'var(--emerald-bright)', overflow: 'hidden',
-          textShadow: 'none', userSelect: 'none',
+          textShadow: 'none', userSelect: 'none', zIndex: '2',
+          font: 'inherit', lineHeight: 'inherit', display: 'block',
         })
         layers.push({ paragraph, overlay, originalColor: paragraph.style.color, originalPosition: paragraph.style.position })
         paragraph.style.position = 'relative'
@@ -545,7 +547,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       const start = performance.now()
       let last = -Infinity
       const tick = (now: number) => {
-        if (calm.matches || !desktop.matches || !scene.classList.contains('is-bio') || scene.classList.contains('is-gone')) {
+        if (calm.matches || !desktop.matches || scene.classList.contains('is-gone')) {
           clearScramble()
           return
         }
@@ -553,7 +555,7 @@ function AboutScene({ children }: { children: ReactNode }) {
         if (elapsed - last >= 55) {
           last = elapsed
           layers.forEach(({ overlay, paragraph, originalColor }, i) => {
-            const fraction = Math.max(0, Math.min(1, (elapsed - i * 160) / 1550))
+            const fraction = Math.max(0, Math.min(1, (elapsed - 350 - i * 180) / 2000))
             if (fraction >= 1) {
               overlay.style.visibility = 'hidden'
               paragraph.style.color = originalColor
@@ -561,13 +563,13 @@ function AboutScene({ children }: { children: ReactNode }) {
             }
             const chars = Array.from(originals[i])
             overlay.textContent = chars.map((ch, j) =>
-              !/\\p{L}|\\p{N}/u.test(ch) || j < chars.length * fraction
+              !/[\p{L}\p{N}]/u.test(ch) || j < chars.length * fraction
                 ? ch
                 : alphabet[Math.floor(Math.random() * alphabet.length)]
             ).join('')
           })
         }
-        if (elapsed < 1550 + Math.max(0, layers.length - 1) * 160) scrambleFrame = requestAnimationFrame(tick)
+        if (elapsed < 2350 + Math.max(0, layers.length - 1) * 180) scrambleFrame = requestAnimationFrame(tick)
         else clearScramble()
       }
       tick(start)
@@ -583,6 +585,7 @@ function AboutScene({ children }: { children: ReactNode }) {
       holdWorks()
       measure()
       place()
+      scramble()
     }
     // the words change height with the fonts arriving and with the language
     const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => onResize())
@@ -606,6 +609,7 @@ function AboutScene({ children }: { children: ReactNode }) {
         holdWorks()
         measure()
         place()
+        scramble()
         // and once more when the fonts have arrived, in case nothing else does
         document.fonts?.ready.then(() => scene.classList.contains('is-sideways') && onResize())
       }
