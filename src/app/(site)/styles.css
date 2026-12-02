@@ -11369,3 +11369,11 @@ html:has(.garden) .site-music {
     color: var(--oxblood-bright);
   }
 }
+
+/* About page only: lift the heading and interactive portrait composition together. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  main.works-page.inner-page:has(> .about-qs__wrap) > .about__intro,
+  main.works-page.inner-page > .about-qs__wrap {
+    translate: 0 -20px;
+  }
+}
