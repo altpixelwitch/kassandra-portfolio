@@ -20,27 +20,34 @@ type AboutFields = {
    states a fact about her. */
 const PENDING_QUESTIONS = [
   {
-    heading: 'Beyond the titles',
+    heading: 'Who are you beyond your professional titles?',
     body: 'Who Kassandra is beyond her professional titles, in her own words.',
   },
   {
-    heading: 'On making art',
+    heading: 'What is your artistic philosophy?',
     body: 'Her artistic philosophy and the perspective she brings to her work.',
   },
   {
-    heading: 'Film, writing and performance',
-    body: 'Her relationship with filmmaking, writing and performance, and how they meet.',
+    heading: 'What draws you to filmmaking?',
+    body: 'Her relationship with filmmaking.',
   },
   {
-    heading: 'The questions in the work',
+    heading: 'What does writing mean to you?',
+    body: 'Her relationship with writing.',
+  },
+  {
+    heading: 'How does performance influence your work?',
+    body: 'The role of performance in her creative practice.',
+  },
+  {
+    heading: 'What questions do you explore through your art?',
     body: 'The themes, questions and ideas that inform her films, writing and performances.',
   },
   {
-    heading: 'How a story is told',
+    heading: 'How do you approach storytelling?',
     body: 'Her individual approach to storytelling.',
   },
 ]
-
 /* A textarea can hold several paragraphs separated by blank lines */
 function paragraphs(text: string) {
   return text
@@ -65,12 +72,30 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
   const written = (about.aboutChapters ?? []).filter(
     (chapter) => chapter.heading?.trim() && chapter.body?.trim(),
   )
-  const chapters = written.length
-    ? written.map((chapter) => ({
-        heading: chapter.heading!.trim(),
-        body: chapter.body!.trim(),
-      }))
-    : PENDING_QUESTIONS
+  const legacyHeadings: Record<string, string> = {
+    'beyond the titles': 'Who are you beyond your professional titles?',
+    'on making art': 'What is your artistic philosophy?',
+    'the questions in the work': 'What questions do you explore through your art?',
+    'how a story is told': 'How do you approach storytelling?',
+  }
+  const normalize = (heading: string) => heading.trim().toLowerCase().replace(/[?]$/, '')
+  const answers = new Map(written.map((chapter) => {
+    const heading = chapter.heading!.trim()
+    return [normalize(legacyHeadings[normalize(heading)] ?? heading), chapter.body!.trim()]
+  }))
+  const chapters = PENDING_QUESTIONS.map((question) => ({
+    heading: question.heading,
+    body: answers.get(normalize(question.heading)) ?? question.body,
+  }))
+  // Preserve existing published custom chapters (including combined answers)
+  // rather than silently discarding anything already entered in the CMS.
+  const known = new Set(PENDING_QUESTIONS.map((question) => normalize(question.heading)))
+  for (const chapter of written) {
+    const heading = chapter.heading!.trim()
+    if (!known.has(normalize(legacyHeadings[normalize(heading)] ?? heading))) {
+      chapters.push({ heading, body: chapter.body!.trim() })
+    }
+  }
 
   return (
     <>
