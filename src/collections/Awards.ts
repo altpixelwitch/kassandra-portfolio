@@ -144,10 +144,8 @@ export const Awards: CollectionConfig = {
       type: 'number',
       defaultValue: 0,
       label: 'Display order',
-      admin: {
-        description: 'Lower numbers appear first within the same year.',
-        position: 'sidebar',
-      },
+      // hidden to keep the form simple; the value is kept
+      admin: { hidden: true },
     },
   ],
   hooks: {

@@ -113,9 +113,8 @@ export const News: CollectionConfig = {
       type: 'number',
       defaultValue: 0,
       label: 'Display order',
-      admin: {
-        position: 'sidebar',
-      },
+      // hidden to keep the form simple; the value is kept
+      admin: { hidden: true },
     },
   ],
   hooks: {
