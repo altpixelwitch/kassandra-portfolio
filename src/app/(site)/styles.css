@@ -10814,3 +10814,59 @@ main .section-title h2 {
     --entrance-logo-w: calc(min(130vw, 62svh, 1400px) - 32px);
   }
 }
+
+/* ============================================================
+   Laptops, 2 December: every homepage handover slower again (Emma: "too
+   fast"). Her picture gives way to her words over almost two screens of
+   scroll (About me 320dvh; the 320dvh in AboutScene must match); News
+   takes over half a screen in and the footer a screen after that (SWAP
+   0.55, LEAVE 1.4 in FestNewsScene, so Festivals is 300dvh); and the
+   timed fades play about a third more slowly.
+   ============================================================ */
+@media (min-width: 900px) {
+  .about-scene.is-sideways {
+    height: 320vh;
+    height: 320dvh;
+  }
+
+  .fest-scene.is-sideways {
+    height: 300vh;
+    height: 300dvh;
+  }
+
+  .about-scene.is-sideways .about-scene__pin {
+    transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fest-scene.is-sideways.is-shown .fest-scene__pin {
+    transition:
+      opacity 2.6s cubic-bezier(0.4, 0, 0.2, 1) 0.7s,
+      visibility 0s linear 0s;
+  }
+
+  .fest-scene.is-sideways.is-shown.is-leaving .fest-scene__pin {
+    transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fest-scene.is-sideways #festivals,
+  .fest-scene.is-sideways #news {
+    transition:
+      opacity 2.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 3s cubic-bezier(0.22, 0.61, 0.36, 1),
+      filter 2.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .fest-scene.is-sideways.is-news #news {
+    transition-delay: 0.6s;
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer.is-rising {
+    transition:
+      opacity 2.8s cubic-bezier(0.4, 0, 0.2, 1),
+      filter 2.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body:has(.cinematic-footer) .cinematic-footer.is-rising.is-in {
+    transition-delay: 0.6s;
+  }
+}
