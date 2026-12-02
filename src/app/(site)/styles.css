@@ -8141,7 +8141,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 }
 
 .cinematic-footer__fin span {
-  color: #8a3744;
+  color: var(--oxblood-bright);
 }
 
 /* The final title uncovers letter by letter as the last scene arrives. */
@@ -11355,17 +11355,17 @@ html:has(.garden) .site-music {
 @media (hover: hover) and (pointer: fine) {
   .cinematic-footer__network:hover,
   .cinematic-footer__network:focus-visible {
-    border-color: var(--oxblood-light);
-    color: var(--oxblood-light);
+    border-color: var(--oxblood-bright);
+    color: var(--oxblood-bright);
     transition-property: opacity, translate, color, border-color;
     transition-delay: 0s;
   }
   .cinematic-footer__network:hover .drawer__social-logo,
   .cinematic-footer__network:focus-visible .drawer__social-logo {
-    background-color: var(--oxblood-light);
+    background-color: var(--oxblood-bright);
   }
   .cinematic-footer__network:hover .cinematic-footer__network-arrow,
   .cinematic-footer__network:focus-visible .cinematic-footer__network-arrow {
-    color: var(--oxblood-light);
+    color: var(--oxblood-bright);
   }
 }
