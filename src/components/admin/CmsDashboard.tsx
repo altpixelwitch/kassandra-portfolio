@@ -92,13 +92,13 @@ export default function CmsDashboard() {
 
       <ol className="kass-dashboard__steps">
         <li>
-          <b>1</b> Click a big green button above.
+          <b>1</b> Click a big coloured button above.
         </li>
         <li>
           <b>2</b> Fill in the boxes. Each box has an example under it. Leave empty what you don’t have.
         </li>
         <li>
-          <b>3</b> Click the blue <strong>Publish</strong> button at the top right. It is on your website in a minute.
+          <b>3</b> Click the pink <strong>Publish</strong> button at the top right. It is on your website in a minute.
         </li>
       </ol>
 
