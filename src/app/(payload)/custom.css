@@ -505,10 +505,14 @@ html[data-theme='light'] {
   color: #fff;
 }
 
-/* Existing films list: creation stays on the dashboard's Add a film card.
-   Scope to links to the film creation form, not media uploads or other lists. */
-.collection-list a[href='/admin/collections/works/create'],
-.collection-list a[href^='/admin/collections/works/create?'],
-.collection-list a[href='/admin/collections/works/create/'] {
+/* Existing content lists: new items are created from the dashboard cards.
+   Do not hide upload controls or other collection forms. */
+.collection-list a:is(
+  [href='/admin/collections/works/create'], [href^='/admin/collections/works/create?'], [href='/admin/collections/works/create/'],
+  [href='/admin/collections/news/create'], [href^='/admin/collections/news/create?'], [href='/admin/collections/news/create/'],
+  [href='/admin/collections/awards/create'], [href^='/admin/collections/awards/create?'], [href='/admin/collections/awards/create/'],
+  [href='/admin/collections/writings/create'], [href^='/admin/collections/writings/create?'], [href='/admin/collections/writings/create/'],
+  [href='/admin/collections/contact-messages/create'], [href^='/admin/collections/contact-messages/create?'], [href='/admin/collections/contact-messages/create/']
+) {
   display: none !important;
 }
