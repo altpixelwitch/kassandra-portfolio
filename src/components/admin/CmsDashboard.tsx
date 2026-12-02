@@ -1,3 +1,5 @@
+import LanguageToggle from './LanguageToggle'
+
 /* The dashboard's first page, made as simple as possible for Kass (Emma:
    "five year old friendly"): big buttons that go straight to a new, empty
    form, then the things she already has, then the rarely
@@ -90,11 +92,7 @@ export default function CmsDashboard({ i18n }: { i18n?: { language?: string } })
       <header className="kass-dashboard__welcome">
         <h1>{t('Hello Kass', 'Привет, Касс')}</h1>
         <span>{t('What would you like to do?', 'Что вы хотите сделать?')}</span>
-        {/* the dashboard's language is set on the account page (Payload keeps
-            it per person); this button takes her straight there */}
-        <a className="kass-dashboard__lang" href="/admin/account">
-          {t('Русский / English: change language', 'English / Русский: сменить язык')}
-        </a>
+        <LanguageToggle />
       </header>
 
       <h2 className="kass-dashboard__heading">{t('Add something new', 'Добавить новое')}</h2>
