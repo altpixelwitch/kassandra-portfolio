@@ -11266,3 +11266,16 @@ html:has(.garden) .site-music {
     margin-bottom: 15px;
   }
 }
+
+/* Laptops: on a shorter laptop window (Emma's, 640px high) About me, the
+   full-size frame and TOUCH ME all fit: 16px between the heading and the
+   frame, and TOUCH ME tucked a little closer under the frame */
+@media (min-width: 900px) {
+  main .about-scene.is-sideways #profile .section-title {
+    margin-bottom: 2px;
+  }
+
+  main .about-scene.is-sideways #profile .about-stage .about-stage__prompt {
+    margin-top: -2px;
+  }
+}
