@@ -10923,6 +10923,17 @@ html:has(.garden) .site-music {
   display: none;
 }
 
+/* Phone only: the music control stays centered between language and menu. */
+@media (max-width: 700px) {
+  .site-music {
+    position: fixed;
+    top: calc(max(14px, env(safe-area-inset-top, 0px)) + 1px);
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 /* Laptops, homepage (Emma, 2 December): Films, About me, Festivals &
    Awards and News are one size (the Films size) and each sits at the same
    height on its screen, the height About me had: the top of each title
