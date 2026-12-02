@@ -11254,3 +11254,84 @@ html:has(.garden) .site-music {
     font-size: calc(var(--lead, 44px) * var(--ratio, 0.5) + 30px);
   }
 }
+
+/* Phones only: JS excludes tablets and respects reduced motion. */
+.cinematic-footer__phone-tap { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-footer--phone-swarm-ready .cinematic-footer__moth-trigger {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 28px;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cinematic-footer--phone-swarm-ready .cinematic-footer__phone-tap {
+    position: relative;
+    z-index: 4;
+    display: block;
+    justify-self: center;
+    margin: 4px auto 0;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--emerald-bright);
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-align: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* The overlay is portaled directly into <body>, beyond the footer's
+     overflow:hidden clipping. It can't intercept mouse, touch or links. */
+  .cinematic-footer__swarm--phone {
+    position: fixed;
+    z-index: 90;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    contain: layout paint style;
+  }
+
+  .cinematic-footer__swarm--phone .cinematic-footer__swarm-moth {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: var(--swarm-size, 45px);
+    color: var(--swarm-ink, #b5aa99);
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+    animation: cinematic-moth-fullscreen var(--swarm-duration, 5500ms) cubic-bezier(.28, .55, .26, .96) var(--swarm-delay, 0ms) 1 both;
+  }
+
+  .cinematic-footer__swarm--phone .cinematic-footer__swarm-moth svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* The wings flap at different speeds, with the hinge at the insect body,
+     not across the entire symmetrical image. */
+  .cinematic-footer__swarm--phone .cinematic-footer__swarm-moth .cinematic-footer__moth-wing--left {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    animation: cinematic-moth-wing-left var(--swarm-flutter, 180ms) ease-in-out infinite alternate;
+  }
+
+  .cinematic-footer__swarm--phone .cinematic-footer__swarm-moth .cinematic-footer__moth-wing--right {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: cinematic-moth-wing-right var(--swarm-flutter, 180ms) ease-in-out infinite alternate-reverse;
+  }
+}
