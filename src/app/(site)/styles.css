@@ -10805,3 +10805,12 @@ main .section-title h2 {
 .garden .garden__float {
   opacity: 0.55;
 }
+
+/* Laptops: the opening KS XIII logo about 30px smaller (Emma). The garden
+   measures the logo where it is drawn, so the vines still grow from its
+   sprigs at the new size. */
+@media (min-width: 900px) {
+  .garden {
+    --entrance-logo-w: calc(min(130vw, 62svh, 1400px) - 32px);
+  }
+}
