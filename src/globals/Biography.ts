@@ -1,6 +1,7 @@
 import { revalidateTag } from 'next/cache'
 import type { GlobalConfig } from 'payload'
 import { isPayloadAdminGlobal } from '@/access/isPayloadAdmin'
+import { HOMEPAGE_ABOUT_DEFAULT } from './homepageAboutDefault'
 
 export const Biography: GlobalConfig = {
   slug: 'biography',
@@ -18,6 +19,7 @@ export const Biography: GlobalConfig = {
     {
       name: 'homepageAbout',
       type: 'textarea',
+      defaultValue: HOMEPAGE_ABOUT_DEFAULT,
       label: { en: 'About me on the home page', ru: 'Обо мне на главной странице' },
       admin: {
         description: {
