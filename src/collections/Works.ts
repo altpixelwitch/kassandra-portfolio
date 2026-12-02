@@ -182,7 +182,10 @@ export const Works: CollectionConfig = {
       name: 'featured',
       type: 'checkbox',
       defaultValue: false,
+      label: 'Show on the home page',
       admin: {
+        description:
+          'Tick to make this the film on the home page. Tick only one film. (A film chosen on the Home Page settings comes first.)',
         position: 'sidebar',
       },
     },

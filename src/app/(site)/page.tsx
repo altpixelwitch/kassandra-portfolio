@@ -54,6 +54,8 @@ export default async function HomePage() {
         type: featured.type,
         trailerUrl: featured.trailerUrl,
         trailerVideo: serializeMedia(featured.trailerFile)?.url ?? null,
+        // newer than payload-types.ts, hence the cast
+        watchUrl: (featured as Work & { watchUrl?: string | null }).watchUrl ?? null,
         year: featured.year,
       }
     : null

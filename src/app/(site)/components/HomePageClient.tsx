@@ -45,6 +45,8 @@ export type HomeWork = {
   /* A link to the trailer (Vimeo, YouTube...) or an uploaded trailer video */
   trailerUrl?: string | null
   trailerVideo?: string | null
+  /* where the whole film can be watched (the dashboard's "Watch film link") */
+  watchUrl?: string | null
 }
 
 /* Emma's request: until a real film is published in the dashboard, the
@@ -690,7 +692,20 @@ export default function HomePageClient({
               {film ? (
                 <div className="work">
                   <figure className="work__poster">
-                    {film.poster ? (
+                    {/* with an uploaded trailer, the picture is the trailer itself,
+                        played here with its own controls (Emma's request); the
+                        poster shows until it starts. It never plays on its own. */}
+                    {trailerVideo ? (
+                      <video
+                        className="work__poster-video"
+                        controls
+                        playsInline
+                        preload="metadata"
+                        poster={film.poster?.url}
+                        src={trailerVideo}
+                        aria-label="Trailer"
+                      />
+                    ) : film.poster ? (
                       <Image
                         src={film.poster.url}
                         alt={film.poster.alt}
@@ -747,15 +762,17 @@ export default function HomePageClient({
                       >
                         Watch the trailer <Chevron />
                       </a>
-                    ) : trailerVideo ? (
-                      <button
-                        ref={previewButtonRef}
-                        className="btn btn--primary"
-                        onClick={() => setPreviewOpen(true)}
-                      >
-                        Watch the trailer <Chevron />
-                      </button>
                     ) : null}
+                    {film.watchUrl?.trim() && (
+                      <a
+                        className="btn btn--ghost"
+                        href={film.watchUrl.trim()}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        Watch film <Chevron />
+                      </a>
+                    )}
                     {/* to the full films page (Emma's request) */}
                     <Link className="btn btn--ghost" href="/films">
                       More films <Chevron />
