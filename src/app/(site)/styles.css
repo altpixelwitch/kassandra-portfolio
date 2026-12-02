@@ -8129,7 +8129,9 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 
 .cinematic-footer__fin {
   margin: 14px 0 8px;
-  color: #b5aa99;
+  color: var(--bone);
+  /* Match the crest's 65% ink opacity without dimming its oxblood punctuation. */
+  color: color-mix(in srgb, var(--bone) 65%, transparent);
   font-family: var(--name);
   font-size: clamp(104px, 12vw, 174px);
   font-weight: 400;
