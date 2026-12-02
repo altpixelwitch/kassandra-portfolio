@@ -32,7 +32,7 @@ export const Awards: CollectionConfig = {
     {
       name: 'festivalName',
       type: 'text',
-      label: { en: 'Festival or recognition', ru: 'Фестиваль или признание' },
+      label: { en: 'Festival', ru: 'Фестиваль' },
       required: true,
       admin: {
         description: { en: 'What is the festival, organisation, or recognition called?', ru: 'Как называется фестиваль, организация или награда?' },
@@ -65,7 +65,7 @@ export const Awards: CollectionConfig = {
     {
       name: 'awardName',
       type: 'text',
-      label: { en: 'Award name', ru: 'Название награды' },
+      label: { en: 'Award', ru: 'Награда' },
       admin: {
         description: { en: 'For example, Best Director. Optional.', ru: 'Например: лучший режиссёр. Необязательно.' },
       },
