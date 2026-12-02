@@ -11221,3 +11221,12 @@ html:has(.garden) .site-music {
 .works-card .works-card__watch {
   margin-top: 18px;
 }
+
+/* Laptops (Emma, 2 December): About me's frame and TOUCH ME 10px higher,
+   closer under the heading, so TOUCH ME clears the bottom of her screen. The
+   heading stays level with the other titles; the frame keeps its size. */
+@media (min-width: 900px) {
+  main .about-scene.is-sideways #profile .section-title {
+    margin-bottom: -8px;
+  }
+}
