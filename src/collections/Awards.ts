@@ -27,7 +27,9 @@ export const Awards: CollectionConfig = {
     useAsTitle: 'festivalName',
   },
   defaultSort: ['-year', 'sortOrder'],
-  orderable: true,
+  /* No drag-to-reorder (orderable): in this Payload beta it left "Create new"
+     blank. The site orders by year and Sort order instead; the database's
+     unused _order column is harmless. */
   fields: [
     {
       name: 'festivalName',
