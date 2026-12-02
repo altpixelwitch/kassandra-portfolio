@@ -53,11 +53,11 @@ export const getPublishedAwards = unstable_cache(
       draft: false,
       limit: 100,
       overrideAccess: false,
-      sort: ['-year', 'sortOrder', '-createdAt'],
+      sort: ['_order', '-year', 'sortOrder', '-createdAt'],
     })
     return result.docs
   },
-  ['published-awards-v1'],
+  ['published-awards-v2'],
   { tags: ['awards-list'] },
 )
 
@@ -70,11 +70,11 @@ export const getPublishedNews = unstable_cache(
       draft: false,
       limit: 100,
       overrideAccess: false,
-      sort: ['-featured', '-date', 'sortOrder', '-createdAt'],
+      sort: ['_order', '-date', 'sortOrder', '-createdAt'],
     })
     return result.docs
   },
-  ['published-news-v1'],
+  ['published-news-v2'],
   { tags: ['news-list'] },
 )
 
