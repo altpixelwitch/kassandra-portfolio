@@ -16,10 +16,10 @@ const addNew: Card[] = [
 ]
 
 const change: Card[] = [
-  { label: { en: 'My films', ru: 'Мои фильмы' }, description: { en: 'See or change your films.', ru: 'Посмотреть или изменить фильмы.' }, href: '/admin/collections/works', symbol: 'film' },
-  { label: { en: 'My news', ru: 'Мои новости' }, description: { en: 'See or change your news.', ru: 'Посмотреть или изменить новости.' }, href: '/admin/collections/news', symbol: 'news' },
-  { label: { en: 'My awards', ru: 'Мои награды' }, description: { en: 'See or change your awards.', ru: 'Посмотреть или изменить награды.' }, href: '/admin/collections/awards', symbol: 'award' },
-  { label: { en: 'My writing', ru: 'Мои тексты' }, description: { en: 'See or change your poems and writing.', ru: 'Посмотреть или изменить стихи и тексты.' }, href: '/admin/collections/writings', symbol: 'writing' },
+  { label: { en: 'My films', ru: 'Мои фильмы' }, description: { en: 'Edit or reorder your films.', ru: 'Редактировать или менять порядок фильмов.' }, href: '/admin/collections/works', symbol: 'film' },
+  { label: { en: 'My news', ru: 'Мои новости' }, description: { en: 'Edit or reorder your news.', ru: 'Редактировать или менять порядок новостей.' }, href: '/admin/collections/news', symbol: 'news' },
+  { label: { en: 'My awards', ru: 'Мои награды' }, description: { en: 'Edit or reorder your awards.', ru: 'Редактировать или менять порядок наград.' }, href: '/admin/collections/awards', symbol: 'award' },
+  { label: { en: 'My writing', ru: 'Мои тексты' }, description: { en: 'Edit or reorder your poems and writing.', ru: 'Редактировать или менять порядок текстов.' }, href: '/admin/collections/writings', symbol: 'writing' },
   { label: { en: 'About me', ru: 'Обо мне' }, description: { en: 'Your words and your photo.', ru: 'Ваш текст и ваше фото.' }, href: '/admin/globals/biography', symbol: 'profile' },
   { label: { en: 'Contact', ru: 'Контакты' }, description: { en: 'How people can reach you.', ru: 'Как с вами связаться.' }, href: '/admin/globals/contact-settings', symbol: 'contact' },
   { label: { en: 'My messages', ru: 'Мои сообщения' }, description: { en: 'What people sent you from the website.', ru: 'Что вам написали через сайт.' }, href: '/admin/collections/contact-messages', symbol: 'contact' },
