@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import PortfolioHeader from '../components/PortfolioHeader'
 import { getPublishedNews } from '@/lib/content'
 import type { Media } from '@/payload-types'
@@ -32,14 +31,14 @@ export default async function NewsPage() {
             return (
               <article className="news-card" key={post.id}>
                 {image && (
-                  <Link className="news-card__image" href={`/news/${post.slug}`}>
+                  <div className="news-card__image">
                     <Image
                       alt={image.alt}
                       fill
                       sizes="(min-width: 900px) 45vw, 100vw"
                       src={image.url!}
                     />
-                  </Link>
+                  </div>
                 )}
                 <div>
                   <time dateTime={post.date || post.createdAt}>
@@ -49,13 +48,9 @@ export default async function NewsPage() {
                       year: 'numeric',
                     }).format(new Date(post.date || post.createdAt))}
                   </time>
-                  <h2>
-                    <Link href={`/news/${post.slug}`}>{post.headline}</Link>
-                  </h2>
+                  {/* plain text: a short update for fans, no page to open (Emmi) */}
+                  <h2>{post.headline}</h2>
                   {post.summary && <p>{post.summary}</p>}
-                  <Link className="works-card__trailer" href={`/news/${post.slug}`}>
-                    Read update
-                  </Link>
                 </div>
               </article>
             )

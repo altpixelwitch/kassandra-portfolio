@@ -1060,7 +1060,9 @@ export default function HomePageClient({
                   <tr key={i}>
                     <td className="awards-table__year">{item.date}</td>
                     <th scope="row">
-                      {item.href ? <Link href={item.href}>{item.title}</Link> : item.title}
+                      {/* plain text: news is a short update for fans, with no
+                          page of its own to open (Emmi) */}
+                      {item.title}
                     </th>
                   </tr>
                 ))}
