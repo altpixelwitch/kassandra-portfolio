@@ -43,7 +43,9 @@ export const Works: CollectionConfig = {
       data?.id ? `/preview/film/${data.id}` : data?.slug ? `/films/${data.slug}` : '/films',
     useAsTitle: 'title',
   },
-  orderable: true,
+  /* No drag-to-reorder (orderable): in this Payload beta it left "Create new"
+     blank. The site orders by year and Sort order instead; the database's
+     unused _order column is harmless. */
   fields: [
     {
       name: 'title',
