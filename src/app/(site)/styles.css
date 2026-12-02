@@ -10810,7 +10810,7 @@ main .section-title h2 {
    measures the logo where it is drawn, so the vines still grow from its
    sprigs at the new size. */
 @media (min-width: 900px) {
-  .garden {
+  .garden .garden__inner {
     --entrance-logo-w: calc(min(130vw, 62svh, 1400px) - 32px);
   }
 }
