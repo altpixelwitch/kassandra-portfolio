@@ -18,6 +18,7 @@ const change: Card[] = [
   { label: 'My writing', description: 'See or change your poems and writing.', href: '/admin/collections/writings', symbol: 'writing' },
   { label: 'About me', description: 'Your words and your photo.', href: '/admin/globals/biography', symbol: 'profile' },
   { label: 'Contact', description: 'How people can reach you.', href: '/admin/globals/contact-settings', symbol: 'contact' },
+  { label: 'My messages', description: 'What people sent you from the website.', href: '/admin/collections/contact-messages', symbol: 'contact' },
 ]
 
 const other: Card[] = [
@@ -25,6 +26,10 @@ const other: Card[] = [
   { label: 'Photos & videos', description: 'Everything you have uploaded.', href: '/admin/collections/media', symbol: 'media' },
   { label: 'Security', description: 'Keep it safe. Change your password.', href: '/admin/security', symbol: 'security' },
   { label: 'Website settings', description: 'Ask Emma before changing.', href: '/admin/globals/website-settings', symbol: 'settings' },
+  { label: 'Private files', description: 'Never shown on the website.', href: '/admin/collections/private-media', symbol: 'media' },
+  { label: 'Writing PDFs', description: 'PDFs attached to writing.', href: '/admin/collections/writing-files', symbol: 'writing' },
+  { label: 'Logins', description: 'Who can sign in here.', href: '/admin/collections/admins', symbol: 'profile' },
+  { label: 'Legal pages', description: 'Privacy, cookies and terms.', href: '/admin/collections/legal-pages', symbol: 'settings' },
 ]
 
 function DashboardIcon({ name }: { name: string }) {
@@ -100,8 +105,11 @@ export default function CmsDashboard() {
       <h2 className="kass-dashboard__heading">Change what you already have</h2>
       <Cards cards={change} />
 
-      <h2 className="kass-dashboard__heading kass-dashboard__heading--quiet">Other things</h2>
-      <Cards cards={other} />
+      {/* folded away: Kass never needs these (Emma's things) */}
+      <details className="kass-dashboard__more">
+        <summary>Emma’s corner (you don’t need these)</summary>
+        <Cards cards={other} />
+      </details>
     </section>
   )
 }
