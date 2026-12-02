@@ -198,8 +198,14 @@ export const Writings: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'poetry',
-      label: 'Category',
+      label: { en: 'What kind of writing?', ru: 'Какой это текст?' },
       options: [...writingCategories],
+      admin: {
+        description: {
+          en: 'Poetry is already chosen. Change it only for a story, an essay or a script. The website uses it to sort your writing.',
+          ru: 'Уже выбрано «Поэзия». Меняйте только для рассказа, эссе или сценария. Сайт по этому сортирует тексты.',
+        },
+      },
     },
     {
       name: 'body',
@@ -210,13 +216,6 @@ export const Writings: CollectionConfig = {
         description:
           'Type or paste your writing. Press Enter for a new line or stanza, and Shift + Enter for a line break within a stanza. Select words to make them italic or bold. Your line breaks and spacing are kept exactly as you write them.',
       },
-    },
-    {
-      name: 'author',
-      type: 'text',
-      defaultValue: 'Kassandra Stanley Shostle',
-      label: 'Author',
-      maxLength: 200,
     },
     {
       name: 'publicationDate',
@@ -231,68 +230,84 @@ export const Writings: CollectionConfig = {
         position: 'sidebar',
       },
     },
+    /* the optional extras, folded away so the form looks short (Emmi);
+       a collapsible only groups boxes on screen, the data is unchanged */
     {
-      name: 'featuredImage',
-      type: 'upload',
-      relationTo: 'media',
-      label: 'Featured image',
-      admin: {
-        description: 'Optional. A photograph or artwork shown above the writing.',
+      type: 'collapsible',
+      label: { en: 'More (optional): picture, credit, link, PDF', ru: 'Ещё (необязательно): картинка, публикация, ссылка, PDF' },
+      admin: { initCollapsed: true },
+      fields: [
+      {
+        name: 'author',
+        type: 'text',
+        defaultValue: 'Kassandra Stanley Shostle',
+        label: 'Author',
+        maxLength: 200,
       },
-    },
-    {
-      name: 'publicationCredit',
-      type: 'text',
-      label: 'Publication credit',
-      maxLength: 300,
-      admin: {
-        description: 'Optional. For example: First published in Ambit, Spring 2025.',
+      {
+        name: 'featuredImage',
+        type: 'upload',
+        relationTo: 'media',
+        label: 'Featured image',
+        admin: {
+          description: 'Optional. A photograph or artwork shown above the writing.',
+        },
       },
-    },
-    {
-      name: 'externalLink',
-      type: 'text',
-      label: 'External link',
-      maxLength: 500,
-      admin: {
-        description: 'Optional. A web address where the piece was published, starting with https://',
+      {
+        name: 'publicationCredit',
+        type: 'text',
+        label: 'Publication credit',
+        maxLength: 300,
+        admin: {
+          description: 'Optional. For example: First published in Ambit, Spring 2025.',
+        },
       },
-      validate: (value: unknown) => {
-        if (value === undefined || value === null || value === '') return true
-        try {
-          const url = new URL(String(value))
-          return url.protocol === 'https:' || url.protocol === 'http:'
-            ? true
-            : 'Please enter a web address starting with https://'
-        } catch {
-          return 'Please enter a full web address starting with https://'
-        }
+      {
+        name: 'externalLink',
+        type: 'text',
+        label: 'External link',
+        maxLength: 500,
+        admin: {
+          description: 'Optional. A web address where the piece was published, starting with https://',
+        },
+        validate: (value: unknown) => {
+          if (value === undefined || value === null || value === '') return true
+          try {
+            const url = new URL(String(value))
+            return url.protocol === 'https:' || url.protocol === 'http:'
+              ? true
+              : 'Please enter a web address starting with https://'
+          } catch {
+            return 'Please enter a full web address starting with https://'
+          }
+        },
       },
-    },
-    {
-      name: 'attachment',
-      type: 'upload',
-      relationTo: 'writing-files',
-      label: 'PDF attachment',
-      admin: {
-        description: 'Optional. For example, a screenplay. PDFs only, up to 50 MB.',
+      {
+        name: 'attachment',
+        type: 'upload',
+        relationTo: 'writing-files',
+        label: 'PDF attachment',
+        admin: {
+          description: 'Optional. For example, a screenplay. PDFs only, up to 50 MB.',
+        },
       },
-    },
-    {
-      name: 'attachmentVisibility',
-      type: 'radio',
-      defaultValue: 'private',
-      label: 'Who can see the PDF?',
-      options: [
-        { label: 'Only me (private)', value: 'private' },
-        { label: 'Visitors can download it', value: 'public' },
+      {
+        name: 'attachmentVisibility',
+        type: 'radio',
+        defaultValue: 'private',
+        label: 'Who can see the PDF?',
+        options: [
+          { label: 'Only me (private)', value: 'private' },
+          { label: 'Visitors can download it', value: 'public' },
+        ],
+        admin: {
+          condition: (data) => Boolean(data?.attachment),
+          description:
+            'Visitors can download the PDF only after you publish this piece with "Visitors can download it" chosen.',
+          layout: 'vertical',
+        },
+      },
       ],
-      admin: {
-        condition: (data) => Boolean(data?.attachment),
-        description:
-          'Visitors can download the PDF only after you publish this piece with "Visitors can download it" chosen.',
-        layout: 'vertical',
-      },
     },
     {
       name: 'slug',
