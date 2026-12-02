@@ -4,7 +4,7 @@ import { isPayloadAdminGlobal } from '@/access/isPayloadAdmin'
 
 export const Biography: GlobalConfig = {
   slug: 'biography',
-  label: 'About Me',
+  label: { en: 'About Me', ru: 'Обо мне' },
   access: {
     read: () => true,
     update: isPayloadAdminGlobal,
@@ -26,7 +26,7 @@ export const Biography: GlobalConfig = {
     {
       name: 'shortBiography',
       type: 'textarea',
-      label: 'Short introduction',
+      label: { en: 'Short introduction', ru: 'Короткое вступление' },
       admin: {
         description: 'The larger introductory paragraph.',
       },

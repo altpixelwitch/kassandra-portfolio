@@ -152,8 +152,8 @@ const afterDelete: CollectionAfterDeleteHook = async ({ doc, req }) => {
 export const Writings: CollectionConfig = {
   slug: 'writings',
   labels: {
-    singular: 'Piece of Writing',
-    plural: 'Poetry & Writing',
+    singular: { en: 'Piece of Writing', ru: 'Текст' },
+    plural: { en: 'Poetry & Writing', ru: 'Поэзия и тексты' },
   },
   access: {
     create: isPayloadAdmin,

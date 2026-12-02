@@ -56,8 +56,8 @@ const protectMessage: CollectionBeforeValidateHook = async ({ data, operation, r
 export const ContactMessages: CollectionConfig = {
   slug: 'contact-messages',
   labels: {
-    singular: 'Message',
-    plural: 'Messages',
+    singular: { en: 'Message', ru: 'Сообщение' },
+    plural: { en: 'Messages', ru: 'Сообщения' },
   },
   access: {
     /* For now the contact form is always shown and always accepted
