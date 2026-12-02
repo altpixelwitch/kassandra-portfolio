@@ -25,7 +25,7 @@ const other: Card[] = [
   { label: 'Home page', description: 'Extra home page choices.', href: '/admin/globals/homepage', symbol: 'home' },
   { label: 'Photos & videos', description: 'Everything you have uploaded.', href: '/admin/collections/media', symbol: 'media' },
   { label: 'Security', description: 'Keep it safe. Change your password.', href: '/admin/security', symbol: 'security' },
-  { label: 'Website settings', description: 'Ask Emma before changing.', href: '/admin/globals/website-settings', symbol: 'settings' },
+  { label: 'Website settings', description: 'Ask Emmi before changing.', href: '/admin/globals/website-settings', symbol: 'settings' },
   { label: 'Private files', description: 'Never shown on the website.', href: '/admin/collections/private-media', symbol: 'media' },
   { label: 'Writing PDFs', description: 'PDFs attached to writing.', href: '/admin/collections/writing-files', symbol: 'writing' },
   { label: 'Logins', description: 'Who can sign in here.', href: '/admin/collections/admins', symbol: 'profile' },
@@ -107,7 +107,7 @@ export default function CmsDashboard() {
 
       {/* folded away: Kass never needs these (Emma's things) */}
       <details className="kass-dashboard__more">
-        <summary>Emma’s corner (you don’t need these)</summary>
+        <summary>Emmi’s corner (you don’t need these)</summary>
         <Cards cards={other} />
       </details>
     </section>

@@ -80,7 +80,7 @@ export default function SecurityOverview(props: AdminViewServerProps) {
             </li>
             <li>
               Look at <a href="/admin/collections/admins">Settings → Logins</a> once in a while. If you
-              see an email you don’t know, tell Emma.
+              see an email you don’t know, tell Emmi.
             </li>
             <li>Never send your password to anyone in a message or email.</li>
           </ol>
