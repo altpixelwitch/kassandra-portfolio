@@ -64,9 +64,8 @@ export const News: CollectionConfig = {
       name: 'summary',
       type: 'textarea',
       label: { en: 'Short introduction', ru: 'Короткое вступление' },
-      admin: {
-        description: { en: 'A short sentence for the News page. Optional.', ru: 'Одно короткое предложение для страницы новостей. Необязательно.' },
-      },
+      // hidden (Emmi): the site uses the start of the news itself instead
+      admin: { hidden: true },
     },
     {
       name: 'body',
