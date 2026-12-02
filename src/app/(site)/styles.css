@@ -1196,7 +1196,8 @@ main {
   max-width: none;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 26px 38px rgb(0 0 0 / 42%));
+  filter: drop-shadow(0 26px 38px rgb(0 0 0 / 42%))
+    drop-shadow(0 15px 45px rgb(122 24 38 / 45%));
 }
 
 .profile__name {
