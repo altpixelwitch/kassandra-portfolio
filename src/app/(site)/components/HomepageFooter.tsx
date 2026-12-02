@@ -9,107 +9,44 @@ import { navigateHome } from './homeNavigation'
 
 /* The final screen is its own closing-credit scene. The original KS XIII
    illustration is used untouched; only its surroundings animate. */
-/* The three ink-drawn silhouettes deliberately resemble old natural-history
-   engraving plates: irregular wings, vein-work, spots and hatching. No sprites,
-   photographs, AI imagery or external animation libraries are loaded. */
-function EngravedMoth({ species }: { species: number }) {
-  if (species === 1) {
-    // Long, angular hawk moth with irregular veining.
-    return (
-      <svg viewBox="0 0 150 102" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g className="cinematic-footer__moth-wing--left" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M73 44 C59 35 34 21 7 14 Q24 35 18 47 C35 49 48 60 72 57 Z" fill="currentColor" fillOpacity=".08" strokeWidth="1.35"/>
-          <path d="M71 56 C50 51 34 54 21 70 Q29 78 35 84 C48 79 57 69 73 59 Z" fill="currentColor" fillOpacity=".065" strokeWidth="1.1"/>
-          <path d="M68 46 L17 22 M65 48 L25 34 M61 53 L22 46 M55 44 L37 26 M48 46 L30 36 M68 58 Q44 66 30 75 M58 59 L39 78" strokeWidth=".68" opacity=".9"/>
-          <path d="M17 24 l4 9 m2 -5 l5 7 m0 -3 l5 7 m-2 -1 l5 7 m5 -17 l4 8 m-15 18 l7 -2 m-3 6 l8 -3 m-4 8 l7 -4 m-4 8 l6 -5 M20 45 l8 -2" strokeWidth=".56" opacity=".62"/>
-          <path d="M20 30 Q37 38 55 46 M27 68 Q38 64 53 60" strokeDasharray="1.4 3" strokeWidth=".8"/>
-        </g>
-        <g className="cinematic-footer__moth-wing--right" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M77 44 C96 31 123 21 144 12 Q130 32 132 45 C113 51 102 59 78 57 Z" fill="currentColor" fillOpacity=".08" strokeWidth="1.35"/>
-          <path d="M80 57 C98 52 119 56 130 70 Q121 80 111 84 C98 76 90 68 77 59 Z" fill="currentColor" fillOpacity=".065" strokeWidth="1.1"/>
-          <path d="M82 46 L133 21 M87 50 L124 33 M90 53 L133 45 M97 43 L118 25 M103 46 L121 37 M81 58 Q105 64 119 75 M91 59 L111 78" strokeWidth=".68" opacity=".9"/>
-          <path d="M135 24 l-5 9 m-1 -5 l-6 7 m1 -3 l-7 8 m2 -1 l-5 7 m-4 -19 l-5 8 m16 18 l-8 -2 m4 7 l-7 -3 m4 8 l-8 -5 m3 8 l-6 -5 M130 45 l-9 -2" strokeWidth=".55" opacity=".62"/>
-          <path d="M130 29 Q112 37 95 46 M123 67 Q111 63 96 60" strokeDasharray="1.1 3.2" strokeWidth=".8"/>
-        </g>
-        <g stroke="currentColor" strokeLinecap="round">
-          <path d="M73 39 Q69 25 59 14 M78 39 Q82 24 91 13" strokeWidth=".8"/>
-          <path d="M71 41 C63 43 67 65 71 84 Q75 99 78 83 C82 62 83 42 77 41 Z" fill="currentColor" fillOpacity=".18" strokeWidth="1.3"/>
-          <path d="M70 52 L79 52 M69 59 L80 58 M70 66 L79 65 M71 72 L78 72 M72 79 L77 78" strokeWidth=".55"/>
-          <ellipse cx="74.5" cy="39" rx="5" ry="4.3" fill="currentColor" fillOpacity=".14" strokeWidth=".9"/>
-        </g>
-      </svg>
-    )
-  }
-  if (species === 2) {
-    // A broad silk moth: frayed-looking wing margins and round false eyes.
-    return (
-      <svg viewBox="0 0 150 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g className="cinematic-footer__moth-wing--left" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M71 48 C56 25 42 13 24 13 Q14 14 16 23 C5 26 5 43 14 52 Q9 65 23 71 C36 69 56 61 71 58 Z" fill="currentColor" fillOpacity=".10" strokeWidth="1.45"/>
-          <path d="M68 59 C48 58 23 69 20 86 Q22 95 38 97 C53 92 64 77 73 64 Z" fill="currentColor" fillOpacity=".065" strokeWidth="1.2"/>
-          <path d="M67 49 Q46 31 21 22 M65 52 Q40 47 11 40 M67 56 Q38 55 18 66 M60 48 Q51 27 35 18 M54 54 Q34 41 20 34 M68 64 Q42 75 31 92 M61 64 Q42 67 24 83" strokeWidth=".55" opacity=".84"/>
-          <path d="M21 25 l8 4 m-13 3 l9 3 m-11 5 l9 2 m-9 7 l10 0 m-6 10 l9 -2 m-4 13 l8 -4 m-5 14 l9 -5 m2 14 l7 -7 m5 9 l4 -7 M29 18 l7 7" strokeWidth=".6" opacity=".55"/>
-          <ellipse cx="36" cy="42" rx="12" ry="9" transform="rotate(17 36 42)" strokeWidth="1"/>
-          <ellipse cx="36" cy="42" rx="6" ry="4.5" transform="rotate(17 36 42)" strokeWidth=".75" fill="currentColor" fillOpacity=".14"/>
-          <circle cx="36" cy="42" r="2.5" fill="#761725"/>
-        </g>
-        <g className="cinematic-footer__moth-wing--right" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M79 48 C94 24 110 13 126 14 Q138 16 134 25 C146 27 145 43 136 53 Q141 63 129 72 C112 69 95 61 79 59 Z" fill="currentColor" fillOpacity=".10" strokeWidth="1.45"/>
-          <path d="M82 59 C102 57 126 67 130 86 Q127 98 111 97 C96 92 86 77 77 64 Z" fill="currentColor" fillOpacity=".065" strokeWidth="1.2"/>
-          <path d="M83 49 Q104 31 131 23 M85 52 Q110 47 141 40 M82 56 Q109 56 132 65 M91 48 Q100 28 117 20 M96 54 Q114 42 131 34 M82 64 Q105 75 119 92 M89 64 Q108 67 126 83" strokeWidth=".55" opacity=".84"/>
-          <path d="M132 25 l-9 4 m13 4 l-10 3 m12 4 l-9 2 m10 8 l-10 0 m5 10 l-9 -2 m4 13 l-8 -4 m6 14 l-9 -5 m-1 14 l-7 -7 m-4 9 l-4 -7 M121 19 l-8 6" strokeWidth=".6" opacity=".55"/>
-          <ellipse cx="114" cy="42" rx="12" ry="9" transform="rotate(-13 114 42)" strokeWidth="1"/>
-          <ellipse cx="114" cy="42" rx="6" ry="4.5" transform="rotate(-13 114 42)" strokeWidth=".75" fill="currentColor" fillOpacity=".14"/>
-          <circle cx="114" cy="42" r="2.5" fill="#761725"/>
-        </g>
-        <g stroke="currentColor" strokeLinecap="round">
-          <path d="M73 34 Q63 21 51 14 M77 34 Q87 22 99 14 M67 29 l-6 -8 m3 12 l-8 -6 m30 2 l6 -8 m-3 12 l8 -6" strokeWidth=".9"/>
-          <path d="M73 39 C68 45 67 66 70 84 L74 100 L79 83 C82 63 81 44 76 39 Z" fill="currentColor" fillOpacity=".21" strokeWidth="1.2"/>
-          <path d="M70 52 L79 52 M69 59 L80 59 M70 65 L79 65 M71 72 L78 72 M72 78 L77 78 M72 86 L76 86" strokeWidth=".55" opacity=".8"/>
-          <ellipse cx="75" cy="36" rx="6" ry="6.5" fill="currentColor" fillOpacity=".20" strokeWidth="1"/>
-        </g>
-      </svg>
-    )
-  }
+/* The supplied Canva moth, cropped and downsampled from the uploaded PNG.
+   Only its original alpha channel is used; no new illustration is drawn.
+   Three clipped layers keep the body steady while the wings flutter. */
+const mothMask = 'url("data:image/png;base64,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")'
+const mothLayer: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  display: 'block',
+  backgroundColor: 'var(--bone, #b5aa99)',
+  maskImage: mothMask,
+  WebkitMaskImage: mothMask,
+  maskSize: '100% 100%',
+  WebkitMaskSize: '100% 100%',
+  maskRepeat: 'no-repeat',
+  WebkitMaskRepeat: 'no-repeat',
+}
 
-  // Speckled woodland moth: finer veining, hatching and asymmetrical wing spots.
+function EngravedMoth() {
   return (
-    <svg viewBox="0 0 148 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g className="cinematic-footer__moth-wing--left" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M70 48 C56 34 41 20 21 15 C12 12 5 19 9 30 C13 43 35 54 69 54 Z" fill="currentColor" fillOpacity=".13" strokeWidth="1.35"/>
-        <path d="M69 55 C48 50 27 53 22 68 C20 80 34 91 47 86 C60 81 67 67 71 56 Z" fill="currentColor" fillOpacity=".09" strokeWidth="1.2"/>
-        <path d="M66 49 Q44 34 18 22 M65 50 Q41 44 11 30 M56 38 Q46 25 27 19 M49 42 L30 33 M39 46 L20 39" strokeWidth=".65" opacity=".79"/>
-        <path d="M65 57 Q46 58 27 72 M61 61 Q48 75 40 83 M53 62 Q40 70 35 79" strokeWidth=".65" opacity=".7"/>
-        <path d="M17 24 L24 29 M22 22 L28 27 M29 22 L35 29 M36 25 L41 32 M18 35 L26 38 M26 41 L33 44 M37 47 L44 49 M24 71 L29 68 M27 77 L34 72 M33 82 L39 75 M42 85 L46 77" strokeWidth=".55" opacity=".45"/>
-        <ellipse cx="34" cy="33" rx="6.3" ry="4.7" transform="rotate(22 34 33)" strokeWidth=".85"/>
-        <ellipse cx="34" cy="33" rx="2.1" ry="1.8" transform="rotate(22 34 33)" fill="#761725" strokeWidth=".5"/>
-        <path d="M15 26 Q30 12 48 31 M24 71 Q32 60 52 61" strokeDasharray="1.1 3.1" strokeWidth=".9" opacity=".7"/>
-      </g>
-      <g className="cinematic-footer__moth-wing--right" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M78 48 C92 33 111 17 129 15 C138 13 144 20 139 31 C134 44 110 54 79 54 Z" fill="currentColor" fillOpacity=".13" strokeWidth="1.35"/>
-        <path d="M79 55 C101 51 122 53 127 69 C129 81 113 91 100 86 C88 80 81 68 77 56 Z" fill="currentColor" fillOpacity=".09" strokeWidth="1.2"/>
-        <path d="M82 49 Q105 33 131 23 M83 50 Q107 44 137 29 M92 38 Q102 26 120 20 M101 41 L120 32 M110 47 L127 39" strokeWidth=".65" opacity=".79"/>
-        <path d="M84 57 Q104 58 122 72 M87 61 Q101 75 109 83 M95 61 Q109 70 114 79" strokeWidth=".65" opacity=".7"/>
-        <path d="M133 25 L125 29 M127 23 L120 28 M119 22 L112 29 M111 25 L106 32 M132 35 L124 38 M124 40 L116 44 M111 47 L104 49 M123 71 L118 68 M120 77 L113 72 M114 82 L108 75 M105 85 L101 77" strokeWidth=".55" opacity=".45"/>
-        <ellipse cx="114" cy="33" rx="6.5" ry="4.4" transform="rotate(-19 114 33)" strokeWidth=".85"/>
-        <ellipse cx="114" cy="33" rx="2.1" ry="1.8" transform="rotate(-19 114 33)" fill="#761725" strokeWidth=".5"/>
-        <path d="M133 26 Q118 12 101 31 M125 71 Q115 60 96 61" strokeDasharray="1.1 3.1" strokeWidth=".9" opacity=".7"/>
-      </g>
-      <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M71 36 Q65 26 60 17 Q56 11 52 11 M77 36 Q83 25 88 17 Q91 12 96 10" strokeWidth=".9"/>
-        <path d="M67 25 L59 20 M65 22 L58 16 M81 24 L89 19 M83 20 L90 15" strokeWidth=".55" opacity=".8"/>
-        <path d="M74 38 C82 38 82 51 79 72 C77 85 75 90 74 93 C71 88 70 84 69 73 C65 52 66 38 74 38 Z" fill="currentColor" fillOpacity=".34" strokeWidth="1.25"/>
-        <ellipse cx="74" cy="34" rx="5" ry="5.5" fill="currentColor" fillOpacity=".23" strokeWidth="1.15"/>
-        <path d="M70 48 Q74 51 79 48 M70 54 Q74 57 79 54 M70 61 Q74 64 79 61 M71 67 Q74 70 78 67 M72 75 Q74 77 77 75 M72 80 Q74 82 76 80 M73 86 L75 86" strokeWidth=".75" opacity=".82"/>
-        <path d="M69 42 L64 36 M79 42 L84 36" strokeWidth=".7"/>
-      </g>
-    </svg>
+    <span aria-hidden="true" style={{ display: 'block', position: 'relative', width: '100%', aspectRatio: '224 / 128' }}>
+      <span className="cinematic-footer__moth-wing--left" style={{
+        ...mothLayer, transformOrigin: '43% 42%',
+        clipPath: 'polygon(0 0, 25% 0, 43% 34%, 42% 72%, 35% 100%, 0 100%)',
+      }} />
+      <span className="cinematic-footer__moth-wing--right" style={{
+        ...mothLayer, transformOrigin: '57% 42%',
+        clipPath: 'polygon(75% 0, 100% 0, 100% 100%, 65% 100%, 58% 72%, 57% 34%)',
+      }} />
+      <span style={{
+        ...mothLayer,
+        clipPath: 'polygon(25% 0, 75% 0, 57% 34%, 58% 72%, 65% 100%, 35% 100%, 42% 72%, 43% 34%)',
+      }} />
+    </span>
   )
 }
 
 type SwarmMoth = {
   id: number
-  species: number
   startX: number
   startY: number
   waypointX: number
@@ -123,7 +60,6 @@ type SwarmMoth = {
   midRotation: number
   endRotation: number
   flutter: number
-  tint: string
 }
 
 function isLaptopMotionAvailable() {
@@ -166,7 +102,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     const centerX = bounds.left + bounds.width * 0.51
     const centerY = bounds.top + bounds.height * 0.49
     const count = dramatic ? 148 : 112
-    // A reproducible little flock with uneven sizes, wing shapes and routes.
+    // A reproducible little flock with uneven sizes and routes.
     // Every flight originates at the emblem then exits the entire viewport.
     let seed = (now ^ (dramatic ? 0x56a9bc : 0xc94d72)) >>> 0
     const random = () => {
@@ -174,7 +110,6 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
       return seed / 4294967296
     }
     const radius = Math.hypot(width, height)
-    const ink = ['#b5aa99', '#c4b8a7', '#a79b89', '#d1c6b6', '#988978']
     const moths: SwarmMoth[] = Array.from({ length: count }, (_, id) => {
       // Spread through all directions, but don't form a mathematically even star.
       const direction = (id / count) * Math.PI * 2 + (random() - 0.5) * 1.4
@@ -185,7 +120,6 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
       const sideDrift = (random() - 0.5) * Math.min(width, height) * 0.46
       return {
         id,
-        species: Math.floor(random() * 3),
         startX: centerX + (random() - 0.5) * 95,
         startY: centerY + (random() - 0.5) * 104,
         waypointX: centerX + (exitX - centerX) * midway - Math.sin(direction) * sideDrift,
@@ -199,7 +133,6 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
         midRotation: Math.round((random() - 0.5) * 120),
         endRotation: Math.round((random() - 0.5) * 185),
         flutter: Math.round(140 + random() * 100),
-        tint: ink[Math.floor(random() * ink.length)],
       }
     })
 
@@ -375,10 +308,9 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
             '--swarm-mid-rotation': `${moth.midRotation}deg`,
             '--swarm-end-rotation': `${moth.endRotation}deg`,
             '--swarm-flutter': `${moth.flutter}ms`,
-            '--swarm-ink': moth.tint,
           } as CSSProperties
           return <span className="cinematic-footer__swarm-moth" style={style} key={moth.id}>
-            <EngravedMoth species={moth.species} />
+            <EngravedMoth />
           </span>
         })}
       </div>,
