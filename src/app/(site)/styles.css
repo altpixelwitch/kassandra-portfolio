@@ -10992,7 +10992,9 @@ html:has(.garden) .site-music {
    ============================================================ */
 @media (min-width: 900px) {
   :root {
-    --title-top: clamp(80px, calc(12svh + 40px), 150px);
+    /* 20px higher than first set (Emma), so About me's frame and TOUCH ME
+       fit on her laptop screen */
+    --title-top: clamp(60px, calc(12svh + 20px), 130px);
   }
 
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
@@ -11151,22 +11153,11 @@ html:has(.garden) .site-music {
 
 
 /* Laptops (Emma, 2 December): About me's frame closer under the heading
-   (18px of space) and sized to the screen's height, so on a shorter
-   laptop window the whole frame and TOUCH ME fit on screen; it never grows
-   past its usual 390px. And in the homepage film, SYNOPSIS and all the
+   (18px of space), at its usual size. And in the homepage film, SYNOPSIS and all the
    text below it 5px further from the green SHORT FILM line. */
 @media (min-width: 900px) {
   main .about-scene.is-sideways #profile .section-title {
     margin-bottom: 18px;
-  }
-
-  main .about-scene.is-sideways #profile .about-stage {
-    grid-template-rows: auto auto;
-  }
-
-  main .about-scene.is-sideways #profile .about-stage__portrait {
-    width: min(390px, calc(100svh - var(--title-top) - 205px));
-    height: min(390px, calc(100svh - var(--title-top) - 205px));
   }
 
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__eyebrow {
