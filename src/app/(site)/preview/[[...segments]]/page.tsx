@@ -94,6 +94,8 @@ export default async function PreviewPage({
       : null
     const biographyData: HomeBiography = {
       fullBiography: biography.fullBiography || '',
+      // newer than payload-types.ts, hence the cast
+      homepageAbout: (biography as { homepageAbout?: string | null }).homepageAbout ?? '',
       portrait: serializeMedia(biography.portrait),
       portraitPosition: biography.portraitPosition || 'center',
       roles: biography.roles || 'Filmmaker · Poet · Performance Artist · Actor · Writer',

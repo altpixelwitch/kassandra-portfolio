@@ -74,8 +74,8 @@ const SAMPLE_WORK: HomeWork = {
 }
 
 /* The homepage About me text: Kass's own words, word for word, given by Emma.
-   (The dashboard biography is no longer shown here; to edit this, change it
-   here and its entry in every language in i18n/translations.ts.) */
+   Shown until "About me on the home page" is filled in the dashboard
+   (Biography.homepageAbout), which then replaces it. */
 /* Shown in the homepage News table until any news is published in the
    dashboard (Emma's words) */
 const SAMPLE_NEWS: HomeNews[] = [{ body: '', date: 'Dec 2026', href: '', title: 'Developing feature' }]
@@ -93,6 +93,8 @@ const ABOUT_KASS = [
 
 export type HomeBiography = {
   fullBiography: string
+  /* the dashboard's "About me on the home page" (paragraphs split by a blank line) */
+  homepageAbout?: string
   portrait?: { alt: string; url: string } | null
   portraitPosition: string
   roles: string
@@ -770,6 +772,15 @@ export default function HomePageClient({
   const heroStills =
     heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
   const film = featuredWork ?? SAMPLE_WORK
+  /* About me: Kass's text from the dashboard (About me → "About me on the
+     home page"), one paragraph per blank line; her original words until it's
+     filled in. The first paragraph is the large one on the left. Sentences
+     kept word for word still translate (i18n/translations.ts). */
+  const aboutFromDashboard = (biography.homepageAbout ?? '')
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+  const aboutParagraphs = aboutFromDashboard.length > 0 ? aboutFromDashboard : ABOUT_KASS.slice(1)
   const trailerUrl = featuredWork?.trailerUrl?.trim() || null
   const trailerVideo = featuredWork?.trailerVideo || null
 
@@ -1017,10 +1028,10 @@ export default function HomePageClient({
               <KassandraLogo as="h3" className="profile__name profile__name--logo" />
               <div className="bio-col bio-col--first">
                 <p className="bio-place">Based in Paris</p>
-                <p className="bio-lede">{ABOUT_KASS[1]}</p>
+                <p className="bio-lede">{aboutParagraphs[0]}</p>
               </div>
               <div className="bio-col bio-col--second">
-                {ABOUT_KASS.slice(2).map((paragraph) => (
+                {aboutParagraphs.slice(1).map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>

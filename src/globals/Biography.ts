@@ -16,6 +16,18 @@ export const Biography: GlobalConfig = {
   },
   fields: [
     {
+      name: 'homepageAbout',
+      type: 'textarea',
+      label: { en: 'About me on the home page', ru: 'Обо мне на главной странице' },
+      admin: {
+        description: {
+          en: 'The words about you on the home page. Leave an empty line between paragraphs. The first paragraph is the big one on the left.',
+          ru: 'Текст о вас на главной странице. Между абзацами оставляйте пустую строку. Первый абзац — крупный, слева.',
+        },
+        rows: 14,
+      },
+    },
+    {
       name: 'roles',
       type: 'text',
       label: 'Professional roles',
