@@ -22,13 +22,12 @@ const change: Card[] = [
   { label: { en: 'My writing', ru: 'Мои тексты' }, description: { en: 'Edit or reorder your poems and writing.', ru: 'Редактировать или менять порядок текстов.' }, href: '/admin/collections/writings', symbol: 'writing' },
   { label: { en: 'About me', ru: 'Обо мне' }, description: { en: 'Your words and your photo.', ru: 'Ваш текст и ваше фото.' }, href: '/admin/globals/biography', symbol: 'profile' },
   { label: { en: 'My photo', ru: 'Моё фото' }, description: { en: 'The photo in the gold frame.', ru: 'Фото в золотой раме.' }, href: '/admin/globals/biography#field-portrait', symbol: 'media' },
-  { label: { en: 'Music', ru: 'Музыка' }, description: { en: 'The music on your website.', ru: 'Музыка на вашем сайте.' }, href: '/admin/globals/site-music', symbol: 'music' },
+  { label: { en: 'Music', ru: 'Музыка' }, description: { en: 'The music on your website.', ru: 'Музыка на вашем сайте.' }, href: '/admin/globals/homepage', symbol: 'music' },
   { label: { en: 'Contact', ru: 'Контакты' }, description: { en: 'How people can reach you.', ru: 'Как с вами связаться.' }, href: '/admin/globals/contact-settings', symbol: 'contact' },
   { label: { en: 'My messages', ru: 'Мои сообщения' }, description: { en: 'What people sent you from the website.', ru: 'Что вам написали через сайт.' }, href: '/admin/collections/contact-messages', symbol: 'contact' },
 ]
 
 const other: Card[] = [
-  { label: { en: 'Home page', ru: 'Главная страница' }, description: { en: 'Extra home page choices.', ru: 'Дополнительные настройки главной.' }, href: '/admin/globals/homepage', symbol: 'home' },
   { label: { en: 'Photos & videos', ru: 'Фото и видео' }, description: { en: 'Everything you have uploaded.', ru: 'Всё, что вы загрузили.' }, href: '/admin/collections/media', symbol: 'media' },
   { label: { en: 'Security', ru: 'Безопасность' }, description: { en: 'Keep it safe. Change your password.', ru: 'Защита сайта. Смена пароля.' }, href: '/admin/security', symbol: 'security' },
   { label: { en: 'Website settings', ru: 'Настройки сайта' }, description: { en: 'Ask Emmi before changing.', ru: 'Спросите Эмми, прежде чем менять.' }, href: '/admin/globals/website-settings', symbol: 'settings' },

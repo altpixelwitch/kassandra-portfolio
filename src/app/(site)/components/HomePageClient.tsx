@@ -95,6 +95,8 @@ export type HomeBiography = {
   fullBiography: string
   /* the dashboard's "About me on the home page" (paragraphs split by a blank line) */
   homepageAbout?: string
+  /* About me → Based in: the green city line */
+  basedIn?: string
   portrait?: { alt: string; url: string } | null
   portraitPosition: string
   roles: string
@@ -1027,7 +1029,8 @@ export default function HomePageClient({
             <div className="profile profile--home profile--bio">
               <KassandraLogo as="h3" className="profile__name profile__name--logo" />
               <div className="bio-col bio-col--first">
-                <p className="bio-place">Based in Paris</p>
+                {/* the city comes from About me → Based in (Paris until changed) */}
+                <p className="bio-place">{`Based in ${biography.basedIn?.trim() || 'Paris'}`}</p>
                 <p className="bio-lede">{aboutParagraphs[0]}</p>
               </div>
               <div className="bio-col bio-col--second">

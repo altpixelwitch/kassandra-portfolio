@@ -26,6 +26,18 @@ export const Biography: GlobalConfig = {
       },
     },
     {
+      name: 'basedIn',
+      type: 'text',
+      defaultValue: 'Paris',
+      label: { en: 'Based in', ru: 'Где живёте' },
+      admin: {
+        description: {
+          en: 'The city in green above your words. For example: Paris, or Los Angeles',
+          ru: 'Город зелёным над вашим текстом. Например: Paris или Los Angeles',
+        },
+      },
+    },
+    {
       name: 'homepageAbout',
       type: 'textarea',
       defaultValue: HOMEPAGE_ABOUT_DEFAULT,
@@ -42,30 +54,29 @@ export const Biography: GlobalConfig = {
       name: 'roles',
       type: 'text',
       label: 'Professional roles',
-      admin: {
-        description: 'For example: Filmmaker · Poet · Performance Artist · Actor · Writer',
-      },
+      // hidden (Emmi: About me is just the photo, where she's based and the words)
+      admin: { hidden: true },
     },
     {
       name: 'shortBiography',
       type: 'textarea',
       label: { en: 'Short introduction', ru: 'Короткое вступление' },
-      admin: {
-        description: 'The larger introductory paragraph.',
-      },
+      // hidden (Emmi: About me is just the photo, where she's based and the words)
+      admin: { hidden: true },
     },
     {
       name: 'fullBiography',
       type: 'textarea',
       label: 'My biography',
-      admin: {
-        description: 'Write or update your full biography.',
-      },
+      // hidden (Emmi: About me is just the photo, where she's based and the words)
+      admin: { hidden: true },
     },
     {
       type: 'collapsible',
       label: 'About page',
       admin: {
+        // hidden (Emmi): About me is just the photo, where she's based and the words
+        condition: () => false,
         description:
           'The longer, more personal portrait shown only on the About page. Until these are filled in, the page shows gentle placeholders.',
         initCollapsed: false,
@@ -116,10 +127,8 @@ export const Biography: GlobalConfig = {
         { label: 'Top', value: 'top' },
         { label: 'Bottom', value: 'bottom' },
       ],
-      admin: {
-        description: 'Adjust the crop without changing the original image.',
-        position: 'sidebar',
-      },
+      // hidden (Emmi: About me is just the photo, where she's based and the words)
+      admin: { hidden: true },
     },
   ],
   hooks: {

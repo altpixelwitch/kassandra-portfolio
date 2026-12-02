@@ -64,6 +64,7 @@ export default async function HomePage() {
     fullBiography: biography.fullBiography || '',
     // newer than payload-types.ts, hence the cast
     homepageAbout: (biography as { homepageAbout?: string | null }).homepageAbout ?? '',
+    basedIn: (biography as { basedIn?: string | null }).basedIn ?? 'Paris',
     portrait,
     portraitPosition: biography.portraitPosition || 'center',
     roles: biography.roles || 'Filmmaker · Poet · Performance Artist · Actor · Writer',
