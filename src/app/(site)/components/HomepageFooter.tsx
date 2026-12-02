@@ -133,7 +133,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
         exitY,
         size: Math.round(((random() < 0.1 ? 65 : 28) + random() * (random() < 0.1 ? 52 : 49)) * (phone ? 0.55 : 1)),
         delay: Math.round(random() * (dramatic ? 1180 : 1550)),
-        duration: Math.round(4200 + random() * 2200),
+        duration: Math.round(phone ? 4200 + random() * 2200 : 6500 + random() * 2000),
         rotation: Math.round((random() - 0.5) * 78),
         midRotation: Math.round((random() - 0.5) * 120),
         endRotation: Math.round((random() - 0.5) * 185),
@@ -146,7 +146,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     swarmTimer.current = setTimeout(() => {
       setSwarm(null)
       swarmTimer.current = null
-    }, 8250)
+    }, phone ? 8250 : 9900)
   }
 
   useEffect(() => {
