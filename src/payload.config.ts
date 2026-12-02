@@ -37,6 +37,36 @@ const publicURL =
     : 'http://localhost:3000')
 
 export default buildConfig({
+  /* A way for Emma to give herself her own dashboard login without using
+     anyone else's. She sets ADMIN_SETUP_EMAIL and ADMIN_SETUP_PASSWORD in
+     Railway's variables (typed by her, never stored in the code); on the next
+     start the account is created if it doesn't already exist. She then
+     deletes both variables. Nothing happens when they're not set. */
+  onInit: async (payload) => {
+    const email = process.env.ADMIN_SETUP_EMAIL?.trim().toLowerCase()
+    const password = process.env.ADMIN_SETUP_PASSWORD
+    if (!email || !password) return
+    try {
+      const existing = await payload.find({
+        collection: 'admins',
+        where: { email: { equals: email } },
+        limit: 1,
+        overrideAccess: true,
+      })
+      if (existing.totalDocs > 0) {
+        payload.logger.info('Admin setup: that account already exists; remove the ADMIN_SETUP variables.')
+        return
+      }
+      await payload.create({
+        collection: 'admins',
+        data: { email, password },
+        overrideAccess: true,
+      })
+      payload.logger.info('Admin setup: account created; remove the ADMIN_SETUP variables now.')
+    } catch (error) {
+      payload.logger.error({ err: error }, 'Admin setup: could not create the account')
+    }
+  },
   admin: {
     user: Admins.slug,
     constrainWidth: true,
