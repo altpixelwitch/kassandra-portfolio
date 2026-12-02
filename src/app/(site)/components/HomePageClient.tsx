@@ -477,7 +477,9 @@ function AboutScene({ children }: { children: ReactNode }) {
       // 48px above and below, as the tall layout sets in styles.css
       const need = bioBody.offsetHeight + 96
       overflow = Math.max(0, Math.ceil(need - window.innerHeight))
-      scene.style.height = overflow ? `calc(320dvh + ${overflow}px)` : ''
+      // Give the portrait-to-biography crossfade 50% more scroll distance.
+      // Keep the existing exit distance and tall-biography overflow unchanged.
+      scene.style.height = `calc(410dvh + ${overflow}px)`
       scene.classList.toggle('is-tall', overflow > 0)
     }
 
