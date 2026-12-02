@@ -60,10 +60,9 @@ const sections = [
     symbol: 'settings',
   },
   {
-    description:
-      'Review account protection, private media, backups, and actions requiring attention.',
+    description: 'Check your website is safe, and change your password.',
     href: '/admin/security',
-    label: 'Security & Recovery',
+    label: 'Security',
     symbol: 'security',
   },
 ]
