@@ -68,6 +68,9 @@ export default buildConfig({
     }
   },
   admin: {
+    /* always the light, warm "paper" look designed for Kass, whatever her
+       computer's dark mode says (custom.css) */
+    theme: 'light',
     user: Admins.slug,
     constrainWidth: true,
     components: {

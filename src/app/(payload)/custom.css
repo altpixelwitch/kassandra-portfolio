@@ -1,83 +1,283 @@
-.template-default {
-  --theme-success-500: #50c878;
+/* ==========================================================================
+   Kass's dashboard: a warm, light "paper" look (Emma: simple enough for a
+   beginner, colourful but done properly). Always light (payload.config.ts
+   sets theme: 'light'). Each kind of thing has one soft colour, used the
+   same way in the side menu and on the first page:
+     films rose · writing lilac · awards gold · news sage · about peach ·
+     contact sky · messages green.
+   Fonts are the site's own self-hosted files (no outside font services).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Kass Inter';
+  src: url('/fonts/Inter-Variable.woff') format('woff');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-.kass-dashboard {
-  margin-bottom: 3rem;
+@font-face {
+  font-family: 'Kass Cormorant';
+  src: url('/fonts/CormorantGaramond-Variable.woff') format('woff');
+  font-weight: 300 700;
+  font-display: swap;
 }
 
-.kass-dashboard__welcome {
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px solid rgba(80, 200, 120, 0.25);
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(80, 200, 120, 0.13), transparent 42%), #151311;
-  color: #f4eee5;
+html[data-theme='light'] {
+  --theme-bg: #faf6f1;
+  --theme-elevation-0: #fffdfa;
+  --theme-elevation-50: #f5efe8;
+  --theme-elevation-100: #ede5db;
+  --theme-elevation-150: #e3d9cd;
+  --theme-text: #2a2226;
+  --theme-success-500: #3f8a63;
+  --font-body: 'Kass Inter', system-ui, sans-serif;
+
+  --kass-ink: #2a2226;
+  --kass-muted: #74686d;
+  --kass-wine: #7a2338;
+  --kass-wine-dark: #5e1a2b;
+  --kass-line: #e6dcd1;
+  --kass-shadow: 0 1px 2px rgb(60 40 30 / 6%), 0 8px 24px -12px rgb(60 40 30 / 18%);
+
+  --kass-rose: #f7e1e6;   --kass-rose-ink: #a8445e;
+  --kass-lilac: #ebe4f6;  --kass-lilac-ink: #6d4fa6;
+  --kass-gold: #f7eccb;   --kass-gold-ink: #94701a;
+  --kass-sage: #dfefe5;   --kass-sage-ink: #367955;
+  --kass-peach: #f9e5d6;  --kass-peach-ink: #a85f2c;
+  --kass-sky: #e0ecf7;    --kass-sky-ink: #34699a;
+  --kass-green: #e6f1da;  --kass-green-ink: #567f2c;
 }
 
-.kass-dashboard__welcome p,
-.kass-dashboard__welcome span {
-  margin: 0;
-  color: #91dfa9;
-  font-size: 0.75rem;
+html[data-theme='light'] body {
+  background: var(--theme-bg);
+  color: var(--kass-ink);
+  font-family: var(--font-body);
+}
+
+/* ---------- side menu: only Kass's things, a coloured dot for each ---------- */
+
+.nav .sidebar-tabs__tabs,
+.nav [id='nav-group-Collections'],
+.nav [id^='nav-group-Photo'],
+.nav [id^='nav-group-Private'],
+.nav [id='nav-group-Settings'],
+.nav [id='nav-group-Messages'] .nav-group__toggle,
+.nav .nav__link-wrapper:has(a[href='/admin/globals/homepage']) {
+  display: none !important;
+}
+
+.nav {
+  background: #f4ede5;
+  border-right: 1px solid var(--kass-line);
+}
+
+.nav .nav-group__label {
+  color: var(--kass-muted);
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
+.nav .nav__link {
+  --dot: var(--kass-muted);
+  --tint: var(--theme-elevation-100);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 2px 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  color: var(--kass-ink) !important;
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition: background-color 160ms ease;
+}
+
+.nav .nav__link::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.nav .nav__link:hover {
+  background: var(--tint);
+}
+
+.nav .nav__link.active,
+.nav .nav__link[aria-current='page'] {
+  background: var(--tint);
+  font-weight: 650;
+}
+
+.nav a[href^='/admin/collections/works'] { --dot: var(--kass-rose-ink); --tint: var(--kass-rose); }
+.nav a[href^='/admin/collections/writings'] { --dot: var(--kass-lilac-ink); --tint: var(--kass-lilac); }
+.nav a[href^='/admin/collections/awards'] { --dot: var(--kass-gold-ink); --tint: var(--kass-gold); }
+.nav a[href^='/admin/collections/news'] { --dot: var(--kass-sage-ink); --tint: var(--kass-sage); }
+.nav a[href^='/admin/globals/biography'] { --dot: var(--kass-peach-ink); --tint: var(--kass-peach); }
+.nav a[href^='/admin/globals/contact-settings'] { --dot: var(--kass-sky-ink); --tint: var(--kass-sky); }
+.nav a[href^='/admin/collections/contact-messages'] { --dot: var(--kass-green-ink); --tint: var(--kass-green); }
+
+/* ---------- buttons: one clear wine Publish, a quiet Save draft ---------- */
+
+.btn--style-primary {
+  border-radius: 999px !important;
+  background: var(--kass-wine) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 0 var(--kass-wine-dark);
+}
+
+.btn--style-primary:hover {
+  background: var(--kass-wine-dark) !important;
+}
+
+.btn--style-secondary,
+.btn--style-pill {
+  border-radius: 999px !important;
+}
+
+.doc-controls__controls .btn--style-primary {
+  padding-inline: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- forms: bigger, calmer labels and soft boxes ---------- */
+
+.field-type .field-label {
+  color: var(--kass-ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.field-type .field-description {
+  color: var(--kass-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.field-type input,
+.field-type textarea,
+.field-type .react-select .rs__control {
+  border-radius: 10px !important;
+  background: #fffdfa;
+}
+
+.doc-header__title,
+.collection-list__header h1,
+.list-header h1 {
+  font-family: 'Kass Cormorant', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- the first page (CmsDashboard.tsx) ---------- */
+
+.kass-dashboard {
+  max-width: 1080px;
+  margin-bottom: 4rem;
+  color: var(--kass-ink);
+}
+
+.kass-dashboard__welcome {
+  padding: clamp(1.8rem, 4vw, 3rem) clamp(1.6rem, 4vw, 3rem);
+  border: 1px solid var(--kass-line);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--kass-rose) 0%, transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, var(--kass-sage) 0%, transparent 60%),
+    #fffdfa;
+  box-shadow: var(--kass-shadow);
+}
+
 .kass-dashboard__welcome h1 {
-  margin: 0.65rem 0 1rem;
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  line-height: 0.95;
+  margin: 0 0 0.4rem;
+  color: var(--kass-ink);
+  font-family: 'Kass Cormorant', Georgia, serif;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.kass-dashboard__welcome span {
+  display: block;
+  color: var(--kass-muted);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.kass-dashboard__heading {
+  margin: 2.6rem 0 0.9rem;
+  color: var(--kass-ink);
+  font-family: 'Kass Cormorant', Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .kass-dashboard__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.kass-dashboard__grid--big {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
 
 .kass-dashboard__card {
+  --tint: var(--theme-elevation-50);
+  --ink: var(--kass-muted);
   display: flex;
-  min-height: 9rem;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.4rem;
-  border: 1px solid var(--theme-elevation-150);
-  border-radius: 1.25rem;
-  background: var(--theme-elevation-50);
-  color: var(--theme-text);
+  min-height: 0;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--kass-line);
+  border-radius: 18px;
+  background: #fffdfa;
+  color: var(--kass-ink);
   text-decoration: none;
+  box-shadow: 0 1px 2px rgb(60 40 30 / 5%);
   transition:
-    border-color 180ms ease,
-    transform 180ms ease;
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
 .kass-dashboard__card:hover,
 .kass-dashboard__card:focus-visible {
-  border-color: #50c878;
+  border-color: var(--ink);
+  box-shadow: var(--kass-shadow);
   transform: translateY(-2px);
+  outline: none;
 }
 
 .kass-dashboard__icon {
   display: grid;
-  width: 3rem;
-  height: 3rem;
-  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  flex: none;
   place-items: center;
-  border-radius: 50%;
-  background: rgba(80, 200, 120, 0.12);
-  color: #50c878;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--ink);
 }
 
 .kass-dashboard__icon svg {
-  width: 1.45rem;
+  width: 22px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
 }
 
 .kass-dashboard__card strong,
@@ -86,240 +286,109 @@
 }
 
 .kass-dashboard__card strong {
-  margin-bottom: 0.55rem;
-  font-size: 1.15rem;
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+  font-weight: 650;
 }
 
 .kass-dashboard__card small {
-  color: var(--theme-elevation-600);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  color: var(--kass-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
-.kass-dashboard__workflow {
-  margin: 1.25rem 0 0;
-  padding: 1rem 1.25rem;
-  border-left: 3px solid #50c878;
-  background: var(--theme-elevation-50);
-}
-
-@media (max-width: 720px) {
-  .kass-dashboard__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .kass-dashboard__card {
-    min-height: 0;
-  }
-}
-
-/* The simpler first page (CmsDashboard.tsx): a friendly hello, big
-   "Add" buttons, three numbered steps, and quieter cards below */
-.kass-dashboard__welcome h1 {
-  margin: 0 0 0.6rem;
-  line-height: 1.05;
-}
-
-.kass-dashboard__welcome span {
-  font-size: 1.1rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.kass-dashboard__heading {
-  margin: 2rem 0 0;
-  font-size: 1.4rem;
-  line-height: 1.3;
-}
-
-.kass-dashboard__heading--quiet {
-  font-size: 1.1rem;
-  color: var(--theme-elevation-600);
-}
-
-.kass-dashboard__card {
-  min-height: 0;
-}
-
+/* the four big "Add" buttons: filled with their colour */
 .kass-dashboard__card--big {
-  align-items: center;
-  padding: 1.6rem;
-  border: 2px solid rgba(80, 200, 120, 0.55);
-  background: rgba(80, 200, 120, 0.1);
+  min-height: 132px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-color: transparent;
+  background: var(--tint);
+}
+
+.kass-dashboard__card--big .kass-dashboard__icon {
+  background: #fffdfa;
 }
 
 .kass-dashboard__card--big strong {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
 }
 
 .kass-dashboard__card--big small {
-  font-size: 1rem;
+  color: color-mix(in srgb, var(--ink) 70%, var(--kass-ink));
 }
 
-.kass-dashboard__card--big .kass-dashboard__icon {
-  width: 3.6rem;
-  height: 3.6rem;
-  background: #50c878;
-  color: #151311;
-}
+.kass-dashboard__card[href*='/works'] { --tint: var(--kass-rose); --ink: var(--kass-rose-ink); }
+.kass-dashboard__card[href*='/writings'] { --tint: var(--kass-lilac); --ink: var(--kass-lilac-ink); }
+.kass-dashboard__card[href*='/awards'] { --tint: var(--kass-gold); --ink: var(--kass-gold-ink); }
+.kass-dashboard__card[href*='/news'] { --tint: var(--kass-sage); --ink: var(--kass-sage-ink); }
+.kass-dashboard__card[href*='/biography'] { --tint: var(--kass-peach); --ink: var(--kass-peach-ink); }
+.kass-dashboard__card[href*='/contact-settings'] { --tint: var(--kass-sky); --ink: var(--kass-sky-ink); }
+.kass-dashboard__card[href*='/contact-messages'] { --tint: var(--kass-green); --ink: var(--kass-green-ink); }
 
+/* the three steps */
 .kass-dashboard__steps {
   display: grid;
-  gap: 0.6rem;
-  margin: 1.25rem 0 0;
-  padding: 1.2rem 1.4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
   list-style: none;
-  border-radius: 1rem;
-  background: var(--theme-elevation-50);
-  font-size: 1.05rem;
+}
+
+.kass-dashboard__steps li {
+  padding: 16px 18px;
+  border: 1px dashed var(--kass-line);
+  border-radius: 18px;
+  color: var(--kass-muted);
+  font-size: 0.95rem;
   line-height: 1.5;
 }
 
 .kass-dashboard__steps b {
-  display: inline-grid;
-  width: 1.8rem;
-  height: 1.8rem;
-  margin-right: 0.6rem;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
   place-items: center;
   border-radius: 50%;
-  background: #50c878;
-  color: #151311;
-}
-
-/* ---------- Cute and colourful, and less on the screen (Emma, 2 Dec) ----------
-   The side menu shows only Kass's things; Emma's things (photo library,
-   private files, settings, logins, home page extras) are folded away in
-   "Emma's corner" on the first page. Each kind of thing has its own colour,
-   the same in the menu and on the first page. */
-
-/* hide from the side menu: the folder/tag tabs, Folders & Tags, photo
-   library, private files, settings, and the home page extras */
-.nav .sidebar-tabs__tabs,
-.nav [id='nav-group-Collections'],
-.nav [id^='nav-group-Photo'],
-.nav [id^='nav-group-Private'],
-.nav [id='nav-group-Settings'],
-.nav .nav__link-wrapper:has(a[href='/admin/globals/homepage']) {
-  display: none !important;
-}
-
-.nav .nav-group__label {
+  background: var(--kass-wine);
+  color: #fff;
   font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-/* menu links as big colourful pills */
-.nav .nav__link {
-  margin: 0.25rem 0;
-  padding: 0.55rem 0.9rem;
-  border-radius: 999px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #1d1a22 !important;
-  background: var(--kass-pill, #cfe9ff);
+.kass-dashboard__steps strong {
+  color: var(--kass-wine);
 }
 
-.nav .nav__link:hover,
-.nav .nav__link.active,
-.nav .nav__link[aria-current='page'] {
-  filter: brightness(1.08);
-  outline: 3px solid #fff7;
-}
-
-.nav a[href^='/admin/collections/works'] { --kass-pill: #ffc6d9; }
-.nav a[href^='/admin/collections/writings'] { --kass-pill: #d9c8ff; }
-.nav a[href^='/admin/collections/awards'] { --kass-pill: #ffe08a; }
-.nav a[href^='/admin/collections/news'] { --kass-pill: #a8ecd0; }
-.nav a[href^='/admin/globals/biography'] { --kass-pill: #ffd0a8; }
-.nav a[href^='/admin/globals/contact-settings'] { --kass-pill: #b9e2ff; }
-.nav a[href^='/admin/collections/contact-messages'] { --kass-pill: #c8f0a8; }
-
-/* the first page: one colour per kind, matching the menu */
-.kass-dashboard__welcome {
-  background: linear-gradient(120deg, #ffc6d9, #d9c8ff 45%, #a8ecd0);
-  border: 0;
-  color: #1d1a22;
-}
-
-.kass-dashboard__welcome h1 {
-  color: #1d1a22;
-}
-
-.kass-dashboard__welcome span {
-  color: #3b3346;
-}
-
-.kass-dashboard__card {
-  border: 0;
-  border-radius: 1.5rem;
-  color: #1d1a22;
-  background: var(--kass-card, #cfe9ff);
-}
-
-.kass-dashboard__card small {
-  color: #3b3346;
-}
-
-.kass-dashboard__card .kass-dashboard__icon,
-.kass-dashboard__card--big .kass-dashboard__icon {
-  background: #ffffffaa;
-  color: #1d1a22;
-}
-
-.kass-dashboard__card:hover,
-.kass-dashboard__card:focus-visible {
-  outline: 3px solid #fff;
-}
-
-.kass-dashboard__card[href*='/works'] { --kass-card: #ffc6d9; }
-.kass-dashboard__card[href*='/writings'] { --kass-card: #d9c8ff; }
-.kass-dashboard__card[href*='/awards'] { --kass-card: #ffe08a; }
-.kass-dashboard__card[href*='/news'] { --kass-card: #a8ecd0; }
-.kass-dashboard__card[href*='/biography'] { --kass-card: #ffd0a8; }
-.kass-dashboard__card[href*='/contact-settings'] { --kass-card: #b9e2ff; }
-.kass-dashboard__card[href*='/contact-messages'] { --kass-card: #c8f0a8; }
-
-.kass-dashboard__card--big {
-  min-height: 7.5rem;
-  border: 0;
-  box-shadow: 0 6px 0 #0003;
-}
-
-.kass-dashboard__steps {
-  background: #fff3c4;
-  color: #1d1a22;
-}
-
-.kass-dashboard__steps b {
-  background: #ff8fb4;
-  color: #1d1a22;
-}
-
+/* Emma's corner, folded away */
 .kass-dashboard__more {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--kass-line);
 }
 
 .kass-dashboard__more summary {
+  margin-bottom: 1rem;
+  color: var(--kass-muted);
   cursor: pointer;
-  font-size: 1rem;
-  color: var(--theme-elevation-600);
+  font-size: 0.95rem;
 }
 
-.kass-dashboard__more .kass-dashboard__card {
-  --kass-card: var(--theme-elevation-100);
-  color: var(--theme-text);
+@media (max-width: 760px) {
+  .kass-dashboard__steps {
+    grid-template-columns: 1fr;
+  }
 }
 
-.kass-dashboard__more .kass-dashboard__card small {
-  color: var(--theme-elevation-600);
-}
+@media (prefers-reduced-motion: reduce) {
+  .kass-dashboard__card {
+    transition: none;
+  }
 
-/* the Publish button big and friendly on every form */
-.doc-controls__controls .btn--style-primary {
-  padding: 0.7rem 1.4rem;
-  border-radius: 999px;
-  font-size: 1.05rem;
-  background: #ff8fb4;
-  color: #1d1a22;
+  .kass-dashboard__card:hover {
+    transform: none;
+  }
 }
