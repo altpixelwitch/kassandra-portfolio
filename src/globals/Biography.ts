@@ -1,7 +1,7 @@
 import { revalidateTag } from 'next/cache'
 import type { GlobalConfig } from 'payload'
 import { isPayloadAdminGlobal } from '@/access/isPayloadAdmin'
-import { HOMEPAGE_ABOUT_DEFAULT } from './homepageAboutDefault'
+import { ABOUT_QUESTIONS_DEFAULT, HOMEPAGE_ABOUT_DEFAULT } from './homepageAboutDefault'
 
 export const Biography: GlobalConfig = {
   slug: 'biography',
@@ -73,12 +73,8 @@ export const Biography: GlobalConfig = {
     },
     {
       type: 'collapsible',
-      label: 'About page',
+      label: { en: 'About page: questions and answers', ru: 'Страница «Обо мне»: вопросы и ответы' },
       admin: {
-        // hidden (Emmi): About me is just the photo, where she's based and the words
-        condition: () => false,
-        description:
-          'The longer, more personal portrait shown only on the About page. Until these are filled in, the page shows gentle placeholders.',
         initCollapsed: false,
       },
       fields: [
@@ -86,34 +82,39 @@ export const Biography: GlobalConfig = {
           name: 'aboutStandfirst',
           type: 'text',
           label: 'Line beneath the About heading',
-          admin: { description: 'A short line, for example: In her own words' },
+          admin: { hidden: true },
         },
         {
           name: 'aboutOpening',
           type: 'textarea',
           label: 'Opening paragraph',
-          admin: { description: 'Shown first, beneath the portrait.' },
+          admin: { hidden: true },
         },
         {
           name: 'aboutChapters',
           type: 'array',
-          label: 'Biography sections',
-          labels: { singular: 'Section', plural: 'Sections' },
-          maxRows: 8,
+          label: { en: 'Questions and answers', ru: 'Вопросы и ответы' },
+          labels: { singular: { en: 'Question', ru: 'Вопрос' }, plural: { en: 'Questions', ru: 'Вопросы' } },
+          maxRows: 12,
+          // the seven questions the About page asks now, with the gentle
+          // placeholder under each, so Kass can change any of them
+          defaultValue: ABOUT_QUESTIONS_DEFAULT,
           admin: {
-            description:
-              'For example: who you are beyond your titles, your artistic philosophy, film, writing and performance, the questions in your work, and how you tell a story.',
+            description: {
+              en: 'Each one is a question with its answer, shown on the About page in this order. Change the words, drag to reorder, or add and remove questions.',
+              ru: 'Каждый блок — вопрос и ответ, на странице «Обо мне» в этом порядке. Меняйте слова, перетаскивайте, добавляйте или удаляйте вопросы.',
+            },
           },
           fields: [
-            { name: 'heading', type: 'text', label: 'Heading', required: true },
-            { name: 'body', type: 'textarea', label: 'Text', required: true },
+            { name: 'heading', type: 'text', label: { en: 'Question', ru: 'Вопрос' }, required: true },
+            { name: 'body', type: 'textarea', label: { en: 'Answer', ru: 'Ответ' }, required: true },
           ],
         },
         {
           name: 'aboutQuote',
           type: 'textarea',
           label: 'A line in your own words (optional)',
-          admin: { description: 'Shown as a large quotation. Leave empty to hide it.' },
+          admin: { hidden: true },
         },
       ],
     },

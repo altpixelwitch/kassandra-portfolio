@@ -11386,3 +11386,13 @@ html:has(.garden) .site-music {
     opacity: 1;
   }
 }
+
+/* Laptops (Kass, 2 December: the Festivals & Awards to News fade was far
+   too quick): more scroll for the pair, so each stays longer on screen.
+   Goes with SWAP 1.0 / LEAVE 2.6 in FestNewsScene (HomePageClient.tsx). */
+@media (min-width: 900px) {
+  .fest-scene.is-sideways {
+    height: 420vh;
+    height: 420dvh;
+  }
+}

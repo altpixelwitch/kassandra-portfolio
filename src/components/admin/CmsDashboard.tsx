@@ -13,6 +13,7 @@ const addNew: Card[] = [
   { label: { en: 'Add news', ru: 'Добавить новость' }, description: { en: 'Tell people what you are doing.', ru: 'Расскажите, чем вы заняты.' }, href: '/admin/collections/news/create', symbol: 'news' },
   { label: { en: 'Add an award', ru: 'Добавить награду' }, description: { en: 'A festival, a prize or a selection.', ru: 'Фестиваль, приз или отбор.' }, href: '/admin/collections/awards/create', symbol: 'award' },
   { label: { en: 'Add a poem or writing', ru: 'Добавить стихи или текст' }, description: { en: 'A poem, a story or an essay.', ru: 'Стихотворение, рассказ или эссе.' }, href: '/admin/collections/writings/create', symbol: 'writing' },
+  { label: { en: 'Music', ru: 'Музыка' }, description: { en: 'Change the music on your website.', ru: 'Сменить музыку на сайте.' }, href: '/admin/globals/homepage', symbol: 'music' },
 ]
 
 const change: Card[] = [
@@ -22,7 +23,6 @@ const change: Card[] = [
   { label: { en: 'My writing', ru: 'Мои тексты' }, description: { en: 'Edit or reorder your poems and writing.', ru: 'Редактировать или менять порядок текстов.' }, href: '/admin/collections/writings', symbol: 'writing' },
   { label: { en: 'About me', ru: 'Обо мне' }, description: { en: 'Your words and your photo.', ru: 'Ваш текст и ваше фото.' }, href: '/admin/globals/biography', symbol: 'profile' },
   { label: { en: 'My photo', ru: 'Моё фото' }, description: { en: 'The photo in the gold frame.', ru: 'Фото в золотой раме.' }, href: '/admin/globals/biography#field-portrait', symbol: 'media' },
-  { label: { en: 'Music', ru: 'Музыка' }, description: { en: 'The music on your website.', ru: 'Музыка на вашем сайте.' }, href: '/admin/globals/homepage', symbol: 'music' },
   { label: { en: 'Contact', ru: 'Контакты' }, description: { en: 'How people can reach you.', ru: 'Как с вами связаться.' }, href: '/admin/globals/contact-settings', symbol: 'contact' },
   { label: { en: 'My messages', ru: 'Мои сообщения' }, description: { en: 'What people sent you from the website.', ru: 'Что вам написали через сайт.' }, href: '/admin/collections/contact-messages', symbol: 'contact' },
 ]

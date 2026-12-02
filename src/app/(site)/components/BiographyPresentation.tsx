@@ -83,14 +83,20 @@ export default function BiographyPresentation({ biography }: { biography: Biogra
     const heading = chapter.heading!.trim()
     return [normalize(legacyHeadings[normalize(heading)] ?? heading), chapter.body!.trim()]
   }))
-  const chapters = PENDING_QUESTIONS.map((question) => ({
-    heading: question.heading,
-    body: answers.get(normalize(question.heading)) ?? question.body,
-  }))
+  /* Once Kass has saved her questions in the dashboard (About me → Questions
+     and answers), they are the list, in her order, so she can change, reorder,
+     add or remove questions. Until then, the seven questions below. */
+  const ownList = written.length > 0
+  const chapters = ownList
+    ? written.map((chapter) => ({ heading: chapter.heading!.trim(), body: chapter.body!.trim() }))
+    : PENDING_QUESTIONS.map((question) => ({
+        heading: question.heading,
+        body: answers.get(normalize(question.heading)) ?? question.body,
+      }))
   // Preserve existing published custom chapters (including combined answers)
   // rather than silently discarding anything already entered in the CMS.
   const known = new Set(PENDING_QUESTIONS.map((question) => normalize(question.heading)))
-  for (const chapter of written) {
+  for (const chapter of ownList ? [] : written) {
     const heading = chapter.heading!.trim()
     if (!known.has(normalize(legacyHeadings[normalize(heading)] ?? heading))) {
       chapters.push({ heading, body: chapter.body!.trim() })
