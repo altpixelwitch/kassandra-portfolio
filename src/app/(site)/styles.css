@@ -8190,7 +8190,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 .cinematic-footer__invitation:hover,
 .cinematic-footer__invitation:focus-visible {
   border-color: #50c878;
-  color: #ded5c4;
+  color: var(--bone);
 }
 
 .cinematic-footer__invitation:hover .cinematic-footer__invitation-arrow,
@@ -8351,7 +8351,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 
 .cinematic-footer__legal a:hover,
 .cinematic-footer__rewind:hover {
-  color: #d6cbba;
+  color: var(--bone);
 }
 
 /* Reveal each part as the last frame comes into view. The inner links then
