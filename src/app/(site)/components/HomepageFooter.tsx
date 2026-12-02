@@ -235,11 +235,15 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     document.addEventListener('visibilitychange', request)
     const observer = new IntersectionObserver(request, { threshold: [0, 0.15, 0.5, 1] })
     observer.observe(footer)
+    // The sticky footer fades in after scrolling has stopped. Intersection
+    // alone cannot detect opacity changes, so keep checking through the fade.
+    const visibilityTimer = setInterval(request, 200)
     request()
     return () => {
       cancelAnimationFrame(frame)
       stopLoop()
       observer.disconnect()
+      clearInterval(visibilityTimer)
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
       document.removeEventListener('visibilitychange', request)
