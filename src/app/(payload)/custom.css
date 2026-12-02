@@ -445,3 +445,11 @@ html[data-theme='light'] {
   background: color-mix(in srgb, var(--kass-gold) 40%, var(--kass-cream));
   border-style: solid;
 }
+
+/* The "Slug" box (the end of the film's or post's web address) is made
+   from the title by itself when you save, so it is hidden: neither Kass
+   nor Emmi needs it (Emmi: "I don't know what slug is"). It is only
+   hidden, so it still fills itself in. */
+.field-type.slug-field-component {
+  display: none !important;
+}
