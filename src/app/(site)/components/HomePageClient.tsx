@@ -822,6 +822,71 @@ export default function HomePageClient({
     }
   }, [pageLocked])
 
+  // Give the homepage a steady cinematic pace when an arrow key is held.
+  // Native key-repeat otherwise rushes through the scroll-driven scenes.
+  useEffect(() => {
+    if (pageLocked) return
+    const desktop = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    let held: 'ArrowUp' | 'ArrowDown' | null = null
+    let frame = 0
+    let last = 0
+    let fraction = 0
+    const stop = () => {
+      held = null
+      cancelAnimationFrame(frame)
+      frame = 0
+      last = 0
+      fraction = 0
+    }
+    const tick = (now: number) => {
+      if (!held || !desktop.matches || document.hidden) {
+        stop()
+        return
+      }
+      const dt = Math.min(40, last ? now - last : 0)
+      last = now
+      // A full viewport takes about 2.2 seconds of continuous key pressure.
+      fraction += dt * window.innerHeight * 0.00045 * (held === 'ArrowDown' ? 1 : -1)
+      const pixels = Math.trunc(fraction)
+      fraction -= pixels
+      if (pixels) window.scrollBy({ top: pixels, behavior: 'instant' })
+      frame = requestAnimationFrame(tick)
+    }
+    const down = (event: KeyboardEvent) => {
+      if (!desktop.matches || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+      const target = event.target
+      if (target instanceof Element && target.closest('input, textarea, select, video, audio, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="listbox"], [role="combobox"]')) return
+      event.preventDefault()
+      if (held === event.key || event.repeat) return
+      stop()
+      held = event.key
+      // Single taps still give an immediate, small movement.
+      window.scrollBy({ top: held === 'ArrowDown' ? 32 : -32, behavior: 'instant' })
+      frame = requestAnimationFrame(tick)
+    }
+    const up = (event: KeyboardEvent) => {
+      if (event.key === held) stop()
+    }
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    window.addEventListener('blur', stop)
+    window.addEventListener('wheel', stop, { passive: true })
+    window.addEventListener('pointerdown', stop, { passive: true })
+    document.addEventListener('visibilitychange', stop)
+    desktop.addEventListener('change', stop)
+    return () => {
+      stop()
+      window.removeEventListener('keydown', down)
+      window.removeEventListener('keyup', up)
+      window.removeEventListener('blur', stop)
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('pointerdown', stop)
+      document.removeEventListener('visibilitychange', stop)
+      desktop.removeEventListener('change', stop)
+    }
+  }, [pageLocked])
+
   useEffect(() => {
     if (!mounted.current) return
     if (menuOpen) menuCloseRef.current?.focus()
