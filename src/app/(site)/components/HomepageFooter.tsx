@@ -91,24 +91,21 @@ const legalLinks = [
 export default function HomepageFooter({ contactEmail }: { contactEmail?: string | null }) {
   const footerRef = useRef<HTMLElement>(null)
   const swarmTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const lastHover = useRef(0)
   const swarmSequence = useRef(0)
   const [swarm, setSwarm] = useState<{ sequence: number; moths: SwarmMoth[]; phone: boolean } | null>(null)
 
   const releaseMoths = (dramatic = false) => {
     const phone = isPhoneMotionAvailable()
     if (!isLaptopMotionAvailable() && !(phone && dramatic)) return
-    const illustration = footerRef.current?.querySelector<HTMLElement>('.cinematic-footer__illustration')
+    const illustration = footerRef.current?.querySelector<HTMLElement>(phone ? '.cinematic-footer__illustration' : '.cinematic-footer__crest')
     if (!illustration) return
     const now = Date.now()
-    if (!dramatic && now - lastHover.current < 8000) return
-    lastHover.current = now
 
     const bounds = illustration.getBoundingClientRect()
     const width = window.innerWidth
     const height = window.innerHeight
-    const centerX = bounds.left + bounds.width * 0.51
-    const centerY = bounds.top + bounds.height * 0.49
+    const centerX = bounds.left + bounds.width * (phone ? 0.51 : 0.50)
+    const centerY = bounds.top + bounds.height * (phone ? 0.49 : 0.43)
     const count = phone ? 50 : dramatic ? 148 : 112
     // A reproducible little flock with uneven sizes and routes.
     // Every flight originates at the emblem then exits the entire viewport.
@@ -128,8 +125,8 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
       const sideDrift = (random() - 0.5) * Math.min(width, height) * 0.46
       return {
         id,
-        startX: centerX + (random() - 0.5) * 95,
-        startY: centerY + (random() - 0.5) * 104,
+        startX: centerX + (random() - 0.5) * (phone ? 95 : 18),
+        startY: centerY + (random() - 0.5) * (phone ? 104 : 18),
         waypointX: centerX + (exitX - centerX) * midway - Math.sin(direction) * sideDrift,
         waypointY: centerY + (exitY - centerY) * midway + Math.cos(direction) * sideDrift,
         exitX,
@@ -185,6 +182,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
        screen overlaps the initially transparent footer by a full viewport. */
     let frame = 0
     let finished = false
+    let releaseTimer: ReturnType<typeof setTimeout> | undefined
     footer.classList.add('cinematic-footer--waiting')
     const check = () => {
       frame = 0
@@ -195,6 +193,14 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
       finished = true
       footer.classList.remove('cinematic-footer--waiting')
       footer.classList.add('cinematic-footer--entered')
+      if (isLaptopMotionAvailable()) {
+        // Let the crest entrance settle before releasing from its actual position.
+        releaseTimer = setTimeout(() => {
+          const crest = footer.querySelector<HTMLElement>('.cinematic-footer__crest')
+          const rect = crest?.getBoundingClientRect()
+          if (rect && rect.top + rect.height * 0.43 > 0 && rect.top + rect.height * 0.43 < window.innerHeight) releaseMoths(true)
+        }, 850)
+      }
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
@@ -206,6 +212,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     request()
     return () => {
       cancelAnimationFrame(frame)
+      if (releaseTimer) clearTimeout(releaseTimer)
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
@@ -223,9 +230,6 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
       <div className="cinematic-footer__scene">
         <div
           className="cinematic-footer__illustration"
-          onPointerEnter={(event) => {
-            if (event.pointerType === 'mouse') releaseMoths()
-          }}
         >
           <span className="cinematic-footer__engraving cinematic-footer__engraving--left" aria-hidden="true" />
           <span className="cinematic-footer__engraving cinematic-footer__engraving--right" aria-hidden="true" />
@@ -242,7 +246,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
           <button
             className="cinematic-footer__moth-trigger"
             type="button"
-            onClick={() => releaseMoths(true)}
+            onClick={() => { if (isPhoneMotionAvailable()) releaseMoths(true) }}
             aria-label="Release the illustrated moths"
           />
           <button className="cinematic-footer__phone-tap" type="button" onClick={() => releaseMoths(true)} aria-label="Tap to release the moths">TAP ME</button>
