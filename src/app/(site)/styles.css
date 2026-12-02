@@ -11421,3 +11421,46 @@ html:has(.garden) .site-music {
     filter: blur(calc(3px * (1 - var(--fest-news-blend, 0))));
   }
 }
+
+/* Desktop rose scroll control: a single short vertical jade stem, halfway
+   between the hamburger's right edge and the edge of the viewport. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .scroll-line--across {
+    display: none;
+  }
+  .scroll-line--up {
+    top: 50%;
+    right: calc(clamp(18px, 2.8vw, 42px) / 2 - 12px);
+    bottom: auto;
+    width: 24px;
+    height: 140px;
+    transform: translateY(-50%);
+    background: none;
+  }
+  .scroll-line--up::before {
+    top: 10px;
+    bottom: 10px;
+    left: calc(50% - 0.5px);
+    right: auto;
+    width: 1px;
+    background: var(--emerald-bright);
+    opacity: 0.8;
+  }
+  .scroll-line--up .scroll-line__thumb,
+  .scroll-line--up:hover .scroll-line__thumb,
+  .scroll-line--up.is-dragging .scroll-line__thumb {
+    top: 0;
+    left: calc(50% - 10px);
+    right: auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 0;
+    background: url('/cursors/dark-red-rose-35.png') center / contain no-repeat;
+    cursor: grab;
+    transition: none;
+  }
+  .scroll-line--up.is-dragging,
+  .scroll-line--up.is-dragging .scroll-line__thumb {
+    cursor: grabbing;
+  }
+}
