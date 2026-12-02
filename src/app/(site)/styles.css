@@ -10793,3 +10793,15 @@ main .section-title h2 {
     justify-self: center;
   }
 }
+
+/* The opening screen (Emma, 2 December): "Enter" written with only its
+   first letter capital, so Candelabra's letters read clearly, and the logo
+   and Enter both at 55%. The footer emblem stays at 65%. */
+.garden .garden__enter {
+  text-transform: none;
+  opacity: 0.55;
+}
+
+.garden .garden__float {
+  opacity: 0.55;
+}
