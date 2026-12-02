@@ -1,6 +1,6 @@
 /* The dashboard's first page, made as simple as possible for Kass (Emma:
    "five year old friendly"): big buttons that go straight to a new, empty
-   form, then the things she already has, then three steps, then the rarely
+   form, then the things she already has, then the rarely
    needed bits at the bottom. */
 type Words = { en: string; ru: string }
 type Card = { description: Words; href: string; label: Words; symbol: string }
@@ -94,23 +94,6 @@ export default function CmsDashboard({ i18n }: { i18n?: { language?: string } })
 
       <h2 className="kass-dashboard__heading">{t('Add something new', 'Добавить новое')}</h2>
       <Cards cards={addNew} big lang={lang} />
-
-      <ol className="kass-dashboard__steps">
-        <li>
-          <b>1</b> {t('Pick one of the coloured buttons above.', 'Выберите одну из цветных кнопок выше.')}
-        </li>
-        <li>
-          <b>2</b>{' '}
-          {t(
-            'Fill in the boxes. Each one has an example under it. Skip what you don’t have.',
-            'Заполните поля. Под каждым есть пример. Пропустите то, чего у вас нет.',
-          )}
-        </li>
-        <li>
-          <b>3</b> {t('Press', 'Нажмите')} <strong>{t('Publish', 'Опубликовать')}</strong>{' '}
-          {t('at the top right. It’s on your website in a minute.', 'вверху справа. Через минуту это будет на сайте.')}
-        </li>
-      </ol>
 
       <h2 className="kass-dashboard__heading">{t('Change what you already have', 'Изменить то, что уже есть')}</h2>
       <Cards cards={change} lang={lang} />
