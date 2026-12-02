@@ -147,7 +147,9 @@ export const Works: CollectionConfig = {
       type: 'array',
       label: 'Awards for this film',
       labels: { singular: 'Award', plural: 'Awards' },
-      admin: { description: 'Optional. Click Add Award for each one. For example: Best Experimental Short' },
+      // hidden: awards are added under Festivals & Awards (pick the film
+      // there), so the film form stays about the film (Emma). Kept, not lost.
+      admin: { hidden: true },
       fields: [
         {
           name: 'text',
