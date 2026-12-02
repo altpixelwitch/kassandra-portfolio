@@ -73,6 +73,13 @@ function isLaptopMotionAvailable() {
   ).matches
 }
 
+function isPhoneMotionAvailable() {
+  if (typeof window === 'undefined') return false
+  const ua = navigator.userAgent
+  const phone = /iPhone|iPod|Windows Phone/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua))
+  return phone && window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+}
+
 const legalLinks = [
   ['Privacy', '/privacy'],
   ['Cookies', '/cookies'],
@@ -86,10 +93,11 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
   const swarmTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const lastHover = useRef(0)
   const swarmSequence = useRef(0)
-  const [swarm, setSwarm] = useState<{ sequence: number; moths: SwarmMoth[] } | null>(null)
+  const [swarm, setSwarm] = useState<{ sequence: number; moths: SwarmMoth[]; phone: boolean } | null>(null)
 
   const releaseMoths = (dramatic = false) => {
-    if (!isLaptopMotionAvailable()) return
+    const phone = isPhoneMotionAvailable()
+    if (!isLaptopMotionAvailable() && !(phone && dramatic)) return
     const illustration = footerRef.current?.querySelector<HTMLElement>('.cinematic-footer__illustration')
     if (!illustration) return
     const now = Date.now()
@@ -101,7 +109,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     const height = window.innerHeight
     const centerX = bounds.left + bounds.width * 0.51
     const centerY = bounds.top + bounds.height * 0.49
-    const count = dramatic ? 148 : 112
+    const count = phone ? 50 : dramatic ? 148 : 112
     // A reproducible little flock with uneven sizes and routes.
     // Every flight originates at the emblem then exits the entire viewport.
     let seed = (now ^ (dramatic ? 0x56a9bc : 0xc94d72)) >>> 0
@@ -126,7 +134,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
         waypointY: centerY + (exitY - centerY) * midway + Math.cos(direction) * sideDrift,
         exitX,
         exitY,
-        size: Math.round((random() < 0.1 ? 65 : 28) + random() * (random() < 0.1 ? 52 : 49)),
+        size: Math.round(((random() < 0.1 ? 65 : 28) + random() * (random() < 0.1 ? 52 : 49)) * (phone ? 0.55 : 1)),
         delay: Math.round(random() * (dramatic ? 1180 : 1550)),
         duration: Math.round(4200 + random() * 2200),
         rotation: Math.round((random() - 0.5) * 78),
@@ -137,7 +145,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     })
 
     if (swarmTimer.current) clearTimeout(swarmTimer.current)
-    setSwarm({ sequence: ++swarmSequence.current, moths })
+    setSwarm({ sequence: ++swarmSequence.current, moths, phone })
     swarmTimer.current = setTimeout(() => {
       setSwarm(null)
       swarmTimer.current = null
@@ -150,11 +158,19 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
     const mq = window.matchMedia(
       '(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
     )
-    const sync = () => footer.classList.toggle('cinematic-footer--swarm-ready', isLaptopMotionAvailable())
+    const reduced = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    const sync = () => {
+      footer.classList.toggle('cinematic-footer--swarm-ready', isLaptopMotionAvailable())
+      footer.classList.toggle('cinematic-footer--phone-swarm-ready', isPhoneMotionAvailable())
+      if (!isLaptopMotionAvailable() && !isPhoneMotionAvailable()) setSwarm(null)
+    }
     sync()
     mq.addEventListener('change', sync)
+    reduced.addEventListener('change', sync)
     return () => {
       mq.removeEventListener('change', sync)
+      reduced.removeEventListener('change', sync)
+      footer.classList.remove('cinematic-footer--phone-swarm-ready')
       footer.classList.remove('cinematic-footer--swarm-ready')
       if (swarmTimer.current) clearTimeout(swarmTimer.current)
     }
@@ -229,6 +245,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
             onClick={() => releaseMoths(true)}
             aria-label="Release the illustrated moths"
           />
+          <button className="cinematic-footer__phone-tap" type="button" onClick={() => releaseMoths(true)} aria-label="Tap to release the moths">TAP ME</button>
         </div>
 
         <div className="cinematic-footer__credits">
@@ -291,7 +308,7 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
       </div>
     </footer>
     {swarm && typeof document !== 'undefined' && createPortal(
-      <div className="cinematic-footer__swarm" key={swarm.sequence} aria-hidden="true">
+      <div className={`cinematic-footer__swarm${swarm.phone ? ' cinematic-footer__swarm--phone' : ''}`} key={swarm.sequence} aria-hidden="true">
         {swarm.moths.map((moth) => {
           const style = {
             '--swarm-start-x': `${moth.startX.toFixed(1)}px`,
