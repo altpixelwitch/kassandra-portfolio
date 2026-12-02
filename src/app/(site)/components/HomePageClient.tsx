@@ -506,15 +506,26 @@ function AboutScene({ children }: { children: ReactNode }) {
       // time (styles.css), as Festivals & Awards fades in
       scene.classList.toggle('is-gone', exit >= 0.35)
     }
-    // Decode in step with the existing sideways crossfade, not a separate
-    // entrance timer. Real paragraph text stays in place for layout and translation.
-    const desktop = window.matchMedia('(min-width: 900px)')
-    const layers: Array<{ paragraph: HTMLElement; overlay: HTMLSpanElement; originalColor: string; originalPosition: string; chars: string[] }> = []
+    // Decode the biography in place. Measure the original glyphs before
+    // painting so justified lines and hyphenation never reflow into new shapes.
+    const desktop = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
+    type Glyph = { text: string; x: number; y: number; width: number; order: number; coded: boolean }
+    type Layer = {
+      paragraph: HTMLElement
+      overlay: HTMLCanvasElement
+      ctx: CanvasRenderingContext2D
+      originalColor: string
+      originalPosition: string
+      color: string
+      glyphs: Glyph[]
+      width: number
+      height: number
+    }
+    const layers: Layer[] = []
+    const alphabet = '0123456789ABCDEF{}[]<>/+=#'
     let scrambleFrame = 0
     let lastPaint = -Infinity
-    let targetProgress = 0
-    let shownProgress = 0
-    let lastFrame = 0
+    let startedAt: number | null = null
     let completed = false
     const clearScramble = () => {
       cancelAnimationFrame(scrambleFrame)
@@ -525,17 +536,87 @@ function AboutScene({ children }: { children: ReactNode }) {
         paragraph.style.position = originalPosition
       }
       layers.length = 0
+      startedAt = null
     }
-    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>'
-    const paintScramble = (fraction: number) => {
-      layers.forEach(({ overlay, chars }, i) => {
-        // Slight stagger across paragraphs, but every paragraph finishes at alignment.
-        const reveal = Math.max(0, Math.min(1, (fraction - i * 0.045) / (1 - i * 0.045)))
-        overlay.textContent = chars.map((ch, j) =>
-          !/[\p{L}\p{N}]/u.test(ch) || j < chars.length * reveal
-            ? ch
-            : alphabet[Math.floor(Math.random() * alphabet.length)]
-        ).join('')
+    const makeLayer = (paragraph: HTMLElement): Layer | null => {
+      const style = getComputedStyle(paragraph)
+      const box = paragraph.getBoundingClientRect()
+      if (box.width < 1 || box.height < 1) return null
+      const overlay = document.createElement('canvas')
+      const ctx = overlay.getContext('2d')
+      if (!ctx) return null
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      overlay.width = Math.ceil(box.width * ratio)
+      overlay.height = Math.ceil(box.height * ratio)
+      ctx.scale(ratio, ratio)
+      ctx.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ')
+      ctx.textBaseline = 'alphabetic'
+      const metrics = ctx.measureText('Hg')
+      const ascent = metrics.fontBoundingBoxAscent || parseFloat(style.fontSize) * 0.8
+      const descent = metrics.fontBoundingBoxDescent || parseFloat(style.fontSize) * 0.2
+      const glyphs: Glyph[] = []
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT)
+      const range = document.createRange()
+      let node: Node | null
+      let order = 0
+      while ((node = walker.nextNode())) {
+        const text = node.textContent ?? ''
+        let offset = 0
+        for (const char of Array.from(text)) {
+          range.setStart(node, offset)
+          offset += char.length
+          range.setEnd(node, offset)
+          const rect = range.getBoundingClientRect()
+          const coded = /[\p{L}\p{N}]/u.test(char)
+          if (!/\s/u.test(char) && rect.width > 0 && rect.height > 0) {
+            glyphs.push({
+              text: char,
+              x: rect.left - box.left,
+              y: rect.top - box.top + (rect.height - ascent - descent) / 2 + ascent,
+              width: rect.width,
+              order: order++,
+              coded,
+            })
+          }
+        }
+      }
+      if (!glyphs.length) return null
+      overlay.setAttribute('aria-hidden', 'true')
+      overlay.setAttribute('translate', 'no')
+      overlay.className = 'notranslate'
+      Object.assign(overlay.style, {
+        position: 'absolute', top: '0', left: '0',
+        width: `${box.width}px`, height: `${box.height}px`,
+        pointerEvents: 'none', userSelect: 'none',
+      })
+      const layer = {
+        paragraph, overlay, ctx, glyphs, width: box.width, height: box.height,
+        originalColor: paragraph.style.color, originalPosition: paragraph.style.position,
+        color: style.color,
+      }
+      paragraph.style.position = 'relative'
+      paragraph.style.color = 'transparent'
+      paragraph.appendChild(overlay)
+      return layer
+    }
+    const paintScramble = (elapsed: number) => {
+      layers.forEach(({ ctx, glyphs, width, height, color }, i) => {
+        // A controlled reading-order sweep. Each paragraph starts a little
+        // after the previous one; the reveal finishes even if scrolling stops.
+        const fraction = Math.max(0, Math.min(1, (elapsed - i * 115) / 1250))
+        const frontier = fraction * glyphs.length
+        ctx.clearRect(0, 0, width, height)
+        for (const glyph of glyphs) {
+          const resolved = !glyph.coded || glyph.order < frontier
+          ctx.fillStyle = resolved ? color : '#50c878'
+          if (resolved) {
+            ctx.fillText(glyph.text, glyph.x, glyph.y)
+          } else {
+            const symbol = alphabet[Math.floor(Math.random() * alphabet.length)]
+            const symbolWidth = Math.min(ctx.measureText(symbol).width, glyph.width)
+            ctx.fillText(symbol, glyph.x + (glyph.width - symbolWidth) / 2, glyph.y, glyph.width)
+          }
+        }
       })
     }
     const tickScramble = (now: number) => {
@@ -544,17 +625,15 @@ function AboutScene({ children }: { children: ReactNode }) {
         clearScramble()
         return
       }
-      // Follow the existing CSS transition with a brief smoothing lag.
-      const dt = Math.min(64, Math.max(0, now - lastFrame))
-      lastFrame = now
-      shownProgress += (targetProgress - shownProgress) * (1 - Math.exp(-dt / 85))
-      if (targetProgress >= 1 && shownProgress >= 0.99) {
+      if (startedAt === null) return
+      const elapsed = now - startedAt
+      if (elapsed >= 1250 + (layers.length - 1) * 115) {
         completed = true
         clearScramble()
         return
       }
-      if (now - lastPaint >= 50) {
-        paintScramble(shownProgress)
+      if (now - lastPaint >= 75) {
+        paintScramble(elapsed)
         lastPaint = now
       }
       if (layers.length) scrambleFrame = requestAnimationFrame(tickScramble)
@@ -570,44 +649,29 @@ function AboutScene({ children }: { children: ReactNode }) {
         clearScramble()
         return
       }
-      if (completed) return
-      // The bio starts fading in at 0.3 and reaches its final position at 1.
-      // Prepare the scrambled text before it is visible, so there is no flash.
-      targetProgress = Math.max(0, Math.min(1, (progress - 0.3) / 0.7))
+      if (completed || progress < 0.28) return
       if (!layers.length) {
-        if (progress >= 1) {
-          completed = true
-          return
-        }
         const paragraphs = Array.from(bioBody.querySelectorAll<HTMLElement>('.bio-lede, .bio-col--second > p'))
-        if (!paragraphs.length) return
         for (const paragraph of paragraphs) {
-          const chars = Array.from(paragraph.textContent ?? '')
-          const overlay = document.createElement('span')
-          overlay.setAttribute('aria-hidden', 'true')
-          overlay.setAttribute('translate', 'no')
-          overlay.className = 'notranslate'
-          Object.assign(overlay.style, {
-            position: 'absolute', inset: '0', pointerEvents: 'none',
-            color: 'var(--emerald-bright)', overflow: 'hidden',
-            textShadow: 'none', userSelect: 'none', zIndex: '2',
-            font: 'inherit', lineHeight: 'inherit', display: 'block',
-          })
-          layers.push({ paragraph, overlay, chars, originalColor: paragraph.style.color, originalPosition: paragraph.style.position })
-          paragraph.style.position = 'relative'
-          paragraph.style.color = 'transparent'
-          paragraph.appendChild(overlay)
+          const layer = makeLayer(paragraph)
+          if (layer) layers.push(layer)
         }
-        shownProgress = targetProgress
-        paintScramble(shownProgress)
-        lastFrame = performance.now()
-        lastPaint = lastFrame
+        if (!layers.length) return
+        paintScramble(0)
       }
-      if (!scrambleFrame) scrambleFrame = requestAnimationFrame(tickScramble)
+      if (progress >= 0.36 && startedAt === null) {
+        startedAt = performance.now()
+        lastPaint = -Infinity
+        scrambleFrame = requestAnimationFrame(tickScramble)
+      }
     }
-    const offScrambleLanguage = onLanguageChange(clearScramble)
-    desktop.addEventListener('change', clearScramble)
-    calm.addEventListener('change', clearScramble)
+    const stopScramble = () => {
+      if (layers.length) completed = true
+      clearScramble()
+    }
+    const offScrambleLanguage = onLanguageChange(stopScramble)
+    desktop.addEventListener('change', stopScramble)
+    calm.addEventListener('change', stopScramble)
 
     // placed straight away on every scroll (it is one small calculation), so
     // the slide keeps exact pace with the page
@@ -654,8 +718,8 @@ function AboutScene({ children }: { children: ReactNode }) {
       watch?.disconnect()
       clearScramble()
       offScrambleLanguage()
-      desktop.removeEventListener('change', clearScramble)
-      calm.removeEventListener('change', clearScramble)
+      desktop.removeEventListener('change', stopScramble)
+      calm.removeEventListener('change', stopScramble)
       works?.classList.remove('is-held')
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
