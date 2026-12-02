@@ -103,7 +103,10 @@ export default function SiteMusic() {
           source.start(0, 0.05)
           sourceRef.current = source
         }
-        fadeTo(VOLUME, seconds)
+        const trailerPlaying = Array.from(
+          document.querySelectorAll<HTMLMediaElement>('video, audio'),
+        ).some((media) => !media.paused && !media.ended && !media.muted && media.volume > 0)
+        fadeTo(trailerPlaying ? 0 : VOLUME, seconds)
       } catch {
         setPlaying(false)
       }
@@ -141,6 +144,32 @@ export default function SiteMusic() {
       if (document.hidden) ctx.suspend().catch(() => {})
       else ctx.resume().catch(() => {})
     }
+    /* a trailer (or any other film with its sound on) playing anywhere on
+       the site: the music fades out for it and back in when it stops. A
+       trailer link that opens Vimeo or YouTube in a new tab is covered by
+       the background pause above. */
+    const filmsWithSound = () =>
+      Array.from(document.querySelectorAll<HTMLMediaElement>('video, audio')).some(
+        (media) => !media.paused && !media.ended && !media.muted && media.volume > 0,
+      )
+    let ducked = false
+    let watch = 0
+    const settle = () => {
+      if (!wantRef.current) return
+      const quiet = filmsWithSound()
+      if (quiet === ducked) return
+      ducked = quiet
+      fadeTo(quiet ? 0 : VOLUME, quiet ? 0.6 : 2)
+      /* a trailer window that is closed takes its video away without a
+         pause, so while ducked check every second that it is still there */
+      window.clearInterval(watch)
+      if (quiet) watch = window.setInterval(settle, 1000)
+    }
+    const onMedia = (event: Event) => {
+      if (event.target instanceof HTMLMediaElement) settle()
+    }
+    const mediaEvents = ['play', 'playing', 'pause', 'ended', 'volumechange', 'emptied']
+    mediaEvents.forEach((name) => document.addEventListener(name, onMedia, true))
     window.addEventListener('kss:enter', onEnter)
     window.addEventListener('kss:entered', onEntered)
     document.addEventListener('visibilitychange', onVisibility)
@@ -148,8 +177,10 @@ export default function SiteMusic() {
       window.removeEventListener('kss:enter', onEnter)
       window.removeEventListener('kss:entered', onEntered)
       document.removeEventListener('visibilitychange', onVisibility)
+      mediaEvents.forEach((name) => document.removeEventListener(name, onMedia, true))
+      window.clearInterval(watch)
     }
-  }, [prepare, start])
+  }, [fadeTo, prepare, start])
 
   const toggle = () => {
     if (playing) {
