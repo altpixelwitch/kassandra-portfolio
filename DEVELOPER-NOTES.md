@@ -1,4 +1,4 @@
-# CLAUDE.md: Kassandra Stanley Shostle portfolio
+# Developer notes: Kassandra Stanley Shostle portfolio
 
 Read this whole file before changing anything. It explains what the site is, how it's built, and
 what Kass and Emma (who builds the site) have already decided.
