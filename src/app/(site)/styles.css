@@ -11984,3 +11984,34 @@ html:has(.garden) .site-music {
     background-color: var(--oxblood-bright) !important;
   }
 }
+
+
+/* Consistent oxblood hover feedback for public site links and controls.
+   Keep existing motion, geometry and normal emerald colours unchanged. */
+@media (hover: hover) and (pointer: fine) {
+  :is(main, .legal-footer, .drawer, .cinematic-footer) a:hover,
+  :is(main, .legal-footer, .drawer, .cinematic-footer) a:focus-visible,
+  :is(.site-music, .language-selector__button, .menu-button, .works-page__menu, .drawer__close):hover,
+  :is(.site-music, .language-selector__button, .menu-button, .works-page__menu, .drawer__close):focus-visible,
+  #works .button-row .btn:hover,
+  #poetry .button-row .btn:hover,
+  #festivals .awards-table__more:hover,
+  #news .awards-table__more:hover,
+  .contact-form .btn:hover {
+    color: var(--oxblood-bright);
+  }
+  :is(.menu-button, .works-page__menu):is(:hover, :focus-visible) span,
+  :is(.legal-footer__socials, .drawer__socials) a:is(:hover, :focus-visible) .drawer__social-logo {
+    background-color: var(--oxblood-bright);
+  }
+  .language-selector__button:is(:hover, :focus-visible) .language-selector__code {
+    color: var(--oxblood-bright);
+  }
+  .language-selector__button:is(:hover, :focus-visible) .language-selector__globe {
+    color: var(--oxblood-bright);
+    stroke: currentColor;
+  }
+  .site-music:is(:hover, :focus-visible) {
+    color: var(--oxblood-bright);
+  }
+}
