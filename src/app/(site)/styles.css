@@ -12151,17 +12151,6 @@ html:has(.garden) .site-music {
 }
 
 
-/* Homepage Films: align the title and poster at the same grid start.
-   Keep the existing 10px offset on details below the title. */
-@media (min-width: 900px) and (orientation: landscape) {
-  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__poster {
-    align-self: start;
-  }
-  #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
-    grid-row: 2 / 4;
-    align-self: start;
-  }
-}
 
 
 /* Poetry CTA must follow the full synopsis, even when the 16:9 frame
