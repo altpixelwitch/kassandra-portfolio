@@ -39,6 +39,17 @@ const contentSecurityPolicy = [
 ].join('; ')
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // One public address: send www to the bare domain.
+    return [
+      {
+        has: [{ type: 'host', value: 'www.kassandrastanleyshostle.com' }],
+        destination: 'https://kassandrastanleyshostle.com/:path*',
+        permanent: true,
+        source: '/:path*',
+      },
+    ]
+  },
   async headers() {
     const securityHeaders = [
       { key: 'Content-Security-Policy', value: contentSecurityPolicy },
