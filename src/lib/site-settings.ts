@@ -1,4 +1,4 @@
-export type MakeSiteSettings = {
+export type SiteSettings = {
   title?: string
   description?: string
   language?: string
@@ -15,9 +15,8 @@ export type MakeSiteSettings = {
   accessibility?: { addBypassLinks?: boolean }
 }
 
-// Figma Make's site.json is platform-owned. Standalone deployments use the
-// portfolio defaults in layout.tsx and may set analytics through the CMS.
-export const makeSiteSettings: MakeSiteSettings = {}
+// Optional overrides for the defaults in layout.tsx. Analytics can also be set through the CMS.
+export const siteSettings: SiteSettings = {}
 
 export function sanitizeHtmlAttribute(value: string | undefined): string {
   return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''

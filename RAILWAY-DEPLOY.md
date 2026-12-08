@@ -1,12 +1,12 @@
 # Deploy Kassandra's portfolio and CMS to Railway
 
 This archive contains the complete Next.js website, Payload Admin panel, collection/global schemas,
-security rules, and local upload configuration. It is independent of `@payloadcms/figma` and uses
-Railway PostgreSQL plus a Railway persistent volume.
+security rules, and local upload configuration. It uses Railway PostgreSQL plus a Railway
+persistent volume.
 
 ## What is not inside the ZIP
 
-Figma Cloud database rows, administrator accounts, and uploaded files are hosted data, not source
+Database rows, administrator accounts, and uploaded files are hosted data, not source
 code. They cannot be embedded in this archive. A first Railway deployment therefore starts with an
 empty CMS. Existing content and files must be exported from the source platform and imported into
 Railway separately. Keep the source project available until every migrated record and upload has
@@ -74,7 +74,7 @@ Migrate relationships in dependency order so IDs can be remapped safely:
 8. private media and contact messages only when their privacy/retention requirements permit it
 
 After migration, verify every relationship, draft/published state, slug, image URL, and protected
-file response. Do not copy password hashes or Figma administrator sessions; create Railway
+file response. Do not copy password hashes or old administrator sessions; create Railway
 administrators directly in the new deployment.
 
 ## Backups and operations

@@ -96,7 +96,7 @@ your own wording. Kassandra's name, film titles, and credit names always stay as
 photographs, videos, and artwork.
 
 To have new website wording translated, a developer adds the English sentence and its translations
-to `src/app/(site)/i18n/translations.ts` (see CLAUDE.md).
+to `src/app/(site)/i18n/translations.ts` (see docs/DEVELOPMENT.md).
 
 ## Backup and recovery
 

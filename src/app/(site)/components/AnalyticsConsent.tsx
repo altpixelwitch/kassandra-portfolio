@@ -26,7 +26,7 @@ export default function AnalyticsConsent({ analyticsID }: { analyticsID: string 
             src={`https://www.googletagmanager.com/gtag/js?id=${analyticsID}`}
             strategy="afterInteractive"
           />
-          <Script id="figma-google-analytics" strategy="afterInteractive">
+          <Script id="google-analytics" strategy="afterInteractive">
             {`
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
