@@ -1302,14 +1302,16 @@ export default function HomePageClient({
                         {poem.title}
                       </h3>
                     )}
-                    {poem.synopsis &&
-                      poem.synopsis
-                        .split(/\n\s*\n/)
-                        .map((paragraph, index) => (
-                          <p className={index === 0 ? 'lede' : undefined} key={index}>
-                            {paragraph}
-                          </p>
-                        ))}
+                    <div className="poem__synopsis">
+                      {poem.synopsis &&
+                        poem.synopsis
+                          .split(/\n\s*\n/)
+                          .map((paragraph, index) => (
+                            <p className={index === 0 ? 'lede' : undefined} key={index}>
+                              {paragraph}
+                            </p>
+                          ))}
+                    </div>
                     <div className="button-row poem__actions">
                       <Link className="btn btn--ghost" href="/poetry-writing">
                         Listen to spoken word <Chevron />
