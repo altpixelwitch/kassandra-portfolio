@@ -453,6 +453,9 @@ function PoetryScene({ children }: { children: ReactNode }) {
       films.style.setProperty('--film-poster-half-height', `${filmFrame.offsetHeight / 2}px`)
       const title = filmTitle.getBoundingClientRect()
       const info = filmInfo.getBoundingClientRect()
+      // Relative positioning moves the writing without affecting sticky/grid sizing.
+      const appliedOffset = parseFloat(getComputedStyle(filmInfo).top) || 0
+      films.style.setProperty('--film-copy-offset', `${frame.top - title.top + appliedOffset}px`)
       // Mirror the complete film composition relative to its own section,
       // rather than deriving a separate grid from Poetry's available width.
       const pinWidth = pin.clientWidth
