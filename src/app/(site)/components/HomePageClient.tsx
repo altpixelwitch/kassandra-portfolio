@@ -91,6 +91,12 @@ const ABOUT_KASS = [
   'At the heart of her artistic practice lies a belief in cinema as a means of preserving human complexity, challenging inherited narratives, and giving expression to that which is too often misunderstood or left unspoken.',
 ]
 
+export type HomePoetry = {
+  title: string
+  synopsis: string
+  image: { url: string; alt?: string | null } | null
+}
+
 export type HomeBiography = {
   fullBiography: string
   /* the dashboard's "About me on the home page" (paragraphs split by a blank line) */
@@ -378,6 +384,81 @@ function useBioFit() {
      the right, like the portrait giving way to her words;
    - last, News fades into the dark as the footer rises up over it.
    Phones and reduced motion keep the plain page. */
+/* The Poetry screen after Films (Emmi, 8 Dec). On laptops it is a sideways
+   handover, like Festivals giving way to News: Films holds, then drifts
+   left and fades as Poetry comes in from the right; Poetry holds, then
+   fades as Festivals & Awards rises over it. Elsewhere it is simply the
+   next section. */
+function PoetryScene({ children }: { children: ReactNode }) {
+  const sceneRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const scene = sceneRef.current
+    if (!scene) return
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const before = scene.previousElementSibling
+    const films = before instanceof HTMLElement && before.tagName === 'SECTION' ? before : null
+    // in screens of scroll once the scene reaches the top: the crossfade,
+    // a hold, then the exit as Festivals rises (it starts a screen early)
+    const CROSS = 1
+    const EXIT_START = 1.6
+    const EXIT_LENGTH = 1
+
+    const hold = (on: boolean) => {
+      films?.classList.toggle('is-held', on)
+      films?.classList.toggle('is-going-left', on)
+      if (films) films.style.top = on ? `${Math.min(0, window.innerHeight - films.offsetHeight)}px` : ''
+      if (!on) films?.classList.remove('is-covered')
+    }
+    const place = () => {
+      const vh = window.innerHeight
+      const top = scene.getBoundingClientRect().top
+      const t = -top / vh
+      const cross = Math.min(1, Math.max(0, t / CROSS))
+      const blend = cross * cross * (3 - 2 * cross)
+      const exit = Math.min(1, Math.max(0, (t - EXIT_START) / EXIT_LENGTH))
+      scene.style.setProperty('--poetry-cross', blend.toFixed(4))
+      scene.style.setProperty('--poetry-exit', exit.toFixed(4))
+      films?.style.setProperty('--works-cover', blend.toFixed(4))
+      films?.classList.toggle('is-covered', blend > 0.5)
+      // until it reaches the top its screen is hidden and lets the mouse through
+      scene.classList.toggle('is-waiting', top > 1)
+      scene.classList.toggle('is-gone', exit > 0.6)
+      if (films) films.style.top = `${Math.min(0, vh - films.offsetHeight)}px`
+    }
+    const onScroll = () => place()
+    const setUp = () => {
+      const sideways = wide.matches && !calm.matches
+      scene.classList.toggle('is-sideways', sideways)
+      hold(sideways)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (sideways) {
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll)
+        place()
+      }
+    }
+    setUp()
+    wide.addEventListener('change', setUp)
+    calm.addEventListener('change', setUp)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      hold(false)
+      wide.removeEventListener('change', setUp)
+      calm.removeEventListener('change', setUp)
+    }
+  }, [])
+
+  return (
+    <div ref={sceneRef} className="poetry-scene">
+      <div className="poetry-scene__pin">{children}</div>
+    </div>
+  )
+}
+
 function FestNewsScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
 
@@ -773,6 +854,7 @@ export default function HomePageClient({
   biography,
   contactEmail,
   featuredVideo,
+  poetry = null,
   featuredWork,
   heroImages,
   news,
@@ -782,6 +864,7 @@ export default function HomePageClient({
   biography: HomeBiography
   contactEmail?: string | null
   featuredVideo?: string | null
+  poetry?: HomePoetry | null
   featuredWork: HomeWork | null
   heroImages: string[]
   news: HomeNews[]
@@ -1162,6 +1245,47 @@ export default function HomePageClient({
               )}
             </div>
           </section>
+
+          {/* ---------- Poetry (from the dashboard's Home page) ---------- */}
+          {poetry && (
+            <PoetryScene>
+              <section id="poetry" className="block" aria-label="Poetry">
+                <SectionTitle>Poetry</SectionTitle>
+                <div className={`poem${poetry.image ? '' : ' poem--text'}`}>
+                  <div className="poem__info">
+                    {poetry.title && (
+                      <h3 className="poem__title notranslate" translate="no">
+                        {poetry.title}
+                      </h3>
+                    )}
+                    {poetry.synopsis &&
+                      poetry.synopsis
+                        .split(/\n\s*\n/)
+                        .map((paragraph, index) => (
+                          <p className={index === 0 ? 'lede' : undefined} key={index}>
+                            {paragraph}
+                          </p>
+                        ))}
+                    <div className="button-row poem__actions">
+                      <Link className="btn btn--ghost" href="/poetry-writing">
+                        Poetry &amp; Writing <Chevron />
+                      </Link>
+                    </div>
+                  </div>
+                  {poetry.image && (
+                    <figure className="poem__picture">
+                      <Image
+                        src={poetry.image.url}
+                        alt={poetry.image.alt || ''}
+                        fill
+                        sizes="(min-width: 900px) 45vw, 100vw"
+                      />
+                    </figure>
+                  )}
+                </div>
+              </section>
+            </PoetryScene>
+          )}
 
           <FestNewsScene>
           {/* ---------- Festivals & Awards ---------- */}

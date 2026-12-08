@@ -18,9 +18,19 @@ import type { Writing } from '@/lib/writings'
 
 export const dynamic = 'force-dynamic'
 
+// the picture's path on this site, as on the homepage (page.tsx)
+function sitePath(url: string) {
+  try {
+    const parsed = new URL(url, 'http://local')
+    return parsed.pathname + parsed.search
+  } catch {
+    return url
+  }
+}
+
 function serializeMedia(value: number | string | Media | null | undefined) {
   if (!value || typeof value !== 'object' || !value.url) return null
-  return { alt: value.alt, url: value.url }
+  return { alt: value.alt, url: sitePath(value.url) }
 }
 
 export default async function PreviewPage({
@@ -122,6 +132,20 @@ export default async function PreviewPage({
         <HomePageClient
           biography={biographyData}
           featuredVideo={serializeMedia(homepage.featuredVideo)?.url}
+          poetry={
+            homepage.poetry?.title?.trim() || serializeMedia(homepage.poetry?.image)
+              ? {
+                  title: homepage.poetry?.title?.trim() || '',
+                  synopsis: homepage.poetry?.synopsis?.trim() || '',
+                  image: serializeMedia(homepage.poetry?.image)
+                    ? {
+                        url: serializeMedia(homepage.poetry?.image)!.url,
+                        alt: serializeMedia(homepage.poetry?.image)!.alt,
+                      }
+                    : null,
+                }
+              : null
+          }
           featuredWork={featuredWork}
           heroImages={heroImages}
           news={news}
