@@ -9,19 +9,19 @@ import ScrollLine from './components/ScrollLine'
 import SiteMusic from './components/SiteMusic'
 import SiteLanguage from './components/SiteLanguage'
 import ScrollZoom from './components/ScrollZoom'
-import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
+import { BodyCustomCode, renderHeadCustomCode } from '@/lib/custom-code'
 import { getSiteBasics, getSiteMusicUrl } from '@/lib/content'
 import { SiteBasicsProvider } from './components/SiteBasics'
-import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
+import { siteSettings, sanitizeHtmlAttribute } from '@/lib/site-settings'
 import './styles.css'
 
 const defaultTitle = 'Kassandra Stanley Shostle'
-const title = makeSiteSettings.title ?? defaultTitle
+const title = siteSettings.title ?? defaultTitle
 const description =
-  makeSiteSettings.description ?? 'Filmmaker, poet, performance artist, actor, and writer.'
-const favicon = makeSiteSettings.icons?.icon ?? '/favicon.svg'
-const socialImage = makeSiteSettings.openGraph?.image
-const googleAnalyticsId = sanitizeHtmlAttribute(makeSiteSettings.analytics?.googleAnalyticsId)
+  siteSettings.description ?? 'Filmmaker, poet, performance artist, actor, and writer.'
+const favicon = siteSettings.icons?.icon ?? '/favicon.svg'
+const socialImage = siteSettings.openGraph?.image
+const googleAnalyticsId = sanitizeHtmlAttribute(siteSettings.analytics?.googleAnalyticsId)
 
 /* Lets the dark design reach the screen edges on phones with notches; the
    controls themselves keep clear using safe-area insets in styles.css */
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title,
   description,
-  robots: makeSiteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
+  robots: siteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
   icons: favicon ? { icon: favicon } : undefined,
   openGraph: {
     title,
@@ -59,8 +59,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const musicUrl = await getSiteMusicUrl()
   // her roles line and social links, from the dashboard, for every page
   const siteBasics = await getSiteBasics()
-  const language = sanitizeHtmlAttribute(makeSiteSettings.language) || 'en'
-  const customScripts = makeSiteSettings.customScripts
+  const language = sanitizeHtmlAttribute(siteSettings.language) || 'en'
+  const customScripts = siteSettings.customScripts
 
   return (
     <html lang={language}>
@@ -80,7 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteMusic src={musicUrl} />
           <SiteLanguage />
           <ScrollZoom />
-          <a className="figma-bypass-link" href="#root">
+          <a className="skip-link" href="#root">
             Skip to content
           </a>
           <div id="root" tabIndex={-1}>

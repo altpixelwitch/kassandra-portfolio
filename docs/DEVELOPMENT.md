@@ -1,4 +1,4 @@
-# CLAUDE.md: Kassandra Stanley Shostle portfolio
+# Kassandra Stanley Shostle portfolio
 
 Read this whole file before changing anything. It explains what the site is, how it's built, and
 what Kass and Emma (who builds the site) have already decided.
@@ -15,9 +15,6 @@ add films, writing, news and awards without touching code.
 - **Database:** PostgreSQL on Railway
 - **Hosting:** Railway (build and run). Cloudflare sits in front for the domain.
 - **Uploads:** stored on a Railway volume at `UPLOADS_DIR` (`/app/uploads`)
-- **Origin:** the site was first built in Figma Make and exported. Leftover names (`make-*`,
-  `figma-bypass-link`, `.figma/`) come from that export. Figma is no longer used, so don't try to
-  rebuild anything in Figma.
 
 ## Map of the folders
 
@@ -33,7 +30,6 @@ src/
       films/ news/ poetry-writing/ awards/ about/ contact/   Public pages
       privacy/ cookies/ terms/ copyright/ accessibility/     Legal pages (CMS-backed)
       preview/           Draft preview, admin only
-      make-assets/       Leftover Figma Make favicon/social route
       i18n/              Built-in translator (pageTranslator.ts) and its dictionary
                          (translations.ts). No outside translation service.
     (payload)/           Payload admin and API routes. Generated; don't hand-edit.

@@ -12,7 +12,9 @@ import NewsArticle from '../../components/NewsArticle'
 import WritingArticle from '../../components/WritingArticle'
 import PortfolioHeader from '../../components/PortfolioHeader'
 import ContactPresentation from '../../contact/ContactPresentation'
+import { getPublishedAwards } from '@/lib/content'
 import { getPayloadClient } from '@/lib/payload'
+import { toAwardRow } from '../../components/AwardsTable'
 import type { Media, Work } from '@/payload-types'
 import type { Writing } from '@/lib/writings'
 
@@ -120,6 +122,7 @@ export default async function PreviewPage({
       <>
         <p className="preview-banner preview-banner--fixed">Private draft preview</p>
         <HomePageClient
+          awards={(await getPublishedAwards()).slice(0, 5).map(toAwardRow)}
           biography={biographyData}
           featuredVideo={serializeMedia(homepage.featuredVideo)?.url}
           featuredWork={featuredWork}
