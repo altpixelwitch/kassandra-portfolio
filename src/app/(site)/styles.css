@@ -12206,3 +12206,13 @@ html:has(.garden) .site-music {
     transform: translateY(calc(var(--film-poster-half-height, 0px) + 12px));
   }
 }
+
+
+/* Align film title and all associated copy to the poster's top edge,
+   without changing grid tracks or the independently positioned links. */
+@media (min-width: 900px) and (orientation: landscape) {
+  #works .work__info {
+    position: relative;
+    top: var(--film-copy-offset, 0px);
+  }
+}
