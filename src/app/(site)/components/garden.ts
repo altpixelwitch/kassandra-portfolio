@@ -722,7 +722,7 @@ export function createPainter(
   // On laptops the carpet foliage is painted below every carpet rose.
   // Use a separate layer within the existing vine canvas, without changing
   // the seeded flower arrangement or adding another full-screen canvas.
-  const tuckLeaves = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches
+  const tuckLeaves = window.matchMedia('(min-width: 900px) and (orientation: landscape)').matches
   if (!tuckLeaves) garden.carpet.leaves.forEach((l) =>
     items.push({
       t: l.t,

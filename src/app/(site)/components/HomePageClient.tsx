@@ -265,7 +265,7 @@ function HeroSlideshow({
    Phones keep the plain layout. */
 function useBioFit() {
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 900px)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     const bio = document.getElementById('bio')
     const left = bio?.querySelector<HTMLElement>('.bio-col--first')
     const name = bio?.querySelector<HTMLElement>('.profile__name--logo')
@@ -384,7 +384,7 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     const scene = sceneRef.current
     if (!scene) return
     const footer = document.querySelector<HTMLElement>('.cinematic-footer')
-    const wide = window.matchMedia('(min-width: 900px)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     /* Each handover plays as one timed fade once the scroll passes its
        point (styles.css sets the timing), rather than following every
@@ -464,7 +464,7 @@ function AboutScene({ children }: { children: ReactNode }) {
   useEffect(() => {
     const scene = sceneRef.current
     if (!scene) return
-    const wide = window.matchMedia('(min-width: 900px)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     /* Selected Works holds in place once its end is reached, and About me
        rises over it while it fades back into the dark, the way the
@@ -520,7 +520,7 @@ function AboutScene({ children }: { children: ReactNode }) {
     }
     // Decode the biography in place. Measure the original glyphs before
     // painting so justified lines and hyphenation never reflow into new shapes.
-    const desktop = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
+    const desktop = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     type Glyph = { text: string; x: number; y: number; width: number; order: number; coded: boolean }
     type Layer = {
       paragraph: HTMLElement

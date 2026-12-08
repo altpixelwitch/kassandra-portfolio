@@ -1,6 +1,8 @@
 [build]
 builder = "RAILPACK"
-buildCommand = "DATABASE_URL=\"$DATABASE_PUBLIC_URL\" pnpm payload migrate && DATABASE_URL=\"$DATABASE_PUBLIC_URL\" pnpm build"
+# the saved-data cache is emptied before each build, so pages are never built
+# from an earlier deploy's copy of the dashboard (Emmi, 8 Dec: the old song)
+buildCommand = "rm -rf .next/cache/fetch-cache && DATABASE_URL=\"$DATABASE_PUBLIC_URL\" pnpm payload migrate && DATABASE_URL=\"$DATABASE_PUBLIC_URL\" pnpm build"
 
 [deploy]
 startCommand = "NODE_OPTIONS=--no-deprecation pnpm payload migrate && NODE_OPTIONS=--no-deprecation exec node node_modules/next/dist/bin/next start"
