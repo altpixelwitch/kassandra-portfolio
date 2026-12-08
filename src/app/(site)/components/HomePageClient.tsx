@@ -437,17 +437,44 @@ function PoetryScene({ children }: { children: ReactNode }) {
       scene.classList.toggle('is-gone', exit > 0.6)
       if (films) films.style.top = `${Math.min(0, vh - films.offsetHeight)}px`
     }
+    // Read the actual held film frame, not a second approximation of its grid.
+    const alignPoetry = () => {
+      if (!films || !wide.matches || calm.matches) return
+      const filmHeading = films.querySelector<HTMLElement>('.section-title h2')
+      const filmFrame = films.querySelector<HTMLElement>('.work__poster')
+      const filmTitle = films.querySelector<HTMLElement>('.work__title')
+      const pin = scene.querySelector<HTMLElement>('.poetry-scene__pin')
+      if (!filmHeading || !filmFrame || !filmTitle || !pin) return
+      const origin = films.getBoundingClientRect()
+      const heldTop = Math.min(0, window.innerHeight - films.offsetHeight)
+      const heading = filmHeading.getBoundingClientRect()
+      const frame = filmFrame.getBoundingClientRect()
+      const title = filmTitle.getBoundingClientRect()
+      scene.style.setProperty('--poetry-heading-y', `${heading.top - origin.top + heldTop}px`)
+      scene.style.setProperty('--poetry-frame-y', `${frame.top - origin.top + heldTop}px`)
+      scene.style.setProperty('--poetry-frame-w', `${frame.width}px`)
+      scene.style.setProperty('--poetry-frame-h', `${frame.height}px`)
+      scene.style.setProperty('--poetry-title-y', `${title.top - frame.top}px`)
+    }
+    const observer = new ResizeObserver(alignPoetry)
+    if (films) {
+      observer.observe(films)
+      const frame = films.querySelector('.work__poster')
+      if (frame) observer.observe(frame)
+    }
     const onScroll = () => place()
+    const onResize = () => { place(); alignPoetry() }
     const setUp = () => {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
       hold(sideways)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
       if (sideways) {
         window.addEventListener('scroll', onScroll, { passive: true })
-        window.addEventListener('resize', onScroll)
+        window.addEventListener('resize', onResize)
         place()
+        alignPoetry()
       }
     }
     setUp()
@@ -455,7 +482,8 @@ function PoetryScene({ children }: { children: ReactNode }) {
     calm.addEventListener('change', setUp)
     return () => {
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
+      observer.disconnect()
       hold(false)
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
