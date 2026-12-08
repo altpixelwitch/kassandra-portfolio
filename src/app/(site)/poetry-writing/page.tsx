@@ -4,8 +4,8 @@ import PortfolioHeader from '../components/PortfolioHeader'
 import { getPublishedWritings, writingCategoryOrder, writingYear } from '@/lib/writings'
 
 export const metadata: Metadata = {
-  title: 'Poetry & Writing | Kassandra Stanley Shostle',
-  description: 'Selected poetry, prose, essays and screenwriting by Kassandra Stanley Shostle.',
+  title: 'Poetry | Kassandra Stanley Shostle',
+  description: 'Selected poetry by Kassandra Stanley Shostle.',
 }
 
 export default async function PoetryWritingPage() {
@@ -22,8 +22,8 @@ export default async function PoetryWritingPage() {
     <main className="works-page inner-page writing-page">
       <PortfolioHeader />
       <section className="works-page__intro writing-page__intro">
-        <h1>Poetry &amp; Writing</h1>
-        <span>Selected writing by Kassandra Stanley Shostle</span>
+        <h1>Poetry</h1>
+        <span>Selected poetry by Kassandra Stanley Shostle</span>
       </section>
 
       {groups.length > 0 ? (
@@ -67,8 +67,8 @@ export default async function PoetryWritingPage() {
         </div>
       ) : (
         <div className="works-page__empty">
-          <p>Writing will appear here.</p>
-          <span>No writing has been published yet.</span>
+          <p>Poetry will appear here.</p>
+          <span>No poetry has been published yet.</span>
         </div>
       )}
     </main>
