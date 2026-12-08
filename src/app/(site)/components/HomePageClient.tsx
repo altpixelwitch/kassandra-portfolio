@@ -55,11 +55,12 @@ export type HomeWork = {
    shown. A published film replaces it automatically. */
 /* Shown in the homepage Poetry screen until a picture or title is saved in
    the dashboard (Home page → Poetry on the home page), as the sample film is
-   for Films (Emmi, 8 Dec). It describes the section rather than inventing a
-   poem in Kass's name. */
+   for Films. Temporary fictional title and synopsis requested for layout testing. */
 const SAMPLE_POETRY: HomePoetry = {
-  title: 'Poems by Kassandra',
-  synopsis: 'Her poems and the stories behind them.',
+  title: 'Apart of Me',
+  synopsis: `A spoken-word piece exploring the strange intimacy of becoming unrecognisable to yourself. Apart of Me follows a speaker through memory, desire and emotional aftermath, tracing the parts of the self that are given away, buried or remade in the presence of others. What begins as a meditation on love becomes a study of attachment, separation and the quiet violence of being misunderstood.
+
+Through fractured recollections and intimate imagery, the piece examines the tension between wanting closeness and wanting escape, asking what remains when a person has spent too long divided between who they are and who they have had to become.`,
   image: { url: '/images/kassandra-stanley-shostle-headshot.jpeg', alt: 'Kassandra Stanley Shostle' },
 }
 
