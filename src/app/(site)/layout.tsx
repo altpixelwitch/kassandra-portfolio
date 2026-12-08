@@ -14,6 +14,7 @@ import { getSiteBasics, getSiteMusicUrl } from '@/lib/content'
 import { SiteBasicsProvider } from './components/SiteBasics'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
 import './styles.css'
+import './tablet.css'
 
 const defaultTitle = 'Kassandra Stanley Shostle'
 const title = makeSiteSettings.title ?? defaultTitle
