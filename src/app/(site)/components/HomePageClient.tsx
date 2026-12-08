@@ -59,7 +59,7 @@ export type HomeWork = {
    poem in Kass's name. */
 const SAMPLE_POETRY: HomePoetry = {
   title: 'Poems by Kassandra',
-  synopsis: 'Her poems, and the stories behind them.',
+  synopsis: 'Her poems and the stories behind them.',
   image: { url: '/images/kassandra-stanley-shostle-headshot.jpeg', alt: 'Kassandra Stanley Shostle' },
 }
 
@@ -1269,7 +1269,6 @@ export default function HomePageClient({
                         {poem.title}
                       </h3>
                     )}
-                    {poem.synopsis && <h4 className="label-heading">Synopsis</h4>}
                     {poem.synopsis &&
                       poem.synopsis
                         .split(/\n\s*\n/)
@@ -1280,7 +1279,7 @@ export default function HomePageClient({
                         ))}
                     <div className="button-row poem__actions">
                       <Link className="btn btn--ghost" href="/poetry-writing">
-                        Poetry &amp; Writing <Chevron />
+                        Listen to spoken word <Chevron />
                       </Link>
                     </div>
                   </div>
