@@ -57,10 +57,10 @@ export type HomeWork = {
    the dashboard (Home page → Poetry on the home page), as the sample film is
    for Films. Temporary fictional title and synopsis requested for layout testing. */
 const SAMPLE_POETRY: HomePoetry = {
-  title: 'Apart of Me',
-  synopsis: `A spoken-word piece exploring the strange intimacy of becoming unrecognisable to yourself. Apart of Me follows a speaker through memory, desire and emotional aftermath, tracing the parts of the self that are given away, buried or remade in the presence of others. What begins as a meditation on love becomes a study of attachment, separation and the quiet violence of being misunderstood.
+  title: 'An Apart of Me',
+  synopsis: `A romantic spoken-word piece about the extraordinary intimacy of finding another person in the midst of an ordinary life. An Apart of Me explores the private language that develops between two lovers, the tenderness of being known beyond words, and the longing that survives even when distance separates them. Through recollections of shared evenings, unfinished conversations and the delicate rituals of affection, the speaker considers how love can quietly alter our understanding of ourselves.
 
-Through fractured recollections and intimate imagery, the piece examines the tension between wanting closeness and wanting escape, asking what remains when a person has spent too long divided between who they are and who they have had to become.`,
+Moving between desire and remembrance, the poem reflects on the peculiar ache of carrying someone within you long after their physical presence has gone. It is a meditation on devotion, vulnerability and the possibility that certain encounters leave an imprint that time cannot erase, asking whether two people can ever truly become strangers after having once belonged to each other.`,
   image: { url: '/images/kassandra-stanley-shostle-headshot.jpeg', alt: 'Kassandra Stanley Shostle' },
 }
 
@@ -925,7 +925,11 @@ export default function HomePageClient({
   const heroStills =
     heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
   const film = featuredWork ?? SAMPLE_WORK
-  const poem = poetry ?? SAMPLE_POETRY
+  const poem = {
+    title: poetry?.title && !['Poems by Kassandra', 'Apart of Me'].includes(poetry.title.trim()) ? poetry.title : SAMPLE_POETRY.title,
+    synopsis: poetry?.synopsis && !['Her poems and the stories behind them.', 'Her poems, and the stories behind them.'].includes(poetry.synopsis.trim()) && poetry.title?.trim() !== 'Apart of Me' ? poetry.synopsis : SAMPLE_POETRY.synopsis,
+    image: poetry?.image ?? SAMPLE_POETRY.image,
+  }
   /* About me: Kass's text from the dashboard (About me → "About me on the
      home page"), one paragraph per blank line; her original words until it's
      filled in. The first paragraph is the large one on the left. Sentences
