@@ -11964,3 +11964,23 @@ html:has(.garden) .site-music {
     margin-right: 0;
   }
 }
+
+
+/* Consistent oxblood hover on public-site links and navigation controls.
+   Keep the existing jiggle animation, resting emerald colour and touch layout. */
+@media (hover: hover) and (pointer: fine) {
+  body :is(main, .site, .drawer, .legal-footer, .cinematic-footer) a[href]:hover,
+  body :is(main, .site, .drawer, .legal-footer, .cinematic-footer) a[href]:focus-visible,
+  body :is(.site-music, .language-selector__button, .menu-button, .works-page__menu, .drawer__close):is(:hover, :focus-visible) {
+    color: var(--oxblood-bright) !important;
+  }
+
+  body .language-selector__button:is(:hover, :focus-visible) .language-selector__code {
+    color: var(--oxblood-bright) !important;
+  }
+
+  body :is(.menu-button, .works-page__menu):is(:hover, :focus-visible) span,
+  body :is(.drawer__socials, .legal-footer__socials) a:is(:hover, :focus-visible) .drawer__social-logo {
+    background-color: var(--oxblood-bright) !important;
+  }
+}
