@@ -20,7 +20,7 @@ import { navigateHome } from './homeNavigation'
 const navItems = [
   { label: 'Home', href: '/#home' },
   { label: 'Films', href: '/films' },
-  { label: 'Poetry & Writing', href: '/poetry-writing' },
+  { label: 'Poetry', href: '/poetry-writing' },
   { label: 'Festivals & Awards', href: '/awards' },
   { label: 'News', href: '/news' },
   { label: 'About', href: '/about' },
