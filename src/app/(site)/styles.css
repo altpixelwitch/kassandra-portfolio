@@ -11836,3 +11836,59 @@ html:has(.garden) .site-music {
     padding-top: max(0px, var(--poetry-title-y, 0px));
   }
 }
+
+
+/* Poetry uses the same green glass CTA treatment as Films. */
+#poetry .button-row .btn {
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+  color: var(--emerald-bright);
+  font-size: 12px;
+}
+#poetry .button-row .btn svg {
+  width: 15px;
+  height: 15px;
+}
+#poetry .button-row .btn:hover,
+#poetry .button-row .btn:focus-visible {
+  background: rgb(181 170 153 / 8%);
+  color: var(--emerald-bright);
+  transform: none;
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  #poetry .poem:not(.poem--text) .poem__info {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    align-self: stretch;
+  }
+  .poetry-scene.is-sideways #poetry .poem:not(.poem--text) .poem__info {
+    height: var(--poetry-frame-h, auto);
+  }
+  #poetry .poem:not(.poem--text) .poem__actions {
+    margin-top: auto;
+    padding-top: 12px;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  #poetry .poem__info p {
+    max-width: none;
+  }
+}
+@media (max-width: 899px), (orientation: portrait) {
+  #poetry .button-row .btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  #poetry .button-row .btn svg {
+    width: 13px;
+    height: 13px;
+  }
+}
