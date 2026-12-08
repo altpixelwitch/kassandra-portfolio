@@ -582,7 +582,7 @@ export interface WritingFile {
   focalY?: number | null;
 }
 /**
- * Your spoken word videos, shown on the Poetry page. Drag the rows to change their order.
+ * Upload a video, give it a title and a synopsis, and press Save. It goes straight onto the Poetry page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "spoken-word".
@@ -595,6 +595,7 @@ export interface SpokenWord {
    */
   video: number | Media;
   title: string;
+  synopsis?: string | null;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -974,6 +975,7 @@ export interface SpokenWordSelect<T extends boolean = true> {
   _order?: T;
   video?: T;
   title?: T;
+  synopsis?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
