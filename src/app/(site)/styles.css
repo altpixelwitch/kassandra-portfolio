@@ -12162,3 +12162,26 @@ html:has(.garden) .site-music {
     align-self: start;
   }
 }
+
+
+/* Poetry CTA must follow the full synopsis, even when the 16:9 frame
+   is shorter than the text. Keep the picture dimensions independent. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry .poem:not(.poem--text) .poem__info {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: var(--poetry-frame-h, 0px);
+    align-self: start;
+  }
+  #poetry .poem:not(.poem--text) .poem__synopsis {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  #poetry .poem:not(.poem--text) .poem__actions {
+    position: static;
+    align-self: stretch;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+}
