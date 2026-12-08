@@ -53,6 +53,16 @@ export type HomeWork = {
    Films section shows this film (title, year, running time, credits and
    synopsis word for word as Emma gave them), so the whole layout can be
    shown. A published film replaces it automatically. */
+/* Shown in the homepage Poetry screen until a picture or title is saved in
+   the dashboard (Home page → Poetry on the home page), as the sample film is
+   for Films (Emmi, 8 Dec). It describes the section rather than inventing a
+   poem in Kass's name. */
+const SAMPLE_POETRY: HomePoetry = {
+  title: 'Poems by Kassandra',
+  synopsis: 'Her poems, and the stories behind them.',
+  image: { url: '/images/kassandra-stanley-shostle-headshot.jpeg', alt: 'Kassandra Stanley Shostle' },
+}
+
 const SAMPLE_WORK: HomeWork = {
   slug: null,
   title: 'Vamp Ink',
@@ -886,6 +896,7 @@ export default function HomePageClient({
   const heroStills =
     heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
   const film = featuredWork ?? SAMPLE_WORK
+  const poem = poetry ?? SAMPLE_POETRY
   /* About me: Kass's text from the dashboard (About me → "About me on the
      home page"), one paragraph per blank line; her original words until it's
      filled in. The first paragraph is the large one on the left. Sentences
@@ -1247,20 +1258,20 @@ export default function HomePageClient({
           </section>
 
           {/* ---------- Poetry (from the dashboard's Home page) ---------- */}
-          {poetry && (
+          {poem && (
             <PoetryScene>
               <section id="poetry" className="block" aria-label="Poetry">
                 <SectionTitle>Poetry</SectionTitle>
-                <div className={`poem${poetry.image ? '' : ' poem--text'}`}>
+                <div className={`poem${poem.image ? '' : ' poem--text'}`}>
                   <div className="poem__info">
-                    {poetry.title && (
+                    {poem.title && (
                       <h3 className="poem__title notranslate" translate="no">
-                        {poetry.title}
+                        {poem.title}
                       </h3>
                     )}
-                    {poetry.synopsis && <h4 className="label-heading">Synopsis</h4>}
-                    {poetry.synopsis &&
-                      poetry.synopsis
+                    {poem.synopsis && <h4 className="label-heading">Synopsis</h4>}
+                    {poem.synopsis &&
+                      poem.synopsis
                         .split(/\n\s*\n/)
                         .map((paragraph, index) => (
                           <p className={index === 0 ? 'lede' : undefined} key={index}>
@@ -1273,11 +1284,11 @@ export default function HomePageClient({
                       </Link>
                     </div>
                   </div>
-                  {poetry.image && (
+                  {poem.image && (
                     <figure className="poem__picture">
                       <Image
-                        src={poetry.image.url}
-                        alt={poetry.image.alt || ''}
+                        src={poem.image.url}
+                        alt={poem.image.alt || ''}
                         fill
                         sizes="(min-width: 900px) 45vw, 100vw"
                       />
