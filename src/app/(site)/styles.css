@@ -11808,3 +11808,31 @@ html:has(.garden) .site-music {
     padding-top: 0;
   }
 }
+
+
+/* Use measured Films geometry during the desktop Poetry handover. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry {
+    padding-top: var(--poetry-heading-y, calc(var(--title-top) - 30px));
+  }
+  .poetry-scene.is-sideways #poetry > .section-title {
+    margin-bottom: 0;
+    height: 0;
+    overflow: visible;
+  }
+  .poetry-scene.is-sideways #poetry > .section-title h2 {
+    font-size: clamp(60px, 6.5vw, 100px);
+  }
+  .poetry-scene.is-sideways #poetry .poem {
+    margin-top: calc(var(--poetry-frame-y, 220px) - var(--poetry-heading-y, calc(var(--title-top) - 30px)));
+  }
+  .poetry-scene.is-sideways #poetry .poem__picture {
+    width: var(--poetry-frame-w, calc(100% - 42px));
+    height: var(--poetry-frame-h, auto);
+    max-width: none;
+    aspect-ratio: 16 / 11;
+  }
+  .poetry-scene.is-sideways #poetry .poem__info {
+    padding-top: max(0px, var(--poetry-title-y, 0px));
+  }
+}
