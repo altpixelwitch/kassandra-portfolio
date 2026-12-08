@@ -12052,3 +12052,73 @@ html:has(.garden) .site-music {
     margin-bottom: 30px;
   }
 }
+
+/* ---------- Spoken word videos (Poetry page) ----------
+   Kass's videos are Instagram reels, so each frame is upright 9:16. Three
+   across on the laptop and sideways iPad, two on the upright iPad, one on a
+   phone (never taller than the screen). */
+.spoken-word {
+  max-width: 900px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+}
+
+.spoken-word__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 40px) clamp(18px, 2.4vw, 32px);
+  margin: 0;
+  padding: clamp(22px, 2.4vw, 30px) 0 0;
+  list-style: none;
+}
+
+.spoken-word__item {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.spoken-word__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: #030303;
+}
+
+.spoken-word__title {
+  margin: 6px 0 0;
+  color: var(--bone);
+  font-family: var(--name);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.spoken-word__about {
+  margin: 0;
+  color: var(--bone-dim);
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+@media (max-width: 899px), (orientation: portrait) {
+  .spoken-word__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .spoken-word__list {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .spoken-word__item {
+    width: min(100%, calc(78svh * 9 / 16));
+  }
+}

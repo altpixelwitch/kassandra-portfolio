@@ -17,6 +17,7 @@ import { Tags } from './collections/Tags'
 import { Works } from './collections/Works'
 import { WritingFiles } from './collections/WritingFiles'
 import { Writings } from './collections/Writings'
+import { SpokenWord } from './collections/SpokenWord'
 import { Biography } from './globals/Biography'
 import { ContactSettings } from './globals/ContactSettings'
 import { Homepage } from './globals/Homepage'
@@ -115,6 +116,7 @@ export default buildConfig({
   collections: [
     Works,
     Writings,
+    SpokenWord,
     Awards,
     News,
     Media,
