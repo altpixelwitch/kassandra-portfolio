@@ -444,13 +444,25 @@ function PoetryScene({ children }: { children: ReactNode }) {
       const filmHeading = films.querySelector<HTMLElement>('.section-title h2')
       const filmFrame = films.querySelector<HTMLElement>('.work__poster')
       const filmTitle = films.querySelector<HTMLElement>('.work__title')
+      const filmInfo = films.querySelector<HTMLElement>('.work__info')
       const pin = scene.querySelector<HTMLElement>('.poetry-scene__pin')
-      if (!filmHeading || !filmFrame || !filmTitle || !pin) return
+      if (!filmHeading || !filmFrame || !filmTitle || !filmInfo || !pin) return
       const origin = films.getBoundingClientRect()
       const heldTop = Math.min(0, window.innerHeight - films.offsetHeight)
       const heading = filmHeading.getBoundingClientRect()
       const frame = filmFrame.getBoundingClientRect()
       const title = filmTitle.getBoundingClientRect()
+      const info = filmInfo.getBoundingClientRect()
+      // Mirror the complete film composition relative to its own section,
+      // rather than deriving a separate grid from Poetry's available width.
+      const pinWidth = pin.clientWidth
+      const sectionLeft = (pinWidth - origin.width) / 2
+      const frameLeft = sectionLeft + frame.left - origin.left
+      const infoRight = sectionLeft + info.right - origin.left
+      scene.style.setProperty('--poetry-left', `${Math.max(0, pinWidth - infoRight)}px`)
+      scene.style.setProperty('--poetry-right', `${Math.max(0, frameLeft)}px`)
+      scene.style.setProperty('--poetry-info-w', `${info.width}px`)
+      scene.style.setProperty('--poetry-gap', `${Math.max(0, info.left - frame.right)}px`)
       scene.style.setProperty('--poetry-heading-y', `${heading.top - origin.top + heldTop}px`)
       scene.style.setProperty('--poetry-frame-y', `${frame.top - origin.top + heldTop}px`)
       scene.style.setProperty('--poetry-frame-w', `${frame.width}px`)
