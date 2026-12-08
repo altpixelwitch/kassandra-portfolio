@@ -266,6 +266,7 @@ function HeroSlideshow({
 function useBioFit() {
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 900px)')
+    const tablet = window.matchMedia('(min-device-width: 700px) and (min-device-height: 700px) and (max-device-width: 1400px) and (max-device-height: 1400px) and (any-pointer: coarse)')
     const bio = document.getElementById('bio')
     const left = bio?.querySelector<HTMLElement>('.bio-col--first')
     const name = bio?.querySelector<HTMLElement>('.profile__name--logo')
@@ -312,7 +313,7 @@ function useBioFit() {
       name.style.fontSize = ''
       name.style.marginTop = ''
       const paragraphs = right.querySelectorAll<HTMLElement>('p')
-      if (!wide.matches || paragraphs.length < 2) return
+      if (!wide.matches || tablet.matches || paragraphs.length < 2) return
       const start = paragraphs[1]
       const end = paragraphs[paragraphs.length - 1]
       const place = (size: number) => {
@@ -385,6 +386,7 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     if (!scene) return
     const footer = document.querySelector<HTMLElement>('.cinematic-footer')
     const wide = window.matchMedia('(min-width: 900px)')
+    const tablet = window.matchMedia('(min-device-width: 700px) and (min-device-height: 700px) and (max-device-width: 1400px) and (max-device-height: 1400px) and (any-pointer: coarse)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     /* Each handover plays as one timed fade once the scroll passes its
        point (styles.css sets the timing), rather than following every
@@ -421,7 +423,7 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     }
     const onScroll = () => place()
     const setUp = () => {
-      const sideways = wide.matches && !calm.matches
+      const sideways = wide.matches && !tablet.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
       footer?.classList.toggle('is-rising', sideways)
       window.removeEventListener('scroll', onScroll)
@@ -465,6 +467,7 @@ function AboutScene({ children }: { children: ReactNode }) {
     const scene = sceneRef.current
     if (!scene) return
     const wide = window.matchMedia('(min-width: 900px)')
+    const tablet = window.matchMedia('(min-device-width: 700px) and (min-device-height: 700px) and (max-device-width: 1400px) and (max-device-height: 1400px) and (any-pointer: coarse)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     /* Selected Works holds in place once its end is reached, and About me
        rises over it while it fades back into the dark, the way the
@@ -697,7 +700,7 @@ function AboutScene({ children }: { children: ReactNode }) {
     // the words change height with the fonts arriving and with the language
     const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => onResize())
     const setUp = () => {
-      const sideways = wide.matches && !calm.matches
+      const sideways = wide.matches && !tablet.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
       works?.classList.toggle('is-held', sideways)
       if (!sideways && works) works.style.top = ''
