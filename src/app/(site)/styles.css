@@ -12028,3 +12028,19 @@ html:has(.garden) .site-music {
     top: 10px;
   }
 }
+
+
+/* Laptop footer: align both headings with the start of their social columns. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .cinematic-footer__credits .cinematic-footer__elsewhere-heading {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(14px, 3vw, 45px);
+    justify-content: stretch;
+    text-align: left;
+  }
+  .cinematic-footer__credits .cinematic-footer__elsewhere-heading > span {
+    text-align: left;
+    margin: 0;
+  }
+}
