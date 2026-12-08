@@ -12126,3 +12126,15 @@ html:has(.garden) .site-music {
     width: min(100%, calc(78svh * 9 / 16));
   }
 }
+
+
+/* Laptop Poetry: soften the frame halo and centre the copy in the
+   available area above the existing, independently anchored CTA. */
+@media (min-width: 900px) and (orientation: landscape) {
+  #poetry .poem__picture {
+    box-shadow: 0 0 0 1px rgb(163 40 58 / 22%), 0 12px 48px rgb(163 40 58 / 20%), 0 24px 90px rgb(122 24 38 / 22%);
+  }
+  #poetry .poem:not(.poem--text) .poem__info {
+    padding-top: calc(max(0px, var(--poetry-title-y, 0px)) + 24px);
+  }
+}
