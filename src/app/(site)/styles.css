@@ -11929,3 +11929,24 @@ html:has(.garden) .site-music {
     justify-content: center;
   }
 }
+
+/* Prevent the grid's intrinsic aspect ratio or content from enlarging the
+   measured Poetry frame. Both dimensions are the actual Films border box. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry .poem:not(.poem--text) {
+    grid-template-columns: minmax(0, 1fr) var(--poetry-frame-w, 52%);
+    grid-template-rows: var(--poetry-frame-h, auto);
+    align-items: start;
+  }
+  .poetry-scene.is-sideways #poetry .poem__picture {
+    box-sizing: border-box;
+    width: var(--poetry-frame-w, 100%);
+    min-width: 0;
+    max-width: var(--poetry-frame-w, 100%);
+    height: var(--poetry-frame-h, auto);
+    min-height: 0;
+    max-height: var(--poetry-frame-h, none);
+    aspect-ratio: auto;
+    align-self: start;
+  }
+}
