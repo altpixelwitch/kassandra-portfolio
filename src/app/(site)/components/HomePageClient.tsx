@@ -59,7 +59,8 @@ export type HomeWork = {
 const SAMPLE_POETRY: HomePoetry = {
   title: 'Apart of Me',
   synopsis: `Apart of Me is an intimate meditation on the loss of a soulmate and the kind of love that endures beyond separation. Through the ache of absence and the tenderness of remembrance, the speaker reflects on a connection so profound that losing the person does not mean losing the love. The poem explores what it means to carry someone within you long after they have gone, finding traces of their existence in the ordinary details of life, and accepting that some loves become inseparable from who we are, remaining a part of us even when we can no longer share our lives with them.`,
-  image: { url: '/images/kassandra-stanley-shostle-headshot.jpeg', alt: 'Kassandra Stanley Shostle' },
+  /* Emmi's still for the poem (8 Dec) */
+  image: { url: '/images/apart-of-me-poetry.avif', alt: 'Kassandra Stanley Shostle: A part of me will always miss you, a part of you will always know.' },
 }
 
 const SAMPLE_WORK: HomeWork = {
