@@ -1,0 +1,51 @@
+/* Tablet-only public portfolio. Device dimensions keep this stable when
+   rotating an iPad or collapsing Safari's toolbar; phones and non-touch
+   laptops do not enter this media query. */
+@media (min-device-width: 700px) and (min-device-height: 700px) and (max-device-width: 1400px) and (max-device-height: 1400px) and (any-pointer: coarse) {
+  .garden .garden__inner { --entrance-logo-w: min(85vw, 46svh, 650px); }
+  .garden .garden__enter { font-size: 28px; }
+  .site-music { top: max(14px, env(safe-area-inset-top, 0px)); bottom: auto; left: 50%; transform: translateX(-50%); }
+  .garden .garden__plants { filter: brightness(.70) saturate(1.12); opacity: 1; }
+  .site > #home.hero { position: relative; height: auto; min-height: 0; padding: 76px 5vw 36px; }
+  .hero .hero__frame { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 32px; }
+  .hero .hero__content .hero__name.kass-logo { position: absolute; inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(42px, 7vw, 100px); width: max-content; max-width: 90%; margin: 0; }
+  .hero .hero__content .hero__roles { max-width: 90%; text-align: center; white-space: normal; }
+  .site main > #works:has(.work) { display: block; position: relative; inset: auto; width: 100%; height: auto; min-height: 0; max-width: 1100px; padding: 40px 0 52px; margin: 0 auto; transform: none; opacity: 1; }
+  .site main > #works:has(.work) > .section-title { position: static; width: 100%; margin: 0 0 32px; transform: none; translate: none; text-align: center; }
+  .site main #works:has(.work) > .panel { display: block; padding: 0; }
+  .site main #works:has(.work) .work { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: auto auto; gap: 20px 32px; align-items: start; }
+  .site main #works:has(.work) .work__poster { grid-column: 1; grid-row: 1; width: 100%; max-width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 11; margin: 0; align-self: start; translate: none; }
+  .site main #works:has(.work) .work__info { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; translate: none; padding: 0; }
+  .site main #works:has(.work) .work__info .lede,
+  .site main #works:has(.work) .work__info .lede + p,
+  .site main #works:has(.work) .credits dd { font-family: var(--body); font-size: 16px; line-height: 1.55; hyphens: none; text-align: left; }
+  .site main #works:has(.work) .work__actions { grid-column: 2; grid-row: 2; width: 100%; margin: 0; justify-content: flex-start; translate: none; }
+  .site main .about-scene, .site main .fest-scene { height: auto; min-height: 0; margin: 0; }
+  .site main .about-scene__pin, .site main .fest-scene__pin,
+  .site main .about-scene__track, .site main .fest-scene__track { position: relative; width: 100%; height: auto; margin: 0; overflow: visible; }
+  .site main .about-scene #profile, .site main .about-scene #bio,
+  .site main .fest-scene #festivals, .site main .fest-scene #news { position: relative; inset: auto; width: 100%; max-width: 1100px; height: auto; min-height: 0; margin: 0 auto; padding: 52px 0; opacity: 1; transform: none; clip-path: none; }
+  .site main #profile .section-title { position: static; margin: 0 0 24px; }
+  .site main #profile .profile--portrait .profile__photo { width: min(48vw, 440px); }
+  .site main #bio .profile--bio { display: grid; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto auto; gap: 20px 36px; }
+  .site main #bio .profile--bio .profile__name--logo.kass-logo { grid-column: 1 / -1; grid-row: 1; justify-self: center; align-self: center; width: max-content; max-width: 100%; margin: 0 auto; font-size: clamp(44px, 7vw, 86px); }
+  .site main #bio .profile--bio .bio-col--first { grid-column: 1; grid-row: 2; position: relative; margin: 0; }
+  .site main #bio .profile--bio .bio-col--second { grid-column: 2; grid-row: 2; margin: 0; }
+  .site main #bio .profile--bio .bio-col p.bio-place { position: static; margin: 0 0 16px; }
+  .site main #bio .profile--bio .bio-col p:not(.bio-place) { font-size: 17px; line-height: 1.65; text-align: left; hyphens: none; }
+  .site main #bio .profile--bio .bio-col p.bio-lede { font-size: 19px; }
+  .site main #works .section-title h2, .site main #profile .section-title h2,
+  .site main .fest-scene .section-title h2 { font-family: var(--name); font-size: clamp(42px, 6.5vw, 76px); line-height: 1.1; white-space: normal; }
+  body:has(.cinematic-footer) .cinematic-footer { min-height: 0; height: auto; margin-top: 40px; padding-top: 48px; }
+  body:has(.cinematic-footer) .cinematic-footer .cinematic-footer__scene { flex: none; padding-block: 36px; gap: 24px; }
+  body:has(.cinematic-footer) .cinematic-footer .cinematic-footer__illustration { min-height: 0; }
+  body:has(.cinematic-footer) .cinematic-footer .cinematic-footer__crest { width: min(30vw, 320px); }
+  .scroll-line--across { display: none; }
+}
+@media (min-device-width: 700px) and (min-device-height: 700px) and (max-device-width: 1400px) and (max-device-height: 1400px) and (any-pointer: coarse) and (orientation: portrait) {
+  .hero .hero__frame { aspect-ratio: 4 / 5; max-height: 76svh; }
+  .site main > #works:has(.work) .work { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto; }
+  .site main #works:has(.work) .work__poster { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 9; }
+  .site main #works:has(.work) .work__info { grid-column: 1; grid-row: 2; }
+  .site main #works:has(.work) .work__actions { grid-column: 1; grid-row: 3; justify-content: center; }
+}
