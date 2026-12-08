@@ -4,6 +4,7 @@ import * as migration_20261202_080000_homepage_about from './20261202_080000_hom
 import * as migration_20261202_090000_site_music from './20261202_090000_site_music';
 import * as migration_20261202_100000_music_based_in from './20261202_100000_music_based_in';
 import * as migration_20261208_170000_publish_site_music from './20261208_170000_publish_site_music';
+import * as migration_20261208_174500_create_live_music_record from './20261208_174500_create_live_music_record';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261208_170000_publish_site_music.up,
     down: migration_20261208_170000_publish_site_music.down,
     name: '20261208_170000_publish_site_music'
+  },
+  {
+    up: migration_20261208_174500_create_live_music_record.up,
+    down: migration_20261208_174500_create_live_music_record.down,
+    name: '20261208_174500_create_live_music_record'
   },
 ];
