@@ -1232,13 +1232,17 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * The music that plays on your website. Upload an MP3, then press Save.
+ * The film behind your name on the first screen, and the music that plays across the website. Change either, then press Save.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".
  */
 export interface Homepage {
   id: number;
+  /**
+   * The film that loops behind your name when the website opens. Upload an MP4 (no sound needed; it plays silently). Remove it to go back to the montage.
+   */
+  featuredVideo?: (number | null) | Media;
   /**
    * Click Upload and choose an MP3. It plays on a loop on your website. Remove it to go back to the music the site has now.
    */
@@ -1247,10 +1251,6 @@ export interface Homepage {
    * Choose a film to feature on the home page.
    */
   featuredFilm?: (number | null) | Work;
-  /**
-   * Upload or choose the video shown in the main presentation. Optional.
-   */
-  featuredVideo?: (number | null) | Media;
   /**
    * Optional supporting copy for the featured film.
    */
@@ -1276,7 +1276,7 @@ export interface Homepage {
   createdAt?: string | null;
 }
 /**
- * Update your biography and the photograph inside the gold frame.
+ * Your photo in the gold frame, your words, what you do, and the questions on the About page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "biography".
@@ -1295,13 +1295,16 @@ export interface Biography {
    * The words about you on the home page. Leave an empty line between paragraphs. The first paragraph is the big one on the left.
    */
   homepageAbout?: string | null;
+  /**
+   * The line under your name and in the menu. Leave it empty to keep “Filmmaker · Poet · Performance Artist · Actor · Writer”. If you change it, it shows in English in the other languages.
+   */
   roles?: string | null;
   shortBiography?: string | null;
   fullBiography?: string | null;
   aboutStandfirst?: string | null;
   aboutOpening?: string | null;
   /**
-   * Each one is a question with its answer, shown on the About page in this order. Change the words, drag to reorder, or add and remove questions.
+   * Each one is a question with its answer, shown on the About page in this order. Click a question to open it. Change the words, drag to reorder, or add and remove questions.
    */
   aboutChapters?:
     | {
@@ -1325,7 +1328,7 @@ export interface Biography {
   createdAt?: string | null;
 }
 /**
- * Choose which professional contact methods appear on the website.
+ * Your email, telephone, the message form and your social links.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact-settings".
@@ -1344,6 +1347,16 @@ export interface ContactSetting {
    * Messages are stored privately in the Messages section.
    */
   allowForm?: boolean | null;
+  /**
+   * The little icons in the menu and at the bottom of every page. Drag to change the order, or remove one to hide it.
+   */
+  socialLinks?:
+    | {
+        platform: 'imdb' | 'vimeo' | 'youtube' | 'instagram' | 'letterboxd' | 'stage32' | 'x';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Messages receive a review-by date based on this period. Deletion remains a deliberate administrator action.
    */
@@ -1393,9 +1406,9 @@ export interface WebsiteSetting {
  * via the `definition` "homepage_select".
  */
 export interface HomepageSelect<T extends boolean = true> {
+  featuredVideo?: T;
   music?: T;
   featuredFilm?: T;
-  featuredVideo?: T;
   supportingText?: T;
   heroImages?:
     | T
@@ -1449,6 +1462,13 @@ export interface ContactSettingsSelect<T extends boolean = true> {
   telephone?: T;
   showTelephone?: T;
   allowForm?: T;
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
   messageRetentionDays?: T;
   createdBy?: T;
   updatedBy?: T;

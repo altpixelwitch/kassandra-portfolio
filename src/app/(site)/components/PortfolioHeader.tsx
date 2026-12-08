@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import KassandraLogo from './KassandraLogo'
 import LanguageSelector from './LanguageSelector'
 import SocialLinks from './SocialLinks'
+import { useRoles } from './SiteBasics'
 import { navigateHome } from './homeNavigation'
 
 const navigationItems = [
@@ -24,6 +25,7 @@ export default function PortfolioHeader({
   backHref?: string
   backLabel?: string
 }) {
+  const roles = useRoles()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -121,7 +123,7 @@ export default function PortfolioHeader({
         >
           <div className="drawer__top">
             <KassandraLogo className="drawer__name" />
-            <p className="drawer__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
+            <p className="drawer__roles">{roles}</p>
             <button
               ref={closeButtonRef}
               aria-label="Close navigation"

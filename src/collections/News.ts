@@ -9,9 +9,9 @@ const revalidateNews = ({
   doc?: { slug?: null | string }
   previousDoc?: { slug?: null | string }
 }) => {
-  revalidateTag('news-list', 'max')
-  if (previousDoc?.slug) revalidateTag(`news:${previousDoc.slug}`, 'max')
-  if (doc?.slug) revalidateTag(`news:${doc.slug}`, 'max')
+  revalidateTag('news-list', { expire: 0 })
+  if (previousDoc?.slug) revalidateTag(`news:${previousDoc.slug}`, { expire: 0 })
+  if (doc?.slug) revalidateTag(`news:${doc.slug}`, { expire: 0 })
 }
 
 export const News: CollectionConfig = {

@@ -9,8 +9,8 @@ const revalidateLegalPage = ({
   doc?: { pageType?: null | string }
   previousDoc?: { pageType?: null | string }
 }) => {
-  if (previousDoc?.pageType) revalidateTag(`legal:${previousDoc.pageType}`, 'max')
-  if (doc?.pageType) revalidateTag(`legal:${doc.pageType}`, 'max')
+  if (previousDoc?.pageType) revalidateTag(`legal:${previousDoc.pageType}`, { expire: 0 })
+  if (doc?.pageType) revalidateTag(`legal:${doc.pageType}`, { expire: 0 })
 }
 
 export const LegalPages: CollectionConfig = {

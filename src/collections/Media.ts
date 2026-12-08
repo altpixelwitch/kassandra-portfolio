@@ -49,14 +49,14 @@ export const Media: CollectionConfig = {
   hooks: {
     afterChange: [
       () => {
-        revalidateTag('works-list', 'max')
-        revalidateTag('writings-list', 'max')
+        revalidateTag('works-list', { expire: 0 })
+        revalidateTag('writings-list', { expire: 0 })
       },
     ],
     afterDelete: [
       () => {
-        revalidateTag('works-list', 'max')
-        revalidateTag('writings-list', 'max')
+        revalidateTag('works-list', { expire: 0 })
+        revalidateTag('writings-list', { expire: 0 })
       },
     ],
     beforeValidate: [validateUploadSize(500 * 1024 * 1024)],

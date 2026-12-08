@@ -69,9 +69,9 @@ export default buildConfig({
     }
   },
   admin: {
-    /* always the light, warm "paper" look designed for Kass, whatever her
-       computer's dark mode says (custom.css) */
-    theme: 'light',
+    /* always dark, in the website's own colours (custom.css), whatever her
+       computer's setting says */
+    theme: 'dark',
     user: Admins.slug,
     constrainWidth: true,
     components: {
@@ -85,7 +85,8 @@ export default buildConfig({
     },
     dashboard: {
       widgets: [],
-      defaultLayout: [{ widgetSlug: 'activity', width: 'full' }],
+      // no "Recently viewed" box: the tiles above are the whole first page
+      defaultLayout: [],
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -94,6 +95,10 @@ export default buildConfig({
   cors: [publicURL],
   csrf: [publicURL],
   db: postgresAdapter({
+    /* migrations only, in development too: the live site runs migrations, so
+       a local copy that quietly "pushed" its own schema would hide a missing
+       or broken migration until it reached Railway */
+    push: false,
     pool: {
       connectionString: requireEnvironmentVariable('DATABASE_URL'),
     },

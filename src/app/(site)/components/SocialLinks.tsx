@@ -1,23 +1,14 @@
+'use client'
+
 import Link from 'next/link'
 
-export type SocialName = 'imdb' | 'vimeo' | 'youtube' | 'instagram' | 'letterboxd' | 'stage32' | 'x'
+import { useSocialLinks } from './SiteBasics'
 
-/* Recovered from the original portfolio and kept in one place so the menu,
-   lower navigation and homepage footer can never drift apart again. */
-export const socialLinks: {
-  href: string
-  label: string
-  name: SocialName
-}[] = [
-  { name: 'imdb', label: 'IMDb', href: 'https://www.imdb.com/name/nm2998964' },
-  { name: 'vimeo', label: 'Vimeo', href: 'https://vimeo.com/kassandrastanley' },
-  { name: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@KassandraStanley' },
-  { name: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/rolemodelkass' },
-  { name: 'letterboxd', label: 'Letterboxd', href: 'https://letterboxd.com/auteur_kass' },
-  { name: 'stage32', label: 'Stage 32', href: 'https://www.stage32.com/profile/kassandrastanley' },
-  { name: 'x', label: 'X', href: 'https://x.com/KristinaCoolish' },
-]
+export type { SocialName } from './SiteBasics'
 
+/* The social icons, from the dashboard (Contact › Social links) through
+   SiteBasics, kept in one place so the menu, lower navigation and footers
+   can never drift apart. */
 export default function SocialLinks({
   className,
   includeMessage = false,
@@ -27,6 +18,7 @@ export default function SocialLinks({
   includeMessage?: boolean
   label?: string
 }) {
+  const socialLinks = useSocialLinks()
   return (
     <nav aria-label={label} className={className}>
       {socialLinks.map((link) => (

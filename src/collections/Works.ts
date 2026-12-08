@@ -17,10 +17,10 @@ const revalidateWorks = ({
   doc?: { slug?: null | string }
   previousDoc?: { slug?: null | string }
 }) => {
-  revalidateTag('works-list', 'max')
-  revalidateTag('homepage', 'max')
-  if (previousDoc?.slug) revalidateTag(`work:${previousDoc.slug}`, 'max')
-  if (doc?.slug) revalidateTag(`work:${doc.slug}`, 'max')
+  revalidateTag('works-list', { expire: 0 })
+  revalidateTag('homepage', { expire: 0 })
+  if (previousDoc?.slug) revalidateTag(`work:${previousDoc.slug}`, { expire: 0 })
+  if (doc?.slug) revalidateTag(`work:${doc.slug}`, { expire: 0 })
 }
 
 export const Works: CollectionConfig = {
