@@ -1,11 +1,16 @@
 /* ==========================================================================
-   Kass's dashboard: a warm, light "paper" look (Emma: simple enough for a
-   beginner, colourful but done properly). Always light (payload.config.ts
-   sets theme: 'light'). Each kind of thing has one soft colour, used the
-   same way in the side menu and on the first page:
-     films rose · writing lilac · awards gold · news sage · about peach ·
-     contact sky · messages green.
-   Fonts are the site's own self-hosted files (no outside font services).
+   Kass's dashboard, in the website's own look (Emmi, 8 Dec: "match the
+   website… shit hot but also condensed and less confusing").
+
+   The same three colours as the site and nothing else: ink black (#030303),
+   oxblood for the one strong action and anything chosen, emerald for focus
+   and "saved", with bone lettering. Candelabra (her licensed webfont, served
+   from this site) for the big titles, Inter for everything you read or type.
+   Always dark (payload.config.ts sets theme: 'dark').
+
+   Payload 4 builds every colour from named tokens (--color-bg, --color-text,
+   --color-border-*, --field-color-*), so setting those here recolours the
+   whole dashboard, including parts this file never names.
    ========================================================================== */
 
 @font-face {
@@ -16,549 +21,316 @@
 }
 
 @font-face {
+  font-family: 'Kass Candelabra';
+  src:
+    url('/fonts/Candelabra.woff2') format('woff2'),
+    url('/fonts/Candelabra.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Kass Cormorant';
   src: url('/fonts/CormorantGaramond-Variable.woff') format('woff');
   font-weight: 300 700;
   font-display: swap;
 }
 
-html[data-theme='light'] {
-  --theme-bg: #faf6f1;
-  --theme-elevation-0: #fffdfa;
-  --theme-elevation-50: #f5efe8;
-  --theme-elevation-100: #ede5db;
-  --theme-elevation-150: #e3d9cd;
-  --theme-text: #2a2226;
-  --theme-success-500: #3f8a63;
-  --font-body: 'Kass Inter', system-ui, sans-serif;
+html[data-theme='dark'],
+[data-theme='dark'] {
+  /* the site's own colours (app/(site)/styles.css :root) */
+  --kass-ink: #030303;
+  --kass-raised: #0f0d0c;
+  --kass-raised-2: #171413;
+  --kass-raised-3: #1e1a18;
+  --kass-bone: #b5aa99;
+  --kass-bone-dim: #938a7c;
+  --kass-bone-faint: #6f675c;
+  --kass-line: rgb(181 170 153 / 14%);
+  --kass-line-strong: rgb(181 170 153 / 28%);
+  --kass-oxblood: #3d0b12;
+  --kass-oxblood-deep: #200407;
+  --kass-oxblood-bright: #761725;
+  --kass-oxblood-light: #db6b7e;
+  --kass-emerald: #087f5b;
+  --kass-emerald-deep: #034a36;
+  --kass-emerald-bright: #50c878;
+  --kass-name: 'Kass Candelabra', 'Kass Cormorant', Georgia, serif;
+  --kass-ui: 'Kass Inter', system-ui, sans-serif;
 
-  --kass-ink: #2a2226;
-  --kass-muted: #74686d;
-  --kass-wine: #7a2338;
-  --kass-wine-dark: #5e1a2b;
-  --kass-line: #e6dcd1;
-  --kass-shadow: 0 1px 2px rgb(60 40 30 / 6%), 0 8px 24px -12px rgb(60 40 30 / 18%);
+  --text-body-family: var(--kass-ui);
+  --text-heading-family: var(--kass-ui);
+  --accessibility-focus-color: var(--kass-emerald-bright);
 
-  --kass-rose: #f7e1e6;   --kass-rose-ink: #a8445e;
-  --kass-lilac: #ebe4f6;  --kass-lilac-ink: #6d4fa6;
-  --kass-gold: #f7eccb;   --kass-gold-ink: #94701a;
-  --kass-sage: #dfefe5;   --kass-sage-ink: #367955;
-  --kass-peach: #f9e5d6;  --kass-peach-ink: #a85f2c;
-  --kass-sky: #e0ecf7;    --kass-sky-ink: #34699a;
-  --kass-green: #e6f1da;  --kass-green-ink: #567f2c;
+  /* backgrounds */
+  --color-bg: var(--kass-ink);
+  --color-bg-hover: var(--kass-raised-2);
+  --color-bg-pressed: var(--kass-raised-3);
+  --color-bg-secondary: var(--kass-raised);
+  --color-bg-secondary-hover: var(--kass-raised-2);
+  --color-bg-secondary-pressed: var(--kass-raised-3);
+  --color-bg-tertiary: var(--kass-raised-2);
+  --color-bg-elevated: var(--kass-raised);
+  --color-bg-menu: var(--kass-raised);
+  --color-bg-tooltip: var(--kass-raised-3);
+  --color-bg-disabled: var(--kass-raised-2);
+  --color-bg-transparent-hover: rgb(181 170 153 / 7%);
+  --color-bg-transparent-pressed: rgb(181 170 153 / 11%);
+  --special-bg-hover-transparent: rgb(181 170 153 / 7%);
+  --special-bg-transparent-secondary-hover: rgb(181 170 153 / 11%);
+  --color-bg-inverse: var(--kass-bone);
+  --color-bg-inverse-hover: var(--kass-bone-dim);
+  --color-bg-inverse-pressed: var(--kass-bone-dim);
+
+  /* the one strong colour: oxblood, for Publish / Save and anything chosen */
+  --color-bg-brand: var(--kass-oxblood-bright);
+  --color-bg-brand-hover: #8a1d2e;
+  --color-bg-brand-pressed: #5f121d;
+  --color-bg-brand-secondary: var(--kass-oxblood);
+  --color-bg-brand-tertiary: var(--kass-oxblood-deep);
+  --color-bg-brand-tertiary-hover: var(--kass-oxblood);
+  --color-bg-selected: var(--kass-oxblood);
+  --color-bg-selected-hover: #4b0e17;
+  --color-bg-selected-pressed: var(--kass-oxblood-deep);
+  --color-bg-selected-strong: var(--kass-oxblood-bright);
+  --color-bg-selected-strong-hover: #8a1d2e;
+  --color-bg-selected-strong-pressed: #5f121d;
+  --color-bg-success: var(--kass-emerald);
+  --color-bg-success-hover: #0a9169;
+  --color-bg-success-tertiary: var(--kass-emerald-deep);
+  --color-bg-success-tertiary-hover: #045a42;
+
+  /* lettering */
+  --color-text: var(--kass-bone);
+  --color-text-secondary: var(--kass-bone-dim);
+  --color-text-tertiary: var(--kass-bone-faint);
+  --color-text-disabled: var(--kass-bone-faint);
+  --color-text-brand: var(--kass-oxblood-light);
+  --color-text-brand-secondary: var(--kass-oxblood-light);
+  --color-text-selected: var(--kass-oxblood-light);
+  --color-text-onbrand: var(--kass-bone);
+  --color-text-onbrand-secondary: var(--kass-bone-dim);
+  --color-text-onselected-strong: var(--kass-bone);
+  --color-text-oninverse: var(--kass-ink);
+  --color-text-success: var(--kass-emerald-bright);
+  --color-text-onsuccess: var(--kass-bone);
+  --color-text-danger: var(--kass-oxblood-light);
+  --color-text-ontooltip: var(--kass-bone);
+
+  --color-icon: var(--kass-bone);
+  --color-icon-hover: var(--kass-bone);
+  --color-icon-secondary: var(--kass-bone-dim);
+  --color-icon-secondary-hover: var(--kass-bone);
+  --color-icon-tertiary: var(--kass-bone-faint);
+  --color-icon-brand: var(--kass-oxblood-light);
+  --color-icon-selected: var(--kass-oxblood-light);
+  --color-icon-onbrand: var(--kass-bone);
+  --color-icon-onselected-strong: var(--kass-bone);
+  --color-icon-oninverse: var(--kass-ink);
+  --color-icon-success: var(--kass-emerald-bright);
+  --color-icon-danger: var(--kass-oxblood-light);
+
+  /* lines */
+  --color-border: var(--kass-line);
+  --color-border-strong: var(--kass-line-strong);
+  --color-border-disabled: var(--kass-line);
+  --color-border-brand: var(--kass-oxblood-bright);
+  --color-border-brand-strong: var(--kass-oxblood-light);
+  --color-border-selected: var(--kass-oxblood-bright);
+  --color-border-selected-strong: var(--kass-oxblood-light);
+  --color-border-success: var(--kass-emerald-deep);
+  --color-border-success-strong: var(--kass-emerald-bright);
+  --color-border-menu-separator: var(--kass-line);
+  --special-border-translucent: var(--kass-line);
+  --special-border-translucent-strong: var(--kass-line-strong);
+
+  /* boxes you type in: a step lighter than the page, emerald when active */
+  --field-color-bg: var(--kass-raised);
+  --field-color-bg-readonly: var(--kass-raised);
+  --field-color-border: var(--kass-line);
+  --field-color-border-hover: var(--kass-line-strong);
+  --field-color-border-focus: var(--kass-emerald-bright);
+  --field-color-label: var(--kass-bone);
+  --field-color-description: var(--kass-bone-dim);
+  --field-color-placeholder: var(--kass-bone-faint);
+  --field-color-upload-bg: var(--kass-raised);
+  --field-color-upload-border: var(--kass-line-strong);
+  --field-color-toggle-bg-checked: var(--kass-emerald);
+  --field-color-toggle-border-checked: var(--kass-emerald);
+
+  color-scheme: dark;
 }
 
-html[data-theme='light'] body {
-  background: var(--theme-bg);
-  color: var(--kass-ink);
-  font-family: var(--font-body);
+html[data-theme='dark'] body {
+  background: var(--kass-ink);
+  color: var(--kass-bone);
+  font-family: var(--kass-ui);
 }
 
-/* ---------- side menu: only Kass's things, a coloured dot for each ---------- */
+::selection {
+  background: var(--kass-oxblood-bright);
+  color: var(--kass-bone);
+}
+
+/* ---------- side menu: only the parts of her website, in site order ---------- */
 
 .nav .sidebar-tabs__tabs,
 .nav [id='nav-group-Collections'],
 .nav [id^='nav-group-Photo'],
 .nav [id^='nav-group-Private'],
 .nav [id='nav-group-Settings'],
-.nav [id='nav-group-Messages'] .nav-group__toggle,
-.nav .nav__link-wrapper:has(a[href='/admin/globals/homepage']) {
+.nav .nav-group__toggle {
   display: none !important;
 }
 
 .nav {
-  background: #f4ede5;
   border-right: 1px solid var(--kass-line);
+  background: var(--kass-ink);
 }
 
-.nav .nav-group__label {
-  color: var(--kass-muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* the menu follows the website: Home, Films, Writing, Awards, News, About,
+   Contact, then Messages (the config order would put Home page after News) */
+.nav .nav-group__content,
+.nav [id='nav-group-My Website'] > div {
+  display: flex;
+  flex-direction: column;
 }
+
+.nav .nav__link-wrapper:has(a[href^='/admin/globals/homepage']) { order: 1; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/works']) { order: 2; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/writings']) { order: 3; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/awards']) { order: 4; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/news']) { order: 5; }
+.nav .nav__link-wrapper:has(a[href^='/admin/globals/biography']) { order: 6; }
+.nav .nav__link-wrapper:has(a[href^='/admin/globals/contact-settings']) { order: 7; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/contact-messages']) { order: 8; }
 
 .nav .nav__link {
-  --dot: var(--kass-muted);
-  --tint: var(--theme-elevation-100);
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  margin: 2px 0;
-  padding: 0.6rem 0.85rem;
-  border-radius: 12px;
-  color: var(--kass-ink) !important;
+  margin: 1px 0;
+  padding: 0.62rem 0.9rem;
+  border-radius: 10px;
+  color: var(--kass-bone-dim) !important;
   font-size: 0.98rem;
   font-weight: 500;
-  transition: background-color 160ms ease;
-}
-
-.nav .nav__link::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--dot);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .nav .nav__link:hover {
-  background: var(--tint);
+  background: rgb(181 170 153 / 6%);
+  color: var(--kass-bone) !important;
 }
 
+/* where you are: a thin oxblood bar and brighter lettering */
 .nav .nav__link.active,
-.nav .nav__link[aria-current='page'] {
-  background: var(--tint);
-  font-weight: 650;
+.nav .nav__link[aria-current='page'],
+.nav .nav__link-wrapper:has(.nav__link-indicator) .nav__link {
+  background: linear-gradient(90deg, rgb(118 23 37 / 45%), rgb(118 23 37 / 8%));
+  box-shadow: inset 2px 0 0 var(--kass-oxblood-light);
+  color: var(--kass-bone) !important;
 }
 
-.nav a[href^='/admin/collections/works'] { --dot: var(--kass-rose-ink); --tint: var(--kass-rose); }
-.nav a[href^='/admin/collections/writings'] { --dot: var(--kass-lilac-ink); --tint: var(--kass-lilac); }
-.nav a[href^='/admin/collections/awards'] { --dot: var(--kass-gold-ink); --tint: var(--kass-gold); }
-.nav a[href^='/admin/collections/news'] { --dot: var(--kass-sage-ink); --tint: var(--kass-sage); }
-.nav a[href^='/admin/globals/biography'] { --dot: var(--kass-peach-ink); --tint: var(--kass-peach); }
-.nav a[href^='/admin/globals/contact-settings'] { --dot: var(--kass-sky-ink); --tint: var(--kass-sky); }
-.nav a[href^='/admin/collections/contact-messages'] { --dot: var(--kass-green-ink); --tint: var(--kass-green); }
+/* ---------- titles in Candelabra, like the website's headings ---------- */
 
-/* ---------- buttons: one clear wine Publish, a quiet Save draft ---------- */
+.doc-header__title,
+.collection-list__header h1,
+.list-header h1,
+.list-header__title,
+.render-title {
+  color: var(--kass-bone);
+  font-family: var(--kass-name) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- buttons: one oxblood action, everything else quiet ---------- */
+
+.btn {
+  border-radius: 999px !important;
+}
 
 .btn--style-primary {
-  border-radius: 999px !important;
-  background: var(--kass-wine) !important;
-  color: #fff !important;
-  box-shadow: 0 2px 0 var(--kass-wine-dark);
+  background: var(--kass-oxblood-bright) !important;
+  color: var(--kass-bone) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
 .btn--style-primary:hover {
-  background: var(--kass-wine-dark) !important;
+  background: #8a1d2e !important;
 }
 
-.btn--style-secondary,
-.btn--style-pill {
-  border-radius: 999px !important;
+.btn--style-secondary {
+  border-color: var(--kass-line-strong) !important;
+  color: var(--kass-bone) !important;
 }
 
 .doc-controls__controls .btn--style-primary {
-  padding-inline: 1.5rem;
-  font-size: 1rem;
+  padding-inline: 1.6rem;
   font-weight: 600;
 }
 
-/* ---------- forms: bigger, calmer labels and soft boxes ---------- */
+/* ---------- forms: calm labels, clear boxes ---------- */
 
 .field-type .field-label {
-  color: var(--kass-ink);
-  font-size: 0.98rem;
+  color: var(--kass-bone);
+  font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: 0.005em;
 }
 
 .field-type .field-description {
-  color: var(--kass-muted);
+  color: var(--kass-bone-dim);
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .field-type input,
 .field-type textarea,
 .field-type .react-select .rs__control {
   border-radius: 10px !important;
-  background: #fffdfa;
 }
 
-.doc-header__title,
-.collection-list__header h1,
-.list-header h1 {
-  font-family: 'Kass Cormorant', Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+/* folded groups and list rows (social links, questions) as soft panels */
+.collapsible,
+.array-field__row {
+  border-color: var(--kass-line) !important;
+  border-radius: 14px !important;
+  background: var(--kass-raised) !important;
 }
 
-/* ---------- the first page (CmsDashboard.tsx) ---------- */
-
-.kass-dashboard {
-  max-width: 1080px;
-  margin-bottom: 4rem;
-  color: var(--kass-ink);
-}
-
-.kass-dashboard__welcome {
-  padding: clamp(1.8rem, 4vw, 3rem) clamp(1.6rem, 4vw, 3rem);
-  border: 1px solid var(--kass-line);
-  border-radius: 28px;
-  background:
-    radial-gradient(120% 140% at 100% 0%, var(--kass-rose) 0%, transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, var(--kass-sage) 0%, transparent 60%),
-    #fffdfa;
-  box-shadow: var(--kass-shadow);
-}
-
-.kass-dashboard__welcome h1 {
-  margin: 0 0 0.4rem;
-  color: var(--kass-ink);
-  font-family: 'Kass Cormorant', Georgia, serif;
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.kass-dashboard__welcome span {
-  display: block;
-  color: var(--kass-muted);
-  font-size: 1.1rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.kass-dashboard__heading {
-  margin: 2.6rem 0 0.9rem;
-  color: var(--kass-ink);
-  font-family: 'Kass Cormorant', Georgia, serif;
-  font-size: 1.7rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.kass-dashboard__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 14px;
-  margin: 0;
-}
-
-.kass-dashboard__grid--big {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-
-.kass-dashboard__card {
-  --tint: var(--theme-elevation-50);
-  --ink: var(--kass-muted);
-  display: flex;
-  min-height: 0;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border: 1px solid var(--kass-line);
-  border-radius: 18px;
-  background: #fffdfa;
-  color: var(--kass-ink);
-  text-decoration: none;
-  box-shadow: 0 1px 2px rgb(60 40 30 / 5%);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    border-color 180ms ease;
-}
-
-.kass-dashboard__card:hover,
-.kass-dashboard__card:focus-visible {
-  border-color: var(--ink);
-  box-shadow: var(--kass-shadow);
-  transform: translateY(-2px);
-  outline: none;
-}
-
-.kass-dashboard__icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  place-items: center;
-  border-radius: 14px;
-  background: var(--tint);
-  color: var(--ink);
-}
-
-.kass-dashboard__icon svg {
-  width: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-}
-
-.kass-dashboard__card strong,
-.kass-dashboard__card small {
-  display: block;
-}
-
-.kass-dashboard__card strong {
-  margin: 0 0 2px;
-  font-size: 1.02rem;
-  font-weight: 650;
-}
-
-.kass-dashboard__card small {
-  color: var(--kass-muted);
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-
-/* the four big "Add" buttons: filled with their colour */
-.kass-dashboard__card--big {
-  min-height: 132px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 20px 22px;
-  border-color: transparent;
-  background: var(--tint);
-}
-
-.kass-dashboard__card--big .kass-dashboard__icon {
-  background: #fffdfa;
-}
-
-.kass-dashboard__card--big strong {
-  font-size: 1.25rem;
-}
-
-.kass-dashboard__card--big small {
-  color: color-mix(in srgb, var(--ink) 70%, var(--kass-ink));
-}
-
-.kass-dashboard__card[href*='/works'] { --tint: var(--kass-rose); --ink: var(--kass-rose-ink); }
-.kass-dashboard__card[href*='/writings'] { --tint: var(--kass-lilac); --ink: var(--kass-lilac-ink); }
-.kass-dashboard__card[href*='/awards'] { --tint: var(--kass-gold); --ink: var(--kass-gold-ink); }
-.kass-dashboard__card[href*='/news'] { --tint: var(--kass-sage); --ink: var(--kass-sage-ink); }
-.kass-dashboard__card[href*='/biography'] { --tint: var(--kass-peach); --ink: var(--kass-peach-ink); }
-.kass-dashboard__card[href*='/contact-settings'] { --tint: var(--kass-sky); --ink: var(--kass-sky-ink); }
-.kass-dashboard__card[href*='/contact-messages'] { --tint: var(--kass-green); --ink: var(--kass-green-ink); }
-
-/* the three steps */
-.kass-dashboard__steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.kass-dashboard__steps li {
-  padding: 16px 18px;
-  border: 1px dashed var(--kass-line);
-  border-radius: 18px;
-  color: var(--kass-muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.kass-dashboard__steps b {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  margin-bottom: 8px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--kass-wine);
-  color: #fff;
-  font-size: 0.85rem;
-}
-
-.kass-dashboard__steps strong {
-  color: var(--kass-wine);
-}
-
-/* Emma's corner, folded away */
-.kass-dashboard__more {
-  margin-top: 3rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--kass-line);
-}
-
-.kass-dashboard__more summary {
-  margin-bottom: 1rem;
-  color: var(--kass-muted);
-  cursor: pointer;
-  font-size: 0.95rem;
-}
-
-@media (max-width: 760px) {
-  .kass-dashboard__steps {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kass-dashboard__card {
-    transition: none;
-  }
-
-  .kass-dashboard__card:hover {
-    transform: none;
-  }
-}
-
-/* Warmer, less white (Emmi, 2 Dec): a deeper blush-sand page, cards and
-   boxes in cream rather than white, a richer colour wash on the welcome */
-html[data-theme='light'] {
-  --theme-bg: #efe3d6;
-  --theme-elevation-0: #f8f0e7;
-  --theme-elevation-50: #f1e6da;
-  --theme-elevation-100: #e8dacb;
-  --theme-elevation-150: #dccbb9;
-  --kass-line: #dccbb9;
-  --kass-cream: #f8f0e7;
-}
-
-.nav {
-  background: #e7d8c8;
-  border-right-color: #d6c3af;
-}
-
-.kass-dashboard__card,
-.kass-dashboard__card--big .kass-dashboard__icon,
-.field-type input,
-.field-type textarea,
-.field-type .react-select .rs__control {
-  background: var(--kass-cream);
-}
-
-.kass-dashboard__card[href*='/works'],
-.kass-dashboard__card[href*='/writings'],
-.kass-dashboard__card[href*='/awards'],
-.kass-dashboard__card[href*='/news'],
-.kass-dashboard__card[href*='/biography'],
-.kass-dashboard__card[href*='/contact-settings'],
-.kass-dashboard__card[href*='/contact-messages'] {
-  background: color-mix(in srgb, var(--tint) 45%, var(--kass-cream));
-}
-
-.kass-dashboard__card--big[href] {
-  background: color-mix(in srgb, var(--tint) 100%, var(--ink) 8%);
-}
-
-.kass-dashboard__welcome {
-  border-color: transparent;
-  background:
-    radial-gradient(120% 150% at 100% 0%, #f0c6d1 0%, transparent 55%),
-    radial-gradient(100% 130% at 0% 100%, #c9e4d3 0%, transparent 60%),
-    radial-gradient(80% 100% at 55% 50%, #e3d6f2 0%, transparent 70%),
-    #f6ead9;
-}
-
-.kass-dashboard__steps li {
-  background: color-mix(in srgb, var(--kass-gold) 40%, var(--kass-cream));
-  border-style: solid;
-}
-
-/* The "Slug" box (the end of the film's or post's web address) is made
-   from the title by itself when you save, so it is hidden: neither Kass
-   nor Emmi needs it (Emmi: "I don't know what slug is"). It is only
-   hidden, so it still fills itself in. */
+/* The "Slug" box (the end of a film's or post's web address) fills itself
+   in from the title when you save, so it stays hidden (Emmi: "I don't know
+   what slug is"). */
 .field-type.slug-field-component {
   display: none !important;
 }
 
-/* The "English" menu at the top right only chose which language the
-   *content* is stored in, and the site has just one, so it did nothing and
-   looked like a language switch (Emmi). Hidden. The real language switch
-   (English / Русский) is on the account page, linked from the first page. */
+/* The "English" menu at the top right only chose which language the content
+   is stored in, and the site has one, so it looked like a language switch
+   and did nothing (Emmi). The real switch is on the first page. */
 .app-header__localizer {
   display: none !important;
 }
 
-.kass-dashboard__lang {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.45rem 1rem;
-  border: 1px solid var(--kass-line);
-  border-radius: 999px;
-  background: var(--kass-cream, #f8f0e7);
-  color: var(--kass-ink);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-}
+/* ---------- upload boxes: one calm drop area and one "Upload" button ---------- */
 
-.kass-dashboard__lang:hover {
-  border-color: var(--kass-wine);
-}
-
-/* English / Русский switch on the first page (LanguageToggle.tsx) */
-.kass-dashboard__lang {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--kass-cream, #f8f0e7);
-}
-
-.kass-dashboard__lang button {
-  padding: 0.45rem 1.1rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--kass-ink);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.kass-dashboard__lang button[aria-pressed='true'] {
-  background: var(--kass-wine);
-  color: #fff;
-}
-
-/* Existing content lists: new items are created from the dashboard cards.
-   Do not hide upload controls or other collection forms. */
-.collection-list a:is(
-  [href='/admin/collections/works/create'], [href^='/admin/collections/works/create?'], [href='/admin/collections/works/create/'],
-  [href='/admin/collections/news/create'], [href^='/admin/collections/news/create?'], [href='/admin/collections/news/create/'],
-  [href='/admin/collections/awards/create'], [href^='/admin/collections/awards/create?'], [href='/admin/collections/awards/create/'],
-  [href='/admin/collections/writings/create'], [href^='/admin/collections/writings/create?'], [href='/admin/collections/writings/create/'],
-  [href='/admin/collections/contact-messages/create'], [href^='/admin/collections/contact-messages/create?'], [href='/admin/collections/contact-messages/create/']
-) {
-  display: none !important;
-}
-
-/* Picture and video boxes: just one "Upload" button (Emmi: no "Choose from
-   existing"). The library picker, the paste button and the "or"s are hidden;
-   "Create New" reads "Upload" (Russian: "Загрузить"). Drag and drop still works. */
 .upload__listToggler,
 .upload__pasteFromClipboard,
 .upload__dropzoneContent__orText {
   display: none !important;
 }
 
-.upload__createNewToggler .btn__label {
-  font-size: 0;
-}
-
-.upload__createNewToggler .btn__label::after {
-  content: 'Upload';
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-html[lang^='ru'] .upload__createNewToggler .btn__label::after {
-  content: 'Загрузить';
-}
-
-.upload__createNewToggler {
-  padding-inline: 1.4rem !important;
-  border-radius: 999px !important;
-  background: var(--kass-wine) !important;
-  color: #fff !important;
-}
-
-/* Upload boxes, redesigned (Emmi: "poorly designed"): one calm, centred
-   drop area with a dashed edge, an upload icon, a quiet outlined button
-   and a small hint, so the only strong colour on the page stays Publish. */
 .field-type.upload .dropzone.dropzone--style-default {
   display: flex;
   min-height: 132px;
   align-items: center;
   justify-content: center;
   padding: 22px;
-  border: 1.5px dashed var(--kass-line) !important;
+  border: 1.5px dashed var(--kass-line-strong) !important;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--kass-cream, #f8f0e7) 70%, #fff) !important;
+  background: var(--kass-raised) !important;
   transition:
     border-color 160ms ease,
     background-color 160ms ease;
@@ -566,8 +338,8 @@ html[lang^='ru'] .upload__createNewToggler .btn__label::after {
 
 .field-type.upload .dropzone.dropzone--style-default:hover,
 .field-type.upload .dropzone.dragging {
-  border-color: var(--kass-wine) !important;
-  background: var(--kass-rose) !important;
+  border-color: var(--kass-emerald-bright) !important;
+  background: rgb(8 127 91 / 10%) !important;
 }
 
 .field-type.upload .upload__dropzoneContent {
@@ -581,10 +353,9 @@ html[lang^='ru'] .upload__createNewToggler .btn__label::after {
 /* an upload arrow above the button */
 .field-type.upload .upload__dropzoneContent::before {
   content: '';
-  width: 34px;
-  height: 34px;
-  background: var(--kass-wine);
-  opacity: 0.75;
+  width: 32px;
+  height: 32px;
+  background: var(--kass-bone-dim);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -595,7 +366,7 @@ html[lang^='ru'] .upload__createNewToggler .btn__label::after {
   margin: 0;
 }
 
-/* the button: outlined, centred text, no longer a second loud wine block */
+/* "Create New" reads "Upload" (Russian: "Загрузить") */
 .field-type.upload .upload__createNewToggler {
   display: inline-flex !important;
   min-width: 0 !important;
@@ -603,16 +374,15 @@ html[lang^='ru'] .upload__createNewToggler .btn__label::after {
   justify-content: center;
   margin: 0 !important;
   padding: 0.5rem 1.4rem !important;
-  border: 1.5px solid var(--kass-wine) !important;
+  border: 1px solid var(--kass-line-strong) !important;
   border-radius: 999px !important;
-  background: #fffdfa !important;
-  color: var(--kass-wine) !important;
+  background: var(--kass-raised-2) !important;
+  color: var(--kass-bone) !important;
   box-shadow: none !important;
 }
 
 .field-type.upload .upload__createNewToggler:hover {
-  background: var(--kass-wine) !important;
-  color: #fff !important;
+  border-color: var(--kass-emerald-bright) !important;
 }
 
 .field-type.upload .upload__createNewToggler .btn__content {
@@ -627,18 +397,420 @@ html[lang^='ru'] .upload__createNewToggler .btn__label::after {
 }
 
 .field-type.upload .upload__createNewToggler .btn__label::after {
+  content: 'Upload';
   font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
+html[lang^='ru'] .field-type.upload .upload__createNewToggler .btn__label::after {
+  content: 'Загрузить';
+}
+
 .field-type.upload .upload__dragAndDropText {
   margin: 0;
-  color: var(--kass-muted);
+  color: var(--kass-bone-dim);
   font-size: 0.85rem;
 }
 
-/* Music (globals/SiteMusic.ts) and My photo: their own colours */
-.nav a[href^='/admin/globals/site-music'] { --dot: #8a5a9e; --tint: #efe2f3; }
-.kass-dashboard__card[href*='/globals/homepage'] { --tint: #efe2f3; --ink: #8a5a9e; }
-.kass-dashboard__card[href*='#field-portrait'] { --tint: var(--kass-peach); --ink: var(--kass-peach-ink); }
+/* ==========================================================================
+   The first page (components/admin/CmsDashboard.tsx)
+   ========================================================================== */
+
+.kass-dashboard {
+  max-width: 1180px;
+  margin: 0 0 4rem;
+  color: var(--kass-bone);
+}
+
+.kass-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the welcome: her name's type on the site's black, a faint oxblood and
+   emerald glow at the edges like the homepage */
+.kass-dashboard__welcome {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  overflow: hidden;
+  padding: clamp(1.8rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--kass-line);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgb(118 23 37 / 34%) 0%, transparent 60%),
+    radial-gradient(60% 120% at 0% 100%, rgb(8 127 91 / 18%) 0%, transparent 62%),
+    var(--kass-raised);
+}
+
+.kass-dashboard__kicker {
+  margin: 0 0 0.6rem;
+  color: var(--kass-oxblood-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.kass-dashboard__welcome h1 {
+  margin: 0;
+  color: var(--kass-bone);
+  font-family: var(--kass-name);
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+}
+
+.kass-dashboard__lead {
+  margin: 0.8rem 0 0;
+  color: var(--kass-bone-dim);
+  font-size: 1.05rem;
+}
+
+.kass-dashboard__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kass-dashboard__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--kass-line-strong);
+  border-radius: 999px;
+  color: var(--kass-bone);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+.kass-dashboard__view:hover {
+  border-color: var(--kass-bone-dim);
+}
+
+.kass-dashboard__view svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+/* English / Русский (LanguageToggle.tsx) */
+.kass-dashboard__lang {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--kass-line);
+  border-radius: 999px;
+  background: var(--kass-ink);
+}
+
+.kass-dashboard__lang button {
+  padding: 0.42rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--kass-bone-dim);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.kass-dashboard__lang button[aria-pressed='true'] {
+  background: var(--kass-oxblood-bright);
+  color: var(--kass-bone);
+}
+
+/* the tiles: one per part of the website */
+.kass-dashboard__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kass-tile {
+  --glow: rgb(118 23 37 / 40%);
+  position: relative;
+  display: flex;
+  min-height: 188px;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--kass-line);
+  border-radius: 20px;
+  background: var(--kass-raised);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+/* alternate the glow between the site's two colours */
+.kass-tile:nth-child(even) {
+  --glow: rgb(8 127 91 / 32%);
+}
+
+.kass-tile:hover,
+.kass-tile:focus-within {
+  border-color: var(--kass-line-strong);
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--glow) 0%, transparent 58%),
+    var(--kass-raised-2);
+  transform: translateY(-2px);
+}
+
+.kass-tile__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  margin-bottom: 18px;
+  border: 1px solid var(--kass-line);
+  border-radius: 12px;
+  color: var(--kass-bone-dim);
+}
+
+.kass-tile:hover .kass-tile__icon {
+  color: var(--kass-bone);
+}
+
+.kass-tile__icon svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+/* the title is the link; it stretches over the whole tile */
+.kass-tile__link {
+  color: var(--kass-bone);
+  font-family: var(--kass-name);
+  font-size: 1.65rem;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.kass-tile__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.kass-tile__link:focus-visible {
+  outline: none;
+}
+
+.kass-tile:has(.kass-tile__link:focus-visible) {
+  outline: 2px solid var(--kass-emerald-bright);
+  outline-offset: 2px;
+}
+
+.kass-tile__text {
+  margin: 6px 0 0;
+  color: var(--kass-bone-dim);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.kass-tile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.kass-tile__count {
+  color: var(--kass-bone-faint);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kass-tile__count--alert {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--kass-oxblood-bright);
+  color: var(--kass-bone);
+}
+
+/* "+ Add" sits above the stretched link, so it can be clicked on its own */
+.kass-tile__add {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--kass-line-strong);
+  border-radius: 999px;
+  color: var(--kass-bone);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.kass-tile__add:hover,
+.kass-tile__add:focus-visible {
+  border-color: var(--kass-oxblood-bright);
+  background: var(--kass-oxblood-bright);
+  outline: none;
+}
+
+.kass-tile__add span[aria-hidden] {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Emmi's corner, folded away */
+.kass-dashboard__more {
+  margin-top: 2.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--kass-line);
+}
+
+.kass-dashboard__more summary {
+  width: fit-content;
+  color: var(--kass-bone-faint);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.kass-dashboard__more summary:hover {
+  color: var(--kass-bone-dim);
+}
+
+.kass-dashboard__more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.kass-dashboard__more-links a {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--kass-line);
+  border-radius: 999px;
+  color: var(--kass-bone-dim);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.kass-dashboard__more-links a:hover {
+  border-color: var(--kass-line-strong);
+  color: var(--kass-bone);
+}
+
+@media (max-width: 1100px) {
+  .kass-dashboard__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .kass-dashboard__tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .kass-tile {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kass-tile,
+  .kass-tile__add,
+  .nav .nav__link {
+    transition: none;
+  }
+
+  .kass-tile:hover,
+  .kass-tile:focus-within {
+    transform: none;
+  }
+}
+
+/* the "API" tab at the top of every page is for developers only */
+.doc-tabs__tabs li:has(a[href$='/api']),
+.doc-tab:has(a[href$='/api']),
+a.doc-tab[href$='/api'] {
+  display: none !important;
+}
+
+/* Payload's own widget area under the tiles (left empty on purpose) */
+.modular-dashboard__empty {
+  display: none !important;
+}
+
+/* phones: each part as one compact row (icon, name, + Add), so all eight
+   fit on about two screens instead of five */
+@media (max-width: 560px) {
+  .kass-dashboard__welcome {
+    padding: 1.5rem 1.3rem;
+    border-radius: 22px;
+  }
+
+  .kass-dashboard__tiles {
+    gap: 8px;
+  }
+
+  .kass-tile {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2px 14px;
+    padding: 14px 14px 14px 14px;
+    border-radius: 16px;
+  }
+
+  .kass-tile__icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .kass-tile__link {
+    font-size: 1.35rem;
+  }
+
+  .kass-tile__text {
+    grid-column: 2;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .kass-tile__foot {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 0;
+  }
+
+  .kass-tile__count {
+    display: none;
+  }
+}

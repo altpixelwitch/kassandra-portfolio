@@ -1,4 +1,5 @@
 import { headers } from 'next/headers'
+import { DEFAULT_ROLES } from '@/lib/siteBasics'
 import { notFound } from 'next/navigation'
 import BiographyPresentation from '../../components/BiographyPresentation'
 import FilmPresentation from '../../components/FilmPresentation'
@@ -99,7 +100,7 @@ export default async function PreviewPage({
       basedIn: (biography as { basedIn?: string | null }).basedIn ?? 'Paris',
       portrait: serializeMedia(biography.portrait),
       portraitPosition: biography.portraitPosition || 'center',
-      roles: biography.roles || 'Filmmaker · Poet · Performance Artist · Actor · Writer',
+      roles: biography.roles?.trim() || DEFAULT_ROLES,
       shortBiography:
         biography.shortBiography ||
         'An international multilingual creative, with a background in film production, theatre, the healing arts, for the people and the natural world.',

@@ -141,7 +141,9 @@ refuses a standalone build and the service crash-loops.
   weight or character set, subset the open-source file into `public/fonts/` and keep its licence in
   `public/fonts/licenses/`.
 - **Her roles**, always in this order and wording: *Filmmaker · Poet · Performance Artist · Actor ·
-  Writer*. Never the old list (screenwriter, model).
+  Writer*. Never the old list (screenwriter, model). Since 8 Dec the line is editable (About me › What you do;
+  empty means this default), read through `getSiteBasics` / `SiteBasics.tsx`. Social links are
+  edited on Contact › Social links (seven platforms, each with an icon in `public/brand`).
 - **Never mention London** anywhere on the site.
 - **The name logo** (`KassandraLogo`) is "Kassandra" in Candelabra over "STANLEY SHOSTLE" in small oxblood
   capitals tucked up close beneath it (Emma's spacing), with Emma's emblem as its mark (`EmblemMark`: the figure wrapped by the serpent,

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { socialLinks } from './SocialLinks'
+import { useSocialLinks } from './SiteBasics'
 import { navigateHome } from './homeNavigation'
 
 /* The final screen is its own closing-credit scene. The original KS XIII
@@ -89,6 +89,7 @@ const legalLinks = [
 ] as const
 
 export default function HomepageFooter({ contactEmail }: { contactEmail?: string | null }) {
+  const socialLinks = useSocialLinks()
   const footerRef = useRef<HTMLElement>(null)
   const swarmTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const swarmSequence = useRef(0)

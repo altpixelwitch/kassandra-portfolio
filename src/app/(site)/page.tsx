@@ -6,6 +6,7 @@ import HomePageClient, {
 import { getBiography, getContactSettings, getHomepage, getPublishedAwards, getPublishedNews } from '@/lib/content'
 import { toAwardRow } from './components/AwardsTable'
 import { getPublishedWorks } from '@/lib/works'
+import { DEFAULT_ROLES } from '@/lib/siteBasics'
 import type { Media, Work } from '@/payload-types'
 
 function serializeMedia(value: number | string | Media | null | undefined) {
@@ -67,7 +68,7 @@ export default async function HomePage() {
     basedIn: (biography as { basedIn?: string | null }).basedIn ?? 'Paris',
     portrait,
     portraitPosition: biography.portraitPosition || 'center',
-    roles: biography.roles || 'Filmmaker · Poet · Performance Artist · Actor · Writer',
+    roles: biography.roles?.trim() || DEFAULT_ROLES,
     shortBiography:
       biography.shortBiography ||
       'An international multilingual creative, with a background in film production, theatre, the healing arts, for the people and the natural world.',

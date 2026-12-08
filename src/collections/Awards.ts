@@ -3,8 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { isPayloadAdmin, publicOrAdminRead } from '@/access/isPayloadAdmin'
 
 const revalidateAwards = () => {
-  revalidateTag('awards-list', 'max')
-  revalidateTag('works-list', 'max')
+  revalidateTag('awards-list', { expire: 0 })
+  revalidateTag('works-list', { expire: 0 })
 }
 
 export const Awards: CollectionConfig = {

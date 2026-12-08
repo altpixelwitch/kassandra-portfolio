@@ -4,20 +4,36 @@ import { isPayloadAdminGlobal } from '@/access/isPayloadAdmin'
 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
-  label: { en: 'Music', ru: 'Музыка' },
+  label: { en: 'Home page', ru: 'Главная страница' },
   access: {
     read: () => true,
     update: isPayloadAdminGlobal,
   },
   admin: {
     description: {
-      en: 'The music that plays on your website. Upload an MP3, then press Save.',
-      ru: 'Музыка на вашем сайте. Загрузите MP3 и нажмите «Сохранить».',
+      en: 'The film behind your name on the first screen, and the music that plays across the website. Change either, then press Save.',
+      ru: 'Видео за вашим именем на первом экране и музыка сайта. Измените что-нибудь и нажмите «Сохранить».',
     },
     group: 'My Website',
     preview: () => '/preview/home',
   },
   fields: [
+    /* the film behind her name on the first screen (HomePageClient). Was
+       folded away with the extras; out again at Emmi's request (8 Dec).
+       Empty: Emma's montage, with its own portrait cut for phones. */
+    {
+      name: 'featuredVideo',
+      type: 'upload',
+      relationTo: 'media',
+      label: { en: 'Home page film', ru: 'Видео на главной' },
+      filterOptions: { mimeType: { contains: 'video' } },
+      admin: {
+        description: {
+          en: 'The film that loops behind your name when the website opens. Upload an MP4 (no sound needed; it plays silently). Remove it to go back to the montage.',
+          ru: 'Видео, которое идёт по кругу за вашим именем, когда открывается сайт. Загрузите MP4 (без звука). Удалите его, чтобы вернуть монтаж.',
+        },
+      },
+    },
     {
       name: 'music',
       type: 'upload',
@@ -48,15 +64,6 @@ export const Homepage: GlobalConfig = {
         },
         admin: {
           description: 'Choose a film to feature on the home page.',
-        },
-      },
-      {
-        name: 'featuredVideo',
-        type: 'upload',
-        relationTo: 'media',
-        label: 'Featured video',
-        admin: {
-          description: 'Upload or choose the video shown in the main presentation. Optional.',
         },
       },
       {

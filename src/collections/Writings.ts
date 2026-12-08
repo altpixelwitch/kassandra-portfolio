@@ -116,9 +116,9 @@ const syncAttachmentAccess = async (
 }
 
 const refreshWebsite = (slugs: Array<null | string | undefined>) => {
-  revalidateTag('writings-list', 'max')
+  revalidateTag('writings-list', { expire: 0 })
   for (const slug of new Set(slugs)) {
-    if (slug) revalidateTag(`writing:${slug}`, 'max')
+    if (slug) revalidateTag(`writing:${slug}`, { expire: 0 })
   }
 }
 

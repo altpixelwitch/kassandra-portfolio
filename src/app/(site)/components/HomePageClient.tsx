@@ -961,7 +961,7 @@ export default function HomePageClient({
             <div className="hero__shade" />
             <div className="hero__content">
               <KassandraLogo as="h1" className="hero__name" />
-              <p className="hero__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
+              <p className="hero__roles">{biography.roles}</p>
             </div>
             <nav className="hero__nav" aria-label="Main">
               <Link href="/about">About</Link>
@@ -1206,7 +1206,7 @@ export default function HomePageClient({
         >
           <div className="drawer__top">
             <KassandraLogo className="drawer__name" />
-            <p className="drawer__roles">Filmmaker · Poet · Performance Artist · Actor · Writer</p>
+            <p className="drawer__roles">{biography.roles}</p>
             <button
               ref={menuCloseRef}
               className="drawer__close"

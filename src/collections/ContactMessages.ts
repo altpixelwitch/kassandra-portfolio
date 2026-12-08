@@ -72,7 +72,8 @@ export const ContactMessages: CollectionConfig = {
   admin: {
     defaultColumns: ['name', 'email', 'status', 'createdAt'],
     description: 'Private messages sent through the website contact form.',
-    group: 'Messages',
+    // in the same list as the rest of her website, after Contact (custom.css)
+    group: 'My Website',
     useAsTitle: 'name',
   },
   fields: [

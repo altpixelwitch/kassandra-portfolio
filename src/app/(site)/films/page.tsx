@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import FilmPresentation from '../components/FilmPresentation'
 import PortfolioHeader from '../components/PortfolioHeader'
 import { getPublishedWorks } from '@/lib/works'
+import { getSiteBasics } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Films | Kassandra Stanley Shostle',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 
 export default async function FilmsPage() {
   const films = await getPublishedWorks()
+  const { roles } = await getSiteBasics()
 
   return (
     <main className="works-page">
@@ -18,7 +20,7 @@ export default async function FilmsPage() {
       <section className="works-page__intro">
         <p>Filmography</p>
         <h1>Films</h1>
-        <span>Filmmaker · Poet · Performance Artist · Actor · Writer</span>
+        <span>{roles}</span>
       </section>
 
       {films.length > 0 ? (
