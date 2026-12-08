@@ -62,21 +62,22 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_7ED21343".
+ * via the `definition` "LexicalNodes_72C2FCCE".
  */
-export type LexicalNodes_7ED21343 =
+export type LexicalNodes_72C2FCCE =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_7ED21343>
+  | SerializedParagraphNode<LexicalNodes_72C2FCCE>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
   | SerializedUploadNode<'private-media'>
   | SerializedUploadNode<'writing-files'>
-  | SerializedQuoteNode<LexicalNodes_7ED21343>
+  | SerializedQuoteNode<LexicalNodes_72C2FCCE>
   | SerializedRelationshipNode<
       | 'works'
       | 'writings'
+      | 'spoken-word'
       | 'awards'
       | 'news'
       | 'contact-messages'
@@ -89,11 +90,11 @@ export type LexicalNodes_7ED21343 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_7ED21343, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_7ED21343, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_7ED21343>
-  | SerializedListItemNode<LexicalNodes_7ED21343>
-  | SerializedHeadingNode<LexicalNodes_7ED21343>;
+  | SerializedAutoLinkNode<LexicalNodes_72C2FCCE, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_72C2FCCE, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_72C2FCCE>
+  | SerializedListItemNode<LexicalNodes_72C2FCCE>
+  | SerializedHeadingNode<LexicalNodes_72C2FCCE>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -115,6 +116,7 @@ export interface Config {
   collections: {
     works: Work;
     writings: Writing;
+    'spoken-word': SpokenWord;
     awards: Award;
     news: News;
     media: Media;
@@ -135,6 +137,7 @@ export interface Config {
   collectionsSelect: {
     works: WorksSelect<false> | WorksSelect<true>;
     writings: WritingsSelect<false> | WritingsSelect<true>;
+    'spoken-word': SpokenWordSelect<false> | SpokenWordSelect<true>;
     awards: AwardsSelect<false> | AwardsSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -490,7 +493,7 @@ export interface Writing {
   /**
    * Type or paste your writing. Press Enter for a new line or stanza, and Shift + Enter for a line break within a stanza. Select words to make them italic or bold. Your line breaks and spacing are kept exactly as you write them.
    */
-  body: LexicalRichText<LexicalNodes_7ED21343>;
+  body: LexicalRichText<LexicalNodes_72C2FCCE>;
   /**
    * Optional. Visitors see the year.
    */
@@ -577,6 +580,31 @@ export interface WritingFile {
   };
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Your spoken word videos, shown on the Poetry page. Drag the rows to change their order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "spoken-word".
+ */
+export interface SpokenWord {
+  id: number;
+  _order?: string | null;
+  /**
+   * Upload the video (MP4 works everywhere).
+   */
+  video: number | Media;
+  title: string;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Edit your existing awards or drag the rows to change their display order.
@@ -759,6 +787,10 @@ export interface PayloadLockedDocument {
         value: number | Writing;
       } | null)
     | ({
+        relationTo: 'spoken-word';
+        value: number | SpokenWord;
+      } | null)
+    | ({
         relationTo: 'awards';
         value: number | Award;
       } | null)
@@ -933,6 +965,19 @@ export interface WritingsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "spoken-word_select".
+ */
+export interface SpokenWordSelect<T extends boolean = true> {
+  _order?: T;
+  video?: T;
+  title?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1539,6 +1584,7 @@ export interface CollectionQueryWidget {
     relatedCollection:
       | 'works'
       | 'writings'
+      | 'spoken-word'
       | 'awards'
       | 'news'
       | 'media'
@@ -1574,6 +1620,7 @@ export interface ActivityWidget {
       | (
           | 'works'
           | 'writings'
+          | 'spoken-word'
           | 'awards'
           | 'news'
           | 'media'

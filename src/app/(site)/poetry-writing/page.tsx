@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PortfolioHeader from '../components/PortfolioHeader'
+import { getSpokenWord } from '@/lib/spokenWord'
 import { getPublishedWritings, writingCategoryOrder, writingYear } from '@/lib/writings'
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function PoetryWritingPage() {
-  const writings = await getPublishedWritings()
+  const [writings, spokenWord] = await Promise.all([getPublishedWritings(), getSpokenWord()])
   // Only categories that hold published work are shown
   const groups = writingCategoryOrder
     .map((category) => ({
@@ -25,6 +26,33 @@ export default async function PoetryWritingPage() {
         <h1>Poetry</h1>
         <span>Selected poetry by Kassandra Stanley Shostle</span>
       </section>
+
+      {spokenWord.length > 0 && (
+        <section aria-labelledby="spoken-word" className="spoken-word" data-zoom>
+          <h2 className="writing-collection__category" id="spoken-word">
+            Spoken word
+          </h2>
+          {/* Kass's videos are made for Instagram, so each plays upright (9:16)
+              with its own controls; the site music fades while one plays */}
+          <ol className="spoken-word__list">
+            {spokenWord.map((item) => (
+              <li className="spoken-word__item" key={item.id}>
+                <video
+                  className="spoken-word__video"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  src={`${item.video}#t=0.1`}
+                  aria-label={item.title}
+                />
+                <h3 className="spoken-word__title notranslate" translate="no">
+                  {item.title}
+                </h3>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {groups.length > 0 ? (
         <div className="writing-collection">
@@ -65,7 +93,7 @@ export default async function PoetryWritingPage() {
             </section>
           ))}
         </div>
-      ) : (
+      ) : spokenWord.length > 0 ? null : (
         <div className="works-page__empty">
           <p>Poetry will appear here.</p>
           <span>No poetry has been published yet.</span>

@@ -869,7 +869,9 @@ main {
   top: -30px;
   max-width: 100%;
   margin: 0;
-  aspect-ratio: 4 / 3;
+  /* Emmi's poetry still is 16:9 with the quote written into it, so the
+     frame keeps that shape and never crops the words */
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 50px;
   background: var(--oxblood-deep);
@@ -11620,8 +11622,15 @@ html:has(.garden) .site-music {
     0 30px 120px rgb(3 74 54 / 45%);
 }
 
+/* Emmi's poetry still has the quote written into it, so the whole picture
+   always shows (never cropped); any spare room around it is ink, which
+   matches the picture's own dark edges */
+#poetry .poem__picture {
+  background: #030303 !important;
+}
+
 #poetry .poem__picture img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
@@ -12050,5 +12059,70 @@ html:has(.garden) .site-music {
 @media (min-width: 900px) and (orientation: landscape) {
   #poetry .poem__info > .poem__title {
     margin-bottom: 30px;
+  }
+}
+
+/* ---------- Spoken word videos (Poetry page) ----------
+   Kass's videos are Instagram reels, so each frame is upright 9:16. Three
+   across on the laptop and sideways iPad, two on the upright iPad, one on a
+   phone (never taller than the screen). */
+.spoken-word {
+  max-width: 900px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+}
+
+.spoken-word__list {
+  /* a row that isn't full (one or two videos) sits in the middle */
+  --sw-cols: 3;
+  --sw-gap: clamp(18px, 2.4vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(28px, 3vw, 40px) var(--sw-gap);
+  margin: 0;
+  padding: clamp(22px, 2.4vw, 30px) 0 0;
+  list-style: none;
+}
+
+.spoken-word__item {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  width: calc((100% - (var(--sw-cols) - 1) * var(--sw-gap)) / var(--sw-cols));
+  min-width: 0;
+}
+
+.spoken-word__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: #030303;
+}
+
+.spoken-word__title {
+  margin: 6px 0 0;
+  color: var(--bone);
+  font-family: var(--name);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px), (orientation: portrait) {
+  .spoken-word__list {
+    --sw-cols: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .spoken-word__list {
+    --sw-cols: 1;
+  }
+
+  .spoken-word__item {
+    width: min(100%, calc(78svh * 9 / 16));
   }
 }

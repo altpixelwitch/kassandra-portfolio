@@ -9,7 +9,7 @@ import LanguageToggle from './LanguageToggle'
 
 type Words = { en: string; ru: string }
 type Lang = 'en' | 'ru'
-type CountKey = 'works' | 'writings' | 'awards' | 'news' | 'newMessages'
+type CountKey = 'works' | 'writings' | 'spokenWord' | 'awards' | 'news' | 'newMessages'
 
 type Tile = {
   href: string
@@ -42,6 +42,14 @@ const tiles: Tile[] = [
     add: '/admin/collections/writings/create',
     symbol: 'writing',
     count: { key: 'writings', one: { en: 'piece', ru: 'текст' }, many: { en: 'pieces', ru: 'текстов' } },
+  },
+  {
+    label: { en: 'Spoken word', ru: 'Стихи на видео' },
+    description: { en: 'Upload your spoken word videos.', ru: 'Загрузите видео, где вы читаете стихи.' },
+    href: '/admin/collections/spoken-word',
+    add: '/admin/collections/spoken-word/create',
+    symbol: 'spoken',
+    count: { key: 'spokenWord', one: { en: 'video', ru: 'видео' }, many: { en: 'videos', ru: 'видео' } },
   },
   {
     label: { en: 'Festivals & Awards', ru: 'Фестивали и награды' },
@@ -94,6 +102,7 @@ const paths: Record<string, React.ReactNode> = {
   home: <path d="m4 11 8-7 8 7v9h-5v-6h-6v6H4v-9Z" />,
   film: <path d="M4 6h16v12H4V6Zm4 0v12m8-12v12M4 10h4m8 0h4M4 14h4m8 0h4" />,
   writing: <path d="M5 19h4L19 9l-4-4L5 15v4Zm9-13 4 4" />,
+  spoken: <path d="M7 3h10v18H7V3Zm4 6 4 3-4 3V9Z" />,
   award: <path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm4 9v5m-3 0h6M8 6H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3" />,
   news: <path d="M5 4h14v16H5V4Zm3 4h8M8 12h8M8 16h5" />,
   profile: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />,
@@ -120,14 +129,15 @@ async function readCounts(payload?: Payload): Promise<Partial<Record<CountKey, n
       return undefined
     }
   }
-  const [works, writings, awards, news, newMessages] = await Promise.all([
+  const [works, writings, spokenWord, awards, news, newMessages] = await Promise.all([
     count('works'),
     count('writings'),
+    count('spoken-word'),
     count('awards'),
     count('news'),
     count('contact-messages', { status: { equals: 'new' } }),
   ])
-  return { works, writings, awards, news, newMessages }
+  return { works, writings, spokenWord, awards, news, newMessages }
 }
 
 export default async function CmsDashboard({
