@@ -12049,6 +12049,6 @@ html:has(.garden) .site-music {
 /* Laptop Poetry: exactly 20px between the title and synopsis. */
 @media (min-width: 900px) and (orientation: landscape) {
   #poetry .poem__info > .poem__title {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
   }
 }
