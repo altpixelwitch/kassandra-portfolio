@@ -12015,3 +12015,16 @@ html:has(.garden) .site-music {
     color: var(--oxblood-bright);
   }
 }
+
+
+/* About page, laptop: adjust only the standfirst and portrait prompt. */
+@media (min-width: 900px) and (orientation: landscape) {
+  main.works-page.inner-page > .about__intro > span {
+    position: relative;
+    top: -5px;
+  }
+  main.works-page.inner-page > .about-qs__wrap .about-qs__prompt {
+    position: relative;
+    top: 10px;
+  }
+}
