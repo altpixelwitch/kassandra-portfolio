@@ -239,7 +239,7 @@ export interface Work {
    */
   synopsis?: string | null;
   /**
-   * Who made the film. Click Add Credit for each one. For example: Director – Kassandra Stanley Shostle, Writer – …, Format – 16mm
+   * Up to three, shown side by side under the film. For example: Director – Kassandra Stanley Shostle, Writer – …, Format – Short film
    */
   credits?:
     | {

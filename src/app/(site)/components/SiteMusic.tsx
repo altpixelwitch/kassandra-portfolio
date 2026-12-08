@@ -88,6 +88,9 @@ export default function SiteMusic({ src }: { src?: string | null }) {
     gainRef.current = gain
     bufferRef.current = currentTrack(samePath(track))
       .then((url) => fetch(url))
+      /* the uploaded file can't be found (Emmi, 8 Dec: uploads lost in a
+         redeploy): play the built-in track rather than nothing */
+      .then((response) => (response.ok ? response : fetch(SRC)))
       .then((response) => response.arrayBuffer())
       .then(
         (data) =>

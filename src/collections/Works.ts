@@ -116,9 +116,12 @@ export const Works: CollectionConfig = {
       type: 'array',
       label: { en: 'Credits', ru: 'Титры' },
       labels: { singular: { en: 'Credit', ru: 'Строка титров' }, plural: { en: 'Credits', ru: 'Титры' } },
+      // the website shows the credits as one row of three (Emmi, 8 Dec:
+      // a fourth started a second row and pushed the layout out of shape)
+      maxRows: 3,
       admin: {
         description:
-          { en: 'Who made the film. Click Add Credit for each one. For example: Director – Kassandra Stanley Shostle, Writer – …, Format – 16mm', ru: 'Кто сделал фильм. Нажмите Add Credit для каждого. Например: Режиссёр – Kassandra Stanley Shostle, Сценарист – …, Формат – 16mm' },
+          { en: 'Up to three, shown side by side under the film. For example: Director – Kassandra Stanley Shostle, Writer – …, Format – Short film', ru: 'До трёх, в одну строку под фильмом. Например: Режиссёр – Kassandra Stanley Shostle, Сценарист – …, Формат – Short film' },
       },
       fields: [
         {
