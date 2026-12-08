@@ -398,9 +398,23 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     const SWAP_END = 1.8
     const LEAVE = 2.6
 
+    /* the section just before (Films since About me moved first, Emmi,
+       8 Dec) holds once its end is on screen and fades back into the dark
+       as Festivals & Awards rises, as Films used to for About me */
+    const before = scene.previousElementSibling
+    const held = before instanceof HTMLElement && before.tagName === 'SECTION' ? before : null
+    const hold = (on: boolean) => {
+      held?.classList.toggle('is-held', on)
+      if (held) held.style.top = on ? `${Math.min(0, window.innerHeight - held.offsetHeight)}px` : ''
+    }
+
     const place = () => {
       const vh = window.innerHeight
       const top = scene.getBoundingClientRect().top
+      // 0 while Festivals is a screen below its starting point, 1 once shown
+      // a little slower than Festivals' arrival, so the two overlap with no empty moment
+      const cover = Math.min(1, Math.max(0, (vh - top) / (vh * (1 - EXIT * 0.65) * 1.5)))
+      held?.style.setProperty('--works-cover', cover.toFixed(4))
       // while it comes up under About me's last screen it stays put; until
       // it is shown it is hidden and lets the mouse through to the portrait
       // its screen is fixed to the window (styles.css), so nothing has to
@@ -425,6 +439,7 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       const sideways = wide.matches && !calm.matches
       scene.classList.toggle('is-sideways', sideways)
       footer?.classList.toggle('is-rising', sideways)
+      hold(sideways)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (sideways) {
@@ -440,6 +455,7 @@ function FestNewsScene({ children }: { children: ReactNode }) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       footer?.classList.remove('is-rising')
+      hold(false)
       wide.removeEventListener('change', setUp)
       calm.removeEventListener('change', setUp)
     }
@@ -470,7 +486,11 @@ function AboutScene({ children }: { children: ReactNode }) {
     /* Selected Works holds in place once its end is reached, and About me
        rises over it while it fades back into the dark, the way the
        showreel gives way to Selected Works (Emma's request) */
-    const works = document.getElementById('works')
+    /* the section just before About me on the page, if any (Emmi, 8 Dec:
+       About me now comes straight after the opening film, so there is none
+       and nothing is held; Films comes after it) */
+    const before = scene.previousElementSibling
+    const works = before instanceof HTMLElement && before.tagName === 'SECTION' ? before : null
     const holdWorks = () => {
       if (works) works.style.top = `${Math.min(0, window.innerHeight - works.offsetHeight)}px`
     }
@@ -972,6 +992,71 @@ export default function HomePageClient({
         </section>
 
         <main>
+          {/* About me comes first, then Films (Emmi, 8 Dec) */}
+          {/* ---------- About ---------- */}
+          {/* About me: the heading and her framed portrait, then her name and
+              words, which slide in from the right on laptops (AboutScene) */}
+          <AboutScene>
+          <section id="profile" className="block about-scene__panel">
+            <SectionTitle>About me</SectionTitle>
+
+            <div className="panel panel--emerald">
+              <div className="profile profile--home profile--portrait">
+                {/* the living poster: the photo ripples, her roles fly out from
+                    behind the frame (AboutPortrait) */}
+                <AboutPortrait>
+                  <figure className="profile__photo">
+                    <span className="profile__photo-window">
+                      <Image
+                        draggable={false}
+                        loading="eager"
+                        className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
+                        src={
+                          biography.portrait?.url || '/images/kassandra-stanley-shostle-portrait.jpg'
+                        }
+                        alt="Kassandra Stanley Shostle"
+                        sizes="(min-width: 900px) 300px, 60vw"
+                        unoptimized={!biography.portrait?.url?.startsWith('/api/')}
+                        width="789"
+                        height="686"
+                      />
+                    </span>
+                    <Image
+                      className="profile__frame"
+                      src="/images/ornate-gold-baroque-frame.webp"
+                      alt=""
+                      width="4096"
+                      height="4096"
+                      aria-hidden="true"
+                      unoptimized
+                    />
+                  </figure>
+                </AboutPortrait>
+              </div>
+            </div>
+          </section>
+
+          <section id="bio" className="block about-scene__panel">
+            {/* Laid out like a magazine spread (Emma's request), on one shared
+                grid so everything lines up: her name over the first column,
+                BASED IN PARIS over the second on the surname's baseline, then
+                two equal columns, the first paragraph set large on its own */}
+            <div className="profile profile--home profile--bio">
+              <KassandraLogo as="h3" className="profile__name profile__name--logo" />
+              <div className="bio-col bio-col--first">
+                {/* the city comes from About me → Based in (Paris until changed) */}
+                <p className="bio-place">{`Based in ${biography.basedIn?.trim() || 'Paris'}`}</p>
+                <p className="bio-lede">{aboutParagraphs[0]}</p>
+              </div>
+              <div className="bio-col bio-col--second">
+                {aboutParagraphs.slice(1).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+          </AboutScene>
+
           {/* ---------- Featured work ---------- */}
           <section id="works" className="block" data-zoom>
             <SectionTitle>Films</SectionTitle>
@@ -1077,70 +1162,6 @@ export default function HomePageClient({
               )}
             </div>
           </section>
-
-          {/* ---------- About ---------- */}
-          {/* About me: the heading and her framed portrait, then her name and
-              words, which slide in from the right on laptops (AboutScene) */}
-          <AboutScene>
-          <section id="profile" className="block about-scene__panel">
-            <SectionTitle>About me</SectionTitle>
-
-            <div className="panel panel--emerald">
-              <div className="profile profile--home profile--portrait">
-                {/* the living poster: the photo ripples, her roles fly out from
-                    behind the frame (AboutPortrait) */}
-                <AboutPortrait>
-                  <figure className="profile__photo">
-                    <span className="profile__photo-window">
-                      <Image
-                        draggable={false}
-                        loading="eager"
-                        className={`profile__portrait profile__portrait--${biography.portraitPosition}`}
-                        src={
-                          biography.portrait?.url || '/images/kassandra-stanley-shostle-portrait.jpg'
-                        }
-                        alt="Kassandra Stanley Shostle"
-                        sizes="(min-width: 900px) 300px, 60vw"
-                        unoptimized={!biography.portrait?.url?.startsWith('/api/')}
-                        width="789"
-                        height="686"
-                      />
-                    </span>
-                    <Image
-                      className="profile__frame"
-                      src="/images/ornate-gold-baroque-frame.webp"
-                      alt=""
-                      width="4096"
-                      height="4096"
-                      aria-hidden="true"
-                      unoptimized
-                    />
-                  </figure>
-                </AboutPortrait>
-              </div>
-            </div>
-          </section>
-
-          <section id="bio" className="block about-scene__panel">
-            {/* Laid out like a magazine spread (Emma's request), on one shared
-                grid so everything lines up: her name over the first column,
-                BASED IN PARIS over the second on the surname's baseline, then
-                two equal columns, the first paragraph set large on its own */}
-            <div className="profile profile--home profile--bio">
-              <KassandraLogo as="h3" className="profile__name profile__name--logo" />
-              <div className="bio-col bio-col--first">
-                {/* the city comes from About me → Based in (Paris until changed) */}
-                <p className="bio-place">{`Based in ${biography.basedIn?.trim() || 'Paris'}`}</p>
-                <p className="bio-lede">{aboutParagraphs[0]}</p>
-              </div>
-              <div className="bio-col bio-col--second">
-                {aboutParagraphs.slice(1).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-          </section>
-          </AboutScene>
 
           <FestNewsScene>
           {/* ---------- Festivals & Awards ---------- */}

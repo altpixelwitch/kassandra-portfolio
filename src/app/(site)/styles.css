@@ -11542,3 +11542,21 @@ html:has(.garden) .site-music {
     scroll-snap-align: start;
   }
 }
+
+/* Order since 8 Dec (Emmi): the opening film, About me, her words, Films,
+   then Festivals & Awards and News. On laptops Films comes up under About
+   me's last screen, so it is there as About me fades (as Festivals used
+   to be), and it holds and fades as Festivals rises (HomePageClient) */
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .about-scene.is-sideways + #works {
+    margin-top: -100vh;
+    margin-top: -100dvh;
+  }
+
+  /* a screen held, so Films is seen whole before Festivals rises over it
+     (Festivals starts a screen early: styles above, .fest-scene) */
+  main > #works.is-held {
+    margin-bottom: 100vh;
+    margin-bottom: 100dvh;
+  }
+}
