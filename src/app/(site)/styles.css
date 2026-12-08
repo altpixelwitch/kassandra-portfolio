@@ -12203,7 +12203,7 @@ html:has(.garden) .site-music {
     top: 0;
     translate: none;
     justify-content: center;
-    transform: translateY(calc(var(--film-poster-half-height, 0px) + 12px));
+    transform: translateY(calc(var(--film-poster-half-height, 0px) + 2px));
   }
 }
 
@@ -12213,6 +12213,6 @@ html:has(.garden) .site-music {
 @media (min-width: 900px) and (orientation: landscape) {
   #works .work__info {
     position: relative;
-    top: var(--film-copy-offset, 0px);
+    top: calc(var(--film-copy-offset, 0px) - 10px);
   }
 }
