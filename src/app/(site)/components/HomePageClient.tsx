@@ -143,7 +143,8 @@ const MONTAGE_POSTER = '/videos/kassandra-montage-poster.jpg'
    a phone isn't a wide film cropped down: H.264, 720 × 960, no sound */
 const MONTAGE_MOBILE = '/videos/kassandra-montage-mobile.mp4'
 const MONTAGE_MOBILE_POSTER = '/videos/kassandra-montage-mobile-poster.jpg'
-const PHONE_QUERY = '(max-width: 640px)'
+/* phones, and upright tablets, whose opening frame is tall like a phone's */
+const PHONE_QUERY = '(max-width: 640px), (min-width: 701px) and (orientation: portrait)'
 
 /* `playing` is false while the opening covers the page: the hidden video and
    slideshow would only take work away from the flowers, so they start when

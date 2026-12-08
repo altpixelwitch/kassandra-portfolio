@@ -11500,3 +11500,45 @@ html:has(.garden) .site-music {
     font-size: 28px;
   }
 }
+
+/* ==========================================================================
+   Upright tablets, a 12.9" iPad held upright included (Emmi, 8 Dec: "one
+   section per page like the rest"): each part of the homepage fills the
+   screen on its own, as it does on a laptop, and the scroll settles on each
+   one. The opening film fills the screen like the phone's, with the same
+   upright cut of the montage (HomePageClient PHONE_QUERY). A part taller
+   than the screen (her words) simply runs on; nothing is cut off.
+   ========================================================================== */
+@media (min-width: 701px) and (orientation: portrait) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .hero {
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+
+  .hero .hero__frame {
+    width: calc(100% - var(--gutter) * 2);
+    height: 80svh;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  #works,
+  #profile,
+  #bio,
+  #festivals,
+  #news {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+}
