@@ -11548,9 +11548,12 @@ html:has(.garden) .site-music {
    me's last screen, so it is there as About me fades (as Festivals used
    to be), and it holds and fades as Festivals rises (HomePageClient) */
 @media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  /* Films rises in the second half of About me's last screen, once About
+     me has faded (Emmi, 8 Dec: rising under it piled Films onto her words,
+     and on shorter laptop screens hid its title) */
   .about-scene.is-sideways + #works {
-    margin-top: -100vh;
-    margin-top: -100dvh;
+    margin-top: -50vh;
+    margin-top: -50dvh;
   }
 
   /* a screen held, so Films is seen whole before Festivals rises over it
