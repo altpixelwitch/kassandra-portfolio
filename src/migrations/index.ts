@@ -3,6 +3,7 @@ import * as migration_20261202_040000_watch_film_link from './20261202_040000_wa
 import * as migration_20261202_080000_homepage_about from './20261202_080000_homepage_about';
 import * as migration_20261202_090000_site_music from './20261202_090000_site_music';
 import * as migration_20261202_100000_music_based_in from './20261202_100000_music_based_in';
+import * as migration_20261208_170000_publish_site_music from './20261208_170000_publish_site_music';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261202_100000_music_based_in.up,
     down: migration_20261202_100000_music_based_in.down,
     name: '20261202_100000_music_based_in'
+  },
+  {
+    up: migration_20261208_170000_publish_site_music.up,
+    down: migration_20261208_170000_publish_site_music.down,
+    name: '20261208_170000_publish_site_music'
   },
 ];

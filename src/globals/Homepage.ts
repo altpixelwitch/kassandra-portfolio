@@ -11,8 +11,8 @@ export const Homepage: GlobalConfig = {
   },
   admin: {
     description: {
-      en: 'The music that plays on your website. Upload an MP3, then press Publish.',
-      ru: 'Музыка на вашем сайте. Загрузите MP3 и нажмите «Опубликовать».',
+      en: 'The music that plays on your website. Upload an MP3, then press Save.',
+      ru: 'Музыка на вашем сайте. Загрузите MP3 и нажмите «Сохранить».',
     },
     group: 'My Website',
     preview: () => '/preview/home',
@@ -87,12 +87,11 @@ export const Homepage: GlobalConfig = {
     },
   ],
   hooks: {
-    afterChange: [() => revalidateTag('homepage', 'max')],
+    /* expire the cached copy at once, so the next visit plays the new
+       music (the 'max' profile served the old song once more first) */
+    afterChange: [() => revalidateTag('homepage', { expire: 0 })],
   },
-  versions: {
-    drafts: {
-      autosave: true,
-      validate: false,
-    },
-  },
+  /* No drafts here (Emmi): with autosaved drafts an uploaded song sat
+     unseen until someone also pressed Publish, which looked like the
+     upload hadn't worked. Now Save puts it on the website straight away. */
 }

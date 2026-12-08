@@ -62,38 +62,38 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_D53F900B".
+ * via the `definition` "LexicalNodes_7ED21343".
  */
-export type LexicalNodes_D53F900B =
+export type LexicalNodes_7ED21343 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_D53F900B>
+  | SerializedParagraphNode<LexicalNodes_7ED21343>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
   | SerializedUploadNode<'private-media'>
   | SerializedUploadNode<'writing-files'>
-  | SerializedQuoteNode<LexicalNodes_D53F900B>
+  | SerializedQuoteNode<LexicalNodes_7ED21343>
   | SerializedRelationshipNode<
-      | 'admins'
-      | 'folders'
-      | 'tags'
       | 'works'
       | 'writings'
       | 'awards'
       | 'news'
-      | 'legal-pages'
       | 'contact-messages'
+      | 'legal-pages'
+      | 'admins'
+      | 'folders'
+      | 'tags'
       | 'payload-kv'
       | 'payload-locked-documents'
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_D53F900B, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_D53F900B, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_D53F900B>
-  | SerializedListItemNode<LexicalNodes_D53F900B>
-  | SerializedHeadingNode<LexicalNodes_D53F900B>;
+  | SerializedAutoLinkNode<LexicalNodes_7ED21343, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_7ED21343, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_7ED21343>
+  | SerializedListItemNode<LexicalNodes_7ED21343>
+  | SerializedHeadingNode<LexicalNodes_7ED21343>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -113,18 +113,18 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    admins: Admin;
-    media: Media;
-    'private-media': PrivateMedia;
-    folders: Folder;
-    tags: Tag;
     works: Work;
     writings: Writing;
-    'writing-files': WritingFile;
     awards: Award;
     news: News;
-    'legal-pages': LegalPage;
+    media: Media;
+    'private-media': PrivateMedia;
+    'writing-files': WritingFile;
     'contact-messages': ContactMessage;
+    'legal-pages': LegalPage;
+    admins: Admin;
+    folders: Folder;
+    tags: Tag;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -133,18 +133,18 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    admins: AdminsSelect<false> | AdminsSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    'private-media': PrivateMediaSelect<false> | PrivateMediaSelect<true>;
-    folders: FoldersSelect<false> | FoldersSelect<true>;
-    tags: TagsSelect<false> | TagsSelect<true>;
     works: WorksSelect<false> | WorksSelect<true>;
     writings: WritingsSelect<false> | WritingsSelect<true>;
-    'writing-files': WritingFilesSelect<false> | WritingFilesSelect<true>;
     awards: AwardsSelect<false> | AwardsSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
-    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    'private-media': PrivateMediaSelect<false> | PrivateMediaSelect<true>;
+    'writing-files': WritingFilesSelect<false> | WritingFilesSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
+    admins: AdminsSelect<false> | AdminsSelect<true>;
+    folders: FoldersSelect<false> | FoldersSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -200,11 +200,90 @@ export interface AdminAuthOperations {
   };
 }
 /**
+ * Add a film, save a draft, preview it, and publish when it is ready.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "admins".
+ * via the `definition` "works".
  */
-export interface Admin {
+export interface Work {
   id: number;
+  _order?: string | null;
+  /**
+   * For example: Alive
+   */
+  title: string;
+  slug: string;
+  /**
+   * A poster or a still from the film. Click Upload.
+   */
+  poster?: (number | null) | Media;
+  /**
+   * The trailer. It plays on the website. Click Upload.
+   */
+  trailerFile?: (number | null) | Media;
+  /**
+   * Paste the web address where people can watch the whole film (Vimeo, YouTube…). It makes a WATCH FILM button. Leave empty if it isn’t online.
+   */
+  watchUrl?: string | null;
+  /**
+   * For example: Short film
+   */
+  type?: string | null;
+  status?: string | null;
+  /**
+   * For example: 12 min
+   */
+  duration?: string | null;
+  /**
+   * What the film is about, in a few sentences.
+   */
+  synopsis?: string | null;
+  /**
+   * Who made the film. Click Add Credit for each one. For example: Director – Kassandra Stanley Shostle, Writer – …, Format – 16mm
+   */
+  credits?:
+    | {
+        /**
+         * For example: Director
+         */
+        label: string;
+        /**
+         * For example: Kassandra Stanley Shostle
+         */
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  description?: string | null;
+  awards?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  gallery?:
+    | {
+        image: number | Media;
+        /**
+         * Optional.
+         */
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  trailerUrl?: string | null;
+  additionalInformation?: string | null;
+  privateMaterials?: (number | PrivateMedia)[] | null;
+  /**
+   * For example: 2024
+   */
+  year?: string | null;
+  /**
+   * Tick to put this film on the home page. Tick only one film.
+   */
+  featured?: boolean | null;
+  sortOrder?: number | null;
+  archived?: boolean | null;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -215,25 +294,11 @@ export interface Admin {
   } | null;
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'admins';
+  _status?: ('draft' | 'published') | null;
 }
 /**
+ * Every photo and video you have uploaded. You can also upload straight from a film, post or award.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -250,125 +315,6 @@ export interface Media {
   relatedFilm?: (number | null) | Work;
   _h_folders?: (number | null) | Folder;
   _h_tags?: (number | Tag)[] | null;
-  createdBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  original?: {
-    filename?: string | null;
-    url?: string | null;
-    mimeType?: string | null;
-    filesize?: number | null;
-    width?: number | null;
-    height?: number | null;
-    prefix?: string | null;
-    _objectKey?: string | null;
-  };
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * Add a film, save a draft, preview it, and publish when it is ready.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "works".
- */
-export interface Work {
-  id: number;
-  _order?: string | null;
-  title: string;
-  slug: string;
-  poster?: (number | null) | Media;
-  gallery?:
-    | {
-        image: number | Media;
-        caption?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  year?: string | null;
-  type?: string | null;
-  status?: string | null;
-  duration?: string | null;
-  synopsis?: string | null;
-  description?: string | null;
-  awards?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  credits?:
-    | {
-        label: string;
-        value: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Add a YouTube, Vimeo, or other public video link.
-   */
-  trailerUrl?: string | null;
-  /**
-   * Optional. Upload a video instead of using a link.
-   */
-  trailerFile?: (number | null) | Media;
-  /**
-   * Anything else you would like visitors to know.
-   */
-  additionalInformation?: string | null;
-  /**
-   * Optional. These files stay in administrator-only storage and never appear on the public film page.
-   */
-  privateMaterials?: (number | PrivateMedia)[] | null;
-  featured?: boolean | null;
-  sortOrder?: number | null;
-  /**
-   * Archived films remain saved but are hidden from the public film list.
-   */
-  archived?: boolean | null;
-  createdBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Unpublished films and production materials. These files are available only to authorised administrators.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "private-media".
- */
-export interface PrivateMedia {
-  id: number;
-  /**
-   * Describe the private file so it is easy to identify.
-   */
-  description?: string | null;
-  relatedFilm?: (number | null) | Work;
-  /**
-   * Optional. Record ownership information without changing the file.
-   */
-  copyrightOwner?: string | null;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -421,6 +367,42 @@ export interface Folder {
   _h_titlePath?: string | null;
 }
 /**
+ * The people who can sign in to this dashboard.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admins".
+ */
+export interface Admin {
+  id: number;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'admins';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tags".
  */
@@ -442,6 +424,53 @@ export interface Tag {
   _h_titlePath?: string | null;
 }
 /**
+ * Unpublished films and production materials. These files are available only to authorised administrators.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-media".
+ */
+export interface PrivateMedia {
+  id: number;
+  /**
+   * Describe the private file so it is easy to identify.
+   */
+  description?: string | null;
+  relatedFilm?: (number | null) | Work;
+  /**
+   * Optional. Record ownership information without changing the file.
+   */
+  copyrightOwner?: string | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  original?: {
+    filename?: string | null;
+    url?: string | null;
+    mimeType?: string | null;
+    filesize?: number | null;
+    width?: number | null;
+    height?: number | null;
+    prefix?: string | null;
+    _objectKey?: string | null;
+  };
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * Add a poem or any other writing. Save it as a draft, preview it, and press Publish when you want visitors to read it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -454,16 +483,19 @@ export interface Writing {
    * Optional.
    */
   subtitle?: string | null;
+  /**
+   * Poetry is already chosen. Change it only for a story, an essay or a script. The website uses it to sort your writing.
+   */
   category: 'poetry' | 'prose' | 'essay' | 'screenwriting' | 'other';
   /**
    * Type or paste your writing. Press Enter for a new line or stanza, and Shift + Enter for a line break within a stanza. Select words to make them italic or bold. Your line breaks and spacing are kept exactly as you write them.
    */
-  body: LexicalRichText<LexicalNodes_D53F900B>;
-  author?: string | null;
+  body: LexicalRichText<LexicalNodes_7ED21343>;
   /**
    * Optional. Visitors see the year.
    */
   publicationDate?: string | null;
+  author?: string | null;
   /**
    * Optional. A photograph or artwork shown above the writing.
    */
@@ -547,7 +579,7 @@ export interface WritingFile {
   focalY?: number | null;
 }
 /**
- * Add festival selections, nominations, wins, and professional recognition.
+ * Edit your existing awards or drag the rows to change their display order.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "awards".
@@ -559,11 +591,6 @@ export interface Award {
    * What is the festival, organisation, or recognition called?
    */
   festivalName: string;
-  /**
-   * Where did it take place? Optional.
-   */
-  location?: string | null;
-  year?: string | null;
   /**
    * Choose the closest description.
    */
@@ -577,20 +604,16 @@ export interface Award {
    */
   awardName?: string | null;
   /**
-   * Add any result or detail you would like visitors to see.
+   * Where did it take place? Optional.
    */
+  location?: string | null;
+  year?: string | null;
   result?: string | null;
   laurel?: (number | null) | Media;
   image?: (number | null) | Media;
-  /**
-   * Optional. Choose a film only when this recognition belongs to it.
-   */
   film?: (number | null) | Work;
   showOnFilmPage?: boolean | null;
   website?: string | null;
-  /**
-   * Lower numbers appear first within the same year.
-   */
   sortOrder?: number | null;
   createdBy?: {
     relationTo: 'admins';
@@ -605,7 +628,7 @@ export interface Award {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Write an update, save it as a draft, preview it, and publish when ready.
+ * Edit your existing news or drag the rows to change their display order.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
@@ -613,68 +636,18 @@ export interface Award {
 export interface News {
   id: number;
   _order?: string | null;
+  date?: string | null;
   /**
-   * Give your update a title.
+   * One line. For example: Developing feature
    */
   headline: string;
   slug: string;
-  /**
-   * Add a photograph if you would like.
-   */
   mainImage?: (number | null) | Media;
-  /**
-   * A short sentence for the News page. Optional.
-   */
   summary?: string | null;
-  /**
-   * Write your update here.
-   */
   body?: string | null;
-  date?: string | null;
-  /**
-   * Optional.
-   */
   relatedFilm?: (number | null) | Work;
   featured?: boolean | null;
   sortOrder?: number | null;
-  createdBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Editable legal drafts. Obtain professional legal advice before publishing substantive changes.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "legal-pages".
- */
-export interface LegalPage {
-  id: number;
-  title: string;
-  /**
-   * Each page type can be used only once.
-   */
-  pageType: 'privacy' | 'cookies' | 'terms' | 'copyright' | 'accessibility';
-  introduction?: string | null;
-  sections?:
-    | {
-        heading: string;
-        body: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Keep this selected until a qualified professional has reviewed the page.
-   */
-  reviewRequired?: boolean | null;
-  lastReviewed?: string | null;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -716,6 +689,44 @@ export interface ContactMessage {
   createdAt: string;
 }
 /**
+ * Editable legal drafts. Obtain professional legal advice before publishing substantive changes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  title: string;
+  /**
+   * Each page type can be used only once.
+   */
+  pageType: 'privacy' | 'cookies' | 'terms' | 'copyright' | 'accessibility';
+  introduction?: string | null;
+  sections?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Keep this selected until a qualified professional has reviewed the page.
+   */
+  reviewRequired?: boolean | null;
+  lastReviewed?: string | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -740,36 +751,12 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'admins';
-        value: number | Admin;
-      } | null)
-    | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'private-media';
-        value: number | PrivateMedia;
-      } | null)
-    | ({
-        relationTo: 'folders';
-        value: number | Folder;
-      } | null)
-    | ({
-        relationTo: 'tags';
-        value: number | Tag;
-      } | null)
-    | ({
         relationTo: 'works';
         value: number | Work;
       } | null)
     | ({
         relationTo: 'writings';
         value: number | Writing;
-      } | null)
-    | ({
-        relationTo: 'writing-files';
-        value: number | WritingFile;
       } | null)
     | ({
         relationTo: 'awards';
@@ -780,12 +767,36 @@ export interface PayloadLockedDocument {
         value: number | News;
       } | null)
     | ({
-        relationTo: 'legal-pages';
-        value: number | LegalPage;
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'private-media';
+        value: number | PrivateMedia;
+      } | null)
+    | ({
+        relationTo: 'writing-files';
+        value: number | WritingFile;
       } | null)
     | ({
         relationTo: 'contact-messages';
         value: number | ContactMessage;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
+      } | null)
+    | ({
+        relationTo: 'admins';
+        value: number | Admin;
+      } | null)
+    | ({
+        relationTo: 'folders';
+        value: number | Folder;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -853,28 +864,121 @@ export interface PayloadLlmInstruction {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "admins_select".
+ * via the `definition` "works_select".
  */
-export interface AdminsSelect<T extends boolean = true> {
+export interface WorksSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  slug?: T;
+  poster?: T;
+  trailerFile?: T;
+  watchUrl?: T;
+  type?: T;
+  status?: T;
+  duration?: T;
+  synopsis?: T;
+  credits?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  description?: T;
+  awards?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  trailerUrl?: T;
+  additionalInformation?: T;
+  privateMaterials?: T;
+  year?: T;
+  featured?: T;
+  sortOrder?: T;
+  archived?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "writings_select".
+ */
+export interface WritingsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  category?: T;
+  body?: T;
+  publicationDate?: T;
+  author?: T;
+  featuredImage?: T;
+  publicationCredit?: T;
+  externalLink?: T;
+  attachment?: T;
+  attachmentVisibility?: T;
+  slug?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "awards_select".
+ */
+export interface AwardsSelect<T extends boolean = true> {
+  _order?: T;
+  festivalName?: T;
+  recognition?: T;
+  customRecognition?: T;
+  awardName?: T;
+  location?: T;
+  year?: T;
+  result?: T;
+  laurel?: T;
+  image?: T;
+  film?: T;
+  showOnFilmPage?: T;
+  website?: T;
+  sortOrder?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  _order?: T;
+  date?: T;
+  headline?: T;
+  slug?: T;
+  mainImage?: T;
+  summary?: T;
+  body?: T;
+  relatedFilm?: T;
+  featured?: T;
+  sortOrder?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -948,105 +1052,6 @@ export interface PrivateMediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "folders_select".
- */
-export interface FoldersSelect<T extends boolean = true> {
-  _h_folders?: T;
-  name?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _h_slugPath?: T;
-  _h_titlePath?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "tags_select".
- */
-export interface TagsSelect<T extends boolean = true> {
-  _h_tags?: T;
-  name?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _h_slugPath?: T;
-  _h_titlePath?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "works_select".
- */
-export interface WorksSelect<T extends boolean = true> {
-  _order?: T;
-  title?: T;
-  slug?: T;
-  poster?: T;
-  gallery?:
-    | T
-    | {
-        image?: T;
-        caption?: T;
-        id?: T;
-      };
-  year?: T;
-  type?: T;
-  status?: T;
-  duration?: T;
-  synopsis?: T;
-  description?: T;
-  awards?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  credits?:
-    | T
-    | {
-        label?: T;
-        value?: T;
-        id?: T;
-      };
-  trailerUrl?: T;
-  trailerFile?: T;
-  additionalInformation?: T;
-  privateMaterials?: T;
-  featured?: T;
-  sortOrder?: T;
-  archived?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "writings_select".
- */
-export interface WritingsSelect<T extends boolean = true> {
-  title?: T;
-  subtitle?: T;
-  category?: T;
-  body?: T;
-  author?: T;
-  publicationDate?: T;
-  featuredImage?: T;
-  publicationCredit?: T;
-  externalLink?: T;
-  attachment?: T;
-  attachmentVisibility?: T;
-  slug?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "writing-files_select".
  */
 export interface WritingFilesSelect<T extends boolean = true> {
@@ -1080,49 +1085,19 @@ export interface WritingFilesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "awards_select".
+ * via the `definition` "contact-messages_select".
  */
-export interface AwardsSelect<T extends boolean = true> {
-  _order?: T;
-  festivalName?: T;
-  location?: T;
-  year?: T;
-  recognition?: T;
-  customRecognition?: T;
-  awardName?: T;
-  result?: T;
-  laurel?: T;
-  image?: T;
-  film?: T;
-  showOnFilmPage?: T;
-  website?: T;
-  sortOrder?: T;
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  message?: T;
+  status?: T;
+  deleteAfter?: T;
+  sourceIP?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "news_select".
- */
-export interface NewsSelect<T extends boolean = true> {
-  _order?: T;
-  headline?: T;
-  slug?: T;
-  mainImage?: T;
-  summary?: T;
-  body?: T;
-  date?: T;
-  relatedFilm?: T;
-  featured?: T;
-  sortOrder?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1149,19 +1124,56 @@ export interface LegalPagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact-messages_select".
+ * via the `definition` "admins_select".
  */
-export interface ContactMessagesSelect<T extends boolean = true> {
-  name?: T;
-  email?: T;
-  message?: T;
-  status?: T;
-  deleteAfter?: T;
-  sourceIP?: T;
+export interface AdminsSelect<T extends boolean = true> {
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "folders_select".
+ */
+export interface FoldersSelect<T extends boolean = true> {
+  _h_folders?: T;
+  name?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _h_slugPath?: T;
+  _h_titlePath?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  _h_tags?: T;
+  name?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _h_slugPath?: T;
+  _h_titlePath?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1220,13 +1232,17 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Choose the featured film and update supporting homepage content.
+ * The music that plays on your website. Upload an MP3, then press Save.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".
  */
 export interface Homepage {
   id: number;
+  /**
+   * Click Upload and choose an MP3. It plays on a loop on your website. Remove it to go back to the music the site has now.
+   */
+  music?: (number | null) | Media;
   /**
    * Choose a film to feature on the home page.
    */
@@ -1256,12 +1272,11 @@ export interface Homepage {
     relationTo: 'admins';
     value: number | Admin;
   } | null;
-  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Update your biography and the photograph inside the existing gold frame.
+ * Update your biography and the photograph inside the gold frame.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "biography".
@@ -1269,27 +1284,24 @@ export interface Homepage {
 export interface Biography {
   id: number;
   /**
-   * For example: Filmmaker · Poet · Performance Artist · Actor · Writer
+   * Click Upload to put a new photo in the gold frame.
    */
+  portrait?: (number | null) | Media;
+  /**
+   * The city in green above your words. For example: Paris, or Los Angeles
+   */
+  basedIn?: string | null;
+  /**
+   * The words about you on the home page. Leave an empty line between paragraphs. The first paragraph is the big one on the left.
+   */
+  homepageAbout?: string | null;
   roles?: string | null;
-  /**
-   * The larger introductory paragraph.
-   */
   shortBiography?: string | null;
-  /**
-   * Write or update your full biography.
-   */
   fullBiography?: string | null;
-  /**
-   * A short line, for example: In her own words
-   */
   aboutStandfirst?: string | null;
-  /**
-   * Shown first, beneath the portrait.
-   */
   aboutOpening?: string | null;
   /**
-   * For example: who you are beyond your titles, your artistic philosophy, film, writing and performance, the questions in your work, and how you tell a story.
+   * Each one is a question with its answer, shown on the About page in this order. Change the words, drag to reorder, or add and remove questions.
    */
   aboutChapters?:
     | {
@@ -1298,17 +1310,7 @@ export interface Biography {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Shown as a large quotation. Leave empty to hide it.
-   */
   aboutQuote?: string | null;
-  /**
-   * Replacing this changes only the photograph inside the gold frame.
-   */
-  portrait?: (number | null) | Media;
-  /**
-   * Adjust the crop without changing the original image.
-   */
   portraitPosition?: ('center' | 'top' | 'bottom') | null;
   createdBy?: {
     relationTo: 'admins';
@@ -1391,6 +1393,7 @@ export interface WebsiteSetting {
  * via the `definition` "homepage_select".
  */
 export interface HomepageSelect<T extends boolean = true> {
+  music?: T;
   featuredFilm?: T;
   featuredVideo?: T;
   supportingText?: T;
@@ -1402,7 +1405,6 @@ export interface HomepageSelect<T extends boolean = true> {
       };
   createdBy?: T;
   updatedBy?: T;
-  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1412,6 +1414,9 @@ export interface HomepageSelect<T extends boolean = true> {
  * via the `definition` "biography_select".
  */
 export interface BiographySelect<T extends boolean = true> {
+  portrait?: T;
+  basedIn?: T;
+  homepageAbout?: T;
   roles?: T;
   shortBiography?: T;
   fullBiography?: T;
@@ -1425,7 +1430,6 @@ export interface BiographySelect<T extends boolean = true> {
         id?: T;
       };
   aboutQuote?: T;
-  portrait?: T;
   portraitPosition?: T;
   createdBy?: T;
   updatedBy?: T;
@@ -1495,18 +1499,18 @@ export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
     relatedCollection:
-      | 'admins'
-      | 'media'
-      | 'private-media'
-      | 'folders'
-      | 'tags'
       | 'works'
       | 'writings'
-      | 'writing-files'
       | 'awards'
       | 'news'
+      | 'media'
+      | 'private-media'
+      | 'writing-files'
+      | 'contact-messages'
       | 'legal-pages'
-      | 'contact-messages';
+      | 'admins'
+      | 'folders'
+      | 'tags';
     where?:
       | {
           [k: string]: unknown;
@@ -1530,18 +1534,18 @@ export interface ActivityWidget {
   data?: {
     excludedCollections?:
       | (
-          | 'admins'
-          | 'media'
-          | 'private-media'
-          | 'folders'
-          | 'tags'
           | 'works'
           | 'writings'
-          | 'writing-files'
           | 'awards'
           | 'news'
-          | 'legal-pages'
+          | 'media'
+          | 'private-media'
+          | 'writing-files'
           | 'contact-messages'
+          | 'legal-pages'
+          | 'admins'
+          | 'folders'
+          | 'tags'
         )[]
       | null;
   };
