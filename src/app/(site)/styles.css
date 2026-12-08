@@ -12174,3 +12174,13 @@ html:has(.garden) .site-music {
     padding-top: 16px;
   }
 }
+
+
+/* Laptop Poetry: lift the composition, leaving the section heading fixed.
+   Relative positioning preserves the pinned scroll geometry. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry .poem {
+    position: relative;
+    top: -10px;
+  }
+}
