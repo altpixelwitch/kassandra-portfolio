@@ -1248,6 +1248,17 @@ export interface Homepage {
    */
   music?: (number | null) | Media;
   /**
+   * Shown after Films: your picture, with the title and a few lines about the poem beside it, and a button to Poetry & Writing.
+   */
+  poetry?: {
+    image?: (number | null) | Media;
+    title?: string | null;
+    /**
+     * A few lines about the poem. Leave an empty line between paragraphs.
+     */
+    synopsis?: string | null;
+  };
+  /**
    * Choose a film to feature on the home page.
    */
   featuredFilm?: (number | null) | Work;
@@ -1408,6 +1419,13 @@ export interface WebsiteSetting {
 export interface HomepageSelect<T extends boolean = true> {
   featuredVideo?: T;
   music?: T;
+  poetry?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        synopsis?: T;
+      };
   featuredFilm?: T;
   supportingText?: T;
   heroImages?:

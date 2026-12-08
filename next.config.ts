@@ -38,6 +38,21 @@ const contentSecurityPolicy = [
   'upgrade-insecure-requests',
 ].join('; ')
 
+/* Pictures uploaded in the dashboard come back as full addresses on this
+   site (/api/media/file/…). next/image refuses any address not listed here,
+   and the page crashes, so the site's own address, with and without www.,
+   is allowed for those files only (Emmi, 8 Dec) */
+const mediaHosts = publicOrigin
+  ? Array.from(
+      new Set([
+        publicOrigin.hostname,
+        publicOrigin.hostname.startsWith('www.')
+          ? publicOrigin.hostname.slice(4)
+          : `www.${publicOrigin.hostname}`,
+      ]),
+    )
+  : []
+
 const nextConfig: NextConfig = {
   async redirects() {
     // One public address: send www to the bare domain.
@@ -49,6 +64,13 @@ const nextConfig: NextConfig = {
         source: '/:path*',
       },
     ]
+  },
+  images: {
+    remotePatterns: mediaHosts.map((hostname) => ({
+      protocol: (publicOrigin?.protocol.replace(':', '') || 'https') as 'http' | 'https',
+      hostname,
+      pathname: '/api/media/file/**',
+    })),
   },
   async headers() {
     const securityHeaders = [

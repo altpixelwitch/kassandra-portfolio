@@ -9,12 +9,25 @@ import { getPublishedWorks } from '@/lib/works'
 import { DEFAULT_ROLES } from '@/lib/siteBasics'
 import type { Media, Work } from '@/payload-types'
 
+function sitePath(url: string) {
+  try {
+    const parsed = new URL(url, 'http://local')
+    return parsed.pathname + parsed.search
+  } catch {
+    return url
+  }
+}
+
 function serializeMedia(value: number | string | Media | null | undefined) {
   if (!value || typeof value !== 'object' || !value.url) return null
 
   return {
     alt: value.alt,
-    url: value.url,
+    /* the path on this site (/api/media/file/…), not the full address: the
+       picture then loads on www. and the plain address alike, and
+       next/image accepts it (it refuses outside addresses, which crashed
+       the homepage as soon as a picture was uploaded) */
+    url: sitePath(value.url),
   }
 }
 
@@ -36,6 +49,16 @@ export default async function HomePage() {
   const featured = selectedFilm ?? works.find((work) => work.featured) ?? works[0]
   const portrait = serializeMedia(biography.portrait)
   const featuredVideo = serializeMedia(homepage.featuredVideo)?.url
+  // the Poetry screen after Films; hidden until it has a title or a picture
+  const poetryImage = serializeMedia(homepage.poetry?.image)
+  const poetry =
+    homepage.poetry?.title?.trim() || poetryImage
+      ? {
+          title: homepage.poetry?.title?.trim() || '',
+          synopsis: homepage.poetry?.synopsis?.trim() || '',
+          image: poetryImage ? { url: poetryImage.url, alt: poetryImage.alt } : null,
+        }
+      : null
   const heroImages =
     homepage.heroImages
       ?.map((item) => serializeMedia(item.image)?.url)
@@ -92,6 +115,7 @@ export default async function HomePage() {
       featuredWork={featuredWork}
       heroImages={heroImages}
       news={news}
+      poetry={poetry}
     />
   )
 }

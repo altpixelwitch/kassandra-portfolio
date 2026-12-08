@@ -11563,3 +11563,167 @@ html:has(.garden) .site-music {
     margin-bottom: 100dvh;
   }
 }
+
+/* ==========================================================================
+   Poetry on the homepage, after Films (Emmi, 8 Dec; HomePageClient
+   PoetryScene, words and picture from the dashboard's Home page). Her title
+   and the lines about the poem on the left, the picture on the right: Films
+   turned the other way round. Phones and upright tablets: the picture,
+   then the title, the words and the button.
+   ========================================================================== */
+#poetry .poem {
+  display: grid;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+/* the title, Synopsis label and words set like the homepage film's
+   (Emmi, 8 Dec: "a little bit like the film page") */
+#poetry .poem__title {
+  margin: 0 0 14px;
+  color: var(--oxblood-bright);
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+#poetry .poem__info .label-heading {
+  margin: 0 0 3px;
+}
+
+#poetry .poem__info p {
+  max-width: 46ch;
+  margin: 0 0 8px;
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#poetry .poem__actions {
+  margin-top: 28px;
+}
+
+#poetry .poem__picture {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 50px;
+  background: var(--emerald-deep);
+  box-shadow:
+    0 0 0 1px rgb(80 200 120 / 22%),
+    0 30px 120px rgb(3 74 54 / 45%);
+}
+
+#poetry .poem__picture img {
+  object-fit: cover;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  /* the film's columns turned round: words on the left, picture right */
+  #poetry .poem {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+    gap: 28px 92px;
+    align-items: center;
+  }
+
+  #poetry .poem--text {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 899px), (orientation: portrait) {
+  #poetry .poem__picture {
+    border-radius: 32px;
+  }
+
+  /* phones and upright tablets: the picture first, then the title, the
+     words and the button (Emmi, 8 Dec) */
+  #poetry .poem__picture {
+    order: -1;
+  }
+}
+
+/* Upright tablets: one screen, like the other parts */
+@media (min-width: 701px) and (orientation: portrait) {
+  #poetry {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+}
+
+/* Laptops: the sideways handover. Films holds (styles above), then drifts
+   left and fades; Poetry comes in from the right; Poetry holds; then it
+   fades as Festivals & Awards rises over its last screen. */
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .poetry-scene.is-sideways {
+    position: relative;
+    z-index: 2;
+    /* a screen to arrive under the held Films, the crossfade, a hold, and
+       Festivals' early screen */
+    height: 360vh;
+    height: 360dvh;
+    margin-top: -100vh;
+    margin-top: -100dvh;
+  }
+
+  .poetry-scene.is-sideways .poetry-scene__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    align-items: center;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+  }
+
+  .poetry-scene.is-sideways.is-waiting .poetry-scene__pin,
+  .poetry-scene.is-sideways.is-gone .poetry-scene__pin {
+    pointer-events: none;
+  }
+
+  .poetry-scene.is-sideways.is-waiting .poetry-scene__pin {
+    visibility: hidden;
+  }
+
+  .poetry-scene.is-sideways #poetry {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 72px max(var(--gutter), calc((100vw - 1180px) / 2)) 56px;
+    opacity: clamp(
+      0,
+      min((var(--poetry-cross, 0) - 0.3) * 1.75, 1 - var(--poetry-exit, 0) * 1.25),
+      1
+    );
+    transform: translate3d(calc((1 - var(--poetry-cross, 0)) * 10vw), 0, 0);
+    will-change: opacity, transform;
+  }
+
+  .poetry-scene.is-sideways #poetry[data-zoom]::before {
+    display: none;
+  }
+
+  /* Films drifting left as it fades, instead of shrinking */
+  main > #works.is-held.is-going-left {
+    transform: translate3d(calc(var(--works-cover, 0) * -8vw), 0, 0);
+  }
+
+  main > #works.is-covered {
+    pointer-events: none;
+  }
+}
