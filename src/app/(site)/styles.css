@@ -11784,3 +11784,27 @@ html:has(.garden) .site-music {
     font-size: min(15vw, 9svh);
   }
 }
+
+
+/* Laptop Poetry: mirror the film columns and lift the composition to the
+   Film baseline, including during the horizontal handover. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry {
+    padding-top: calc(var(--title-top) - 20px);
+  }
+  main #poetry > .section-title {
+    margin-bottom: 32px;
+  }
+  #poetry .poem:not(.poem--text) {
+    grid-template-columns: minmax(360px, 0.8fr) minmax(0, 1.2fr);
+    column-gap: clamp(30px, 3.5vw, 56px);
+  }
+  #poetry .poem__picture {
+    width: calc(100% - 42px);
+    justify-self: end;
+    max-height: none;
+  }
+  #poetry .poem__info {
+    padding-top: 0;
+  }
+}
