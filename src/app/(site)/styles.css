@@ -12138,3 +12138,14 @@ html:has(.garden) .site-music {
     padding-top: calc(max(0px, var(--poetry-title-y, 0px)) + 24px);
   }
 }
+
+
+/* Homepage Films on laptops: lower all details after the film title by 10px,
+   preserving the title, poster and section geometry. */
+@media (min-width: 900px) and (orientation: landscape) {
+  #works .work__info > :not(.work__title),
+  #works .work__actions {
+    position: relative;
+    top: 10px;
+  }
+}
