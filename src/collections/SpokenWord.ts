@@ -3,8 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { isPayloadAdmin } from '@/access/isPayloadAdmin'
 
 /* Kass's spoken word videos, shown on the Poetry page (Emmi, 8 Dec: "she
-   wants to be able to just upload spoken word videos"). A video, a title
-   and a few optional lines; Save puts it on the website. */
+   wants to be able to just upload spoken word videos"). A video and its
+   title; Save puts it on the website. */
 const refresh = () => {
   revalidateTag('spoken-word', { expire: 0 })
 }
@@ -57,18 +57,6 @@ export const SpokenWord: CollectionConfig = {
       type: 'text',
       required: true,
       label: { en: 'Title', ru: 'Название' },
-    },
-    {
-      name: 'about',
-      type: 'textarea',
-      label: { en: 'A few words (optional)', ru: 'Несколько слов (необязательно)' },
-      admin: {
-        rows: 3,
-        description: {
-          en: 'Shown under the title. Leave empty if you like.',
-          ru: 'Показывается под названием. Можно оставить пустым.',
-        },
-      },
     },
   ],
 }

@@ -48,11 +48,6 @@ export default async function PoetryWritingPage() {
                 <h3 className="spoken-word__title notranslate" translate="no">
                   {item.title}
                 </h3>
-                {item.about && (
-                  <p className="spoken-word__about notranslate" translate="no">
-                    {item.about}
-                  </p>
-                )}
               </li>
             ))}
           </ol>

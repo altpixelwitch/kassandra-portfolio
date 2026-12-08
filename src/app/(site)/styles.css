@@ -12097,15 +12097,6 @@ html:has(.garden) .site-music {
   overflow-wrap: anywhere;
 }
 
-.spoken-word__about {
-  margin: 0;
-  color: var(--bone-dim);
-  font-family: var(--body);
-  font-size: 1.05rem;
-  line-height: 1.45;
-  white-space: pre-line;
-}
-
 @media (max-width: 899px), (orientation: portrait) {
   .spoken-word__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

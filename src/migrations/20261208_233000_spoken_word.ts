@@ -9,7 +9,6 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	"_order" varchar,
   	"video_id" integer NOT NULL,
   	"title" varchar NOT NULL,
-  	"about" varchar,
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
   );
@@ -26,7 +25,6 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	"version__order" varchar,
   	"version_video_id" integer NOT NULL,
   	"version_title" varchar NOT NULL,
-  	"version_about" varchar,
   	"version_updated_at" timestamp(3) with time zone,
   	"version_created_at" timestamp(3) with time zone,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,

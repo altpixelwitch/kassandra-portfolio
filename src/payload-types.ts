@@ -595,10 +595,6 @@ export interface SpokenWord {
    */
   video: number | Media;
   title: string;
-  /**
-   * Shown under the title. Leave empty if you like.
-   */
-  about?: string | null;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -978,7 +974,6 @@ export interface SpokenWordSelect<T extends boolean = true> {
   _order?: T;
   video?: T;
   title?: T;
-  about?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

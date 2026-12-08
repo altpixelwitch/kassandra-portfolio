@@ -5,7 +5,6 @@ import type { Media } from '@/payload-types'
 export type SpokenWordVideo = {
   id: number | string
   title: string
-  about: string | null
   video: string
 }
 
@@ -32,12 +31,11 @@ export const getSpokenWord = unstable_cache(
       overrideAccess: false,
       sort: '_order',
     })
-    return (result.docs as unknown as Array<{ id: number; title: string; about?: string | null; video?: Media | number | null }>)
+    return (result.docs as unknown as Array<{ id: number; title: string; video?: Media | number | null }>)
       .filter((doc) => doc.video && typeof doc.video === 'object' && doc.video.url)
       .map((doc) => ({
         id: doc.id,
         title: doc.title,
-        about: doc.about?.trim() || null,
         video: sitePath((doc.video as Media).url as string),
       }))
   },
