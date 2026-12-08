@@ -11568,8 +11568,8 @@ html:has(.garden) .site-music {
    Poetry on the homepage, after Films (Emmi, 8 Dec; HomePageClient
    PoetryScene, words and picture from the dashboard's Home page). Her title
    and the lines about the poem on the left, the picture on the right: Films
-   turned the other way round. Phones: title, words, picture, then the
-   button.
+   turned the other way round. Phones and upright tablets: the picture,
+   then the title, the words and the button.
    ========================================================================== */
 #poetry .poem {
   display: grid;
@@ -11577,23 +11577,31 @@ html:has(.garden) .site-music {
   align-items: center;
 }
 
+/* the title, Synopsis label and words set like the homepage film's
+   (Emmi, 8 Dec: "a little bit like the film page") */
 #poetry .poem__title {
-  margin: 0 0 24px;
-  color: var(--bone);
-  font-family: var(--name);
-  font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+  margin: 0 0 14px;
+  color: var(--oxblood-bright);
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   line-height: 1;
+  text-transform: uppercase;
+}
+
+#poetry .poem__info .label-heading {
+  margin: 0 0 3px;
 }
 
 #poetry .poem__info p {
   max-width: 46ch;
-  margin: 0 0 1em;
+  margin: 0 0 8px;
   color: var(--bone);
   font-family: var(--body);
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  line-height: 1.6;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 #poetry .poem__actions {
@@ -11617,8 +11625,11 @@ html:has(.garden) .site-music {
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
+  /* the film's columns turned round: words on the left, picture right */
   #poetry .poem {
     grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+    gap: 28px 92px;
+    align-items: center;
   }
 
   #poetry .poem--text {
@@ -11633,9 +11644,10 @@ html:has(.garden) .site-music {
     border-radius: 32px;
   }
 
-  /* the picture before the button on phones and upright tablets */
-  #poetry .poem {
-    grid-template-areas: 'info' 'picture';
+  /* phones and upright tablets: the picture first, then the title, the
+     words and the button (Emmi, 8 Dec) */
+  #poetry .poem__picture {
+    order: -1;
   }
 }
 

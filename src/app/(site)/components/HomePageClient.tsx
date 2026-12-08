@@ -1258,6 +1258,7 @@ export default function HomePageClient({
                         {poetry.title}
                       </h3>
                     )}
+                    {poetry.synopsis && <h4 className="label-heading">Synopsis</h4>}
                     {poetry.synopsis &&
                       poetry.synopsis
                         .split(/\n\s*\n/)
