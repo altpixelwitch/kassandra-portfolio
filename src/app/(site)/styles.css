@@ -11896,3 +11896,36 @@ html:has(.garden) .site-music {
     height: 13px;
   }
 }
+
+
+/* Laptop Poetry: smaller copy, with the CTA locked to the picture bottom. */
+@media (min-width: 900px) and (orientation: landscape) {
+  #poetry .poem:not(.poem--text) .poem__info {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: start;
+    align-self: stretch;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  .poetry-scene.is-sideways #poetry .poem:not(.poem--text) .poem__info {
+    height: var(--poetry-frame-h, auto);
+  }
+  #poetry .poem__synopsis {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  #poetry .poem__info p {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  #poetry .poem:not(.poem--text) .poem__actions {
+    margin: 0;
+    padding-top: 6px;
+    align-self: end;
+    justify-content: center;
+  }
+}
