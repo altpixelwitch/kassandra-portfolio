@@ -58,9 +58,7 @@ export type HomeWork = {
    for Films. Temporary fictional title and synopsis requested for layout testing. */
 const SAMPLE_POETRY: HomePoetry = {
   title: 'Apart of Me',
-  synopsis: `A romantic spoken-word piece about the extraordinary intimacy of finding another person in the midst of an ordinary life. Apart of Me explores the private language that develops between two lovers, the tenderness of being known beyond words, and the longing that survives even when distance separates them. Through recollections of shared evenings, unfinished conversations and the delicate rituals of affection, the speaker considers how love can quietly alter our understanding of ourselves.
-
-Moving between desire and remembrance, the poem reflects on the peculiar ache of carrying someone within you long after their physical presence has gone. It is a meditation on devotion, vulnerability and the possibility that certain encounters leave an imprint that time cannot erase, asking whether two people can ever truly become strangers after having once belonged to each other.`,
+  synopsis: `Apart of Me is an intimate meditation on the loss of a soulmate and the kind of love that endures beyond separation. Through the ache of absence and the tenderness of remembrance, the speaker reflects on a connection so profound that losing the person does not mean losing the love. The poem explores what it means to carry someone within you long after they have gone, finding traces of their existence in the ordinary details of life, and accepting that some loves become inseparable from who we are, remaining a part of us even when we can no longer share our lives with them.`,
   image: { url: '/images/kassandra-stanley-shostle-headshot.jpeg', alt: 'Kassandra Stanley Shostle' },
 }
 
