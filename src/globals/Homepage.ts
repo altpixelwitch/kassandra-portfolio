@@ -46,6 +46,47 @@ export const Homepage: GlobalConfig = {
         },
       },
     },
+    /* The Poetry screen on the homepage, after Films (Emmi, 8 Dec): a
+       picture, a title beside it and a few lines about the poem, with a
+       button to the Poetry & Writing page. Hidden until it has a title or
+       a picture. */
+    {
+      name: 'poetry',
+      type: 'group',
+      label: { en: 'Poetry on the home page', ru: 'Стихи на главной' },
+      admin: {
+        description: {
+          en: 'Shown after Films: your picture, with the title and a few lines about the poem beside it, and a button to Poetry & Writing.',
+          ru: 'Показывается после фильмов: ваша картинка, рядом название и несколько строк о стихотворении, и кнопка «Поэзия и тексты».',
+        },
+      },
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          label: { en: 'Picture', ru: 'Картинка' },
+          filterOptions: { mimeType: { contains: 'image' } },
+        },
+        {
+          name: 'title',
+          type: 'text',
+          label: { en: 'Title', ru: 'Название' },
+        },
+        {
+          name: 'synopsis',
+          type: 'textarea',
+          label: { en: 'About the poem', ru: 'О стихотворении' },
+          admin: {
+            rows: 5,
+            description: {
+              en: 'A few lines about the poem. Leave an empty line between paragraphs.',
+              ru: 'Несколько строк о стихотворении. Между абзацами оставьте пустую строку.',
+            },
+          },
+        },
+      ],
+    },
     /* Emmi's home page extras, folded away. Careful: a film chosen in
        "Featured film" beats the "Show on the home page" tick. */
     {
