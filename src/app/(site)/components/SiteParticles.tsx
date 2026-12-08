@@ -16,7 +16,7 @@ export default function SiteParticles() {
   const [smallScreen, setSmallScreen] = useState(false)
 
   useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 899px)')
+    const mobile = window.matchMedia('(max-width: 899px), (orientation: portrait)')
     const update = () => setSmallScreen(mobile.matches)
     update()
     mobile.addEventListener('change', update)

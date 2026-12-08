@@ -62,6 +62,12 @@
    To try another heading font, change --display below.
    ============================================================ */
 
+/* Layouts (Emmi, 8 Dec): phones up to 640–700px; the tablet layout for
+   screens under 900px wide AND for any upright screen (a 12.9" iPad is
+   1024px wide upright, and the laptop layout is made for wide screens);
+   the laptop layout for screens 900px and wider held sideways, iPads too.
+   Only things that need a mouse (hover, the glove, the moth swarm) still
+   ask for (hover: hover) and (pointer: fine). */
 :root {
   color-scheme: dark;
 
@@ -852,7 +858,7 @@ main {
   min-width: 0;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .work {
     grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
   }
@@ -1122,7 +1128,7 @@ main {
   min-width: 0;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .profile {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1233,7 +1239,7 @@ main {
   font-size: clamp(2rem, 4.4vw, 4.5rem);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .profile--home {
     grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
     gap: clamp(42px, 7vw, 92px);
@@ -1997,7 +2003,7 @@ main {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .block {
     padding-top: clamp(100px, 24vw, 140px);
   }
@@ -3061,19 +3067,19 @@ html.garden-cursor-hidden .scroll-label {
   font-weight: 400;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .news-card {
     grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .works-card {
     grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .works-card__poster {
     min-height: auto;
     aspect-ratio: 4 / 3;
@@ -3419,7 +3425,7 @@ blockquote {
 }
 
 /* Phones and tablets: small labels stay readable */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (orientation: portrait) and (pointer: coarse) {
   .works-page__intro p,
   .works-page__intro span {
     font-size: 11px;
@@ -3452,7 +3458,7 @@ blockquote {
 }
 
 /* Portrait tablets: the name is larger, so the hero does not feel empty */
-@media (min-width: 641px) and (max-width: 1023px) and (orientation: portrait) {
+@media (min-width: 641px) and (max-width: 1366px) and (orientation: portrait) {
   .hero__name {
     font-size: min(7vw, 5vh);
   }
@@ -4188,7 +4194,7 @@ select,
   margin-top: 0;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .profile--home {
     grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
     grid-template-rows: 1fr auto auto 1fr;
@@ -4266,7 +4272,7 @@ select,
 }
 
 /* Phones and tablets: a clear gap between the Films title and the poster */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   #works .work__poster {
     top: 0;
   }
@@ -4278,7 +4284,7 @@ select,
 
 /* Laptops: the green line above the title starts level with the top of
    the poster, and the buttons are smaller */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works .work {
     align-items: start;
   }
@@ -4314,7 +4320,7 @@ select,
   margin-top: calc(30px - clamp(42px, 7vw, 92px));
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works .work {
     grid-template-rows: auto 1fr;
     row-gap: 28px;
@@ -4341,7 +4347,7 @@ select,
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   #works .work__actions {
     gap: 10px;
   }
@@ -4482,7 +4488,7 @@ select,
 
 /* Phones and tablets: the film title on one line, the two buttons centred,
    and Profile coming straight after them */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   #works .work__title {
     max-width: none;
     font-size: min(2.6rem, 7.6vw);
@@ -4644,7 +4650,7 @@ select,
   font-size: calc(clamp(1.175rem, 6.5vw, 7.5rem) * 0.8);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .cinematic-footer__logo {
     font-size: calc(clamp(1.175rem, 6.5vw, 7.5rem) - 20px);
   }
@@ -5095,7 +5101,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .works-card {
     grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
   }
@@ -5472,7 +5478,7 @@ body:has(.contact-page__body) .contact-page__body {
    name sits on one line. Phones: her picture comes first, then her
    name, then the words.
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .profile--home .profile__roles {
     font-size: 11px;
     letter-spacing: 0.12em;
@@ -5480,7 +5486,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .profile--home .profile__photo {
     order: 1;
   }
@@ -5525,7 +5531,7 @@ body:has(.contact-page__body) .contact-page__body {
 }
 
 /* Phones: the green roles line under her name sits on one line */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .profile--home .profile__roles {
     font-size: 11px;
     letter-spacing: 0.1em;
@@ -5981,7 +5987,7 @@ body:has(.contact-page__body) .contact-page__body {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .profile--home .profile__roles {
     text-wrap: balance;
     white-space: normal;
@@ -6203,7 +6209,7 @@ body:has(.contact-page__body) .contact-page__body {
 }
 
 /* Desktop opening: crest scale with slightly smaller Candelabra ENTER. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape) {
   .garden__enter {
     font-size: 20px;
   }
@@ -6412,7 +6418,7 @@ body:has(.contact-page__body) .contact-page__body {
 /* Homepage film on laptops (Emma's request): more room under the FILMS
    heading so the film's title no longer crowds it, and the title, green
    line, synopsis, description and credits closer together */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works .section-title {
     margin-bottom: 64px;
   }
@@ -6475,7 +6481,7 @@ body:has(.contact-page__body) .contact-page__body {
 
 /* Laptops: the film's red title smaller, and the top of its capitals level
    with the top edge of the picture beside it (Emma's request) */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works .work__info {
     padding-top: 0;
   }
@@ -6609,7 +6615,7 @@ html.is-grabbing body * {
   text-align: center;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #profile.block {
     padding-top: clamp(28px, 4vh, 48px);
   }
@@ -6673,7 +6679,7 @@ html.is-grabbing body * {
 
 /* Laptops: her name and words fill the screen that rises over the portrait,
    centred in it, so About me reads as two whole screens */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .has-zoom main > #bio {
     display: flex;
     box-sizing: border-box;
@@ -6786,7 +6792,7 @@ main > #works.is-held {
 
 /* The name and words, laid out as a page of their own: a large name, the
    first line as a big italic opening, and the rest in three columns */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #bio .profile--bio {
     width: min(100%, 1180px);
   }
@@ -7153,7 +7159,7 @@ html:lang(ar) body * {
 
 /* Laptops: the stage reaches past the panel's narrower reading width, so the
    two sides have room for the large words */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .about-stage {
     width: min(calc(100vw - 2 * var(--gutter)), 1560px);
     flex-shrink: 0;
@@ -7163,7 +7169,7 @@ html:lang(ar) body * {
 /* Phones and tablets: a vertical poster of its own. FILMMAKER and
    SCREENWRITER above the frame, the rest beneath it, set off-centre and at
    staggered heights, sized from the stage's width */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .about-stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
@@ -7338,7 +7344,7 @@ html:lang(ar) body * {
 
 /* On laptops the words are justified, so each column has a clean right
    edge and BASED IN PARIS ends exactly where the text does */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #bio .profile--bio .bio-col p {
     text-align: justify;
     text-align-last: left;
@@ -7369,7 +7375,7 @@ html:lang(ar) body * {
   margin-bottom: 0;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #bio .profile--bio .profile__name--logo {
     font-size: clamp(38.4px, 3.75vw, 58.8px); /* before it is measured */
   }
@@ -7399,7 +7405,7 @@ html:lang(ar) body * {
 }
 
 /* Phones and tablets: one readable column, BASED IN PARIS under her name */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   #bio .profile--bio {
     box-sizing: border-box;
     padding-inline: 22px;
@@ -7620,7 +7626,7 @@ body:has(.cinematic-footer) .legal-footer__bar {
   text-transform: uppercase;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #bio .profile--bio {
     grid-template-rows: auto;
     row-gap: 0;
@@ -7645,7 +7651,7 @@ body:has(.cinematic-footer) .legal-footer__bar {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   #bio .profile--bio .bio-col--first {
     margin-top: 14px;
   }
@@ -7808,7 +7814,7 @@ main.awards-page .works-page__intro {
    left as News comes in from the right, and last News fades into the dark
    as the footer rises up over it.
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .about-scene.is-sideways .about-scene__pin {
     opacity: clamp(0, calc(1 - var(--about-exit, 0) * 2), 1);
   }
@@ -7907,7 +7913,7 @@ main.awards-page .works-page__intro {
 
 /* Until Festivals & Awards starts fading in, its screen is hidden and lets
    the mouse through to the portrait and words beneath (FestNewsScene) */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .fest-scene.is-sideways.is-waiting .fest-scene__pin {
     visibility: hidden;
     pointer-events: none;
@@ -8419,7 +8425,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   body:has(.cinematic-footer) .cinematic-footer {
     min-height: 100svh;
     padding: max(116px, env(safe-area-inset-top, 0px)) 22px max(26px, env(safe-area-inset-bottom, 0px));
@@ -8547,7 +8553,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 /* Smoother handovers (Emma): the scenes follow the scroll, which arrives in
    steps from a mouse wheel; a short glide between steps turns each jump
    into a smooth fade and drift */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
   .about-scene.is-sideways #profile,
   .about-scene.is-sideways #bio,
   .fest-scene.is-sideways #festivals,
@@ -8561,7 +8567,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 
 /* the screens themselves only glide their fade: their position must keep
    exact pace with the page */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
   .about-scene.is-sideways .about-scene__pin,
   .fest-scene.is-sideways .fest-scene__pin {
     transition: opacity 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -8576,7 +8582,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
    the footer rises and fades in. Scrolling back plays them in reverse.
    These come last, so they replace the scroll-led values above.
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .about-scene.is-sideways .about-scene__pin {
     opacity: 1;
     transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
@@ -8652,7 +8658,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
 /* ============================================================
    Emma's tuning, 30 November afternoon
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   /* shorter handovers: a couple of turns of the wheel each (AboutScene and
      FestNewsScene use EXIT = 0.4 screens for the overlap) */
   .about-scene.is-sideways {
@@ -8755,7 +8761,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
    scene's scroll runs past it, instead of being moved by code on every
    scroll step, which always lagged a frame and made it judder and stick
    (Emma). Only the timed fades change what is seen. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .fest-scene.is-sideways .fest-scene__pin {
     position: fixed;
     top: 0;
@@ -8898,7 +8904,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   transition: none;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   /* one column in the order they come out: first, second, third… */
   .about-qs {
     display: flex;
@@ -8990,7 +8996,7 @@ body:has(.cinematic-footer) .cinematic-footer__crest {
   transform: translate3d(48px, 0, 0);
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   /* phones: under the portrait, the left place then the right place */
   .about-qs:not(.is-calm) .about-qs__column {
     display: grid;
@@ -9044,7 +9050,7 @@ main.works-page .about__intro h1 {
 /* Laptops: the whole About page, footer included, on one screen (Emma).
    No reserved space under the page, and the portrait sized to what is
    left once the header, heading, prompt and footer have their room */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main.works-page:has(.about-qs__wrap) {
     min-height: 0;
     padding-bottom: 0;
@@ -9143,7 +9149,7 @@ body::-webkit-scrollbar {
    Mobile interaction tune-up (phones and small tablets only).
    Keep desktop layouts, transitions and imagery untouched.
    ============================================================ */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   /* Native touch scrolling feels more immediate than animating the entire
      document on internal navigation; don't fly past every intervening title. */
   html {
@@ -9231,7 +9237,7 @@ body::-webkit-scrollbar {
 }
 
 /* Keep the mobile navigation controls stationary in the viewport on every page. */
-@media (max-width: 700px), (pointer: coarse) and (max-width: 1023px) {
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1023px), (pointer: coarse) and (orientation: portrait) {
   .works-page__header .works-page__actions {
     position: fixed;
     top: max(14px, env(safe-area-inset-top, 0px));
@@ -9368,7 +9374,7 @@ body::-webkit-scrollbar {
 /* Desktop featured film: reduce the poster further and align the two
    headings on a shared grid row. The poster and button remain centred
    beneath Selected Works. Keep the right-hand film copy in place. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works .work {
     --poster-inset: 112px;
     grid-template-rows: auto auto;
@@ -9405,7 +9411,7 @@ body::-webkit-scrollbar {
 
 /* Desktop titles sit on the same baseline, using a shared grid row.
    The film detail wrapper retains its normal internal layout. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
@@ -9472,7 +9478,7 @@ body::-webkit-scrollbar {
 }
 
 /* Keep the credits at the poster's lower edge, not the button row. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) .work__info .credits {
     margin-top: auto;
     padding-top: 16px;
@@ -9483,7 +9489,7 @@ body::-webkit-scrollbar {
 
 /* Laptop poster shares the synopsis-to-credits rows, so its height follows
    the actual film copy rather than a fixed aspect ratio. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) {
     --film-end: 6;
     grid-template-rows: repeat(5, auto) auto;
@@ -9516,7 +9522,7 @@ body::-webkit-scrollbar {
 
 /* Centre the complete Selected Works scene within the laptop viewport.
    Preserve the shared synopsis/credits tracks and the current poster size. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main > #works.block:has(.work) {
     box-sizing: border-box;
     min-height: 100svh;
@@ -9527,7 +9533,7 @@ body::-webkit-scrollbar {
 }
 
 /* Match the film title's type size and line metrics on their shared row. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) > .section-title h2,
   #works:has(.work) .work__info > .work__title {
     font: normal 400 clamp(1.9rem, 2.6vw, 2.5rem)/1 'Dela Gothic One', 'Arial Black', sans-serif;
@@ -9550,7 +9556,7 @@ body::-webkit-scrollbar {
   text-transform: none;
   letter-spacing: 0.015em;
 }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) > .section-title h2 {
     font-family: 'Candelabra', 'Cormorant Garamond', serif;
     font-size: clamp(64px, 7vw, 108px);
@@ -9564,7 +9570,7 @@ body::-webkit-scrollbar {
 
 /* Let the large left heading span both title rows rather than stretching
    the film title alone. Keep the right title and green metadata adjacent. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
     grid-row: 1 / 3;
     align-self: start;
@@ -9726,7 +9732,7 @@ body::-webkit-scrollbar {
 }
 
 /* Laptop: lift only the left column and tighten the film metadata gap. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
     translate: 0 -17px;
   }
@@ -9754,7 +9760,7 @@ body::-webkit-scrollbar {
 }
 
 /* Compact the entire desktop film copy, without changing the left column. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info {
     display: flex;
     flex-direction: column;
@@ -10042,7 +10048,7 @@ body::-webkit-scrollbar {
 
 /* Phones and tablets: TOUCH ME / AGAIN / SCROLL ON directly under the
    picture, before the words beneath it (Emma) */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .about-stage {
     grid-template-areas:
       'filmmaker filmmaker'
@@ -10145,7 +10151,7 @@ body::-webkit-scrollbar {
 /* Phones and tablets, About me: the heading large, the frame close beneath
    it with TOUCH ME under the frame, and every red word coming out below
    (Emma) */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .about-stage {
     grid-template-areas:
       'portrait portrait'
@@ -10170,7 +10176,7 @@ body::-webkit-scrollbar {
 
 /* Phones and tablets, About page: TOUCH ME / AGAIN / FIN directly under the
    frame, before the questions (Emma) */
-@media (max-width: 899px) {
+@media (max-width: 899px), (orientation: portrait) {
   .about-qs .about-qs__prompt {
     order: 0;
     margin-top: 0;
@@ -10460,7 +10466,7 @@ main .section-title h2 {
    footer rises nearly a screen later (SWAP 0.35, LEAVE 0.9 in
    FestNewsScene); and every timed fade plays about half as slowly again.
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .about-scene.is-sideways {
     height: 250vh;
     height: 250dvh;
@@ -10512,7 +10518,7 @@ main .section-title h2 {
   }
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
   .about-scene.is-sideways .about-scene__pin,
   .fest-scene.is-sideways .fest-scene__pin,
   .fest-scene.is-sideways #festivals,
@@ -10535,7 +10541,7 @@ main .section-title h2 {
    comes into focus. Only with motion allowed (is-sideways is never set
    under reduced motion).
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .fest-scene.is-sideways.is-shown .fest-scene__pin {
     transition:
       opacity 2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s,
@@ -10589,7 +10595,7 @@ main .section-title h2 {
    wider picture column and a taller minimum; the extra height falls below
    the credits, so the text keeps its spacing. Title to SHORT FILM stays 3px
    (the title's margin-bottom). */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) {
     grid-template-columns: minmax(0, 1.22fr) minmax(320px, 0.78fr);
     column-gap: clamp(30px, 4vw, 64px);
@@ -10609,7 +10615,7 @@ main .section-title h2 {
    Vamp Ink still larger again. Every row moves down one so the heading
    has the top row to itself; the picture starts level with the film's
    text and any extra height falls below the credits. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) {
     grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
     column-gap: clamp(30px, 3.5vw, 56px);
@@ -10673,7 +10679,7 @@ main .section-title h2 {
    "Vamp Ink" to SHORT FILM is 3px of visible gap between the letters: the
    title's line box carries about 4px of empty space below its capitals,
    hence the -1px margin. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits),
   #works:has(.work__info > .label-heading):has(.work__info > .credits):has(.work__info > .lede + p) {
     grid-template-rows: auto 1fr auto auto 1fr;
@@ -10736,14 +10742,14 @@ main .section-title h2 {
 /* Laptops: a clear space between "Vamp Ink" and SHORT FILM (Emma): about 9px
    between the letters themselves (the old -1px left under 4px, which read
    as touching on her screen) */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) .work__info > .work__title {
     margin-bottom: 4px;
   }
 }
 
 /* Laptops: "Films" 5px lower; the picture and text below stay put (Emma) */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
     margin: 5px 0 27px;
   }
@@ -10754,7 +10760,7 @@ main .section-title h2 {
    film's text in one face at one size: the synopsis, the paragraph under
    it and the credit names all Cormorant 18px, and SYNOPSIS set like the
    DIRECTOR / WRITER / FORMAT labels. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work) {
     grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
   }
@@ -10785,7 +10791,7 @@ main .section-title h2 {
    (the picture stays put); MORE FILMS centred under the film's text; and a
    wide, unmistakable space between "Vamp Ink" and the green SHORT FILM line
    (about 18px between the letters). */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
     margin: 15px 0 17px;
   }
@@ -10814,7 +10820,7 @@ main .section-title h2 {
 /* Laptops: the opening KS XIII logo about 30px smaller (Emma). The garden
    measures the logo where it is drawn, so the vines still grow from its
    sprigs at the new size. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .garden .garden__inner {
     --entrance-logo-w: calc(min(130vw, 62svh, 1400px) - 32px);
   }
@@ -10828,7 +10834,7 @@ main .section-title h2 {
    0.55, LEAVE 1.4 in FestNewsScene, so Festivals is 300dvh); and the
    timed fades play about a third more slowly.
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .about-scene.is-sideways {
     height: 320vh;
     height: 320dvh;
@@ -10942,7 +10948,7 @@ html:has(.garden) .site-music {
    height on its screen, the height About me had: the top of each title
    147px below the top of the screen. Festivals and News no longer sit in
    the middle of their screen but start from the top like the others. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main #works .section-title h2,
   main #profile .section-title h2,
   main .fest-scene #festivals .section-title h2,
@@ -10972,7 +10978,7 @@ html:has(.garden) .site-music {
    the top of the screen, the same height as the homepage titles. The small
    green label above a title (Filmography, Recognition...) stays just above
    it; pages without one get the extra space instead. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main.works-page .works-page__intro {
     margin-top: 0;
     padding-top: 9px;
@@ -11006,7 +11012,7 @@ html:has(.garden) .site-music {
    page so it no longer pushes the titles down by its own height. The
    tables under Festivals & Awards and News sit well below their titles.
    ============================================================ */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   :root {
     /* 20px higher than first set (Emma), so About me's frame and TOUCH ME
        fit on her laptop screen */
@@ -11213,7 +11219,7 @@ html:has(.garden) .site-music {
 /* Laptops (Emma, 2 December): About me's frame closer under the heading
    (18px of space), at its usual size. And in the homepage film, SYNOPSIS and all the
    text below it 5px further from the green SHORT FILM line. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main .about-scene.is-sideways #profile .section-title {
     margin-bottom: 18px;
   }
@@ -11226,7 +11232,7 @@ html:has(.garden) .site-music {
 /* Laptops: on a shorter laptop window (Emma's, 640px high) About me, the
    full-size frame and TOUCH ME all fit: 16px between the heading and the
    frame, and TOUCH ME tucked a little closer under the frame */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main .about-scene.is-sideways #profile .section-title {
     margin-bottom: 2px;
   }
@@ -11245,7 +11251,7 @@ html:has(.garden) .site-music {
 /* Laptops (Emma, 2 December): About me's frame and TOUCH ME 10px higher,
    closer under the heading, so TOUCH ME clears the bottom of her screen. The
    heading stays level with the other titles; the frame keeps its size. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   main .about-scene.is-sideways #profile .section-title {
     margin-bottom: -8px;
   }
@@ -11263,7 +11269,7 @@ html:has(.garden) .site-music {
 }
 
 /* Laptop About me: swap the previous producer and actress font sizes only. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 900px) and (orientation: landscape) {
   main #profile .about-stage .about-word--producer {
     font-size: calc(var(--lead, 44px) * 0.95 - 10px);
   }
@@ -11354,7 +11360,7 @@ html:has(.garden) .site-music {
 }
 
 /* Homepage Films: move the visible composition up together on laptops only. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 900px) and (orientation: landscape) {
   #works:has(.work__info > .label-heading):has(.work__info > .credits) > .section-title {
     translate: 0 -47px;
   }
@@ -11385,7 +11391,7 @@ html:has(.garden) .site-music {
 }
 
 /* About page only: lift the heading and interactive portrait composition together. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 900px) and (orientation: landscape) {
   main.works-page.inner-page:has(> .about-qs__wrap) > .about__intro,
   main.works-page.inner-page > .about-qs__wrap {
     translate: 0 -20px;
@@ -11394,7 +11400,7 @@ html:has(.garden) .site-music {
 
 /* Laptop entrance only: deepen the original painted roses and foliage.
    Keep the plant layer opaque so the homepage stays covered until reveal. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 900px) and (orientation: landscape) {
   .garden .garden__plants {
     filter: brightness(0.70) saturate(1.12);
     opacity: 1;
@@ -11404,7 +11410,7 @@ html:has(.garden) .site-music {
 /* Laptops (Kass, 2 December: the Festivals & Awards to News fade was far
    too quick): more scroll for the pair, so each stays longer on screen.
    Goes with SWAP 1.0 / LEAVE 2.6 in FestNewsScene (HomePageClient.tsx). */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (orientation: landscape) {
   .fest-scene.is-sideways {
     height: 420vh;
     height: 420dvh;
@@ -11414,7 +11420,7 @@ html:has(.garden) .site-music {
 /* Scroll-linked Festivals -> News dissolve. Both panels follow the same
    eased progress, with a short interpolation to soften individual wheel steps.
    Full News is reached well before the existing footer transition. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
   main .fest-scene.is-sideways #festivals,
   main .fest-scene.is-sideways #news,
   main .fest-scene.is-sideways.is-news #festivals,
@@ -11438,7 +11444,7 @@ html:has(.garden) .site-music {
 
 /* Desktop rose scroll control: a single short vertical jade stem, halfway
    between the hamburger's right edge and the edge of the viewport. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 900px) and (orientation: landscape) {
   .scroll-line--across {
     display: none;
   }
@@ -11492,5 +11498,47 @@ html:has(.garden) .site-music {
   }
   .garden .garden__enter {
     font-size: 28px;
+  }
+}
+
+/* ==========================================================================
+   Upright tablets, a 12.9" iPad held upright included (Emmi, 8 Dec: "one
+   section per page like the rest"): each part of the homepage fills the
+   screen on its own, as it does on a laptop, and the scroll settles on each
+   one. The opening film fills the screen like the phone's, with the same
+   upright cut of the montage (HomePageClient PHONE_QUERY). A part taller
+   than the screen (her words) simply runs on; nothing is cut off.
+   ========================================================================== */
+@media (min-width: 701px) and (orientation: portrait) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .hero {
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+
+  .hero .hero__frame {
+    width: calc(100% - var(--gutter) * 2);
+    height: 80svh;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  #works,
+  #profile,
+  #bio,
+  #festivals,
+  #news {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
   }
 }

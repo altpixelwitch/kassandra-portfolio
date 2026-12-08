@@ -37,6 +37,31 @@ function rememberOff(off: boolean) {
   }
 }
 
+/* The song to play, asked of the dashboard at the moment Enter is pressed
+   (Emmi, 8 Dec: pages built from an old saved copy kept playing the old
+   song). Always this site's own address, so www. and the plain address
+   both work. Falls back to the song the page was built with, then the
+   built-in track. */
+async function currentTrack(fallback: string): Promise<string> {
+  try {
+    const response = await fetch('/api/globals/homepage?depth=1', { cache: 'no-store' })
+    if (!response.ok) return fallback
+    const data = (await response.json()) as { music?: { url?: string | null } | null }
+    const url = data.music && typeof data.music === 'object' ? data.music.url : null
+    return url ? new URL(url, window.location.origin).pathname : fallback
+  } catch {
+    return fallback
+  }
+}
+
+const samePath = (url: string) => {
+  try {
+    return new URL(url, window.location.origin).pathname
+  } catch {
+    return url
+  }
+}
+
 export default function SiteMusic({ src }: { src?: string | null }) {
   // the dashboard's music if one was uploaded, else the built-in track
   const track = src || SRC
@@ -61,7 +86,8 @@ export default function SiteMusic({ src }: { src?: string | null }) {
     gain.connect(ctx.destination)
     ctxRef.current = ctx
     gainRef.current = gain
-    bufferRef.current = fetch(track)
+    bufferRef.current = currentTrack(samePath(track))
+      .then((url) => fetch(url))
       .then((response) => response.arrayBuffer())
       .then(
         (data) =>

@@ -49,7 +49,7 @@ export default function ScrollZoom() {
     // The desktop projector transitions remain completely unchanged.
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(max-width: 899px)').matches
+      window.matchMedia('(max-width: 899px), (orientation: portrait)').matches
     ) return
 
     const root = document.documentElement

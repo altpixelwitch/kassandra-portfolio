@@ -21,7 +21,7 @@ export default function ScrollLine() {
     if (!up || !across) return
     const upThumb = up.firstElementChild as HTMLElement
     const acrossThumb = across.firstElementChild as HTMLElement
-    const roseMode = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
+    const roseMode = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     let frame = 0
 
     const draw = () => {

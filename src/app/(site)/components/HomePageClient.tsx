@@ -143,7 +143,8 @@ const MONTAGE_POSTER = '/videos/kassandra-montage-poster.jpg'
    a phone isn't a wide film cropped down: H.264, 720 × 960, no sound */
 const MONTAGE_MOBILE = '/videos/kassandra-montage-mobile.mp4'
 const MONTAGE_MOBILE_POSTER = '/videos/kassandra-montage-mobile-poster.jpg'
-const PHONE_QUERY = '(max-width: 640px)'
+/* phones, and upright tablets, whose opening frame is tall like a phone's */
+const PHONE_QUERY = '(max-width: 640px), (min-width: 701px) and (orientation: portrait)'
 
 /* `playing` is false while the opening covers the page: the hidden video and
    slideshow would only take work away from the flowers, so they start when
@@ -265,7 +266,7 @@ function HeroSlideshow({
    Phones keep the plain layout. */
 function useBioFit() {
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 900px)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     const bio = document.getElementById('bio')
     const left = bio?.querySelector<HTMLElement>('.bio-col--first')
     const name = bio?.querySelector<HTMLElement>('.profile__name--logo')
@@ -384,7 +385,7 @@ function FestNewsScene({ children }: { children: ReactNode }) {
     const scene = sceneRef.current
     if (!scene) return
     const footer = document.querySelector<HTMLElement>('.cinematic-footer')
-    const wide = window.matchMedia('(min-width: 900px)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     /* Each handover plays as one timed fade once the scroll passes its
        point (styles.css sets the timing), rather than following every
@@ -464,7 +465,7 @@ function AboutScene({ children }: { children: ReactNode }) {
   useEffect(() => {
     const scene = sceneRef.current
     if (!scene) return
-    const wide = window.matchMedia('(min-width: 900px)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     /* Selected Works holds in place once its end is reached, and About me
        rises over it while it fades back into the dark, the way the
@@ -520,7 +521,7 @@ function AboutScene({ children }: { children: ReactNode }) {
     }
     // Decode the biography in place. Measure the original glyphs before
     // painting so justified lines and hyphenation never reflow into new shapes.
-    const desktop = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)')
+    const desktop = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     type Glyph = { text: string; x: number; y: number; width: number; order: number; coded: boolean }
     type Layer = {
       paragraph: HTMLElement
