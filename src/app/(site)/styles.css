@@ -11950,3 +11950,17 @@ html:has(.garden) .site-music {
     align-self: start;
   }
 }
+
+
+/* Mirror the full Films composition, not merely its image dimensions. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry .poem:not(.poem--text) {
+    position: relative;
+    width: calc(var(--poetry-info-w, 360px) + var(--poetry-gap, 40px) + var(--poetry-frame-w, 480px));
+    max-width: none;
+    grid-template-columns: var(--poetry-info-w, 360px) var(--poetry-frame-w, 480px);
+    column-gap: var(--poetry-gap, 40px);
+    margin-left: calc(var(--poetry-left, 9vw) - max(var(--gutter), calc((100vw - 1180px) / 2)));
+    margin-right: 0;
+  }
+}
