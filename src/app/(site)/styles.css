@@ -11727,3 +11727,60 @@ html:has(.garden) .site-music {
     pointer-events: none;
   }
 }
+
+
+/* Homepage Poetry: match the established homepage heading line and film frame. */
+#poetry .poem__picture {
+  background: var(--oxblood-deep);
+  box-shadow: 0 0 0 1px rgb(163 40 58 / 35%), 0 12px 65px rgb(163 40 58 / 55%), 0 30px 120px rgb(122 24 38 / 45%);
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  main #poetry > .section-title {
+    margin: 0 0 32px;
+    text-align: center;
+  }
+
+  main #poetry > .section-title h2 {
+    font-family: 'Candelabra', 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 7vw, 108px);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .poetry-scene.is-sideways .poetry-scene__pin {
+    align-items: flex-start;
+  }
+
+  .poetry-scene.is-sideways #poetry {
+    padding-top: var(--title-top);
+    padding-bottom: 24px;
+  }
+
+  #poetry .poem {
+    align-items: start;
+  }
+
+  #poetry .poem__info {
+    align-self: start;
+  }
+
+  #poetry .poem__picture {
+    aspect-ratio: 16 / 11;
+    max-height: max(140px, calc(100svh - var(--title-top) - clamp(64px, 7vw, 108px) - 88px));
+  }
+}
+@media (max-width: 899px), (orientation: portrait) {
+  main #poetry > .section-title h2 {
+    font-size: clamp(2.1rem, 8vw, 4.25rem);
+    line-height: 1.05;
+  }
+  main #poetry > .section-title {
+    margin-bottom: clamp(30px, 8vw, 44px);
+  }
+}
+@media (max-width: 640px) {
+  main #poetry > .section-title h2 {
+    font-size: min(15vw, 9svh);
+  }
+}
