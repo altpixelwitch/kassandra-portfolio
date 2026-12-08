@@ -450,6 +450,7 @@ function PoetryScene({ children }: { children: ReactNode }) {
       const heldTop = Math.min(0, window.innerHeight - films.offsetHeight)
       const heading = filmHeading.getBoundingClientRect()
       const frame = filmFrame.getBoundingClientRect()
+      films.style.setProperty('--film-poster-half-height', `${filmFrame.offsetHeight / 2}px`)
       const title = filmTitle.getBoundingClientRect()
       const info = filmInfo.getBoundingClientRect()
       // Mirror the complete film composition relative to its own section,
