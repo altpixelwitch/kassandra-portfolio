@@ -519,7 +519,6 @@ function PoetryScene({ children }: { children: ReactNode }) {
 /* Two tiny SVG spiders meet below the poetry composition, then part. */
 function FestivalSpiderPair() {
   const ref = useRef<HTMLDivElement>(null)
-  const played = useRef(false)
   const [active, setActive] = useState(false)
   useEffect(() => {
     const section = ref.current?.closest('#festivals')
@@ -527,15 +526,17 @@ function FestivalSpiderPair() {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
     let frame = 0
+    let wasVisible = false
     const check = () => {
-      if (played.current || calm.matches || !wide.matches) return
       const scene = section.closest<HTMLElement>('.fest-scene')
-      if (scene?.classList.contains('is-sideways') &&
-          scene.classList.contains('is-shown') && !scene.classList.contains('is-news') &&
-          scene.getBoundingClientRect().top <= 0) {
-        played.current = true
-        setActive(true)
-        return
+      const visible = Boolean(!calm.matches && wide.matches &&
+        scene?.classList.contains('is-sideways') &&
+        scene.classList.contains('is-shown') && !scene.classList.contains('is-news') &&
+        scene.getBoundingClientRect().top <= 0 &&
+        scene.getBoundingClientRect().bottom > 0)
+      if (visible !== wasVisible) {
+        wasVisible = visible
+        setActive(visible)
       }
       frame = requestAnimationFrame(check)
     }
