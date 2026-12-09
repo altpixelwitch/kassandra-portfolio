@@ -817,3 +817,12 @@ a.doc-tab[href$='/api'] {
     display: none;
   }
 }
+
+/* List pages: no Filters, Group by or Columns buttons (Emma, 9 Dec: "we don't
+   need these"); the list itself, Create New and the list/grid switch stay */
+.list-controls__toggle-where,
+.list-controls__where,
+.group-by-control,
+.columns-button {
+  display: none !important;
+}
