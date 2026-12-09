@@ -46,7 +46,9 @@ export default async function HomePage() {
     homepage.featuredFilm && typeof homepage.featuredFilm === 'object'
       ? (homepage.featuredFilm as Work)
       : null
-  const featured = selectedFilm ?? works.find((work) => work.featured) ?? works[0]
+  /* only a film ticked "Show on the home page" goes on the home page; with
+     none ticked, the Vamp Ink sample stays (Emma, 9 Dec) */
+  const featured = selectedFilm ?? works.find((work) => work.featured)
   const portrait = serializeMedia(biography.portrait)
   const featuredVideo = serializeMedia(homepage.featuredVideo)?.url
   // the Poetry screen after Films; hidden until it has a title or a picture

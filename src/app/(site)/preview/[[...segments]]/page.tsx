@@ -87,7 +87,7 @@ export default async function PreviewPage({
         ? (homepage.featuredFilm as Work)
         : null
     const featured =
-      selected ?? worksResult.docs.find((work) => work.featured) ?? worksResult.docs[0]
+      selected ?? worksResult.docs.find((work) => work.featured)
     const featuredWork: HomeWork | null = featured
       ? {
           awards: featured.awards,
