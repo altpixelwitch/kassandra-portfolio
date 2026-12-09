@@ -13396,3 +13396,16 @@ main.works-page.inner-page > .about__intro > span {
     position: static;
   }
 }
+
+/* Exact additional offsets requested for the laptop Q&A. Relative
+   positioning moves the entire column without changing the grid height. */
+@media (min-width: 900px) and (orientation: landscape) {
+  main.works-page.inner-page .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--left {
+    position: relative;
+    top: -16px;
+  }
+  main.works-page.inner-page .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
+    position: relative;
+    top: 16px;
+  }
+}
