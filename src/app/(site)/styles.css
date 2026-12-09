@@ -13058,7 +13058,7 @@ main.works-page .contact-form textarea {
 @media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
   main #profile .about-stage .about-stage__prompt span {
     font-size: 14px;
-    transform: translateY(6px);
+    transform: translateY(11px);
   }
 }
 
