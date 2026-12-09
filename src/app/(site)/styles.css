@@ -12141,6 +12141,39 @@ html:has(.garden) .site-music {
   align-self: center;
 }
 
+/* every second video swaps sides: words on the left, video on the right
+   (Emmi, 9 Dec); the words still read left to right and sit close to the
+   video */
+@media (min-width: 641px) {
+  .spoken-word__item:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(360px, 42%, calc(76svh * 9 / 16)));
+  }
+
+  .spoken-word__item:nth-child(even) .spoken-word__video {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .spoken-word__item:nth-child(even) .spoken-word__title,
+  .spoken-word__item:nth-child(even) .spoken-word__synopsis {
+    grid-column: 1;
+    justify-self: end;
+    width: min(100%, 30em);
+  }
+
+  .spoken-word__item:nth-child(even) .spoken-word__title {
+    grid-row: 1;
+  }
+
+  .spoken-word__item:nth-child(even) .spoken-word__synopsis {
+    grid-row: 2;
+  }
+
+  .spoken-word__item:nth-child(even):not(:has(.spoken-word__synopsis)) .spoken-word__title {
+    grid-row: 1 / span 2;
+  }
+}
+
 @media (max-width: 640px) {
   .spoken-word__item {
     grid-template-columns: minmax(0, 1fr);
