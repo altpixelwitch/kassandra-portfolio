@@ -13265,3 +13265,51 @@ main.works-page .news-card__image {
     text-shadow: 0 0 12px rgb(181 170 153 / 24%);
   }
 }
+
+
+/* About Q&A: accommodate the full published answers on desktop without
+   altering the portrait reveal animation or the mobile/tablet layout. */
+@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  main.works-page.inner-page > .about-qs__wrap {
+    width: min(calc(100% - 2 * var(--gutter)), 1440px);
+  }
+  .about-qs__wrap .about-qs {
+    column-gap: clamp(16px, 2vw, 32px);
+  }
+  .about-qs__wrap .about-qs__portrait {
+    align-self: start;
+    margin-top: 20px;
+  }
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column {
+    align-items: start;
+    padding: 0;
+  }
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
+    padding-top: 12px;
+  }
+  .about-qs__wrap .about-q {
+    width: 100%;
+    max-width: 440px;
+  }
+  .about-qs__wrap .about-q__question {
+    font-size: clamp(15px, 1.35vw, 21px);
+    line-height: 1.12;
+    margin-bottom: 9px;
+  }
+  .about-qs__wrap .about-q__answer {
+    font-size: clamp(12px, 0.95vw, 14px);
+    line-height: 1.45;
+    font-weight: 400;
+    white-space: pre-line;
+  }
+  main.works-page.inner-page > .about-qs__wrap .about-qs__prompt {
+    grid-area: portrait;
+    align-self: start;
+    margin: 0;
+    top: calc(20px + min(440px, max(220px, calc(100svh - 400px))) + 3px);
+    pointer-events: none;
+  }
+  .about-qs__wrap .about-qs {
+    padding-bottom: 28px;
+  }
+}
