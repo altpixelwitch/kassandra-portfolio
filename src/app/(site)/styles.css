@@ -12233,7 +12233,7 @@ html:has(.garden) .site-music {
 @media (min-width: 900px) and (orientation: landscape) {
   .poetry-scene.is-sideways #poetry .poem:not(.poem--text) .poem__actions {
     position: absolute;
-    top: calc(var(--poetry-frame-h, 0px) + 2px);
+    top: calc(var(--poetry-frame-h, 0px) + 22px);
     right: 0;
     width: var(--poetry-frame-w, 52%);
     margin: 0;
