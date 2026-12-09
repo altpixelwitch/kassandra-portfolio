@@ -12447,3 +12447,23 @@ html:has(.garden) .site-music {
 .works-card .works-card__watch .btn {
   padding-left: 0;
 }
+
+/* Films (Emmi, 9 Dec): the trailer glows oxblood like the Poetry videos
+   and the homepage pictures, and WATCH FILM sits centred under it, close
+   below, the way the homepage centres its buttons under the picture */
+.works-card__poster.works-card__poster--video {
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(163 40 58 / 35%),
+    0 30px 120px rgb(122 24 38 / 45%);
+}
+
+.works-card__media > .works-card__watch {
+  justify-self: center;
+  justify-content: center;
+  margin-top: -4px;
+}
+
+.works-card .works-card__watch .btn {
+  padding-left: 15px;
+}
