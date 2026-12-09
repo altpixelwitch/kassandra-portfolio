@@ -17,10 +17,10 @@ export default function ContactPresentation({
 
   return (
     <section className="contact contact-page__body">
-      <p className="contact-page__lede">
-        {settings.introduction ||
-          'Professional contact details and enquiries will appear here when available.'}
-      </p>
+      {/* only her own intro from the dashboard; no placeholder (Emma, 9 Dec) */}
+      {settings.introduction?.trim() && (
+        <p className="contact-page__lede">{settings.introduction}</p>
+      )}
       {hasContactMethod ? (
         <>
           {(showEmail || showTelephone) && (
@@ -42,7 +42,6 @@ export default function ContactPresentation({
           {(
             <div className="contact-page__form" id="message-form">
               <h2>Send a message</h2>
-              <p>Messages are stored privately in Kassandra’s website manager.</p>
               {preview ? (
                 <p className="contact-page__preview-note">
                   The message form is disabled in preview. It will work on the published page.
