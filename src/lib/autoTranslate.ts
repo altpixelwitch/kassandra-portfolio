@@ -85,9 +85,10 @@ export async function remembered(language: AutoLanguage, texts: string[]) {
   if (!texts.length) return found
   const byHash = new Map(texts.map((text) => [hash(text), text]))
   const db = await drizzle()
+  // hashes are hex, so a comma list is safe (drizzle would expand a JS array into ($1, $2...))
   const { rows } = await db.execute(sql`
     SELECT "source_hash", "text" FROM "machine_translations"
-    WHERE "lang" = ${language} AND "source_hash" = ANY(${[...byHash.keys()]}::text[])
+    WHERE "lang" = ${language} AND "source_hash" = ANY(string_to_array(${[...byHash.keys()].join(',')}, ','))
   `)
   for (const row of rows) {
     const english = byHash.get(String(row.source_hash))

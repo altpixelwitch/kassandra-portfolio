@@ -62,7 +62,9 @@ export async function POST(request: Request) {
       { translations },
       { headers: { 'Cache-Control': 'no-store' } },
     )
-  } catch {
-    return NextResponse.json({ translations: {} }, { status: 500 })
+  } catch (error) {
+    console.error('[site-translate]', error)
+    const reason = error instanceof Error ? error.message.slice(0, 200) : 'unknown'
+    return NextResponse.json({ translations: {}, reason }, { status: 500 })
   }
 }
