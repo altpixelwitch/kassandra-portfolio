@@ -13070,3 +13070,15 @@ main.works-page .contact-form textarea {
     line-height: clamp(64px, 7vw, 108px);
   }
 }
+
+
+/* News: eight natural meteor streaks, slightly larger than before. */
+.news-star-flight { --meteor-length: 100px; }
+.news-star-flight::after { width: 2.8px; height: 2.8px; top: -.9px; }
+.news-star-flight--1 { --meteor-length: 66px; }
+.news-star-flight--2 { --meteor-length: 126px; }
+.news-star-flight--3 { --meteor-length: 50px; }
+.news-star-flight--4 { left: 6vw; top: 94vh; --meteor-angle: -23deg; --meteor-distance: 55vw; --meteor-length: 92px; animation-delay: 6.4s; animation-duration: 1.45s; }
+.news-star-flight--5 { left: 53vw; top: 76vh; --meteor-angle: -38deg; --meteor-distance: 32vw; --meteor-length: 74px; animation-delay: 7.6s; animation-duration: 1.15s; }
+.news-star-flight--6 { left: 15vw; top: 68vh; --meteor-angle: -27deg; --meteor-distance: 44vw; --meteor-length: 115px; animation-delay: 8.9s; animation-duration: 1.5s; }
+.news-star-flight--7 { left: 34vw; top: 95vh; --meteor-angle: -31deg; --meteor-distance: 49vw; --meteor-length: 83px; animation-delay: 10.2s; animation-duration: 1.4s; }
