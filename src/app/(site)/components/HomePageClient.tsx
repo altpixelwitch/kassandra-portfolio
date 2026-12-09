@@ -57,8 +57,8 @@ export type HomeWork = {
    the dashboard (Home page → Poetry on the home page), as the sample film is
    for Films. Temporary fictional title and synopsis requested for layout testing. */
 const SAMPLE_POETRY: HomePoetry = {
-  title: 'Apart of Me',
-  synopsis: `Apart of Me is an intimate meditation on the loss of a soulmate and the kind of love that endures beyond separation. Through the ache of absence and the tenderness of remembrance, the speaker reflects on a connection so profound that losing the person does not mean losing the love. The poem explores what it means to carry someone within you long after they have gone, finding traces of their existence in the ordinary details of life, and accepting that some loves become inseparable from who we are, remaining a part of us even when we can no longer share our lives with them.`,
+  title: 'A Part of Me',
+  synopsis: `A Part of Me is an intimate meditation on the loss of a soulmate and the kind of love that endures beyond separation. Through the ache of absence and the tenderness of remembrance, the speaker reflects on a connection so profound that losing the person does not mean losing the love. The poem explores what it means to carry someone within you long after they have gone, finding traces of their existence in the ordinary details of life, and accepting that some loves become inseparable from who we are, remaining a part of us even when we can no longer share our lives with them.`,
   /* Emmi's still for the poem (8 Dec) */
   image: { url: '/images/apart-of-me-poetry.avif', alt: 'Kassandra Stanley Shostle: A part of me will always miss you, a part of you will always know.' },
 }
@@ -941,8 +941,8 @@ export default function HomePageClient({
     heroImages.length > 0 ? heroImages : featuredWork?.poster ? [featuredWork.poster.url] : []
   const film = featuredWork ?? SAMPLE_WORK
   const poem = {
-    title: poetry?.title && !['Poems by Kassandra', 'An Apart of Me'].includes(poetry.title.trim()) ? poetry.title : SAMPLE_POETRY.title,
-    synopsis: poetry?.synopsis && !['Her poems and the stories behind them.', 'Her poems, and the stories behind them.'].includes(poetry.synopsis.trim()) && poetry.title?.trim() !== 'An Apart of Me' ? poetry.synopsis : SAMPLE_POETRY.synopsis,
+    title: poetry?.title && !['Poems by Kassandra', 'An Apart of Me'].includes(poetry.title.trim()) ? poetry.title.replace(/\b(?:An )?Apart of Me\b/gi, 'A Part of Me') : SAMPLE_POETRY.title,
+    synopsis: poetry?.synopsis && !['Her poems and the stories behind them.', 'Her poems, and the stories behind them.'].includes(poetry.synopsis.trim()) && poetry.title?.trim() !== 'An Apart of Me' ? poetry.synopsis.replace(/\b(?:An )?Apart of Me\b/gi, 'A Part of Me') : SAMPLE_POETRY.synopsis,
     image: poetry?.image ?? SAMPLE_POETRY.image,
   }
   /* About me: Kass's text from the dashboard (About me → "About me on the
