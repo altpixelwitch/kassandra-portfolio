@@ -578,29 +578,27 @@ function FestivalSpiderPair() {
   )
 }
 
-/* A reverse shooting star, once per visit, when News becomes readable. */
+/* A reverse meteor shower on each arrival at News, from either direction. */
 function NewsShootingStar() {
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(false)
-  const played = useRef(false)
   useEffect(() => {
     const section = ref.current?.closest('#news')
     if (!section) return
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
+    let wasVisible = false
     const check = () => {
-      if (played.current || calm.matches) return
       const scene = section.closest('.fest-scene')
       const rect = section.getBoundingClientRect()
-      const visible = scene?.classList.contains('is-sideways')
+      const visible = !calm.matches && (scene?.classList.contains('is-sideways')
         ? scene.classList.contains('is-shown') && scene.classList.contains('is-news') &&
           !scene.classList.contains('is-leaving') &&
           Number(scene instanceof HTMLElement ? scene.style.getPropertyValue('--fest-news-blend') : 0) > 0.9
-        : rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.35
-      if (visible) {
-        played.current = true
-        setActive(true)
-        return
+        : rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.35)
+      if (visible !== wasVisible) {
+        wasVisible = visible
+        setActive(visible)
       }
       frame = requestAnimationFrame(check)
     }
@@ -609,7 +607,7 @@ function NewsShootingStar() {
   }, [])
   return (
     <div ref={ref} className="news-star-marker" aria-hidden="true">
-      {active && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} className={`news-star-flight news-star-flight--${i}`} onAnimationEnd={() => { if (i === 7) setActive(false) }}>
+      {active && Array.from({ length: 14 }, (_, i) => i).map((i) => <div key={i} className={`news-star-flight news-star-flight--${i}`} onAnimationEnd={(event) => { if (i === 13 && event.target === event.currentTarget) setActive(false) }}>
         <svg viewBox="0 0 180 28" width="180" height="28" fill="none">
           <defs>
             <linearGradient id={`news-star-silk-${i}`} x1="0" y1="0" x2="1" y2="0">
