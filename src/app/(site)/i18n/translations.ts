@@ -5,6 +5,14 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "Qui êtes-vous au-delà de vos titres professionnels ?",
+    "What is your artistic philosophy?": "Quelle est votre philosophie artistique ?",
+    "What draws you to filmmaking?": "Qu’est-ce qui vous attire dans le cinéma ?",
+    "What does writing mean to you?": "Que représente l’écriture pour vous ?",
+    "How does performance influence your work?": "Comment la performance influence-t-elle votre travail ?",
+    "What questions do you explore through your art?": "Quelles questions explorez-vous à travers votre art ?",
+    "How do you approach storytelling?": "Comment abordez-vous la narration ?",
     "Watch film": "Voir le film",
     "Music": "Musique",
     "Beyond the titles": "Au-delà des titres",
@@ -238,6 +246,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "Кто вы за пределами своих профессиональных званий?",
+    "What is your artistic philosophy?": "Какова ваша художественная философия?",
+    "What draws you to filmmaking?": "Что привлекает вас в кино?",
+    "What does writing mean to you?": "Что для вас значит писать?",
+    "How does performance influence your work?": "Как актёрское искусство влияет на вашу работу?",
+    "What questions do you explore through your art?": "Какие вопросы вы исследуете в своём искусстве?",
+    "How do you approach storytelling?": "Как вы подходите к созданию историй?",
     "Watch film": "Смотреть фильм",
     "Music": "Музыка",
     "Beyond the titles": "За пределами званий",
@@ -471,6 +487,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "¿Quién eres más allá de tus títulos profesionales?",
+    "What is your artistic philosophy?": "¿Cuál es tu filosofía artística?",
+    "What draws you to filmmaking?": "¿Qué te atrae del cine?",
+    "What does writing mean to you?": "¿Qué significa para ti la escritura?",
+    "How does performance influence your work?": "¿Cómo influye la interpretación en tu trabajo?",
+    "What questions do you explore through your art?": "¿Qué preguntas exploras a través de tu arte?",
+    "How do you approach storytelling?": "¿Cómo abordas la narración?",
     "Watch film": "Ver la película",
     "Music": "Música",
     "Beyond the titles": "Más allá de los títulos",
@@ -704,6 +728,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "Wer sind Sie jenseits Ihrer beruflichen Titel?",
+    "What is your artistic philosophy?": "Was ist Ihre künstlerische Philosophie?",
+    "What draws you to filmmaking?": "Was zieht Sie zum Filmemachen?",
+    "What does writing mean to you?": "Was bedeutet Ihnen das Schreiben?",
+    "How does performance influence your work?": "Wie beeinflusst die Performance Ihre Arbeit?",
+    "What questions do you explore through your art?": "Welchen Fragen gehen Sie in Ihrer Kunst nach?",
+    "How do you approach storytelling?": "Wie gehen Sie an das Erzählen heran?",
     "Watch film": "Film ansehen",
     "Music": "Musik",
     "Beyond the titles": "Jenseits der Titel",
@@ -937,6 +969,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "Chi sei al di là dei tuoi titoli professionali?",
+    "What is your artistic philosophy?": "Qual è la tua filosofia artistica?",
+    "What draws you to filmmaking?": "Cosa ti attira del cinema?",
+    "What does writing mean to you?": "Che cosa significa per te scrivere?",
+    "How does performance influence your work?": "In che modo la recitazione influenza il tuo lavoro?",
+    "What questions do you explore through your art?": "Quali domande esplori attraverso la tua arte?",
+    "How do you approach storytelling?": "Come affronti la narrazione?",
     "Watch film": "Guarda il film",
     "Music": "Musica",
     "Beyond the titles": "Oltre i titoli",
@@ -1170,6 +1210,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "職業上の肩書きを離れたとき、あなたはどんな人ですか？",
+    "What is your artistic philosophy?": "あなたの芸術哲学とは？",
+    "What draws you to filmmaking?": "映画制作に惹かれる理由は？",
+    "What does writing mean to you?": "あなたにとって書くこととは？",
+    "How does performance influence your work?": "演じることは、あなたの作品にどう影響していますか？",
+    "What questions do you explore through your art?": "あなたは芸術を通してどんな問いを探っていますか？",
+    "How do you approach storytelling?": "物語にどのように向き合っていますか？",
     "Watch film": "映画を観る",
     "Music": "音楽",
     "Beyond the titles": "肩書きの向こうに",
@@ -1403,6 +1451,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "직업적 타이틀을 넘어, 당신은 어떤 사람인가요?",
+    "What is your artistic philosophy?": "당신의 예술 철학은 무엇인가요?",
+    "What draws you to filmmaking?": "영화 제작에 끌리는 이유는 무엇인가요?",
+    "What does writing mean to you?": "당신에게 글쓰기란 무엇인가요?",
+    "How does performance influence your work?": "연기는 당신의 작업에 어떤 영향을 주나요?",
+    "What questions do you explore through your art?": "예술을 통해 어떤 질문을 탐구하나요?",
+    "How do you approach storytelling?": "이야기에 어떻게 접근하나요?",
     "Watch film": "영화 보기",
     "Music": "음악",
     "Beyond the titles": "직함 너머",
@@ -1636,6 +1692,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "在职业头衔之外，你是谁？",
+    "What is your artistic philosophy?": "你的艺术理念是什么？",
+    "What draws you to filmmaking?": "电影创作的什么吸引着你？",
+    "What does writing mean to you?": "写作对你意味着什么？",
+    "How does performance influence your work?": "表演如何影响你的创作？",
+    "What questions do you explore through your art?": "你通过艺术探索哪些问题？",
+    "How do you approach storytelling?": "你如何讲述故事？",
     "Watch film": "观看影片",
     "Music": "音乐",
     "Beyond the titles": "头衔之外",
@@ -1869,6 +1933,14 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    // About page questions (Emma, 9 Dec)
+    "Who are you beyond your professional titles?": "من أنتِ بعيدًا عن ألقابك المهنية؟",
+    "What is your artistic philosophy?": "ما فلسفتك الفنية؟",
+    "What draws you to filmmaking?": "ما الذي يجذبك إلى صناعة الأفلام؟",
+    "What does writing mean to you?": "ماذا تعني لك الكتابة؟",
+    "How does performance influence your work?": "كيف يؤثر الأداء في عملك؟",
+    "What questions do you explore through your art?": "ما الأسئلة التي تستكشفينها من خلال فنك؟",
+    "How do you approach storytelling?": "كيف تتناولين السرد القصصي؟",
     "Watch film": "شاهد الفيلم",
     "Music": "الموسيقى",
     "Beyond the titles": "ما وراء الألقاب",
