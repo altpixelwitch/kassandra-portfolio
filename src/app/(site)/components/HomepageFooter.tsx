@@ -275,7 +275,6 @@ export default function HomepageFooter({ contactEmail }: { contactEmail?: string
             unoptimized
             draggable={false}
           />
-          <span className="cinematic-footer__plate" aria-hidden="true">XIII</span>
           <button
             className="cinematic-footer__moth-trigger"
             type="button"
