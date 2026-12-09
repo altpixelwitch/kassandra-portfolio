@@ -28,10 +28,7 @@ export default async function PoetryWritingPage() {
       </section>
 
       {spokenWord.length > 0 && (
-        <section aria-labelledby="spoken-word" className="spoken-word" data-zoom>
-          <h2 className="writing-collection__category" id="spoken-word">
-            Spoken word
-          </h2>
+        <section aria-label="Poetry" className="spoken-word" data-zoom>
           {/* Kass's videos are made for Instagram, so each plays upright (9:16)
               with its own controls; the site music fades while one plays */}
           <ol className="spoken-word__list">
@@ -48,6 +45,11 @@ export default async function PoetryWritingPage() {
                 <h3 className="spoken-word__title notranslate" translate="no">
                   {item.title}
                 </h3>
+                {item.synopsis && (
+                  <p className="spoken-word__synopsis notranslate" translate="no">
+                    {item.synopsis}
+                  </p>
+                )}
               </li>
             ))}
           </ol>

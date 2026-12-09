@@ -36,20 +36,12 @@ const tiles: Tile[] = [
     count: { key: 'works', one: { en: 'film', ru: 'фильм' }, many: { en: 'films', ru: 'фильмов' } },
   },
   {
-    label: { en: 'Poetry & Writing', ru: 'Стихи и тексты' },
-    description: { en: 'Poems, stories and essays.', ru: 'Стихи, рассказы и эссе.' },
-    href: '/admin/collections/writings',
-    add: '/admin/collections/writings/create',
-    symbol: 'writing',
-    count: { key: 'writings', one: { en: 'piece', ru: 'текст' }, many: { en: 'pieces', ru: 'текстов' } },
-  },
-  {
-    label: { en: 'Spoken word', ru: 'Стихи на видео' },
-    description: { en: 'Upload your spoken word videos.', ru: 'Загрузите видео, где вы читаете стихи.' },
+    label: { en: 'Poetry', ru: 'Поэзия' },
+    description: { en: 'A video, a title and a synopsis.', ru: 'Видео, название и описание.' },
     href: '/admin/collections/spoken-word',
     add: '/admin/collections/spoken-word/create',
     symbol: 'spoken',
-    count: { key: 'spokenWord', one: { en: 'video', ru: 'видео' }, many: { en: 'videos', ru: 'видео' } },
+    count: { key: 'spokenWord', one: { en: 'poem', ru: 'стихотворение' }, many: { en: 'poems', ru: 'стихотворений' } },
   },
   {
     label: { en: 'Festivals & Awards', ru: 'Фестивали и награды' },
@@ -91,6 +83,7 @@ const tiles: Tile[] = [
 const emmiOnly: { href: string; label: Words }[] = [
   { label: { en: 'Photos & videos', ru: 'Фото и видео' }, href: '/admin/collections/media' },
   { label: { en: 'Private files', ru: 'Личные файлы' }, href: '/admin/collections/private-media' },
+  { label: { en: 'Written poems & writing', ru: 'Тексты и стихи' }, href: '/admin/collections/writings' },
   { label: { en: 'Writing PDFs', ru: 'PDF текстов' }, href: '/admin/collections/writing-files' },
   { label: { en: 'Legal pages', ru: 'Юридические страницы' }, href: '/admin/collections/legal-pages' },
   { label: { en: 'Website settings', ru: 'Настройки сайта' }, href: '/admin/globals/website-settings' },

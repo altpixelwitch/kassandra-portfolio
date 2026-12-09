@@ -197,7 +197,9 @@ html[data-theme='dark'] body {
 
 .nav .nav__link-wrapper:has(a[href^='/admin/globals/homepage']) { order: 1; }
 .nav .nav__link-wrapper:has(a[href^='/admin/collections/works']) { order: 2; }
-.nav .nav__link-wrapper:has(a[href^='/admin/collections/writings']) { order: 3; }
+/* the old written-poetry editor lives in Emmi's corner; Kass's Poetry is
+   the simple video, title and synopsis (Emmi, 8 Dec) */
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/writings']) { display: none; }
 .nav .nav__link-wrapper:has(a[href^='/admin/collections/spoken-word']) { order: 3; }
 .nav .nav__link-wrapper:has(a[href^='/admin/collections/awards']) { order: 4; }
 .nav .nav__link-wrapper:has(a[href^='/admin/collections/news']) { order: 5; }

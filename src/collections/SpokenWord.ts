@@ -3,8 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { isPayloadAdmin } from '@/access/isPayloadAdmin'
 
 /* Kass's spoken word videos, shown on the Poetry page (Emmi, 8 Dec: "she
-   wants to be able to just upload spoken word videos"). A video and its
-   title; Save puts it on the website. */
+   wants to be able to just upload spoken word videos"). Just a video, a
+   title and a synopsis (Emmi, 8 Dec); Save puts it on the website. */
 const refresh = () => {
   revalidateTag('spoken-word', { expire: 0 })
 }
@@ -12,8 +12,8 @@ const refresh = () => {
 export const SpokenWord: CollectionConfig = {
   slug: 'spoken-word',
   labels: {
-    singular: { en: 'Spoken word video', ru: 'Видео со стихами' },
-    plural: { en: 'Spoken word', ru: 'Стихи на видео' },
+    singular: { en: 'Poem', ru: 'Стихотворение' },
+    plural: { en: 'Poetry', ru: 'Поэзия' },
   },
   access: {
     create: isPayloadAdmin,
@@ -25,8 +25,8 @@ export const SpokenWord: CollectionConfig = {
   admin: {
     defaultColumns: ['title', 'updatedAt'],
     description: {
-      en: 'Your spoken word videos, shown on the Poetry page. Drag the rows to change their order.',
-      ru: 'Ваши видео со стихами на странице «Поэзия». Перетаскивайте строки, чтобы изменить порядок.',
+      en: 'Upload a video, give it a title and a synopsis, and press Save. It goes straight onto the Poetry page.',
+      ru: 'Загрузите видео, добавьте название и описание и нажмите «Сохранить». Оно сразу появится на странице «Поэзия».',
     },
     group: 'My Website',
     useAsTitle: 'title',
@@ -57,6 +57,12 @@ export const SpokenWord: CollectionConfig = {
       type: 'text',
       required: true,
       label: { en: 'Title', ru: 'Название' },
+    },
+    {
+      name: 'synopsis',
+      type: 'textarea',
+      label: { en: 'Synopsis', ru: 'Описание' },
+      admin: { rows: 4 },
     },
   ],
 }

@@ -8,6 +8,7 @@ import * as migration_20261208_174500_create_live_music_record from './20261208_
 import * as migration_20261208_190000_social_links from './20261208_190000_social_links';
 import * as migration_20261208_213000_homepage_poetry from './20261208_213000_homepage_poetry';
 import * as migration_20261208_233000_spoken_word from './20261208_233000_spoken_word';
+import * as migration_20261208_235000_poetry_synopsis from './20261208_235000_poetry_synopsis';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261208_233000_spoken_word.up,
     down: migration_20261208_233000_spoken_word.down,
     name: '20261208_233000_spoken_word'
+  },
+  {
+    up: migration_20261208_235000_poetry_synopsis.up,
+    down: migration_20261208_235000_poetry_synopsis.down,
+    name: '20261208_235000_poetry_synopsis'
   },
 ];
