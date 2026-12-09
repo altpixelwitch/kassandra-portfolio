@@ -57,18 +57,22 @@ function NewsSpiders() {
           94%,100% {transform:translate(calc(100vw + 40px),calc(100vh + 40px))}
         }
         @keyframes news-spider-face {
-          0%,12% {transform:rotate(60deg)}
-          25% {transform:rotate(70deg)}
-          40%,53% {transform:rotate(90deg)}
-          56% {transform:rotate(245deg)}
-          82%,100% {transform:rotate(235deg)}
+          0%,11.9% {transform:rotate(60deg)}
+          12%,24.9% {transform:rotate(76deg)}
+          25%,39.9% {transform:rotate(76deg)}
+          40%,51% {transform:rotate(90deg)}
+          53%,66.9% {transform:rotate(245deg)}
+          67%,81.9% {transform:rotate(247deg)}
+          82%,100% {transform:rotate(245deg)}
         }
         @keyframes news-spider-face-right {
-          0%,12% {transform:rotate(-60deg)}
-          25% {transform:rotate(-70deg)}
-          40%,53% {transform:rotate(-90deg)}
-          56% {transform:rotate(-245deg)}
-          82%,100% {transform:rotate(-235deg)}
+          0%,11.9% {transform:rotate(-60deg)}
+          12%,24.9% {transform:rotate(-76deg)}
+          25%,39.9% {transform:rotate(-76deg)}
+          40%,51% {transform:rotate(-90deg)}
+          53%,66.9% {transform:rotate(-245deg)}
+          67%,81.9% {transform:rotate(-250deg)}
+          82%,100% {transform:rotate(-245deg)}
         }
         @keyframes news-scuttle-legs {from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
         @keyframes news-spider-heart {
