@@ -561,7 +561,7 @@ function FestivalSpiderPair() {
             if (side === 1 && event.target === event.currentTarget) setActive(false)
           }}>
           <span className="poetry-spider-silk" />
-          <svg className="poetry-spider-shape" viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <svg className="poetry-spider-shape" viewBox="0 0 40 40" width="27" height="27" style={{ position: 'relative', left: -2.5, top: -2.5 }} fill="none">
             {[0, 1].map((mirror) => (
               <g key={mirror} transform={mirror ? 'translate(40 0) scale(-1 1)' : undefined}>
                 {['M17 15 Q12 11 10 7 L3 10','M16 18 Q11 12 7 13 L1 19','M16 21 Q11 22 7 24 L2 31','M17 24 Q14 28 12 33 L5 37'].map((d, i) => (
