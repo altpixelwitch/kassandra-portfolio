@@ -31,16 +31,16 @@ export default function FilmPresentation({
   return (
     <article className="works-card">
       {/* an uploaded trailer takes the picture's place, so the trailer sits
-          on one side and the words on the other (Emmi, 9 Dec) */}
+          on one side and the words on the other (Emmi, 9 Dec). Its cover is
+          the trailer's own first frame, never the film's picture. */}
       <div className={`works-card__poster${trailer ? ' works-card__poster--video' : ''}`}>
         {trailer ? (
           <video
             className="works-card__poster-video"
             controls
             playsInline
-            poster={poster?.url || undefined}
             preload="metadata"
-            src={poster?.url ? trailer : `${trailer}#t=0.1`}
+            src={`${trailer}#t=0.1`}
             aria-label={`${film.title} trailer`}
           />
         ) : poster ? (
