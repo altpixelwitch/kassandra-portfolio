@@ -20,9 +20,8 @@ export default async function NewsPage() {
     <main className="works-page inner-page">
       <PortfolioHeader />
       <section className="works-page__intro">
-        <p>Journal</p>
         <h1>News</h1>
-        <span>Films · Writing · Performance</span>
+        <span style={{ color: 'var(--emerald-bright)' }}>Journal</span>
       </section>
       {posts.length > 0 ? (
         <div className="awards-page__table">
