@@ -71,6 +71,9 @@ export default function FilmPresentation({
 
         {/* WATCH FILM sits small and green under the trailer or picture
             (Emmi, 9 Dec) */}
+        {/* a small green TRAILER label under the video, so it reads as the
+            trailer and not the film (Emmi, 9 Dec) */}
+        {trailer && <p className="works-card__trailer-label">Trailer</p>}
           {/* the whole film online (the "Watch film link" in the dashboard);
               the field is newer than payload-types.ts, hence the cast */}
           {(film as Work & { watchUrl?: string | null }).watchUrl?.trim() && (

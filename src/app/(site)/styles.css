@@ -12428,3 +12428,16 @@ html:has(.garden) .site-music {
   color: var(--emerald-bright);
   transform: none;
 }
+
+/* TRAILER under a film's uploaded trailer: the green lettering of the
+   "2023 · SHORT FILM · 7 MIN" line (Emmi, 9 Dec) */
+.works-card__media > .works-card__trailer-label {
+  margin: -6px 0 0;
+  color: var(--emerald-bright);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
