@@ -12602,7 +12602,8 @@ main.works-page .contact-form textarea {
   position: relative;
   width: min(300px, 72vw);
   aspect-ratio: 3 / 2;
-  animation: wax-away 1.1s cubic-bezier(0.65, 0, 0.35, 1) 3.15s forwards;
+  will-change: transform, opacity;
+  animation: wax-away 1.1s cubic-bezier(.4, 0, .6, 1) 3.15s both;
 }
 
 .wax-send__back,
@@ -12634,7 +12635,7 @@ main.works-page .contact-form textarea {
   transform: translateY(-80%) rotate(-2deg);
   z-index: 2;
   will-change: transform;
-  animation: wax-letter 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  animation: wax-letter 1.05s cubic-bezier(.4, .05, .25, 1) .18s both;
 }
 
 .wax-send__letter span {
@@ -12674,7 +12675,7 @@ main.works-page .contact-form textarea {
   z-index: 0;
   background: var(--grain), #a89a7e;
   transform: perspective(800px) rotateX(180deg);
-  animation: wax-flap-open 0.34s cubic-bezier(0.32, 0, 0.67, 0) 1.15s forwards;
+  animation: wax-flap-open .38s cubic-bezier(.5, 0, 1, .6) 1.25s both;
 }
 
 .wax-send__flap--shut {
@@ -12682,7 +12683,7 @@ main.works-page .contact-form textarea {
   background: linear-gradient(to bottom, transparent 70%, rgb(0 0 0 / 6%)), var(--grain), #d2c5ab;
   visibility: hidden;
   transform: perspective(800px) rotateX(90deg);
-  animation: wax-flap-shut 0.5s cubic-bezier(0.33, 1, 0.68, 1) 1.49s forwards;
+  animation: wax-flap-shut .42s cubic-bezier(0, .4, .35, 1) 1.63s forwards;
 }
 
 .wax-send__seal {
@@ -12693,9 +12694,9 @@ main.works-page .contact-form textarea {
   z-index: 5;
   opacity: 0;
   transform: translate(-50%, -50%) scale(1.18) rotate(-10deg);
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 30%));
-  will-change: transform, filter;
-  animation: wax-press 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.05s forwards;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 40%));
+  will-change: transform, opacity;
+  animation: wax-press .75s cubic-bezier(.3,.05,.25,1) 2.12s both;
 }
 
 .wax-send__mark {
@@ -12732,14 +12733,15 @@ main.works-page .contact-form textarea {
 }
 
 @keyframes wax-press {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.18) rotate(-10deg); filter: drop-shadow(0 10px 8px rgb(0 0 0 / 30%)); }
-  35% { opacity: 1; }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-6deg); filter: drop-shadow(0 2px 1px rgb(0 0 0 / 45%)); }
+  0% { opacity: 0; transform: translate3d(-50%, -62%, 0) scale(1.2) rotate(-10deg); }
+  32% { opacity: 1; }
+  72% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(.98) rotate(-6deg); }
+  100% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotate(-6deg); }
 }
 
 @keyframes wax-away {
   0% { transform: translateY(0) rotate(0); opacity: 1; }
-  100% { transform: translateY(90px) rotate(3deg); opacity: 0; }
+  100% { transform: translate3d(0, 90px, 0) rotate(3deg); opacity: 0; }
 }
 
 @keyframes wax-after {
