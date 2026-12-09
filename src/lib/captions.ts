@@ -171,7 +171,12 @@ export async function subtitlesFor(id: string, language: string) {
 
   const lang = language as AutoLanguage
   const lines = [...new Set(cues.map((cue) => cue.text))]
-  const done = await remembered(lang, lines)
+  // a hand translation in i18n/translations.ts wins over the machine one
+  const { translations } = await import('@/app/(site)/i18n/translations')
+  const byHand = translations[lang] ?? {}
+  const done: Record<string, string> = {}
+  for (const line of lines) if (byHand[line]) done[line] = byHand[line]
+  Object.assign(done, await remembered(lang, lines.filter((line) => !(line in done))))
   const missing = lines.filter((line) => !(line in done))
   if (missing.length) Object.assign(done, await translateNew(lang, missing))
   // a line the service couldn't do yet stays in English this time

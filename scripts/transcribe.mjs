@@ -57,14 +57,18 @@ function tidy(chunks, duration) {
       cues.push({ start, end, text })
       continue
     }
+    // even pieces, broken between words, so no piece is left a single word
     const words = text.split(' ')
+    const count = Math.ceil(text.length / MAX_CHARS)
+    const target = text.length / count
     const pieces = []
     let current = ''
     for (const word of words) {
-      if ((current + ' ' + word).trim().length > MAX_CHARS && current) {
+      const next = (current + ' ' + word).trim()
+      if (current && next.length > target && pieces.length < count - 1) {
         pieces.push(current)
         current = word
-      } else current = (current + ' ' + word).trim()
+      } else current = next
     }
     if (current) pieces.push(current)
     const total = pieces.reduce((sum, piece) => sum + piece.length, 0)
