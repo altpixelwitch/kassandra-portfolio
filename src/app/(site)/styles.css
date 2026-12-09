@@ -12433,7 +12433,9 @@ html:has(.garden) .site-music {
    the red title beside it (Dela Gothic One, same size), so the two headings
    sit level and the video starts lower, under its heading */
 .works-card__media > .works-card__trailer-heading {
-  margin: 0 0 -4px;
+  /* nudged down a touch so it sits exactly level with the title (Emmi,
+     9 Dec: "trailer is still higher") */
+  margin: 6px 0 -4px;
   color: var(--emerald-bright);
   font-family: var(--display);
   font-size: clamp(1.8rem, 3vw, 2.8rem);
