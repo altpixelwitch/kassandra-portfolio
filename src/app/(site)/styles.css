@@ -12469,3 +12469,9 @@ html:has(.garden) .site-music {
 .works-card .works-card__watch .btn {
   padding-left: 15px;
 }
+
+/* Emma (9 Dec): the privacy line under the contact form sits 10px lower */
+.contact-page__privacy {
+  position: relative;
+  top: 10px;
+}
