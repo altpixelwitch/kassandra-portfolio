@@ -13082,3 +13082,50 @@ main.works-page .contact-form textarea {
 .news-star-flight--5 { left: 53vw; top: 76vh; --meteor-angle: -38deg; --meteor-distance: 32vw; --meteor-length: 74px; animation-delay: 7.6s; animation-duration: 1.15s; }
 .news-star-flight--6 { left: 15vw; top: 68vh; --meteor-angle: -27deg; --meteor-distance: 44vw; --meteor-length: 115px; animation-delay: 8.9s; animation-duration: 1.5s; }
 .news-star-flight--7 { left: 34vw; top: 95vh; --meteor-angle: -31deg; --meteor-distance: 49vw; --meteor-length: 83px; animation-delay: 10.2s; animation-duration: 1.4s; }
+
+
+/* A tiny oxblood heart escapes the spiders' kiss, floats up and bursts. */
+.poetry-spider-heart {
+  position: absolute;
+  left: 50%;
+  top: calc(100vh - 43px);
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  color: #a52e42;
+  pointer-events: none;
+}
+.poetry-spider-heart svg {
+  display: block;
+  overflow: visible;
+}
+.poetry-spider-heart {
+  animation: festival-heart-rise 2.5s ease-out 6.7s both;
+}
+.poetry-spider-heart .heart-core {
+  transform-origin: 10px 10px;
+  animation: festival-heart-pop 2.5s ease-out 6.7s both;
+}
+.poetry-spider-heart .heart-sparks {
+  transform-origin: 10px 10px;
+  animation: festival-heart-sparks 2.5s ease-out 6.7s both;
+}
+@keyframes festival-heart-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: translate(5px, -26px); }
+  78% { transform: translate(-3px, -61px); opacity: 1; }
+  100% { transform: translate(0, -75px); opacity: 0; }
+}
+@keyframes festival-heart-pop {
+  0% { transform: scale(.25); opacity: 0; }
+  16% { transform: scale(1.1); opacity: 1; }
+  27%, 72% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(1.3); opacity: 1; }
+  84%, 100% { transform: scale(.15); opacity: 0; }
+}
+@keyframes festival-heart-sparks {
+  0%, 79% { opacity: 0; transform: scale(.3); }
+  82% { opacity: 1; transform: scale(.65); }
+  100% { opacity: 0; transform: scale(2.5); }
+}
