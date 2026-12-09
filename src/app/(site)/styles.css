@@ -12429,15 +12429,21 @@ html:has(.garden) .site-music {
   transform: none;
 }
 
-/* TRAILER under a film's uploaded trailer: the green lettering of the
-   "2023 · SHORT FILM · 7 MIN" line (Emmi, 9 Dec) */
-.works-card__media > .works-card__trailer-label {
-  margin: -6px 0 0;
+/* TRAILER above a film's uploaded trailer (Emmi, 9 Dec): green, set like
+   the red title beside it (Dela Gothic One, same size), so the two headings
+   sit level and the video starts lower, under its heading */
+.works-card__media > .works-card__trailer-heading {
+  margin: 0 0 -4px;
   color: var(--emerald-bright);
-  font-family: var(--ui);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.6;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
   text-transform: uppercase;
+}
+
+/* WATCH FILM's lettering lines up with the left edge of the video */
+.works-card .works-card__watch .btn {
+  padding-left: 0;
 }
