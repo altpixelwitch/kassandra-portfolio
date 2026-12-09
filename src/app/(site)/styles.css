@@ -12865,3 +12865,27 @@ main.works-page .contact-form textarea {
 @media (prefers-reduced-motion: reduce) {
   .news-star-marker { display: none; }
 }
+
+
+/* News: a small staggered meteor shower, with different heights and speeds. */
+.news-star-flight--1 {
+  left: -8vw;
+  top: 73vh;
+  animation-delay: 1.8s;
+  animation-duration: 2.6s;
+  scale: .72;
+}
+.news-star-flight--2 {
+  left: 24vw;
+  top: 96vh;
+  animation-delay: 3.1s;
+  animation-duration: 3s;
+  scale: .85;
+}
+.news-star-flight--3 {
+  left: 3vw;
+  top: 59vh;
+  animation-delay: 4.5s;
+  animation-duration: 3.4s;
+  scale: .6;
+}
