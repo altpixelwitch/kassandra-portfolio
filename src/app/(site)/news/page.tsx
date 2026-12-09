@@ -31,49 +31,58 @@ function NewsSpiders() {
     <div className="news-scuttle" aria-hidden="true">
       <style>{`
         .news-scuttle {position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3;color:var(--bone);}
-        .news-scuttle-run {position:absolute;left:0;top:0;animation:news-scuttle-chaos 76s linear var(--delay) infinite backwards;opacity:0;}
-        .news-scuttle-run svg {display:block;transform:rotate(var(--heading));animation:news-scuttle-turn 76s steps(1,end) var(--delay) infinite backwards;}
-        @keyframes news-scuttle-chaos {
-          0% {transform:translate(var(--x0),var(--y0));opacity:.85}
-          9% {transform:translate(var(--x1),var(--y1));opacity:.85}
-          11% {transform:translate(var(--x1),var(--y1));opacity:.85}
-          19% {transform:translate(var(--x2),var(--y2));opacity:.85}
-          27% {transform:translate(var(--x3),var(--y3));opacity:.85}
-          29% {transform:translate(var(--x3),var(--y3));opacity:.85}
-          48% {transform:translate(var(--x4),var(--y4));opacity:.85}
-          49%,100% {transform:translate(var(--x4),var(--y4));opacity:0}
-        }
-        @keyframes news-scuttle-turn {
-          0%,10% {transform:rotate(var(--a0))}
-          11%,18% {transform:rotate(var(--a1))}
-          19%,28% {transform:rotate(var(--a2))}
-          29%,100% {transform:rotate(var(--a3))}
-        }
-        .news-scuttle-leg {transform-origin:20px 20px;animation:news-scuttle-legs .26s ease-in-out infinite alternate;}
+        .news-spider-walk {position:absolute;left:0;top:0;width:27px;height:27px;animation:news-spider-walk 24s linear 1s both;}
+        .news-spider-walk svg {display:block;animation:news-spider-face 24s linear 1s both;}
+        .news-spider-walk.right {animation-name:news-spider-walk-right;}
+        .news-spider-walk.right svg {animation-name:news-spider-face-right;}
+        .news-scuttle-leg {transform-box:view-box;transform-origin:20px 20px;animation:news-scuttle-legs .18s ease-in-out infinite alternate;}
         .news-scuttle-leg.leg-1 {animation-direction:alternate-reverse;}
-        .news-scuttle-pair {position:absolute;width:27px;height:27px;}
-        .news-scuttle-pair > span {position:absolute;inset:0;animation:news-scuttle-kiss 76s ease-in-out infinite backwards;animation-delay:var(--delay);}
-        .news-scuttle-pair > span:nth-child(2) {animation-name:news-scuttle-kiss-other;}
-        .news-scuttle-pair > span:first-child svg {transform:rotate(90deg);}
-        .news-scuttle-pair > span:nth-child(2) svg {transform:rotate(-90deg);}
-        .news-scuttle-heart {position:absolute;left:10px;top:0;color:#a52e42;opacity:0;animation:news-scuttle-love 76s ease-out infinite backwards;animation-delay:var(--delay);}
-        @keyframes news-scuttle-cross {0%{transform:translate(0,0);opacity:0} 5%{opacity:.8} 25%{transform:translate(26vw,-15px)} 50%{transform:translate(52vw,12px)} 75%{transform:translate(78vw,-10px)} 95%{opacity:.8} 100%{transform:translate(calc(100vw + 70px),0);opacity:0}}
-        @keyframes news-scuttle-back {0%{transform:translate(0,0);opacity:0} 5%{opacity:.8} 25%{transform:translate(-26vw,15px)} 50%{transform:translate(-52vw,-12px)} 75%{transform:translate(-78vw,10px)} 95%{opacity:.8} 100%{transform:translate(calc(-100vw - 70px),0);opacity:0}}
+        .news-spider-heart {position:absolute;left:calc(50% - 6.5px);top:calc(72% - 13px);color:#a52e42;opacity:0;animation:news-spider-heart 24s linear 1s both;}
+        @keyframes news-spider-walk {
+          0% {transform:translate(-40px,calc(100vh + 40px))}
+          12% {transform:translate(12vw,86vh)}
+          25% {transform:translate(31vw,79vh)}
+          40%,53% {transform:translate(calc(50vw - 24px),72vh)}
+          67% {transform:translate(33vw,80vh)}
+          82% {transform:translate(14vw,91vh)}
+          94%,100% {transform:translate(-40px,calc(100vh + 40px))}
+        }
+        @keyframes news-spider-walk-right {
+          0% {transform:translate(calc(100vw + 40px),calc(100vh + 40px))}
+          12% {transform:translate(88vw,87vh)}
+          25% {transform:translate(69vw,78vh)}
+          40%,53% {transform:translate(calc(50vw - 3px),72vh)}
+          67% {transform:translate(68vw,83vh)}
+          82% {transform:translate(86vw,90vh)}
+          94%,100% {transform:translate(calc(100vw + 40px),calc(100vh + 40px))}
+        }
+        @keyframes news-spider-face {
+          0%,12% {transform:rotate(60deg)}
+          25% {transform:rotate(70deg)}
+          40%,53% {transform:rotate(90deg)}
+          56% {transform:rotate(245deg)}
+          82%,100% {transform:rotate(235deg)}
+        }
+        @keyframes news-spider-face-right {
+          0%,12% {transform:rotate(-60deg)}
+          25% {transform:rotate(-70deg)}
+          40%,53% {transform:rotate(-90deg)}
+          56% {transform:rotate(-245deg)}
+          82%,100% {transform:rotate(-235deg)}
+        }
         @keyframes news-scuttle-legs {from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-        @keyframes news-scuttle-kiss {0%{transform:translateX(calc(-1 * var(--meet-x) - 45px));opacity:1} 22%,25%{transform:translateX(-10px);opacity:1} 45%{transform:translateX(calc(-1 * var(--meet-x) - 45px));opacity:1} 46%,100%{transform:translateX(calc(-1 * var(--meet-x) - 45px));opacity:0}}
-        @keyframes news-scuttle-kiss-other {0%{transform:translateX(calc(100vw - var(--meet-x) + 45px));opacity:1} 22%,25%{transform:translateX(10px);opacity:1} 45%{transform:translateX(calc(100vw - var(--meet-x) + 45px));opacity:1} 46%,100%{transform:translateX(calc(100vw - var(--meet-x) + 45px));opacity:0}}
-        @keyframes news-scuttle-love {0%,22%{opacity:0;transform:translateY(0) scale(.3)} 23%{opacity:1;transform:translateY(-8px) scale(1)} 26%{opacity:1;transform:translateY(-44px) scale(1.1)} 27%,100%{opacity:0;transform:translateY(-55px) scale(0)}}
+        @keyframes news-spider-heart {
+          0%,41%{opacity:0;transform:translateY(0) scale(.3)}
+          43%{opacity:1;transform:translateY(-8px) scale(1)}
+          51%{opacity:1;transform:translateY(-40px) scale(1.1)}
+          53%{opacity:0;transform:translateY(-48px) scale(1.4)}
+          54%,100%{opacity:0;transform:translateY(-50px) scale(0)}
+        }
         @media(max-width:899px),(orientation:portrait),(prefers-reduced-motion:reduce){.news-scuttle{display:none}}
       `}</style>
-      {[{"p":[[-8,58],[12,61],[23,53],[34,62],[108,70]],"a":[90,65,110,95],"d":28,"delay":0},{"p":[[108,38],[88,42],[78,50],[69,43],[-8,30]],"a":[260,245,290,280],"d":30,"delay":12},{"p":[[38,110],[42,87],[37,76],[49,66],[55,-10]],"a":[10,-20,45,5],"d":32,"delay":25},{"p":[[74,-10],[76,20],[68,35],[82,57],[108,67]],"a":[175,210,145,110],"d":29,"delay":38}].map(({p,a,d,delay},i) => (
-        <div key={i} className="news-scuttle-run" style={{'--duration':d+'s','--delay':delay+'s','--heading':a[0]+'deg',...Object.fromEntries(p.flatMap(([x,y],j)=>[['--x'+j,x+'vw'],['--y'+j,y+'vh']])),...Object.fromEntries(a.map((v,j)=>['--a'+j,v+'deg']))} as import('react').CSSProperties}>{spider()}</div>
-      ))}
-      {[{x:46,y:84,d:48}].map(({x,y,d}) => (
-        <div key={x} className="news-scuttle-pair" style={{left:x+'%',top:y+'%','--meet-x':x+'vw','--delay':d+'s'} as import('react').CSSProperties}>
-          <span>{spider()}</span><span>{spider()}</span>
-          <svg className="news-scuttle-heart" width="13" height="13" viewBox="0 0 20 20"><path fill="currentColor" d="M10 17.5C8.3 15.7 2.4 11.7 2.4 7.6C2.4 3 7.8 2 10 6C12.2 2 17.6 3 17.6 7.6C17.6 11.7 11.7 15.7 10 17.5Z"/></svg>
-        </div>
-      ))}
+      <div className="news-spider-walk">{spider()}</div>
+      <div className="news-spider-walk right">{spider()}</div>
+      <svg className="news-spider-heart" width="13" height="13" viewBox="0 0 20 20"><path fill="currentColor" d="M10 17.5C8.3 15.7 2.4 11.7 2.4 7.6C2.4 3 7.8 2 10 6C12.2 2 17.6 3 17.6 7.6C17.6 11.7 11.7 15.7 10 17.5Z"/></svg>
     </div>
   )
 }
