@@ -13598,7 +13598,7 @@ main.works-page.inner-page > .about__intro > span {
 /* subtitles, drawn by the page: narrow, centred, above the bar */
 .site-player__caption {
   position: absolute;
-  inset: auto 15% 64px;
+  inset: auto 6% 58px;
   z-index: 2;
   display: flex;
   justify-content: center;
@@ -13608,16 +13608,16 @@ main.works-page.inner-page > .about__intro > span {
 
 .site-player.is-idle .site-player__caption,
 .site-player:not(.is-playing) .site-player__caption {
-  bottom: 22px;
+  bottom: 14px;
 }
 
 .site-player__caption span {
   padding: 3px 9px 4px;
   border-radius: 6px;
-  background: rgb(10 3 5 / 72%);
+  background: rgb(10 3 5 / 58%);
   color: #f3ead8;
   font-family: var(--ui);
-  font-size: clamp(11px, 3.4cqi, 15px);
+  font-size: clamp(10.5px, 3.1cqi, 14px);
   line-height: 1.45;
   text-align: center;
   white-space: pre-line;

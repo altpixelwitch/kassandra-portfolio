@@ -59,7 +59,44 @@ function twoLines(text: string) {
   return words.slice(0, best + 1).join(' ') + '\n' + words.slice(best + 1).join(' ')
 }
 
+/* for the player, a long subtitle is cut into short pieces shown one after
+   another, each at most two short lines, so they never cover her face
+   (Emma, 9 Dec); its time is shared out by length */
+const PIECE = 64
+function shortPieces(cues: Cue[]): Cue[] {
+  const out: Cue[] = []
+  for (const cue of cues) {
+    const text = cue.text.replace(/\s+/g, ' ').trim()
+    if (text.length <= PIECE) {
+      out.push({ ...cue, text })
+      continue
+    }
+    const count = Math.ceil(text.length / PIECE)
+    const target = text.length / count
+    const pieces: string[] = []
+    let current = ''
+    for (const word of text.split(' ')) {
+      const next = (current + ' ' + word).trim()
+      // prefer to break after punctuation once a piece is long enough
+      if (current && (next.length > target * 1.15 || (current.length > target * 0.6 && /[,.;:!?…]$/.test(current))) && pieces.length < count * 2) {
+        pieces.push(current)
+        current = word
+      } else current = next
+    }
+    if (current) pieces.push(current)
+    const total = pieces.reduce((sum, piece) => sum + piece.length, 0)
+    let at = cue.start
+    for (const piece of pieces) {
+      const length = ((cue.end - cue.start) * piece.length) / total
+      out.push({ start: at, end: at + length, text: piece })
+      at += length
+    }
+  }
+  return out
+}
+
 export function toVtt(cues: Cue[], forPlayer = false) {
+  if (forPlayer) cues = shortPieces(cues)
   const settings = forPlayer ? ' size:70% align:center' : ''
   return (
     'WEBVTT\n\n' +
