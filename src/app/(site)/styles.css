@@ -13409,3 +13409,12 @@ main.works-page.inner-page > .about__intro > span {
     top: 6px;
   }
 }
+
+/* subtitles on the spoken word videos (Emma, 9 Dec) */
+.spoken-word__video::cue {
+  background: rgb(10 3 5 / 72%);
+  color: #f3ead8;
+  font-family: var(--ui);
+  font-size: 0.95em;
+  line-height: 1.35;
+}

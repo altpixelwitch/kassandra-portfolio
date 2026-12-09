@@ -35,7 +35,7 @@ export default async function PoetryWritingPage() {
           <ol className="spoken-word__list">
             {spokenWord.map((item) => (
               <li className="spoken-word__item" key={item.id}>
-                <SpokenWordVideo src={item.video} title={item.title} />
+                <SpokenWordVideo id={item.id} src={item.video} title={item.title} />
                 <h3 className="spoken-word__title">
                   {item.title}
                 </h3>

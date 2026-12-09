@@ -1,0 +1,179 @@
+import { spawn } from 'node:child_process'
+import path from 'node:path'
+import { getPayloadClient } from './payload'
+import { AUTO_LANGUAGES, type AutoLanguage, remembered, translateNew } from './autoTranslate'
+
+/* Subtitles for Kass's spoken word videos, made automatically (Emma, 9 Dec).
+
+   After a video is saved in the dashboard, scripts/transcribe.mjs listens to
+   it in a separate process and writes down what she says, with timings. The
+   English is saved on the poem as "Subtitles" (Poetry › the poem), where Kass
+   can correct any word. Each language is translated from that English the
+   first time someone asks for it (lib/autoTranslate.ts) and remembered.
+   The Poetry page's player offers them under its CC button. */
+
+export type Cue = { start: number; end: number; text: string }
+
+type Poem = {
+  id: number | string
+  video?: number | { id: number; filename?: string | null } | null
+  subtitles?: string | null
+  subtitlesStatus?: string | null
+}
+
+const COLLECTION = 'spoken-word'
+const running = new Set<string>()
+let queue: Promise<void> = Promise.resolve()
+
+/* ---------- WebVTT ---------- */
+
+const stamp = (seconds: number) => {
+  const total = Math.max(0, seconds)
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = (total % 60).toFixed(3).padStart(6, '0')
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s}`
+}
+
+const seconds = (value: string) => {
+  const parts = value.trim().replace(',', '.').split(':').map(Number)
+  return parts.reduce((sum, part) => sum * 60 + part, 0)
+}
+
+export function toVtt(cues: Cue[]) {
+  return (
+    'WEBVTT\n\n' +
+    cues.map((cue) => `${stamp(cue.start)} --> ${stamp(cue.end)}\n${cue.text}`).join('\n\n') +
+    '\n'
+  )
+}
+
+/* reads the subtitles back, including after Kass has edited them by hand */
+export function fromVtt(text: string): Cue[] {
+  const cues: Cue[] = []
+  for (const block of text.replace(/\r/g, '').split(/\n\s*\n/)) {
+    const lines = block.split('\n').map((line) => line.trim()).filter(Boolean)
+    const timing = lines.findIndex((line) => line.includes('-->'))
+    if (timing < 0) continue
+    const [from, to] = lines[timing].split('-->').map((part) => part.trim().split(' ')[0])
+    const words = lines.slice(timing + 1).join(' ').trim()
+    const start = seconds(from)
+    const end = seconds(to)
+    if (words && Number.isFinite(start) && Number.isFinite(end)) cues.push({ start, end, text: words })
+  }
+  return cues
+}
+
+/* ---------- listening to a video ---------- */
+
+function transcribe(file: string): Promise<Cue[]> {
+  return new Promise((resolve, reject) => {
+    const script = path.join(process.cwd(), 'scripts', 'transcribe.mjs')
+    const child = spawn(process.execPath, ['--max-old-space-size=2048', script, file], {
+      env: process.env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    let out = ''
+    let err = ''
+    child.stdout.on('data', (chunk) => (out += chunk))
+    child.stderr.on('data', (chunk) => (err += chunk))
+    const timer = setTimeout(() => child.kill('SIGKILL'), 30 * 60 * 1000)
+    child.on('error', reject)
+    child.on('close', (code) => {
+      clearTimeout(timer)
+      if (code !== 0) return reject(new Error(`transcribe exited ${code}: ${err.slice(-500)}`))
+      try {
+        const last = out.trim().split('\n').at(-1) || '{}'
+        resolve((JSON.parse(last) as { cues?: Cue[] }).cues ?? [])
+      } catch (error) {
+        reject(error)
+      }
+    })
+  })
+}
+
+async function videoFile(poem: Poem) {
+  const payload = await getPayloadClient()
+  const id = typeof poem.video === 'object' ? poem.video?.id : poem.video
+  if (!id) return null
+  const media = (await payload.findByID({ collection: 'media', id, depth: 0, overrideAccess: true })) as {
+    filename?: string | null
+  }
+  if (!media?.filename) return null
+  const dir = path.join(process.env.UPLOADS_DIR || path.join(process.cwd(), 'uploads'), 'media')
+  return path.join(dir, media.filename)
+}
+
+async function setPoem(id: Poem['id'], data: Partial<Poem>) {
+  const payload = await getPayloadClient()
+  await payload.update({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    collection: COLLECTION as any,
+    id,
+    data: data as Record<string, unknown>,
+    overrideAccess: true,
+    context: { captions: true },
+  })
+}
+
+async function run(id: Poem['id']) {
+  const key = String(id)
+  try {
+    const payload = await getPayloadClient()
+    const poem = (await payload.findByID({
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    collection: COLLECTION as any,
+      id,
+      depth: 0,
+      overrideAccess: true,
+    })) as unknown as Poem
+    const file = await videoFile(poem)
+    if (!file) return
+    await setPoem(id, { subtitlesStatus: 'working' })
+    const cues = await transcribe(file)
+    await setPoem(id, { subtitles: cues.length ? toVtt(cues) : '', subtitlesStatus: 'done' })
+  } catch (error) {
+    console.error('[captions]', id, error)
+    await setPoem(id, { subtitlesStatus: 'failed' }).catch(() => undefined)
+  } finally {
+    running.delete(key)
+  }
+}
+
+/* one video at a time, so the server is never listening to two at once */
+export function makeSubtitles(id: Poem['id']) {
+  const key = String(id)
+  if (running.has(key)) return
+  running.add(key)
+  queue = queue.then(() => run(id))
+}
+
+export const isMaking = (id: Poem['id']) => running.has(String(id))
+
+/* ---------- one language for the player ---------- */
+
+export async function subtitlesFor(id: string, language: string) {
+  const payload = await getPayloadClient()
+  const poem = (await payload
+    .findByID({ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    collection: COLLECTION as any, id, depth: 0, overrideAccess: true })
+    .catch(() => null)) as unknown as Poem | null
+  if (!poem) return null
+
+  const english = poem.subtitles?.trim()
+  if (!english) {
+    // not made yet (an older video, or the server restarted mid-way): start now
+    if (poem.video && poem.subtitlesStatus !== 'failed' && !isMaking(id)) makeSubtitles(id)
+    return 'WEBVTT\n'
+  }
+  const cues = fromVtt(english)
+  if (language === 'en' || !AUTO_LANGUAGES.includes(language as AutoLanguage)) return toVtt(cues)
+
+  const lang = language as AutoLanguage
+  const lines = [...new Set(cues.map((cue) => cue.text))]
+  const done = await remembered(lang, lines)
+  const missing = lines.filter((line) => !(line in done))
+  if (missing.length) Object.assign(done, await translateNew(lang, missing))
+  // a line the service couldn't do yet stays in English this time
+  return toVtt(cues.map((cue) => ({ ...cue, text: done[cue.text] ?? cue.text })))
+}

@@ -13,6 +13,9 @@
     "payload": "NODE_OPTIONS=--no-deprecation payload"
   },
   "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@payloadcms/db-postgres": "4.0.0-beta.6",
     "@payloadcms/next": "4.0.0-beta.6",
     "@payloadcms/richtext-lexical": "4.0.0-beta.6",
     "@payloadcms/translations": "4.0.0-beta.6",
@@ -24,8 +27,7 @@
     "payload": "4.0.0-beta.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sharp": "^0.35.4",
-    "@payloadcms/db-postgres": "4.0.0-beta.6"
+    "sharp": "^0.35.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
