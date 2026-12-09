@@ -12213,7 +12213,7 @@ html:has(.garden) .site-music {
     top: 0;
     translate: none;
     justify-content: center;
-    transform: translateY(calc(var(--film-poster-half-height, 0px) + 2px));
+    transform: translateY(calc(var(--film-poster-half-height, 0px) - 13px));
   }
 }
 
