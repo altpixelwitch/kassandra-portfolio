@@ -515,6 +515,58 @@ function PoetryScene({ children }: { children: ReactNode }) {
 
 
 /* A hand-drawn SVG visitor, independent of the cinematic scroll geometry. */
+
+/* Two tiny SVG spiders meet below the poetry composition, then part. */
+function PoetrySpiderPair() {
+  const ref = useRef<HTMLDivElement>(null)
+  const played = useRef(false)
+  const [active, setActive] = useState(false)
+  useEffect(() => {
+    const section = ref.current?.closest('#poetry')
+    if (!section) return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const wide = window.matchMedia('(min-width: 900px) and (orientation: landscape)')
+    let frame = 0
+    const check = () => {
+      if (played.current || calm.matches || !wide.matches) return
+      const scene = section.closest<HTMLElement>('.poetry-scene')
+      if (scene?.classList.contains('is-sideways') &&
+          Number(scene.style.getPropertyValue('--poetry-cross')) > .93 &&
+          Number(scene.style.getPropertyValue('--poetry-exit')) < .15) {
+        played.current = true
+        setActive(true)
+        return
+      }
+      frame = requestAnimationFrame(check)
+    }
+    frame = requestAnimationFrame(check)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <div ref={ref} className="poetry-spider-pair" aria-hidden="true">
+      {active && [0, 1].map((side) => (
+        <div key={side} className={'poetry-spider poetry-spider--' + side}
+          onAnimationEnd={(event) => {
+            if (side === 1 && event.target === event.currentTarget) setActive(false)
+          }}>
+          <span className="poetry-spider-silk" />
+          <svg className="poetry-spider-shape" viewBox="0 0 40 40" width="22" height="22" fill="none">
+            {[0, 1].map((mirror) => (
+              <g key={mirror} transform={mirror ? 'translate(40 0) scale(-1 1)' : undefined}>
+                {['M17 15 Q12 11 10 7 L3 10','M16 18 Q11 12 7 13 L1 19','M16 21 Q11 22 7 24 L2 31','M17 24 Q14 28 12 33 L5 37'].map((d, i) => (
+                  <path key={i} d={d} className={'poetry-spider-leg poetry-spider-leg--' + ((i + mirror) % 4)} />
+                ))}
+              </g>
+            ))}
+            <ellipse cx="20" cy="24" rx="5.6" ry="7.5" fill="currentColor" />
+            <ellipse cx="20" cy="15" rx="4" ry="4.5" fill="currentColor" />
+          </svg>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function FestivalSpider() {
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(false)
@@ -1416,6 +1468,7 @@ export default function HomePageClient({
           {poem && (
             <PoetryScene>
               <section id="poetry" className="block" aria-label="Poetry">
+                <PoetrySpiderPair />
                 <SectionTitle>Poetry</SectionTitle>
                 <div className={`poem${poem.image ? '' : ' poem--text'}`}>
                   <div className="poem__info">
