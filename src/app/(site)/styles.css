@@ -12770,6 +12770,7 @@ main.works-page .contact-form textarea {
   color: var(--bone, #e8dfd0);
   pointer-events: none;
   animation: festival-spider-journey 10s linear both;
+  will-change: transform;
 }
 .festival-spider-thread {
   position: absolute;
@@ -12793,33 +12794,37 @@ main.works-page .contact-form textarea {
   stroke-linecap: round;
   stroke-linejoin: round;
   transform-origin: 20px 20px;
-  animation: festival-spider-step .24s ease-in-out infinite alternate;
+  animation: festival-spider-step .38s ease-in-out infinite;
+  transform-box: view-box;
 }
-.festival-spider-leg--1 { animation-delay: -.12s; }
+.festival-spider-leg--1 { animation-delay: -.19s; }
+.festival-spider-leg:nth-child(3) { animation-delay: -.06s; }
+.festival-spider-leg:nth-child(4) { animation-delay: -.25s; }
 @keyframes festival-spider-step {
-  from { transform: rotate(-5deg); }
-  to { transform: rotate(6deg); }
+  0%, 100% { transform: rotate(-7deg) scaleX(.97); }
+  35% { transform: rotate(9deg) scaleX(1.03); }
+  65% { transform: rotate(3deg); }
 }
 @keyframes festival-spider-journey {
-  0% { transform: translate(0, -26px); opacity: 0; }
-  3% { opacity: 1; }
-  15% { transform: translate(4px, 17vh); }
-  28% { transform: translate(-3px, 35vh); }
-  42% { transform: translate(3px, 55vh); }
-  56% { transform: translate(-2px, 73vh); }
-  66%, 71% { transform: translate(0, calc(100vh - 32px)); }
-  79% { transform: translate(-3vw, calc(100vh - 34px)); }
-  86% { transform: translate(-7vw, calc(100vh - 30px)); }
-  94% { opacity: 1; }
-  100% { transform: translate(calc(-12vw - 30px), calc(100vh - 32px)); opacity: 0; }
+  0% { transform: translate3d(0, -26px, 0); opacity: 0; }
+  4% { opacity: 1; }
+  22% { transform: translate3d(6px, 24vh, 0); animation-timing-function: cubic-bezier(.35,.25,.65,.75); }
+  44% { transform: translate3d(-5px, 58vh, 0); animation-timing-function: cubic-bezier(.35,.2,.65,1); }
+  64% { transform: translate3d(1px, calc(100vh - 34px), 0); animation-timing-function: ease-out; }
+  68% { transform: translate3d(0, calc(100vh - 31px), 0); }
+  72% { transform: translate3d(-4px, calc(100vh - 32px), 0); animation-timing-function: cubic-bezier(.4,0,.65,1); }
+  100% { transform: translate3d(calc(-12vw - 30px), calc(100vh - 32px), 0); opacity: 1; }
 }
 @keyframes festival-spider-silk {
   0%, 65% { opacity: .42; }
   69%, 100% { opacity: 0; }
 }
 @keyframes festival-spider-turn {
-  0%, 66% { transform: rotate(180deg); }
-  71%, 100% { transform: rotate(-90deg); }
+  0%, 12% { transform: rotate(180deg); }
+  24% { transform: rotate(173deg); animation-timing-function: ease-in-out; }
+  46% { transform: rotate(186deg); animation-timing-function: ease-in-out; }
+  64% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  72%, 100% { transform: rotate(270deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .festival-spider-marker { display: none; }
