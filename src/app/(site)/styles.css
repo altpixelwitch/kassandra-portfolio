@@ -12030,7 +12030,7 @@ html:has(.garden) .site-music {
 @media (min-width: 900px) and (orientation: landscape) {
   main.works-page.inner-page > .about__intro > span {
     position: relative;
-    top: -5px;
+    top: -10px;
   }
   main.works-page.inner-page > .about-qs__wrap .about-qs__prompt {
     position: relative;
