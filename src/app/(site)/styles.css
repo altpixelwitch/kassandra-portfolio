@@ -13313,3 +13313,55 @@ main.works-page .news-card__image {
     padding-bottom: 28px;
   }
 }
+
+
+/* Full-length About answers: use the available laptop width and keep the
+   prompt anchored to the actual square portrait, not the answer rows. */
+@media (min-width: 900px) and (orientation: landscape) {
+  main.works-page.inner-page > .about-qs__wrap {
+    width: 100%;
+    max-width: 1500px;
+  }
+  .about-qs__wrap .about-qs {
+    --about-frame-size: min(380px, 25vw, max(170px, calc(100svh - 300px)));
+    grid-template-columns: minmax(0, 1fr) var(--about-frame-size) minmax(0, 1fr);
+    column-gap: clamp(12px, 1.7vw, 26px);
+    padding-bottom: 28px;
+  }
+  .about-qs__wrap .about-qs__portrait {
+    width: var(--about-frame-size);
+    align-self: start;
+    margin-top: 20px;
+  }
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column {
+    align-items: start;
+    align-content: start;
+    padding: 0;
+  }
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
+    padding-top: 8px;
+  }
+  .about-qs__wrap .about-q {
+    width: 100%;
+    max-width: 520px;
+  }
+  .about-qs__wrap .about-q__question {
+    font-size: clamp(14px, 1.3vw, 20px);
+    line-height: 1.1;
+    margin-bottom: 7px;
+  }
+  .about-qs__wrap .about-q__answer {
+    font-size: clamp(12px, 0.9vw, 14px);
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+  }
+  main.works-page.inner-page > .about-qs__wrap .about-qs__prompt {
+    grid-area: portrait;
+    align-self: start;
+    margin: 0;
+    top: calc(20px + var(--about-frame-size) + 3px);
+    pointer-events: none;
+  }
+}
