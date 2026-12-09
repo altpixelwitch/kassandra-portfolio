@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PortfolioHeader from '../components/PortfolioHeader'
+import SpokenWordVideo from '../components/SpokenWordVideo'
 import { getSpokenWord } from '@/lib/spokenWord'
 import { getPublishedWritings, writingCategoryOrder, writingYear } from '@/lib/writings'
 
@@ -34,14 +35,7 @@ export default async function PoetryWritingPage() {
           <ol className="spoken-word__list">
             {spokenWord.map((item) => (
               <li className="spoken-word__item" key={item.id}>
-                <video
-                  className="spoken-word__video"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  src={`${item.video}#t=0.1`}
-                  aria-label={item.title}
-                />
+                <SpokenWordVideo src={item.video} title={item.title} />
                 <h3 className="spoken-word__title notranslate" translate="no">
                   {item.title}
                 </h3>
