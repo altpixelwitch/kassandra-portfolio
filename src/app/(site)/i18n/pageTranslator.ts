@@ -65,7 +65,7 @@ function lookup(english: string): string {
   if (current === 'en') return english
   const key = english.replace(/\s+/g, ' ').trim()
   if (!key) return english
-  const translated = table[key] ?? automatic[key]
+  const translated = table[key] ?? automatic[key] ?? derived(key)
   if (!translated) {
     askLater(key)
     return english
@@ -73,6 +73,49 @@ function lookup(english: string): string {
   const lead = english.match(/^\s*/)?.[0] ?? ''
   const trail = english.match(/\s*$/)?.[0] ?? ''
   return lead + translated + trail
+}
+
+/* ---------- dates, running times and "a · b · c" lines (Emma, 9 Dec) ----------
+   "2 June 2026", "Jun 2026" and "7 min" are written in English by the site;
+   they are rebuilt in the visitor's language rather than listed one by one,
+   and a line of parts joined by " · " is translated part by part. */
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const DATE = /^(?:(\d{1,2}) )?(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.? (\d{4})$/
+const MINUTES: Partial<Record<LanguageCode, (n: string) => string>> = {
+  ru: (n) => `${n} мин`,
+  de: (n) => `${n} Min.`,
+  ja: (n) => `${n}分`,
+  ko: (n) => `${n}분`,
+  'zh-CN': (n) => `${n}分钟`,
+  ar: (n) => `${n} دقيقة`,
+}
+
+function derived(key: string): string | undefined {
+  const date = key.match(DATE)
+  if (date) {
+    const [, day, month, year] = date
+    const index = MONTHS.indexOf(month.slice(0, 3).toLowerCase())
+    try {
+      return new Intl.DateTimeFormat(current, {
+        day: day ? 'numeric' : undefined,
+        month: month.length > 4 ? 'long' : 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(Date.UTC(Number(year), index, Number(day || 1))))
+    } catch {
+      return undefined
+    }
+  }
+  const minutes = key.match(/^(\d+) min$/)
+  if (minutes) return (MINUTES[current] ?? ((n: string) => `${n} min`))(minutes[1])
+  if (key.includes(' · ')) {
+    const parts = key.split(' · ').map((part) => {
+      if (!/\p{L}/u.test(part)) return part
+      return table[part] ?? automatic[part] ?? derived(part)
+    })
+    if (parts.every((part) => part !== undefined)) return parts.join(' · ')
+  }
+  return undefined
 }
 
 /* ---------- automatic translation of dashboard text (Emma, 9 Dec) ----------
