@@ -12583,3 +12583,167 @@ main.works-page .contact-form textarea {
   border-radius: 12px 12px 0 0;
   background: rgb(181 170 153 / 4%);
 }
+
+/* ---------- Contact: the wax seal after Send (Emma, 9 Dec) ----------
+   Letter in, flap down, wax pressed, envelope taken away. Timings are
+   uneven on purpose so it moves like hands, not like a loading screen. */
+.wax-send {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  perspective: 900px;
+}
+
+.wax-send__envelope {
+  --paper: #c7b99f;
+  --paper-shade: #b3a487;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  width: min(300px, 72vw);
+  aspect-ratio: 3 / 2;
+  animation: wax-away 0.8s cubic-bezier(0.55, 0, 0.75, 0.25) 2.45s forwards;
+}
+
+.wax-send__back,
+.wax-send__front,
+.wax-send__flap,
+.wax-send__letter {
+  position: absolute;
+}
+
+.wax-send__back {
+  inset: 0;
+  border-radius: 3px;
+  background: var(--grain), var(--paper-shade);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 45%);
+  z-index: 1;
+}
+
+/* the paper going in: a few ruled lines, slightly crooked */
+.wax-send__letter {
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  height: 84%;
+  display: grid;
+  align-content: start;
+  gap: 9%;
+  padding: 10% 9%;
+  background: var(--grain), #e4dac6;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transform: translateY(-78%) rotate(-1.5deg);
+  z-index: 2;
+  animation: wax-letter 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s forwards;
+}
+
+.wax-send__letter span {
+  height: 2px;
+  background: rgb(61 11 18 / 35%);
+}
+
+.wax-send__letter span:nth-child(2) { width: 86%; }
+.wax-send__letter span:nth-child(3) { width: 92%; }
+.wax-send__letter span:nth-child(4) { width: 48%; }
+
+/* the pocket in front, a shade darker than the flap that folds over it */
+.wax-send__front {
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(to bottom right, transparent 49.7%, rgb(0 0 0 / 10%) 50%, transparent 50.4%) left bottom / 50% 46% no-repeat,
+    linear-gradient(to bottom left, transparent 49.7%, rgb(0 0 0 / 10%) 50%, transparent 50.4%) right bottom / 50% 46% no-repeat,
+    var(--grain),
+    var(--paper-shade);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 3px;
+}
+
+.wax-send__flap {
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: var(--grain), var(--paper);
+}
+
+/* the flap standing open behind the letter, then folding over */
+.wax-send__flap--open {
+  top: -60%;
+  z-index: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: brightness(0.86);
+  transform-origin: bottom center;
+  animation: wax-flap-open 0.22s cubic-bezier(0.5, 0, 1, 1) 0.95s forwards;
+}
+
+.wax-send__flap--shut {
+  top: 0;
+  z-index: 4;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(to bottom, transparent 70%, rgb(0 0 0 / 6%)), var(--grain), #d2c5ab;
+  animation: wax-flap-shut 0.34s cubic-bezier(0, 0, 0.3, 1) 1.17s forwards;
+}
+
+.wax-send__seal {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 26%;
+  z-index: 5;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.5) rotate(-14deg);
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 45%));
+  animation: wax-press 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) 1.6s forwards;
+}
+
+.wax-send__mark {
+  fill: #33060c;
+  font-family: var(--name);
+  font-size: 40px;
+}
+
+.wax-send__mark--light {
+  fill: #b5404d;
+  opacity: 0.35;
+}
+
+.wax-send__after {
+  animation: wax-after 0.6s ease-out both;
+}
+
+@keyframes wax-letter {
+  to { transform: translateY(10%) rotate(0.4deg); }
+}
+
+@keyframes wax-flap-open {
+  to { transform: scaleY(0); }
+}
+
+@keyframes wax-flap-shut {
+  0% { transform: scaleY(0); }
+  75% { transform: scaleY(1.06); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes wax-press {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) rotate(-14deg); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(0.94, 0.9) rotate(-7deg); }
+  80% { transform: translate(-50%, -50%) scale(1.03, 1.01) rotate(-6deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-6deg); }
+}
+
+@keyframes wax-away {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  20% { transform: translateY(-6px) rotate(-2deg); opacity: 1; }
+  100% { transform: translateY(120px) rotate(4deg); opacity: 0; }
+}
+
+@keyframes wax-after {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wax-send * { animation: none !important; }
+}

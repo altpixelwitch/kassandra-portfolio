@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { submitContactMessage, type ContactFormState } from './actions'
+import SealedEnvelope from './SealedEnvelope'
 
 const initialState: ContactFormState = { success: false }
 
@@ -10,10 +11,12 @@ export default function ContactForm() {
 
   if (state.success) {
     return (
-      <div className="contact-form__success" role="status">
-        <h2>Message received</h2>
-        <p>Your message has been saved securely for Kassandra to read.</p>
-      </div>
+      <SealedEnvelope>
+        <div className="contact-form__success" role="status">
+          <h2>Message received</h2>
+          <p>Your message has been saved securely for Kassandra to read.</p>
+        </div>
+      </SealedEnvelope>
     )
   }
 
