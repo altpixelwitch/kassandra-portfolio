@@ -12158,7 +12158,10 @@ html:has(.garden) .site-music {
   .spoken-word__item:nth-child(even) .spoken-word__synopsis {
     grid-column: 1;
     justify-self: end;
-    width: min(100%, 30em);
+    /* one shared width in rem (not em, which differs between the title and
+       the synopsis), so their left edges line up */
+    width: min(100%, 34.5rem);
+    max-width: none;
   }
 
   .spoken-word__item:nth-child(even) .spoken-word__title {
