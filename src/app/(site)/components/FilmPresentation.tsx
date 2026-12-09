@@ -26,11 +26,24 @@ export default function FilmPresentation({
       }))
       .filter((item) => item.image) ?? []
   const filmHref = film.slug ? `/films/${film.slug}` : '/films'
+  const trailer = asMedia(film.trailerFile)?.url || null
 
   return (
     <article className="works-card">
-      <div className="works-card__poster">
-        {poster ? (
+      {/* an uploaded trailer takes the picture's place, so the trailer sits
+          on one side and the words on the other (Emmi, 9 Dec) */}
+      <div className={`works-card__poster${trailer ? ' works-card__poster--video' : ''}`}>
+        {trailer ? (
+          <video
+            className="works-card__poster-video"
+            controls
+            playsInline
+            poster={poster?.url || undefined}
+            preload="metadata"
+            src={poster?.url ? trailer : `${trailer}#t=0.1`}
+            aria-label={`${film.title} trailer`}
+          />
+        ) : poster ? (
           linkTitle && film.slug ? (
             <Link href={filmHref} aria-label={`View ${film.title}`}>
               <Image
@@ -117,17 +130,6 @@ export default function FilmPresentation({
           >
             Watch trailer
           </a>
-        )}
-        {asMedia(film.trailerFile)?.url && (
-          <video
-            className="works-card__video"
-            controls
-            playsInline
-            poster={poster?.url || undefined}
-            preload="none"
-          >
-            <source src={asMedia(film.trailerFile)!.url!} />
-          </video>
         )}
       </div>
 

@@ -12305,3 +12305,40 @@ html:has(.garden) .site-music {
     z-index: 2;
   }
 }
+
+/* Films: a film with an uploaded trailer shows the trailer where the
+   picture would be, in a 16:9 frame so none of it is cut off (Emmi, 9 Dec) */
+.works-card__poster--video {
+  aspect-ratio: 16 / 9;
+  /* less rounded than a picture, so the play bar's ends aren't cut off */
+  border-radius: 24px;
+  background: #030303;
+}
+
+.works-card__poster-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #030303;
+}
+
+/* Films page: every second film swaps sides, words on the left and the
+   trailer or picture on the right (Emmi, 9 Dec) */
+@media (min-width: 900px) and (orientation: landscape) {
+  .works-grid > .works-card:nth-child(even) {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .works-grid > .works-card:nth-child(even) > .works-card__poster {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .works-grid > .works-card:nth-child(even) > .works-card__body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
