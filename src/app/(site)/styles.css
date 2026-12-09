@@ -12829,3 +12829,39 @@ main.works-page .contact-form textarea {
 @media (prefers-reduced-motion: reduce) {
   .festival-spider-marker { display: none; }
 }
+
+
+/* Reverse shooting star: a fleeting silver streak in the News sky. */
+.news-star-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.news-star-flight {
+  position: fixed;
+  left: 12vw;
+  top: 88vh;
+  width: 180px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+  animation: news-star-rise 3.2s cubic-bezier(.35,.15,.5,1) .55s both;
+}
+.news-star-flight svg {
+  display: block;
+  transform-origin: 164px 14px;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 0 4px rgb(255 245 232 / 45%));
+}
+@keyframes news-star-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: .85; }
+  38% { opacity: 1; }
+  74% { opacity: .7; }
+  100% { transform: translate3d(76vw, -34vh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-star-marker { display: none; }
+}
