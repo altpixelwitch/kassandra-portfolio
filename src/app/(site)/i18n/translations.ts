@@ -5,6 +5,15 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'zh-CN' | 'a
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "Sous-titres",
+    "Off": "Désactivés",
+    "Play": "Lire",
+    "Pause": "Pause",
+    "Mute": "Couper le son",
+    "Sound on": "Activer le son",
+    "Full screen": "Plein écran",
+    "Position": "Position",
     // poem titles (Emma, 9 Dec)
     "A part of me": "Une part de moi",
     "A Part Of Me": "Une part de moi",
@@ -311,6 +320,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "Субтитры",
+    "Off": "Выкл.",
+    "Play": "Воспроизвести",
+    "Pause": "Пауза",
+    "Mute": "Выключить звук",
+    "Sound on": "Включить звук",
+    "Full screen": "Во весь экран",
+    "Position": "Позиция",
     // poem titles (Emma, 9 Dec)
     "A part of me": "Часть меня",
     "A Part Of Me": "Часть меня",
@@ -617,6 +635,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "Subtítulos",
+    "Off": "Desactivados",
+    "Play": "Reproducir",
+    "Pause": "Pausa",
+    "Mute": "Silenciar",
+    "Sound on": "Activar sonido",
+    "Full screen": "Pantalla completa",
+    "Position": "Posición",
     // poem titles (Emma, 9 Dec)
     "A part of me": "Una parte de mí",
     "A Part Of Me": "Una parte de mí",
@@ -923,6 +950,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "Untertitel",
+    "Off": "Aus",
+    "Play": "Abspielen",
+    "Pause": "Pause",
+    "Mute": "Ton aus",
+    "Sound on": "Ton an",
+    "Full screen": "Vollbild",
+    "Position": "Position",
     // poem titles (Emma, 9 Dec)
     "A part of me": "Ein Teil von mir",
     "A Part Of Me": "Ein Teil von mir",
@@ -1229,6 +1265,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "Sottotitoli",
+    "Off": "Disattivati",
+    "Play": "Riproduci",
+    "Pause": "Pausa",
+    "Mute": "Disattiva audio",
+    "Sound on": "Attiva audio",
+    "Full screen": "Schermo intero",
+    "Position": "Posizione",
     // poem titles (Emma, 9 Dec)
     "A part of me": "Una parte di me",
     "A Part Of Me": "Una parte di me",
@@ -1535,6 +1580,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "zh-CN": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "字幕",
+    "Off": "关闭",
+    "Play": "播放",
+    "Pause": "暂停",
+    "Mute": "静音",
+    "Sound on": "打开声音",
+    "Full screen": "全屏",
+    "Position": "进度",
     // poem titles (Emma, 9 Dec)
     "A part of me": "我的一部分",
     "A Part Of Me": "我的一部分",
@@ -1841,6 +1895,15 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    // spoken word player (Emma, 9 Dec)
+    "Subtitles": "الترجمة",
+    "Off": "إيقاف",
+    "Play": "تشغيل",
+    "Pause": "إيقاف مؤقت",
+    "Mute": "كتم الصوت",
+    "Sound on": "تشغيل الصوت",
+    "Full screen": "ملء الشاشة",
+    "Position": "الموضع",
     // poem titles (Emma, 9 Dec)
     "A part of me": "جزء مني",
     "A Part Of Me": "جزء مني",

@@ -13410,11 +13410,328 @@ main.works-page.inner-page > .about__intro > span {
   }
 }
 
-/* subtitles on the spoken word videos (Emma, 9 Dec) */
-.spoken-word__video::cue {
+/* ---------- the spoken word player (Emma, 9 Dec) ----------
+   The site's own controls in place of the browser's: a round emerald play
+   button, a thin emerald line for progress, small spaced capitals for the
+   time, and a subtitles menu like the language menu. They fade while the
+   poem plays and come back when the pointer moves. */
+.site-player {
+  position: relative;
+  isolation: isolate;
+  color: var(--bone);
+  outline: none;
+}
+
+.site-player__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #030303;
+  cursor: pointer;
+}
+
+.site-player:fullscreen {
+  border-radius: 0;
+  box-shadow: none;
+  background: #030303;
+}
+
+/* the big play button, centred, like the site's round buttons */
+.site-player__big {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 1px solid rgb(80 200 120 / 55%);
+  border-radius: 50%;
+  background: rgb(10 3 5 / 45%);
+  color: var(--emerald-bright);
+  transform: translate(-50%, -50%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.site-player__big svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+
+.site-player__big:hover,
+.site-player__big:focus-visible {
+  border-color: var(--emerald-bright);
+  background: rgb(3 74 54 / 70%);
+  transform: translate(-50%, -50%) scale(1.06);
+  outline: none;
+}
+
+/* the bar along the bottom */
+.site-player__bar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 12px 12px;
+  background: linear-gradient(to top, rgb(10 3 5 / 88%), rgb(10 3 5 / 55%) 55%, transparent);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.site-player:not(.is-playing) .site-player__bar {
+  opacity: 0;
+}
+
+.site-player:not(.is-playing):hover .site-player__bar,
+.site-player:not(.is-playing):focus-within .site-player__bar {
+  opacity: 1;
+}
+
+.site-player.is-idle .site-player__bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-player.is-idle {
+  cursor: none;
+}
+
+.site-player__button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bone);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.site-player__button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.site-player__button:hover,
+.site-player__button:focus-visible,
+.site-player__button.is-on {
+  color: var(--emerald-bright);
+  outline: none;
+}
+
+.site-player__button:focus-visible {
+  background: rgb(80 200 120 / 12%);
+}
+
+.site-player__time {
+  flex: none;
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.site-player__time i {
+  color: var(--bone-dim);
+  font-style: normal;
+  opacity: 0.6;
+}
+
+/* the progress line: hairline track, emerald fill, a small emerald bead */
+.site-player__progress {
+  flex: 1;
+  min-width: 40px;
+  height: 18px;
+  margin: 0 6px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.site-player__progress::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--emerald-bright) var(--progress, 0%), rgb(181 170 153 / 28%) var(--progress, 0%));
+}
+
+.site-player__progress::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--emerald-bright) var(--progress, 0%), rgb(181 170 153 / 28%) var(--progress, 0%));
+}
+
+.site-player__progress::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 0 4px rgb(80 200 120 / 0%);
+  transition: box-shadow 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.site-player__progress::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--emerald-bright);
+}
+
+.site-player__progress:hover::-webkit-slider-thumb,
+.site-player__progress:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(80 200 120 / 22%);
+}
+
+.site-player__progress:focus-visible {
+  outline: none;
+}
+
+/* subtitles, drawn by the page: narrow, centred, above the bar */
+.site-player__caption {
+  position: absolute;
+  inset: auto 15% 64px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: bottom 0.6s ease;
+}
+
+.site-player.is-idle .site-player__caption,
+.site-player:not(.is-playing) .site-player__caption {
+  bottom: 22px;
+}
+
+.site-player__caption span {
+  padding: 3px 9px 4px;
+  border-radius: 6px;
   background: rgb(10 3 5 / 72%);
   color: #f3ead8;
   font-family: var(--ui);
-  font-size: 0.8em;
-  line-height: 1.35;
+  font-size: clamp(11px, 3.4cqi, 15px);
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.site-player {
+  container-type: inline-size;
+}
+
+.site-player:fullscreen .site-player__caption span {
+  font-size: clamp(16px, 2.2vw, 28px);
+}
+
+/* CC in letters, in a small outlined box (Emma: "CC means subtitles") */
+.site-player__cc {
+  width: auto;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-family: var(--ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.site-player__cc.is-on {
+  background: rgb(80 200 120 / 14%);
+}
+
+/* the subtitles menu, styled like the language menu */
+.site-player__subtitles {
+  position: relative;
+  flex: none;
+}
+
+.site-player__menu {
+  position: absolute;
+  right: -6px;
+  bottom: calc(100% + 10px);
+  display: grid;
+  min-width: 150px;
+  max-height: min(320px, 70cqb);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid rgb(118 23 37 / 55%);
+  border-radius: 14px;
+  background: rgb(14 5 8 / 94%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.site-player__menu p {
+  margin: 2px 8px 6px;
+  color: var(--emerald-bright);
+  font-family: var(--ui);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.site-player__menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--ui);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-player__menu button::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.site-player__menu button[aria-checked='true'] {
+  color: var(--emerald-bright);
+}
+
+.site-player__menu button[aria-checked='true']::before {
+  background: var(--emerald-bright);
+}
+
+.site-player__menu button:hover,
+.site-player__menu button:focus-visible {
+  background: rgb(181 170 153 / 8%);
+  outline: none;
+}
+
+@media (max-width: 380px) {
+  .site-player__time {
+    display: none;
+  }
 }
