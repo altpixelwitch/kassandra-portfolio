@@ -1425,7 +1425,7 @@ export default function HomePageClient({
                 <div className={`poem${poem.image ? '' : ' poem--text'}`}>
                   <div className="poem__info">
                     {poem.title && (
-                      <h3 className="poem__title notranslate" translate="no">
+                      <h3 className="poem__title">
                         {poem.title}
                       </h3>
                     )}
