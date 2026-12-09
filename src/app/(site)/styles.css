@@ -12601,7 +12601,7 @@ main.works-page .contact-form textarea {
   position: relative;
   width: min(300px, 72vw);
   aspect-ratio: 3 / 2;
-  animation: wax-away 0.8s cubic-bezier(0.55, 0, 0.75, 0.25) 2.45s forwards;
+  animation: wax-away 1s cubic-bezier(0.45, 0, 0.55, 1) 3s forwards;
 }
 
 .wax-send__back,
@@ -12633,7 +12633,7 @@ main.works-page .contact-form textarea {
   box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
   transform: translateY(-78%) rotate(-1.5deg);
   z-index: 2;
-  animation: wax-letter 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s forwards;
+  animation: wax-letter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s forwards;
 }
 
 .wax-send__letter span {
@@ -12672,7 +12672,7 @@ main.works-page .contact-form textarea {
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   filter: brightness(0.86);
   transform-origin: bottom center;
-  animation: wax-flap-open 0.22s cubic-bezier(0.5, 0, 1, 1) 0.95s forwards;
+  animation: wax-flap-open 0.3s cubic-bezier(0.45, 0, 0.8, 0.4) 1.05s forwards;
 }
 
 .wax-send__flap--shut {
@@ -12682,7 +12682,7 @@ main.works-page .contact-form textarea {
   transform-origin: top center;
   transform: scaleY(0);
   background: linear-gradient(to bottom, transparent 70%, rgb(0 0 0 / 6%)), var(--grain), #d2c5ab;
-  animation: wax-flap-shut 0.34s cubic-bezier(0, 0, 0.3, 1) 1.17s forwards;
+  animation: wax-flap-shut 0.5s cubic-bezier(0.2, 0.6, 0.35, 1) 1.33s forwards;
 }
 
 .wax-send__seal {
@@ -12694,7 +12694,7 @@ main.works-page .contact-form textarea {
   opacity: 0;
   transform: translate(-50%, -50%) scale(1.5) rotate(-14deg);
   filter: drop-shadow(0 2px 1px rgb(0 0 0 / 45%));
-  animation: wax-press 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) 1.6s forwards;
+  animation: wax-press 0.6s cubic-bezier(0.33, 0, 0.2, 1) 2s forwards;
 }
 
 .wax-send__mark {
@@ -12709,7 +12709,7 @@ main.works-page .contact-form textarea {
 }
 
 .wax-send__after {
-  animation: wax-after 0.6s ease-out both;
+  animation: wax-after 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @keyframes wax-letter {
@@ -12722,21 +12722,20 @@ main.works-page .contact-form textarea {
 
 @keyframes wax-flap-shut {
   0% { transform: scaleY(0); }
-  75% { transform: scaleY(1.06); }
+  80% { transform: scaleY(1.025); }
   100% { transform: scaleY(1); }
 }
 
 @keyframes wax-press {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) rotate(-14deg); }
-  60% { opacity: 1; transform: translate(-50%, -50%) scale(0.94, 0.9) rotate(-7deg); }
-  80% { transform: translate(-50%, -50%) scale(1.03, 1.01) rotate(-6deg); }
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.3) rotate(-12deg); }
+  55% { opacity: 1; transform: translate(-50%, -50%) scale(0.97, 0.95) rotate(-7deg); }
   100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-6deg); }
 }
 
 @keyframes wax-away {
   0% { transform: translateY(0) rotate(0); opacity: 1; }
-  20% { transform: translateY(-6px) rotate(-2deg); opacity: 1; }
-  100% { transform: translateY(120px) rotate(4deg); opacity: 0; }
+  25% { transform: translateY(-4px) rotate(-1.5deg); opacity: 1; }
+  100% { transform: translateY(100px) rotate(3deg); opacity: 0; }
 }
 
 @keyframes wax-after {

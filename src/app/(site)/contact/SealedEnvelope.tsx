@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from 'react'
    the flap folds shut, an oxblood wax seal is pressed on with a K, and the
    envelope is taken away. Then the thank-you shows. Kept physical on
    purpose: paper grain, an uneven blob of wax, weighted timing, no glow. */
-const DURATION = 3300
+const DURATION = 4000
 
 export default function SealedEnvelope({ children }: { children: ReactNode }) {
   const [done, setDone] = useState(false)
