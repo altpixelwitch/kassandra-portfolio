@@ -13051,3 +13051,13 @@ main.works-page .contact-form textarea {
   44%, 73% { transform: rotate(var(--inward)); }
   78%, 100% { transform: rotate(var(--outward)); }
 }
+
+
+/* Homepage laptop portrait prompt: slightly larger and 6px lower,
+   without resizing the grid or moving the portrait or surrounding roles. */
+@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  main #profile .about-stage .about-stage__prompt span {
+    font-size: 14px;
+    transform: translateY(6px);
+  }
+}
