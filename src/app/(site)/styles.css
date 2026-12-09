@@ -13061,3 +13061,12 @@ main.works-page .contact-form textarea {
     transform: translateY(6px);
   }
 }
+
+
+/* Homepage laptop About me heading: 10px smaller, retaining its layout height. */
+@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  main .about-scene.is-sideways #profile .section-title h2 {
+    font-size: clamp(54px, calc(7vw - 10px), 98px);
+    line-height: clamp(64px, 7vw, 108px);
+  }
+}
