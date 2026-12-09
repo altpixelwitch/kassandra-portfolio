@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Award, Media, Work } from '@/payload-types'
+import TrailerVideo from './TrailerVideo'
 
 function asMedia(value: number | string | Media | null | undefined) {
   return value && typeof value === 'object' && value.url ? value : null
@@ -43,14 +44,7 @@ export default function FilmPresentation({
         )}
       <div className={`works-card__poster${trailer ? ' works-card__poster--video' : ''}`}>
         {trailer ? (
-          <video
-            className="works-card__poster-video"
-            controls
-            playsInline
-            preload="metadata"
-            src={`${trailer}#t=0.1`}
-            aria-label={`${film.title} trailer`}
-          />
+          <TrailerVideo src={trailer} title={film.title} />
         ) : poster ? (
           linkTitle && film.slug ? (
             <Link href={filmHref} aria-label={`View ${film.title}`}>
