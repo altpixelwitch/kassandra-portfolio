@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 /* The site's music (Emma's Moby Gratis track, licensed for sites with
    under 10,000 views). Browsers only allow sound after the visitor has
@@ -65,6 +66,7 @@ const samePath = (url: string) => {
 export default function SiteMusic({ src }: { src?: string | null }) {
   // the dashboard's music if one was uploaded, else the built-in track
   const track = src || SRC
+  const pathname = usePathname()
   const ctxRef = useRef<AudioContext | null>(null)
   const gainRef = useRef<GainNode | null>(null)
   const bufferRef = useRef<Promise<AudioBuffer> | null>(null)
@@ -117,11 +119,11 @@ export default function SiteMusic({ src }: { src?: string | null }) {
       const ctx = prepare()
       if (!ctx || !bufferRef.current) return
       wantRef.current = true
-      setPlaying(true)
       try {
         await ctx.resume()
         const buffer = await bufferRef.current
         if (!wantRef.current) return
+        setPlaying(true)
         if (!sourceRef.current) {
           const source = ctx.createBufferSource()
           source.buffer = buffer
@@ -211,8 +213,8 @@ export default function SiteMusic({ src }: { src?: string | null }) {
     const firstTouch = (event: Event) => {
       /* a press on the music control itself is left to the control */
       if (event.target instanceof Element && event.target.closest('.site-music')) return
-      removeFirstTouch()
-      if (wantRef.current || saidOff() || window.location.pathname === '/') return
+      if (saidOff() || window.location.pathname === '/') return
+      if (wantRef.current && ctxRef.current?.state === 'running') return
       start(2)
     }
     const touchEvents = ['pointerdown', 'keydown'] as const
@@ -231,6 +233,13 @@ export default function SiteMusic({ src }: { src?: string | null }) {
       window.clearInterval(watch)
     }
   }, [fadeTo, prepare, start])
+
+  // Try automatically on About, including client-side navigation. If the
+  // browser blocks autoplay, the first real interaction retries resume.
+  useEffect(() => {
+    if (pathname !== '/about' || saidOff() || (wantRef.current && ctxRef.current?.state === 'running')) return
+    void start(2)
+  }, [pathname, start])
 
   const toggle = () => {
     if (playing) {
