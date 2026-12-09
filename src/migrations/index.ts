@@ -9,6 +9,7 @@ import * as migration_20261208_190000_social_links from './20261208_190000_socia
 import * as migration_20261208_213000_homepage_poetry from './20261208_213000_homepage_poetry';
 import * as migration_20261208_233000_spoken_word from './20261208_233000_spoken_word';
 import * as migration_20261208_235000_poetry_synopsis from './20261208_235000_poetry_synopsis';
+import * as migration_20261209_220000_machine_translations from './20261209_220000_machine_translations';
 
 export const migrations = [
   {
@@ -65,5 +66,10 @@ export const migrations = [
     up: migration_20261208_235000_poetry_synopsis.up,
     down: migration_20261208_235000_poetry_synopsis.down,
     name: '20261208_235000_poetry_synopsis'
+  },
+  {
+    up: migration_20261209_220000_machine_translations.up,
+    down: migration_20261209_220000_machine_translations.down,
+    name: '20261209_220000_machine_translations'
   },
 ];

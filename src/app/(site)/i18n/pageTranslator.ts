@@ -65,11 +65,74 @@ function lookup(english: string): string {
   if (current === 'en') return english
   const key = english.replace(/\s+/g, ' ').trim()
   if (!key) return english
-  const translated = table[key]
-  if (!translated) return english
+  const translated = table[key] ?? automatic[key]
+  if (!translated) {
+    askLater(key)
+    return english
+  }
   const lead = english.match(/^\s*/)?.[0] ?? ''
   const trail = english.match(/\s*$/)?.[0] ?? ''
   return lead + translated + trail
+}
+
+/* ---------- automatic translation of dashboard text (Emma, 9 Dec) ----------
+   Words written in the dashboard (About answers, news, film descriptions...)
+   aren't in translations.ts. Whatever is still English after the swap is
+   sent to the site's own /site-translate, which translates it once,
+   remembers it on the server, and sends it back; this browser also keeps a
+   copy, so the next visit shows it straight away. */
+let automatic: Record<string, string> = {}
+const pending = new Set<string>()
+const asked = new Set<string>()
+let askTimer = 0
+
+const autoKey = (language: LanguageCode) => `kassandra-auto-${language}`
+
+function loadAutomatic(language: LanguageCode) {
+  asked.clear()
+  pending.clear()
+  if (language === 'en') return {}
+  try {
+    return JSON.parse(window.localStorage.getItem(autoKey(language)) || '{}') as Record<string, string>
+  } catch {
+    return {}
+  }
+}
+
+function askLater(key: string) {
+  if (asked.has(key) || key.length < 2 || key.length > 5000 || !/\p{L}/u.test(key)) return
+  asked.add(key)
+  pending.add(key)
+  window.clearTimeout(askTimer)
+  askTimer = window.setTimeout(() => void askNow(), 350)
+}
+
+async function askNow() {
+  const language = current
+  if (language === 'en' || !pending.size) return
+  const texts = [...pending].slice(0, 80)
+  texts.forEach((text) => pending.delete(text))
+  if (pending.size) askTimer = window.setTimeout(() => void askNow(), 350)
+  try {
+    const response = await fetch('/site-translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ language, texts }),
+    })
+    if (!response.ok) return
+    const { translations } = (await response.json()) as { translations?: Record<string, string> }
+    if (!translations || !Object.keys(translations).length || current !== language) return
+    automatic = { ...automatic, ...translations }
+    try {
+      window.localStorage.setItem(autoKey(language), JSON.stringify(automatic))
+    } catch {
+      // the server still remembers them
+    }
+    translateTree(document.body)
+    translateTitle()
+  } catch {
+    // offline or the service is busy: the text stays in English this time
+  }
 }
 
 /* Work out the English behind what is shown now: if the page still shows what we
@@ -184,6 +247,7 @@ export async function applyLanguage(language: LanguageCode, { save = true } = {}
   if (requested !== language) return
   table = next
   current = language
+  automatic = loadAutomatic(language)
   if (save) {
     try {
       window.localStorage.setItem(storageKey, language)
