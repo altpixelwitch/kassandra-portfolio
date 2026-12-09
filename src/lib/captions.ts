@@ -40,10 +40,35 @@ const seconds = (value: string) => {
   return parts.reduce((sum, part) => sum * 60 + part, 0)
 }
 
-export function toVtt(cues: Cue[]) {
+/* narrower subtitles (Emma, 9 Dec: "it's too wide"): a longer line is broken
+   into two balanced lines, and the cue box takes the middle 70% of the video */
+function twoLines(text: string) {
+  if (text.length <= 34 || text.includes('\n')) return text
+  const words = text.split(' ')
+  let best = 0
+  let bestGap = Infinity
+  let left = 0
+  for (let i = 0; i < words.length - 1; i++) {
+    left += words[i].length + (i ? 1 : 0)
+    const gap = Math.abs(text.length - left * 2)
+    if (gap < bestGap) {
+      bestGap = gap
+      best = i
+    }
+  }
+  return words.slice(0, best + 1).join(' ') + '\n' + words.slice(best + 1).join(' ')
+}
+
+export function toVtt(cues: Cue[], forPlayer = false) {
+  const settings = forPlayer ? ' size:70% align:center' : ''
   return (
     'WEBVTT\n\n' +
-    cues.map((cue) => `${stamp(cue.start)} --> ${stamp(cue.end)}\n${cue.text}`).join('\n\n') +
+    cues
+      .map(
+        (cue) =>
+          `${stamp(cue.start)} --> ${stamp(cue.end)}${settings}\n${forPlayer ? twoLines(cue.text) : cue.text}`,
+      )
+      .join('\n\n') +
     '\n'
   )
 }
@@ -167,7 +192,7 @@ export async function subtitlesFor(id: string, language: string) {
     return 'WEBVTT\n'
   }
   const cues = fromVtt(english)
-  if (language === 'en' || !AUTO_LANGUAGES.includes(language as AutoLanguage)) return toVtt(cues)
+  if (language === 'en' || !AUTO_LANGUAGES.includes(language as AutoLanguage)) return toVtt(cues, true)
 
   const lang = language as AutoLanguage
   const lines = [...new Set(cues.map((cue) => cue.text))]
@@ -180,5 +205,8 @@ export async function subtitlesFor(id: string, language: string) {
   const missing = lines.filter((line) => !(line in done))
   if (missing.length) Object.assign(done, await translateNew(lang, missing))
   // a line the service couldn't do yet stays in English this time
-  return toVtt(cues.map((cue) => ({ ...cue, text: done[cue.text] ?? cue.text })))
+  return toVtt(
+    cues.map((cue) => ({ ...cue, text: done[cue.text] ?? cue.text })),
+    true,
+  )
 }
