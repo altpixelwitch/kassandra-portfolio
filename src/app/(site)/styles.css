@@ -13074,16 +13074,22 @@ main.works-page .contact-form textarea {
 }
 
 
-/* News: eight natural meteor streaks, slightly larger than before. */
-.news-star-flight { --meteor-length: 100px; }
-.news-star-flight::after { width: 2.8px; height: 2.8px; top: -.9px; }
-.news-star-flight--1 { --meteor-length: 66px; }
-.news-star-flight--2 { --meteor-length: 126px; }
-.news-star-flight--3 { --meteor-length: 50px; }
-.news-star-flight--4 { left: 6vw; top: 94vh; --meteor-angle: -23deg; --meteor-distance: 55vw; --meteor-length: 92px; animation-delay: 6.4s; animation-duration: 1.45s; }
-.news-star-flight--5 { left: 53vw; top: 76vh; --meteor-angle: -38deg; --meteor-distance: 32vw; --meteor-length: 74px; animation-delay: 7.6s; animation-duration: 1.15s; }
-.news-star-flight--6 { left: 15vw; top: 68vh; --meteor-angle: -27deg; --meteor-distance: 44vw; --meteor-length: 115px; animation-delay: 8.9s; animation-duration: 1.5s; }
-.news-star-flight--7 { left: 34vw; top: 95vh; --meteor-angle: -31deg; --meteor-distance: 49vw; --meteor-length: 83px; animation-delay: 10.2s; animation-duration: 1.4s; }
+/* News: fourteen natural meteor streaks, with a slightly brighter, longer trail. */
+.news-star-flight { --meteor-length: 125px; }
+.news-star-flight::after { width: 3.5px; height: 3.5px; top: -1.25px; }
+.news-star-flight--1 { --meteor-length: 83px; }
+.news-star-flight--2 { --meteor-length: 158px; }
+.news-star-flight--3 { --meteor-length: 63px; }
+.news-star-flight--4 { left: 6vw; top: 94vh; --meteor-angle: -23deg; --meteor-distance: 55vw; --meteor-length: 115px; animation-delay: 6.4s; animation-duration: 1.45s; }
+.news-star-flight--5 { left: 53vw; top: 76vh; --meteor-angle: -38deg; --meteor-distance: 32vw; --meteor-length: 93px; animation-delay: 7.6s; animation-duration: 1.15s; }
+.news-star-flight--6 { left: 15vw; top: 68vh; --meteor-angle: -27deg; --meteor-distance: 44vw; --meteor-length: 144px; animation-delay: 8.9s; animation-duration: 1.5s; }
+.news-star-flight--7 { left: 34vw; top: 95vh; --meteor-angle: -31deg; --meteor-distance: 49vw; --meteor-length: 104px; animation-delay: 10.2s; animation-duration: 1.4s; }
+.news-star-flight--8 { left: -5vw; top: 48vh; --meteor-angle: -25deg; --meteor-distance: 46vw; --meteor-length: 120px; animation-delay: 1.2s; animation-duration: 1.45s; }
+.news-star-flight--9 { left: 47vw; top: 66vh; --meteor-angle: -36deg; --meteor-distance: 35vw; --meteor-length: 100px; animation-delay: 3s; animation-duration: 1.2s; }
+.news-star-flight--10 { left: 28vw; top: 82vh; --meteor-angle: -29deg; --meteor-distance: 48vw; --meteor-length: 145px; animation-delay: 4.5s; animation-duration: 1.55s; }
+.news-star-flight--11 { left: -2vw; top: 76vh; --meteor-angle: -37deg; --meteor-distance: 43vw; --meteor-length: 87px; animation-delay: 6s; animation-duration: 1.3s; }
+.news-star-flight--12 { left: 40vw; top: 55vh; --meteor-angle: -22deg; --meteor-distance: 38vw; --meteor-length: 112px; animation-delay: 8.2s; animation-duration: 1.35s; }
+.news-star-flight--13 { left: 9vw; top: 90vh; --meteor-angle: -30deg; --meteor-distance: 58vw; --meteor-length: 133px; animation-delay: 11s; animation-duration: 1.6s; }
 
 
 /* A tiny oxblood heart escapes the spiders' kiss, floats up and bursts. */
