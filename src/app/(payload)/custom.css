@@ -690,7 +690,25 @@ html[lang^='ru'] .field-type.upload .upload__createNewToggler .btn__label::after
   line-height: 1;
 }
 
-/* Emmi's corner, folded away */
+/* "Behind the scenes": the parts needed less often, as tiles (Emma, 9 Dec) */
+.kass-dashboard__section {
+  margin: 2.8rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--kass-line);
+  color: var(--kass-oxblood-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.kass-dashboard__section-lead {
+  margin: 0.5rem 0 0;
+  color: var(--kass-bone-dim);
+  font-size: 0.98rem;
+}
+
+/* (old) Emmi's corner, folded away */
 .kass-dashboard__more {
   margin-top: 2.6rem;
   padding-top: 1.1rem;
