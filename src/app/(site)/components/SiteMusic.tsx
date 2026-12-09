@@ -201,6 +201,24 @@ export default function SiteMusic({ src }: { src?: string | null }) {
     }
     const mediaEvents = ['play', 'playing', 'pause', 'ended', 'volumechange', 'emptied']
     mediaEvents.forEach((name) => document.addEventListener(name, onMedia, true))
+    /* arriving straight on an inner page (Films, Poetry…) without pressing
+       Enter: browsers won't play sound until the visitor clicks, taps or
+       presses a key, so the music fades in at that first touch, as it does
+       on the homepage (Emmi, 9 Dec). The homepage keeps its own start after
+       the opening; a visitor who turned the music off is left in quiet. If
+       that first click is a trailer's play button, the music stays down
+       for the trailer and comes in when it stops. */
+    const firstTouch = (event: Event) => {
+      /* a press on the music control itself is left to the control */
+      if (event.target instanceof Element && event.target.closest('.site-music')) return
+      removeFirstTouch()
+      if (wantRef.current || saidOff() || window.location.pathname === '/') return
+      start(2)
+    }
+    const touchEvents = ['pointerdown', 'keydown'] as const
+    const removeFirstTouch = () =>
+      touchEvents.forEach((name) => window.removeEventListener(name, firstTouch, true))
+    touchEvents.forEach((name) => window.addEventListener(name, firstTouch, true))
     window.addEventListener('kss:enter', onEnter)
     window.addEventListener('kss:entered', onEntered)
     document.addEventListener('visibilitychange', onVisibility)
@@ -209,6 +227,7 @@ export default function SiteMusic({ src }: { src?: string | null }) {
       window.removeEventListener('kss:entered', onEntered)
       document.removeEventListener('visibilitychange', onVisibility)
       mediaEvents.forEach((name) => document.removeEventListener(name, onMedia, true))
+      removeFirstTouch()
       window.clearInterval(watch)
     }
   }, [fadeTo, prepare, start])
