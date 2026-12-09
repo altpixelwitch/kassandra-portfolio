@@ -13380,3 +13380,15 @@ main.works-page .news-card__image {
 main.works-page.inner-page > .about__intro > span {
   color: var(--emerald-bright) !important;
 }
+
+/* About desktop: deliberately stagger the two question columns. */
+@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
+    padding-top: 0;
+    position: relative;
+    top: -8px;
+  }
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--left {
+    padding-top: 16px;
+  }
+}
