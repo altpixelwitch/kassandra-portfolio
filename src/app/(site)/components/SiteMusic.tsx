@@ -234,10 +234,11 @@ export default function SiteMusic({ src }: { src?: string | null }) {
     }
   }, [fadeTo, prepare, start])
 
-  // Try automatically on About, including client-side navigation. If the
-  // browser blocks autoplay, the first real interaction retries resume.
+  // Try automatically on every inner page, including client-side navigation.
+  // If autoplay is blocked, a real interaction retries resume. Keep the
+  // homepage entrance timing and the visitor's explicit mute preference.
   useEffect(() => {
-    if (pathname !== '/about' || saidOff() || (wantRef.current && ctxRef.current?.state === 'running')) return
+    if (!pathname || pathname === '/' || saidOff() || (wantRef.current && ctxRef.current?.state === 'running')) return
     void start(2)
   }, [pathname, start])
 
