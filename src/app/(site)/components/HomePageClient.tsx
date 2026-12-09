@@ -1329,7 +1329,7 @@ export default function HomePageClient({
                     </div>
                     <div className="button-row poem__actions">
                       <Link className="btn btn--ghost" href="/poetry-writing">
-                        Listen to spoken word <Chevron />
+                        Listen to poetry <Chevron />
                       </Link>
                     </div>
                   </div>
