@@ -570,6 +570,56 @@ function FestivalSpider() {
   )
 }
 
+
+/* A reverse shooting star, once per visit, when News becomes readable. */
+function NewsShootingStar() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(false)
+  const played = useRef(false)
+  useEffect(() => {
+    const section = ref.current?.closest('#news')
+    if (!section) return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    const check = () => {
+      if (played.current || calm.matches) return
+      const scene = section.closest('.fest-scene')
+      const rect = section.getBoundingClientRect()
+      const visible = scene?.classList.contains('is-sideways')
+        ? scene.classList.contains('is-shown') && scene.classList.contains('is-news') &&
+          !scene.classList.contains('is-leaving') &&
+          Number(scene instanceof HTMLElement ? scene.style.getPropertyValue('--fest-news-blend') : 0) > 0.9
+        : rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.35
+      if (visible) {
+        played.current = true
+        setActive(true)
+        return
+      }
+      frame = requestAnimationFrame(check)
+    }
+    frame = requestAnimationFrame(check)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <div ref={ref} className="news-star-marker" aria-hidden="true">
+      {active && <div className="news-star-flight" onAnimationEnd={() => setActive(false)}>
+        <svg viewBox="0 0 180 28" width="180" height="28" fill="none">
+          <defs>
+            <linearGradient id="news-star-silk" x1="0" y1="0" x2="1" y2="0">
+              <stop stopColor="#eee5d8" stopOpacity="0" />
+              <stop offset=".7" stopColor="#eee5d8" stopOpacity=".28" />
+              <stop offset="1" stopColor="#fff5e8" stopOpacity=".95" />
+            </linearGradient>
+          </defs>
+          <path d="M0 14 Q85 12 162 14 Q85 16 0 14Z" fill="url(#news-star-silk)" />
+          <path d="M164 5 Q165 13 173 14 Q165 15 164 23 Q163 15 155 14 Q163 13 164 5Z" fill="#fff5e8" />
+          <circle cx="164" cy="14" r="2" fill="white" />
+        </svg>
+      </div>}
+    </div>
+  )
+}
+
 function FestNewsScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
 
@@ -1422,6 +1472,7 @@ export default function HomePageClient({
           {/* ---------- News ---------- */}
           {/* Always shown, with the same quiet empty state until there is news */}
           <section id="news" className="block block--narrow" data-zoom>
+            <NewsShootingStar />
             <SectionTitle>News</SectionTitle>
             {/* a table like Festivals & Awards (Emma's request): the newest
                 three, each headline opening its story; until any news is
