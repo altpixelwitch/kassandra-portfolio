@@ -129,6 +129,9 @@ export default buildConfig({
     Tags,
   ],
   globals: [Homepage, Biography, ContactSettings, WebsiteSettings],
+  /* Payload's "Edit agent instructions" (notes for AI assistants) is not used
+     here; off, so it no longer shows in the dashboard menus (Emma, 9 Dec) */
+  llmInstructions: false,
   localization: {
     locales: [{ code: 'en', label: 'English' }],
     fallback: true,
