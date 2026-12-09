@@ -1,4 +1,6 @@
+import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import path from 'node:path'
 import { sql } from '@payloadcms/db-postgres'
 import { getPayloadClient } from './payload'
 
@@ -15,7 +17,9 @@ import { getPayloadClient } from './payload'
    Translation service: DeepL when a DEEPL_API_KEY is set on the server (best
    quality), otherwise MyMemory, which is free and needs no account
    (MYMEMORY_EMAIL, if set, raises its daily allowance from 5,000 to 50,000
-   characters). Only text that really is on the published site is ever sent. */
+   characters). Whatever MyMemory can't do (its allowance runs out) is
+   translated on this server by scripts/translate.mjs, with no limit.
+   Only text that really is on the published site is ever sent. */
 
 export const AUTO_LANGUAGES = ['fr', 'ru', 'es', 'de', 'it', 'zh-CN', 'ar'] as const
 export type AutoLanguage = (typeof AUTO_LANGUAGES)[number]
@@ -212,11 +216,69 @@ export async function translateNew(language: AutoLanguage, texts: string[]) {
     return done
   }
   for (const english of texts) {
-    if (Date.now() - started > 20_000) break
+    if (Date.now() - started > 12_000 || Date.now() < myMemoryResting) break
     const translated = await viaMyMemory(language, english)
     if (!translated) continue
     done[english] = translated
     await remember(language, english, translated).catch(() => undefined)
   }
+  // what the online service couldn't do (its daily allowance ran out, or it
+  // was slow) is done on this server, with no limit
+  const left = texts.filter((english) => !(english in done))
+  if (left.length) Object.assign(done, await onThisServer(language, left, 14_000))
   return done
+}
+
+/* ---------- translating on this server (scripts/translate.mjs) ---------- */
+
+const working = new Map<string, Promise<Record<string, string>>>()
+
+function runLocal(language: AutoLanguage, texts: string[]) {
+  return new Promise<Record<string, string>>((resolve) => {
+    const script = path.join(process.cwd(), 'scripts', 'translate.mjs')
+    const child = spawn(process.execPath, ['--max-old-space-size=1536', script, language], {
+      env: process.env,
+      stdio: ['pipe', 'pipe', 'pipe'],
+    })
+    let out = ''
+    let err = ''
+    child.stdout.on('data', (chunk) => (out += chunk))
+    child.stderr.on('data', (chunk) => (err += chunk))
+    const timer = setTimeout(() => child.kill('SIGKILL'), 10 * 60 * 1000)
+    child.on('error', () => resolve({}))
+    child.on('close', async (code) => {
+      clearTimeout(timer)
+      const done: Record<string, string> = {}
+      if (code !== 0) {
+        console.error('[translate]', language, code, err.slice(-400))
+        return resolve(done)
+      }
+      try {
+        const results = JSON.parse(out.trim().split('\n').at(-1) || '[]') as Array<string | null>
+        for (let i = 0; i < texts.length; i++) {
+          const translated = results[i]?.trim()
+          if (!translated) continue
+          done[texts[i]] = translated
+          // remembered even if the page that asked has stopped waiting
+          await remember(language, texts[i], translated).catch(() => undefined)
+        }
+      } catch (error) {
+        console.error('[translate]', error)
+      }
+      resolve(done)
+    })
+    child.stdin.end(JSON.stringify(texts))
+  })
+}
+
+/* Waits up to `wait` ms. A first run downloads the model and can take longer:
+   it carries on in the background and the next visit gets the result. */
+async function onThisServer(language: AutoLanguage, texts: string[], wait: number) {
+  const key = `${language}:${texts.join('\u0000')}`
+  let job = working.get(key)
+  if (!job) {
+    job = runLocal(language, texts).finally(() => working.delete(key))
+    working.set(key, job)
+  }
+  return Promise.race([job, new Promise<Record<string, string>>((resolve) => setTimeout(() => resolve({}), wait))])
 }
