@@ -13361,7 +13361,7 @@ main.works-page .news-card__image {
     grid-area: portrait;
     align-self: start;
     margin: 0;
-    top: calc(20px + var(--about-frame-size) - 2px);
+    top: calc(20px + var(--about-frame-size) + 8px);
     pointer-events: none;
   }
 }
