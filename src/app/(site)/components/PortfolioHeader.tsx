@@ -10,11 +10,11 @@ import { navigateHome } from './homeNavigation'
 
 const navigationItems = [
   { label: 'Home', href: '/#home' },
+  { label: 'About', href: '/about' },
   { label: 'Films', href: '/films' },
   { label: 'Poetry', href: '/poetry-writing' },
   { label: 'Festivals & Awards', href: '/awards' },
   { label: 'News', href: '/news' },
-  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
 
