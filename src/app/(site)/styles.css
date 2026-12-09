@@ -12475,3 +12475,111 @@ html:has(.garden) .site-music {
   position: relative;
   top: 10px;
 }
+
+/* ---------- Contact form, refined (Emma, 9 Dec) ----------
+   A darker, narrower oxblood panel with a fine red edge; the heading
+   centred over a short emerald rule; quiet underlined fields instead of
+   grey boxes; the button centred under the form. */
+main.works-page .contact-page__body {
+  max-width: 620px;
+  margin-inline: auto;
+  border: 1px solid rgb(118 23 37 / 55%);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(118 23 37 / 32%), transparent 70%),
+    linear-gradient(180deg, rgb(32 4 7 / 82%), rgb(10 3 5 / 90%));
+  box-shadow:
+    inset 0 0 0 1px rgb(219 107 126 / 5%),
+    0 40px 140px rgb(118 23 37 / 28%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+main.works-page .contact-page__form h2 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+}
+
+main.works-page .contact-page__form h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: 16px auto 0;
+  background: var(--emerald-bright);
+  opacity: 0.7;
+}
+
+main.works-page .contact-page__body .contact-form {
+  gap: 26px;
+  margin-top: 30px;
+}
+
+main.works-page .contact-form label {
+  color: var(--emerald-bright);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  opacity: 0.85;
+}
+
+main.works-page .contact-form input,
+main.works-page .contact-form textarea {
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid rgb(181 170 153 / 30%);
+  border-radius: 0;
+  background: transparent;
+  color: var(--bone);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+main.works-page .contact-form input:focus,
+main.works-page .contact-form textarea:focus {
+  border-bottom-color: var(--emerald-bright);
+  box-shadow: 0 1px 0 0 var(--emerald-bright);
+  outline: none;
+}
+
+main.works-page .contact-page__body .contact-form textarea {
+  height: 120px;
+  min-height: 120px;
+  resize: none;
+}
+
+main.works-page .contact-form .btn {
+  justify-self: center;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 0 36px;
+  border: 1px solid rgb(80 200 120 / 55%);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+main.works-page .contact-form .btn:hover,
+main.works-page .contact-form .btn:focus-visible {
+  background: var(--emerald-deep);
+  color: var(--bone);
+}
+
+main.works-page .contact-page__body .contact-page__privacy {
+  margin-top: 26px;
+  color: var(--bone-dim);
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 700px) {
+  main.works-page .contact-page__body {
+    border-radius: 22px;
+  }
+}
+
+/* the message area gets a faint wash so it reads as a place to write */
+main.works-page .contact-form textarea {
+  padding: 12px 14px;
+  border-radius: 12px 12px 0 0;
+  background: rgb(181 170 153 / 4%);
+}
