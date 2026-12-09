@@ -12956,3 +12956,98 @@ main.works-page .contact-form textarea {
   70% { opacity: .45; }
   100% { transform: rotate(var(--meteor-angle)) translateX(var(--meteor-distance)); opacity: 0; }
 }
+
+
+/* Poetry: a tiny romantic encounter, in the empty space below the content.
+   Two independent silk descents, a brief meeting, and separate exits.
+   The overlay is decorative and does not participate in the scroll layout. */
+.poetry-spider-pair { display: none; }
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .poetry-spider-pair {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+  }
+  .poetry-spider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    color: var(--bone, #e8dfd0);
+    will-change: transform, opacity;
+    animation: poetry-spider-meet 10s linear both;
+    --start-x: -23vw;
+    --near-x: -14px;
+    --kiss-x: -3px;
+    --exit-x: -55vw;
+    --inward: 90deg;
+    --outward: -90deg;
+  }
+  .poetry-spider--1 {
+    --start-x: 23vw;
+    --near-x: 14px;
+    --kiss-x: 3px;
+    --exit-x: 55vw;
+    --inward: -90deg;
+    --outward: 90deg;
+  }
+  .poetry-spider-silk {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 1px;
+    height: 100vh;
+    background: linear-gradient(transparent, rgb(230 223 209 / 38%));
+    animation: poetry-spider-silk 10s linear both;
+  }
+  .poetry-spider-shape {
+    display: block;
+    overflow: visible;
+    transform-origin: 50% 50%;
+    animation: poetry-spider-face 10s ease-in-out both;
+  }
+  .poetry-spider-leg {
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-box: view-box;
+    transform-origin: 20px 20px;
+    animation: poetry-spider-gait .34s ease-in-out infinite;
+  }
+  .poetry-spider-leg--1 { animation-delay: -.17s; }
+  .poetry-spider-leg--2 { animation-delay: -.055s; }
+  .poetry-spider-leg--3 { animation-delay: -.225s; }
+  .poetry-spider--1 .poetry-spider-leg { animation-duration: .39s; }
+}
+@keyframes poetry-spider-gait {
+  0%, 100% { transform: rotate(-6deg); }
+  36% { transform: rotate(8deg) scaleX(1.04); }
+  68% { transform: rotate(2deg); }
+}
+@keyframes poetry-spider-meet {
+  0% { transform: translate3d(var(--start-x), -28px, 0); opacity: 0; animation-timing-function: ease-in; }
+  4% { opacity: 1; }
+  22% { transform: translate3d(calc(var(--start-x) + 5px), 41vh, 0); animation-timing-function: ease-in-out; }
+  40% { transform: translate3d(var(--start-x), calc(100vh - 40px), 0); animation-timing-function: ease-out; }
+  44% { transform: translate3d(var(--start-x), calc(100vh - 36px), 0); animation-timing-function: ease-in-out; }
+  62% { transform: translate3d(var(--near-x), calc(100vh - 36px), 0); animation-timing-function: ease-in-out; }
+  67% { transform: translate3d(var(--kiss-x), calc(100vh - 36px), 0); }
+  73% { transform: translate3d(var(--kiss-x), calc(100vh - 36px), 0); animation-timing-function: ease-in-out; }
+  78% { transform: translate3d(var(--near-x), calc(100vh - 36px), 0); animation-timing-function: cubic-bezier(.4,0,.75,1); }
+  100% { transform: translate3d(var(--exit-x), calc(100vh - 36px), 0); opacity: 1; }
+}
+@keyframes poetry-spider-silk {
+  0%, 39% { opacity: .65; }
+  44%, 100% { opacity: 0; }
+}
+@keyframes poetry-spider-face {
+  0%, 39% { transform: rotate(180deg); }
+  44%, 73% { transform: rotate(var(--inward)); }
+  78%, 100% { transform: rotate(var(--outward)); }
+}
