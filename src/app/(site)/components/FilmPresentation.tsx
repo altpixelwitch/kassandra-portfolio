@@ -33,6 +33,7 @@ export default function FilmPresentation({
       {/* an uploaded trailer takes the picture's place, so the trailer sits
           on one side and the words on the other (Emmi, 9 Dec). Its cover is
           the trailer's own first frame, never the film's picture. */}
+      <div className="works-card__media">
       <div className={`works-card__poster${trailer ? ' works-card__poster--video' : ''}`}>
         {trailer ? (
           <video
@@ -66,6 +67,27 @@ export default function FilmPresentation({
         ) : (
           <div className="works-card__empty" aria-hidden="true" />
         )}
+      </div>
+
+        {/* WATCH FILM sits small and green under the trailer or picture
+            (Emmi, 9 Dec) */}
+          {/* the whole film online (the "Watch film link" in the dashboard);
+              the field is newer than payload-types.ts, hence the cast */}
+          {(film as Work & { watchUrl?: string | null }).watchUrl?.trim() && (
+            <div className="button-row works-card__watch">
+              <a
+                className="btn btn--ghost"
+                href={(film as Work & { watchUrl?: string | null }).watchUrl!.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch film
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                  <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
+          )}
       </div>
 
       <div className="works-card__body">
@@ -104,23 +126,6 @@ export default function FilmPresentation({
           </ul>
         )}
 
-        {/* the whole film online (the "Watch film link" in the dashboard);
-            the field is newer than payload-types.ts, hence the cast */}
-        {(film as Work & { watchUrl?: string | null }).watchUrl?.trim() && (
-          <div className="button-row works-card__watch">
-            <a
-              className="btn btn--ghost"
-              href={(film as Work & { watchUrl?: string | null }).watchUrl!.trim()}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Watch film
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </div>
-        )}
         {film.trailerUrl && (
           <a
             className="works-card__trailer"

@@ -12332,7 +12332,7 @@ html:has(.garden) .site-music {
     grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
   }
 
-  .works-grid > .works-card:nth-child(even) > .works-card__poster {
+  .works-grid > .works-card:nth-child(even) > .works-card__media {
     grid-column: 2;
     grid-row: 1;
   }
@@ -12341,4 +12341,90 @@ html:has(.garden) .site-music {
     grid-column: 1;
     grid-row: 1;
   }
+}
+
+/* Films pages (Emmi, 9 Dec): the trailer or picture and the film's words
+   start level at the top; WATCH FILM sits small and green under the
+   trailer; the title is red, set like "STANLEY SHOSTLE" in the logo; the
+   synopsis is a size smaller */
+.works-card {
+  align-items: start;
+}
+
+.works-card__media {
+  display: grid;
+  align-self: start;
+  justify-items: start;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.works-card__media > .works-card__poster {
+  justify-self: stretch;
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .works-card__media {
+    max-width: 600px;
+    justify-self: center;
+  }
+}
+
+.works-card .works-card__body {
+  align-self: start;
+}
+
+.works-card .works-card__body > h2 {
+  margin-top: 0;
+  color: var(--oxblood-bright);
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.works-card .works-card__body > h2 a:hover {
+  color: var(--oxblood-light);
+}
+
+.works-card .works-card__body > p.works-card__lede {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+}
+
+/* WATCH FILM: the homepage's small frosted button with emerald lettering */
+.works-card .works-card__watch {
+  margin-top: 0;
+}
+
+.works-card .works-card__watch .btn {
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+  color: var(--emerald-bright);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 250ms ease;
+}
+
+.works-card .works-card__watch .btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.works-card .works-card__watch .btn:hover,
+.works-card .works-card__watch .btn:focus-visible {
+  background: rgb(181 170 153 / 8%);
+  color: var(--emerald-bright);
+  transform: none;
 }
