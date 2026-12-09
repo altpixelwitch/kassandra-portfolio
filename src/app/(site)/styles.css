@@ -13220,3 +13220,18 @@ main.works-page .news-card__image {
     padding: 0 0 10px;
   }
 }
+
+
+/* About inner page only: centre the social row across the entire footer,
+   with slightly smaller visible logos and unchanged clickable areas. */
+@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+  body:has(main .about__intro) .legal-footer .legal-footer__socials {
+    grid-column: 1 / -1;
+    justify-self: center;
+    justify-content: center;
+    margin-inline: 0;
+  }
+  body:has(main .about__intro) .legal-footer .legal-footer__socials .drawer__social-logo {
+    width: 16px;
+  }
+}
