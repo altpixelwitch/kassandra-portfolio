@@ -13437,38 +13437,35 @@ main.works-page.inner-page > .about__intro > span {
   background: #030303;
 }
 
-/* the big play button, centred, like the site's round buttons */
+/* the play sign in the middle: a small bare triangle, no circle (Emma, 9 Dec) */
 .site-player__big {
   position: absolute;
   inset: 50% auto auto 50%;
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   padding: 0;
-  border: 1px solid rgb(80 200 120 / 55%);
-  border-radius: 50%;
-  background: rgb(10 3 5 / 45%);
-  color: var(--emerald-bright);
+  border: 0;
+  background: transparent;
+  color: #f3ead8;
+  opacity: 0.92;
   transform: translate(-50%, -50%);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 55%));
+  transition: opacity 0.3s ease, transform 0.3s ease;
   cursor: pointer;
 }
 
 .site-player__big svg {
-  width: 26px;
-  height: 26px;
-  margin-left: 3px;
+  width: 34px;
+  height: 34px;
 }
 
 .site-player__big:hover,
 .site-player__big:focus-visible {
-  border-color: var(--emerald-bright);
-  background: rgb(3 74 54 / 70%);
-  transform: translate(-50%, -50%) scale(1.06);
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
   outline: none;
 }
 
@@ -13486,15 +13483,8 @@ main.works-page.inner-page > .about__intro > span {
   transition: opacity 0.6s ease;
 }
 
-.site-player:not(.is-playing) .site-player__bar {
-  opacity: 0;
-}
-
-.site-player:not(.is-playing):hover .site-player__bar,
-.site-player:not(.is-playing):focus-within .site-player__bar {
-  opacity: 1;
-}
-
+/* while paused or not yet started the bar stays, so CC can be found before
+   playing; it only fades while the poem plays */
 .site-player.is-idle .site-player__bar {
   opacity: 0;
   pointer-events: none;

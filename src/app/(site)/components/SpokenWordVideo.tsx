@@ -5,7 +5,7 @@ import { getLanguage, languages, onLanguageChange } from '../i18n/pageTranslator
 
 /* The spoken word player (Emma, 9 Dec: no download, no playback speed, and
    controls that belong to the page). The browser's own controls are replaced
-   by the site's: a round emerald play button, a thin emerald progress line,
+   by the site's: a small bare play triangle, a thin emerald progress line,
    time in small capitals, sound and CC for subtitles (no full screen), fading away while
    the poem plays and coming back when the pointer moves.
 
@@ -36,7 +36,7 @@ const clock = (value: number) => {
 const Icon = {
   play: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" strokeLinejoin="round" />
     </svg>
   ),
   pause: (
