@@ -13237,22 +13237,25 @@ main.works-page .news-card__image {
 }
 
 
-/* Laptop: unify the pale decorative titles in warm bone white, with a
-   barely perceptible halo. Keep red headings, body copy and green UI intact. */
-@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+/* Laptop: match the original KS XIII bone colour, with a visible soft halo.
+   Scope to pale display headings; red titles and green UI stay unchanged. */
+@media (min-width: 900px) and (orientation: landscape) {
   body main .section-title h2,
   body main #works:has(.work) > .section-title h2,
   body main .works-page__intro h1,
   body main .writing-page__intro h1,
-  body main .works-card h2,
-  body main .news-card h2,
   body main .news-detail h1,
   body main .writing__header h1,
   body .kass-logo__first {
-    color: #e8dfd0;
-    text-shadow: 0 0 9px rgb(232 223 208 / 13%), 0 0 20px rgb(232 223 208 / 5%);
+    color: var(--bone) !important;
+    text-shadow: 0 0 5px rgb(181 170 153 / 38%), 0 0 16px rgb(181 170 153 / 32%), 0 0 30px rgb(181 170 153 / 14%) !important;
   }
   body main .about-scene.is-sideways #profile .section-title h2 {
     opacity: 1;
+  }
+  body main .works-card h2,
+  body main .news-card h2 {
+    color: var(--bone);
+    text-shadow: 0 0 12px rgb(181 170 153 / 24%);
   }
 }
