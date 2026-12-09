@@ -13384,9 +13384,9 @@ main.works-page.inner-page > .about__intro > span {
 /* About desktop: deliberately stagger the two question columns. */
 @media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
   .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
-    padding-top: 0;
+    padding-top: 32px;
     position: relative;
-    top: -8px;
+    top: 0;
   }
   .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--left {
     padding-top: 16px;
