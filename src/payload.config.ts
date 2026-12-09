@@ -136,6 +136,14 @@ export default buildConfig({
   },
   secret: requireEnvironmentVariable('PAYLOAD_SECRET'),
   serverURL: publicURL,
+  /* Payload stops uploads at 20 MB unless told otherwise ("File size limit has
+     been reached" on Kass's spoken word videos, Emmi, 9 Dec). Raised to match
+     the 500 MB the Media collection already allows. */
+  upload: {
+    limits: { fileSize: 500 * 1024 * 1024 },
+    requestSizeLimit: 510 * 1024 * 1024,
+    uploadTimeout: 10 * 60 * 1000,
+  },
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
