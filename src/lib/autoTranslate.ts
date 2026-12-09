@@ -17,7 +17,7 @@ import { getPayloadClient } from './payload'
    (MYMEMORY_EMAIL, if set, raises its daily allowance from 5,000 to 50,000
    characters). Only text that really is on the published site is ever sent. */
 
-export const AUTO_LANGUAGES = ['fr', 'ru', 'es', 'de', 'it', 'ja', 'ko', 'zh-CN', 'ar'] as const
+export const AUTO_LANGUAGES = ['fr', 'ru', 'es', 'de', 'it', 'zh-CN', 'ar'] as const
 export type AutoLanguage = (typeof AUTO_LANGUAGES)[number]
 
 export const normalizeText = (value: string) => value.replace(/\s+/g, ' ').trim()
@@ -109,7 +109,7 @@ async function remember(language: AutoLanguage, english: string, translated: str
 /* ---------- the translation services ---------- */
 
 const DEEPL_CODES: Record<AutoLanguage, string> = {
-  fr: 'FR', ru: 'RU', es: 'ES', de: 'DE', it: 'IT', ja: 'JA', ko: 'KO', 'zh-CN': 'ZH-HANS', ar: 'AR',
+  fr: 'FR', ru: 'RU', es: 'ES', de: 'DE', it: 'IT', 'zh-CN': 'ZH-HANS', ar: 'AR',
 }
 
 async function viaDeepL(language: AutoLanguage, texts: string[], key: string) {

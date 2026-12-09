@@ -14,8 +14,6 @@ export const languages = [
   { code: 'es', flag: '🇪🇸', name: 'Español' },
   { code: 'de', flag: '🇩🇪', name: 'Deutsch' },
   { code: 'it', flag: '🇮🇹', name: 'Italiano' },
-  { code: 'ja', flag: '🇯🇵', name: '日本語' },
-  { code: 'ko', flag: '🇰🇷', name: '한국어' },
   { code: 'zh-CN', flag: '🇨🇳', name: '中文' },
   { code: 'ar', flag: '', name: 'العربية' },
 ] as const
@@ -84,8 +82,6 @@ const DATE = /^(?:(\d{1,2}) )?(January|February|March|April|May|June|July|August
 const MINUTES: Partial<Record<LanguageCode, (n: string) => string>> = {
   ru: (n) => `${n} мин`,
   de: (n) => `${n} Min.`,
-  ja: (n) => `${n}分`,
-  ko: (n) => `${n}분`,
   'zh-CN': (n) => `${n}分钟`,
   ar: (n) => `${n} دقيقة`,
 }
