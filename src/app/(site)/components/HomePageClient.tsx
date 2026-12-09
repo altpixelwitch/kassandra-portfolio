@@ -513,6 +513,63 @@ function PoetryScene({ children }: { children: ReactNode }) {
   )
 }
 
+
+/* A hand-drawn SVG visitor, independent of the cinematic scroll geometry. */
+function FestivalSpider() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(false)
+  const played = useRef(false)
+  useEffect(() => {
+    const node = ref.current
+    const section = node?.closest('#festivals')
+    if (!node || !section) return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    const check = () => {
+      if (played.current || calm.matches) return
+      const scene = section.closest('.fest-scene')
+      const rect = section.getBoundingClientRect()
+      const visible = scene?.classList.contains('is-sideways')
+        ? scene.classList.contains('is-shown') && !scene.classList.contains('is-news') &&
+          scene.getBoundingClientRect().top <= 0
+        : rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.55
+      if (visible) {
+        played.current = true
+        setActive(true)
+        return
+      }
+      frame = requestAnimationFrame(check)
+    }
+    frame = requestAnimationFrame(check)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <div ref={ref} className="festival-spider-marker" aria-hidden="true">
+      {active && (
+        <div className="festival-spider-flight">
+          <span className="festival-spider-thread" />
+          <svg className="festival-spider-body" viewBox="0 0 40 40" width="22" height="22" fill="none">
+            {[0, 1, 2, 3].map((i) => (
+              <g key={i} className={'festival-spider-leg festival-spider-leg--' + (i % 2)}>
+                <path d={['M17 15 L10 7 L3 10','M16 18 L7 13 L1 19','M16 21 L7 24 L2 31','M17 24 L12 33 L5 37'][i]} />
+              </g>
+            ))}
+            <g transform="translate(40 0) scale(-1 1)">
+              {[0, 1, 2, 3].map((i) => (
+                <g key={i} className={'festival-spider-leg festival-spider-leg--' + ((i + 1) % 2)}>
+                  <path d={['M17 15 L10 7 L3 10','M16 18 L7 13 L1 19','M16 21 L7 24 L2 31','M17 24 L12 33 L5 37'][i]} />
+                </g>
+              ))}
+            </g>
+            <ellipse cx="20" cy="24" rx="5.8" ry="8" fill="currentColor" />
+            <ellipse cx="20" cy="15" rx="4.2" ry="4.7" fill="currentColor" />
+          </svg>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function FestNewsScene({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLElement>(null)
 
@@ -1354,6 +1411,7 @@ export default function HomePageClient({
               table; until any are published, the two awards from Kass's
               biography (Emma's request, so Kass can see it) */}
           <section id="festivals" className="block block--narrow">
+            <FestivalSpider />
             <SectionTitle>Festivals &amp; Awards</SectionTitle>
             <AwardsTable rows={awards.length > 0 ? awards : SAMPLE_AWARDS} />
             <Link className="btn btn--ghost awards-table__more" href="/awards">
