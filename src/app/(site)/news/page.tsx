@@ -25,36 +25,42 @@ export default async function NewsPage() {
         <span>Films · Writing · Performance</span>
       </section>
       {posts.length > 0 ? (
-        <div className="news-page__grid">
-          {posts.map((post) => {
-            const image = asMedia(post.mainImage)
-            return (
-              <article className="news-card" key={post.id}>
-                {image && (
-                  <div className="news-card__image">
-                    <Image
-                      alt={image.alt}
-                      fill
-                      sizes="(min-width: 900px) 45vw, 100vw"
-                      src={image.url!}
-                    />
-                  </div>
-                )}
-                <div>
-                  <time dateTime={post.date || post.createdAt}>
-                    {new Intl.DateTimeFormat('en-GB', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                    }).format(new Date(post.date || post.createdAt))}
-                  </time>
-                  {/* plain text: a short update for fans, no page to open (Emmi) */}
-                  <h2>{post.headline}</h2>
-                  {post.summary && <p>{post.summary}</p>}
-                </div>
-              </article>
-            )
-          })}
+        <div className="awards-page__table">
+          <table className="awards-table news-table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">News</th>
+              </tr>
+            </thead>
+            <tbody>
+              {posts.map((post) => {
+                const image = asMedia(post.mainImage)
+                return (
+                  <tr key={post.id}>
+                    <td className="awards-table__year">
+                      <time dateTime={post.date || post.createdAt}>
+                        {new Intl.DateTimeFormat('en-GB', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        }).format(new Date(post.date || post.createdAt))}
+                      </time>
+                    </td>
+                    <th scope="row">
+                      {post.headline}
+                      {post.summary && <p style={{ fontWeight: 400, margin: '8px 0 0' }}>{post.summary}</p>}
+                      {image && (
+                        <div style={{ position: 'relative', width: 'min(100%, 520px)', aspectRatio: '16 / 9', marginTop: 12, overflow: 'hidden', borderRadius: 12 }}>
+                          <Image alt={image.alt} fill sizes="(min-width: 900px) 520px, 90vw" src={image.url!} style={{ objectFit: 'cover' }} />
+                        </div>
+                      )}
+                    </th>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
         </div>
       ) : (
         <div className="works-page__empty">
