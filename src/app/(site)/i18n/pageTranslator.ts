@@ -98,7 +98,7 @@ function derived(key: string): string | undefined {
     try {
       return new Intl.DateTimeFormat(current, {
         day: day ? 'numeric' : undefined,
-        month: month.length > 4 ? 'long' : 'short',
+        month: /^(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$/.test(month) ? 'short' : 'long',
         year: 'numeric',
         timeZone: 'UTC',
       }).format(new Date(Date.UTC(Number(year), index, Number(day || 1))))
