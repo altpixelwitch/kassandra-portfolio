@@ -5,6 +5,9 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'zh-CN' | 'a
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "Désirée mais pas voulue",
+    "Desired But Not Wanted": "Désirée mais pas voulue",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "Sous-titres",
     "Off": "Désactivés",
@@ -320,6 +323,19 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "Желанная, но ненужная",
+    "Desired But Not Wanted": "Желанная, но ненужная",
+    // spoken word subtitles: Kass in the feminine (Emma, 9 Dec)
+    "Okay, I guess I'll try this. Since I edited my research paper and my script, I can": "Ладно, пожалуй, попробую. Раз уж я отредактировала свою исследовательскую работу и сценарий, я могу",
+    "also": "ещё и",
+    "admit that I wrote a new tragic poem today. So, might as well share, because we're": "признаться, что сегодня написала новое трагическое стихотворение. Так что, пожалуй, поделюсь, ведь мы",
+    "And I put on a coat of freshly painted paint": "И я надела слой свежей краски",
+    "How bravely I escaped, disguised as my only self that truly witnessed life.": "Как храбро я сбежала, под видом единственной себя, что по-настоящему видела жизнь.",
+    "Just something I wrote last night.": "Просто кое-что, что я написала прошлой ночью.",
+    "And the control is how you wanted or so I thought and": "И контроль — это то, чего ты хотел, или так я думала, и",
+    "the control is what I wanted that's what he thought of me": "контроль — это то, чего хотела я, вот что он думал обо мне",
+    "I'm using it last night.": "Написала это вчера вечером.",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "Субтитры",
     "Off": "Выкл.",
@@ -635,6 +651,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "Deseada pero no querida",
+    "Desired But Not Wanted": "Deseada pero no querida",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "Subtítulos",
     "Off": "Desactivados",
@@ -950,6 +969,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "Begehrt, aber nicht gewollt",
+    "Desired But Not Wanted": "Begehrt, aber nicht gewollt",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "Untertitel",
     "Off": "Aus",
@@ -1265,6 +1287,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "Desiderata ma non voluta",
+    "Desired But Not Wanted": "Desiderata ma non voluta",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "Sottotitoli",
     "Off": "Disattivati",
@@ -1580,6 +1605,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "zh-CN": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "被渴望却不被想要",
+    "Desired But Not Wanted": "被渴望却不被想要",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "字幕",
     "Off": "关闭",
@@ -1895,6 +1923,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    // the poem title without the repeat, for when it is corrected
+    "Desired but not wanted": "مرغوبة لكن غير مُرادة",
+    "Desired But Not Wanted": "مرغوبة لكن غير مُرادة",
     // spoken word player (Emma, 9 Dec)
     "Subtitles": "الترجمة",
     "Off": "إيقاف",
