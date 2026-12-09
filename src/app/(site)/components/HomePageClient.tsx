@@ -544,6 +544,16 @@ function FestivalSpiderPair() {
   }, [])
   return (
     <div ref={ref} className="poetry-spider-pair" aria-hidden="true">
+      {active && (
+        <div className="poetry-spider-heart">
+          <svg width="13" height="13" viewBox="0 0 20 20">
+            <path className="heart-core" fill="currentColor" d="M10 17.5C8.3 15.7 2.4 11.7 2.4 7.6C2.4 3 7.8 2 10 6C12.2 2 17.6 3 17.6 7.6C17.6 11.7 11.7 15.7 10 17.5Z" />
+            <g className="heart-sparks" fill="none" stroke="currentColor" strokeWidth=".8" strokeLinecap="round">
+              <path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2 2M14.4 14.4l2 2M3.6 16.4l2-2M14.4 5.6l2-2" />
+            </g>
+          </svg>
+        </div>
+      )}
       {active && [0, 1].map((side) => (
         <div key={side} className={'poetry-spider poetry-spider--' + side}
           onAnimationEnd={(event) => {
