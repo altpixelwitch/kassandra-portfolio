@@ -40,7 +40,7 @@ export default async function PoetryWritingPage() {
                   {item.title}
                 </h3>
                 {item.synopsis && (
-                  <p className="spoken-word__synopsis notranslate" translate="no">
+                  <p className="spoken-word__synopsis">
                     {item.synopsis}
                   </p>
                 )}

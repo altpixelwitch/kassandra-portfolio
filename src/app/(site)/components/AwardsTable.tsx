@@ -62,8 +62,9 @@ const COLUMNS = [
   { key: 'location', label: 'Location' },
 ] as const
 
-// names and titles the translator must leave alone
-const KEEP = new Set(['festival', 'award'])
+// festival names are proper names and stay as written; award names are
+// translated (Emma, 9 Dec: she wants every visible word in the visitor's language)
+const KEEP = new Set(['festival'])
 
 export default function AwardsTable({ rows }: { rows: AwardRow[] }) {
   // a column nobody has filled in yet is left out, so the table stays balanced

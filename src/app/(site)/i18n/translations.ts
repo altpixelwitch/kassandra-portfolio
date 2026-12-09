@@ -5,6 +5,9 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'ja' | 'ko' 
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "Prix DALI de la meilleure réalisatrice",
+    "Best Experimental Short": "Meilleur court métrage expérimental",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "Écouter la poésie",
     "AFTER THE CREDITS": "APRÈS LE GÉNÉRIQUE",
@@ -299,6 +302,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "Премия DALI «Лучшая женщина-режиссёр»",
+    "Best Experimental Short": "Лучший экспериментальный короткометражный фильм",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "Слушать поэзию",
     "AFTER THE CREDITS": "ПОСЛЕ ТИТРОВ",
@@ -593,6 +599,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "Premio DALI a la Mejor Cineasta",
+    "Best Experimental Short": "Mejor Cortometraje Experimental",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "Escuchar poesía",
     "AFTER THE CREDITS": "DESPUÉS DE LOS CRÉDITOS",
@@ -887,6 +896,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "DALI-Preis für die beste Filmemacherin",
+    "Best Experimental Short": "Bester experimenteller Kurzfilm",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "Poesie anhören",
     "AFTER THE CREDITS": "NACH DEM ABSPANN",
@@ -1181,6 +1193,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "Premio DALI come Miglior Regista Donna",
+    "Best Experimental Short": "Miglior Cortometraggio Sperimentale",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "Ascolta la poesia",
     "AFTER THE CREDITS": "DOPO I TITOLI DI CODA",
@@ -1475,6 +1490,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "ja": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "DALI 最優秀女性映画監督賞",
+    "Best Experimental Short": "最優秀実験短編映画賞",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "詩を聴く",
     "AFTER THE CREDITS": "エンドロールのあとで",
@@ -1769,6 +1787,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "スキップ"
   },
   "ko": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "DALI 최우수 여성 영화감독상",
+    "Best Experimental Short": "최우수 실험 단편영화상",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "시 듣기",
     "AFTER THE CREDITS": "엔딩 크레디트 이후",
@@ -2063,6 +2084,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "건너뛰기"
   },
   "zh-CN": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "DALI 最佳女性电影人奖",
+    "Best Experimental Short": "最佳实验短片",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "聆听诗歌",
     "AFTER THE CREDITS": "片尾字幕之后",
@@ -2357,6 +2381,9 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    // award names (Emma, 9 Dec)
+    "DALI Best Woman Filmmaker Award": "جائزة DALI لأفضل مخرجة",
+    "Best Experimental Short": "أفضل فيلم قصير تجريبي",
     // footer labels, poetry and news text still in English (Emma, 9 Dec)
     "Listen to poetry": "استمع إلى الشعر",
     "AFTER THE CREDITS": "بعد شارة النهاية",
