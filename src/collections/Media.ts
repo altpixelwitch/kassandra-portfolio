@@ -1,9 +1,48 @@
 import path from 'path'
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, PayloadRequest } from 'payload'
 import { revalidateTag } from 'next/cache'
 
 import { createFolderField, createTagField } from 'payload'
 import { validateUploadSize } from '@/hooks/validateUpload'
+
+/* A photo or video can sit on any page (the homepage film, a film's poster,
+   a news story, the biography...). When one is changed or deleted, refresh
+   every saved page, so nothing keeps pointing at a file that is gone. */
+const refreshPagesUsingMedia = async (req: PayloadRequest) => {
+  for (const tag of [
+    'homepage',
+    'biography',
+    'contact-settings',
+    'awards-list',
+    'news-list',
+    'works-list',
+    'writings-list',
+    'spoken-word',
+  ]) {
+    revalidateTag(tag, { expire: 0 })
+  }
+  for (const [collection, prefix] of [
+    ['works', 'work'],
+    ['news', 'news'],
+    ['writings', 'writing'],
+  ] as const) {
+    try {
+      const { docs } = await req.payload.find({
+        collection,
+        depth: 0,
+        limit: 1000,
+        pagination: false,
+        select: { slug: true },
+        req,
+      })
+      for (const doc of docs as { slug?: string | null }[]) {
+        if (doc.slug) revalidateTag(`${prefix}:${doc.slug}`, { expire: 0 })
+      }
+    } catch (error) {
+      req.payload.logger.error({ err: error, msg: `Could not refresh ${collection} pages` })
+    }
+  }
+}
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -47,18 +86,8 @@ export const Media: CollectionConfig = {
     createTagField({ relationTo: 'tags' }),
   ],
   hooks: {
-    afterChange: [
-      () => {
-        revalidateTag('works-list', { expire: 0 })
-        revalidateTag('writings-list', { expire: 0 })
-      },
-    ],
-    afterDelete: [
-      () => {
-        revalidateTag('works-list', { expire: 0 })
-        revalidateTag('writings-list', { expire: 0 })
-      },
-    ],
+    afterChange: [({ req }) => refreshPagesUsingMedia(req)],
+    afterDelete: [({ req }) => refreshPagesUsingMedia(req)],
     beforeValidate: [validateUploadSize(500 * 1024 * 1024)],
   },
   upload: {
