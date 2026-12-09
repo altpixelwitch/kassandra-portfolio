@@ -12216,3 +12216,19 @@ html:has(.garden) .site-music {
     top: calc(var(--film-copy-offset, 0px) - 10px);
   }
 }
+
+
+/* Laptop homepage Poetry: mirror the film CTA beneath the picture.
+   Leave the existing text and picture positions, grid tracks and scroll geometry intact. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .poetry-scene.is-sideways #poetry .poem:not(.poem--text) .poem__actions {
+    position: absolute;
+    top: calc(var(--poetry-frame-h, 0px) + 2px);
+    right: 0;
+    width: var(--poetry-frame-w, 52%);
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    z-index: 2;
+  }
+}
