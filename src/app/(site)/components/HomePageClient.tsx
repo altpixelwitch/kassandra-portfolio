@@ -602,20 +602,20 @@ function NewsShootingStar() {
   }, [])
   return (
     <div ref={ref} className="news-star-marker" aria-hidden="true">
-      {active && <div className="news-star-flight" onAnimationEnd={() => setActive(false)}>
+      {active && [0, 1, 2, 3].map((i) => <div key={i} className={`news-star-flight news-star-flight--${i}`} onAnimationEnd={() => { if (i === 3) setActive(false) }}>
         <svg viewBox="0 0 180 28" width="180" height="28" fill="none">
           <defs>
-            <linearGradient id="news-star-silk" x1="0" y1="0" x2="1" y2="0">
+            <linearGradient id={`news-star-silk-${i}`} x1="0" y1="0" x2="1" y2="0">
               <stop stopColor="#eee5d8" stopOpacity="0" />
               <stop offset=".7" stopColor="#eee5d8" stopOpacity=".28" />
               <stop offset="1" stopColor="#fff5e8" stopOpacity=".95" />
             </linearGradient>
           </defs>
-          <path d="M0 14 Q85 12 162 14 Q85 16 0 14Z" fill="url(#news-star-silk)" />
+          <path d="M0 14 Q85 12 162 14 Q85 16 0 14Z" fill={`url(#news-star-silk-${i})`} />
           <path d="M164 5 Q165 13 173 14 Q165 15 164 23 Q163 15 155 14 Q163 13 164 5Z" fill="#fff5e8" />
           <circle cx="164" cy="14" r="2" fill="white" />
         </svg>
-      </div>}
+      </div>)}
     </div>
   )
 }
