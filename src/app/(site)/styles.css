@@ -13381,14 +13381,18 @@ main.works-page.inner-page > .about__intro > span {
   color: var(--emerald-bright) !important;
 }
 
-/* About desktop: deliberately stagger the two question columns. */
-@media (min-width: 900px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
-  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
-    padding-top: 32px;
-    position: relative;
-    top: 0;
-  }
+/* About desktop: keep the left questions high and the right deliberately lower.
+   Scale the stagger on shorter screens to preserve room for long answers. */
+@media (min-width: 900px) and (orientation: landscape) {
   .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--left {
-    padding-top: 16px;
+    padding: 0;
+    align-self: start;
+    align-content: start;
+  }
+  .about-qs__wrap .about-qs:not(.is-calm) .about-qs__column--right {
+    padding: clamp(24px, 6vh, 48px) 0 0;
+    align-self: start;
+    align-content: start;
+    position: static;
   }
 }
