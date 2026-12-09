@@ -13365,3 +13365,13 @@ main.works-page .news-card__image {
     pointer-events: none;
   }
 }
+
+/* About Q&A: three extra pixels between each question and its answer. */
+.about-qs__wrap .about-q__question {
+  margin-bottom: 11px;
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .about-qs__wrap .about-q__question {
+    margin-bottom: 10px;
+  }
+}
