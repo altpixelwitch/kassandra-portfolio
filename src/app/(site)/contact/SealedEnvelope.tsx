@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 /* After a message is sent (Emma, 9 Dec): the letter slips into an envelope,
    the flap folds shut, an oxblood wax seal is pressed on with a K, and the
@@ -10,18 +10,41 @@ const DURATION = 4250
 
 export default function SealedEnvelope({ children }: { children: ReactNode }) {
   const [done, setDone] = useState(false)
+  const animationRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const timer = window.setTimeout(() => setDone(true), reduce ? 0 : DURATION)
-    return () => window.clearTimeout(timer)
+    if (reduce) {
+      setDone(true)
+      return
+    }
+    // The form shrinks after submission; bring the replacement into view
+    // before starting the animation, rather than playing it offscreen.
+    const element = animationRef.current
+    let timer: number | undefined
+    let secondFrame = 0
+    const frame = requestAnimationFrame(() => {
+      element?.scrollIntoView({ block: 'center', behavior: 'instant' })
+      secondFrame = requestAnimationFrame(() => {
+        if (element) element.style.visibility = 'visible'
+        element?.classList.add('wax-send--playing')
+        timer = window.setTimeout(() => setDone(true), DURATION + 500)
+      })
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      cancelAnimationFrame(secondFrame)
+      if (timer !== undefined) window.clearTimeout(timer)
+    }
   }, [])
 
   if (done) return <div className="wax-send__after">{children}</div>
 
   return (
-    <div className="wax-send" aria-hidden="true">
-      <div className="wax-send__envelope">
+    <div ref={animationRef} className="wax-send" aria-hidden="true" style={{ visibility: 'hidden' }}>
+      <div className="wax-send__envelope" onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && event.animationName === 'wax-away') setDone(true)
+      }}>
         <div className="wax-send__back" />
         <div className="wax-send__flap wax-send__flap--open" />
         <div className="wax-send__letter">
