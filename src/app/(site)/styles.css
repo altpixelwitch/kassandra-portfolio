@@ -12063,23 +12063,20 @@ html:has(.garden) .site-music {
 }
 
 /* ---------- Spoken word videos (Poetry page) ----------
-   Kass's videos are Instagram reels, so each frame is upright 9:16. Three
-   across on the laptop and sideways iPad, two on the upright iPad, one on a
-   phone (never taller than the screen). */
+   Kass's videos are Instagram reels, so each frame is upright 9:16. Each
+   video sits on the left with its title and synopsis beside it on the right
+   (Emmi, 9 Dec), glowing oxblood like the homepage's Poetry picture, with the
+   title in the homepage's oxblood. On a phone the words drop below the video
+   (never taller than the screen). */
 .spoken-word {
-  max-width: 900px;
+  max-width: 1080px;
   margin: 0 auto clamp(48px, 6vw, 80px);
-  padding-top: clamp(8px, 1.5vw, 20px);
+  padding: clamp(8px, 1.5vw, 20px) clamp(20px, 4vw, 48px) 0;
 }
 
 .spoken-word__list {
-  /* a row that isn't full (one or two videos) sits in the middle */
-  --sw-cols: 3;
-  --sw-gap: clamp(18px, 2.4vw, 32px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(28px, 3vw, 40px) var(--sw-gap);
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
   margin: 0;
   padding: clamp(22px, 2.4vw, 30px) 0 0;
   list-style: none;
@@ -12087,53 +12084,75 @@ html:has(.garden) .site-music {
 
 .spoken-word__item {
   display: grid;
-  align-content: start;
-  gap: 10px;
-  width: calc((100% - (var(--sw-cols) - 1) * var(--sw-gap)) / var(--sw-cols));
+  grid-template-columns: minmax(0, min(360px, 42%)) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 18px;
   min-width: 0;
 }
 
 .spoken-word__video {
+  grid-row: 1 / span 2;
   display: block;
   width: 100%;
   aspect-ratio: 9 / 16;
   object-fit: contain;
-  border: 1px solid var(--line);
   background: #030303;
+  box-shadow:
+    0 0 0 1px rgb(163 40 58 / 22%),
+    0 12px 48px rgb(163 40 58 / 20%),
+    0 24px 90px rgb(122 24 38 / 22%);
 }
 
 .spoken-word__title {
-  margin: 6px 0 0;
-  color: var(--bone);
+  align-self: end;
+  margin: 0;
+  color: var(--oxblood-bright);
   font-family: var(--name);
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
   font-weight: 400;
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
 
 .spoken-word__synopsis {
+  align-self: start;
+  max-width: 34em;
   margin: 0;
   color: var(--bone-dim);
   font-family: var(--body);
-  font-size: 1.05rem;
-  line-height: 1.45;
+  font-size: 1.1rem;
+  line-height: 1.55;
   white-space: pre-line;
 }
 
-@media (max-width: 899px), (orientation: portrait) {
-  .spoken-word__list {
-    --sw-cols: 2;
-  }
+/* an item with no synopsis: the title sits beside the middle of the video */
+.spoken-word__item:not(:has(.spoken-word__synopsis)) .spoken-word__title {
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 @media (max-width: 640px) {
-  .spoken-word__list {
-    --sw-cols: 1;
+  .spoken-word__item {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: min(100%, calc(78svh * 9 / 16));
+    margin: 0 auto;
+    row-gap: 12px;
   }
 
-  .spoken-word__item {
-    width: min(100%, calc(78svh * 9 / 16));
+  .spoken-word__video {
+    grid-row: auto;
+  }
+
+  .spoken-word__title,
+  .spoken-word__synopsis {
+    justify-self: stretch;
+  }
+
+  .spoken-word__item:not(:has(.spoken-word__synopsis)) .spoken-word__title {
+    grid-row: auto;
   }
 }
 
