@@ -13375,3 +13375,8 @@ main.works-page .news-card__image {
     margin-bottom: 10px;
   }
 }
+
+/* About subtitle: match the jade portrait prompt. */
+main.works-page.inner-page > .about__intro > span {
+  color: var(--emerald-bright) !important;
+}
