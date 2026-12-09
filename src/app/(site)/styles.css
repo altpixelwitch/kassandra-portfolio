@@ -12889,3 +12889,70 @@ main.works-page .contact-form textarea {
   animation-duration: 3.4s;
   scale: .6;
 }
+
+
+/* News meteors: photographic pinpoints rather than illustrated star icons.
+   Each trajectory and its tapered light trail share the same angle. */
+.news-star-flight {
+  --meteor-angle: -28deg;
+  --meteor-distance: 48vw;
+  --meteor-length: 84px;
+  width: var(--meteor-length);
+  height: 1px;
+  transform-origin: left center;
+  animation: news-meteor-pass 1.35s linear .55s both;
+  scale: none;
+}
+.news-star-flight svg { display: none; }
+.news-star-flight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(215 225 237 / 12%) 35%, rgb(232 236 242 / 64%) 90%, #fff 100%);
+  box-shadow: 0 0 3px rgb(220 230 245 / 14%);
+}
+.news-star-flight::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -0.65px;
+  width: 2.3px;
+  height: 2.3px;
+  border-radius: 50%;
+  background: #f8f8ff;
+  box-shadow: 0 0 4px 1px rgb(225 235 255 / 38%);
+}
+.news-star-flight--1 {
+  left: 18vw;
+  top: 83vh;
+  --meteor-angle: -34deg;
+  --meteor-distance: 36vw;
+  --meteor-length: 55px;
+  animation-delay: 2.2s;
+  animation-duration: 1.05s;
+}
+.news-star-flight--2 {
+  left: 46vw;
+  top: 91vh;
+  --meteor-angle: -25deg;
+  --meteor-distance: 35vw;
+  --meteor-length: 106px;
+  animation-delay: 3.7s;
+  animation-duration: 1.6s;
+}
+.news-star-flight--3 {
+  left: 8vw;
+  top: 62vh;
+  --meteor-angle: -32deg;
+  --meteor-distance: 42vw;
+  --meteor-length: 42px;
+  animation-delay: 5.5s;
+  animation-duration: 1.15s;
+}
+@keyframes news-meteor-pass {
+  0% { transform: rotate(var(--meteor-angle)) translateX(0); opacity: 0; }
+  15% { opacity: .65; }
+  42% { opacity: .9; }
+  70% { opacity: .45; }
+  100% { transform: rotate(var(--meteor-angle)) translateX(var(--meteor-distance)); opacity: 0; }
+}
