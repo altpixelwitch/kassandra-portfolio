@@ -9,7 +9,7 @@ import LanguageToggle from './LanguageToggle'
 
 type Words = { en: string; ru: string }
 type Lang = 'en' | 'ru'
-type CountKey = 'works' | 'writings' | 'spokenWord' | 'awards' | 'news' | 'newMessages'
+type CountKey = 'works' | 'writings' | 'spokenWord' | 'performances' | 'awards' | 'news' | 'newMessages'
 
 type Tile = {
   href: string
@@ -42,6 +42,14 @@ const tiles: Tile[] = [
     add: '/admin/collections/spoken-word/create',
     symbol: 'spoken',
     count: { key: 'spokenWord', one: { en: 'poem', ru: 'стихотворение' }, many: { en: 'poems', ru: 'стихотворений' } },
+  },
+  {
+    label: { en: 'Performance', ru: 'Перформанс' },
+    description: { en: 'A video, a title and a caption.', ru: 'Видео, название и подпись.' },
+    href: '/admin/collections/performances',
+    add: '/admin/collections/performances/create',
+    symbol: 'performance',
+    count: { key: 'performances', one: { en: 'video', ru: 'видео' }, many: { en: 'videos', ru: 'видео' } },
   },
   {
     label: { en: 'Festivals & Awards', ru: 'Фестивали и награды' },
@@ -126,6 +134,7 @@ const paths: Record<string, React.ReactNode> = {
   film: <path d="M4 6h16v12H4V6Zm4 0v12m8-12v12M4 10h4m8 0h4M4 14h4m8 0h4" />,
   writing: <path d="M5 19h4L19 9l-4-4L5 15v4Zm9-13 4 4" />,
   spoken: <path d="M7 3h10v18H7V3Zm4 6 4 3-4 3V9Z" />,
+  performance: <path d="M12 3a4 4 0 0 1 4 4c0 2.2-1.8 5-4 5s-4-2.8-4-5a4 4 0 0 1 4-4Zm-7 18c.6-4 3.4-6 7-6s6.4 2 7 6M5 9l-2 2m16-2 2 2" />,
   award: <path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm4 9v5m-3 0h6M8 6H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3" />,
   news: <path d="M5 4h14v16H5V4Zm3 4h8M8 12h8M8 16h5" />,
   profile: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />,
@@ -159,15 +168,16 @@ async function readCounts(payload?: Payload): Promise<Partial<Record<CountKey, n
       return undefined
     }
   }
-  const [works, writings, spokenWord, awards, news, newMessages] = await Promise.all([
+  const [works, writings, spokenWord, performances, awards, news, newMessages] = await Promise.all([
     count('works'),
     count('writings'),
     count('spoken-word'),
+    count('performances'),
     count('awards'),
     count('news'),
     count('contact-messages', { status: { equals: 'new' } }),
   ])
-  return { works, writings, spokenWord, awards, news, newMessages }
+  return { works, writings, spokenWord, performances, awards, news, newMessages }
 }
 
 export default async function CmsDashboard({

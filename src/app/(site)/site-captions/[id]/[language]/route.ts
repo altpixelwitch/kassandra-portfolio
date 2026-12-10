@@ -11,9 +11,12 @@ export async function GET(
 ) {
   const { id, language } = await params
   const lang = language.replace(/\.vtt$/, '')
-  if (!/^\d+$/.test(id) || !/^[a-zA-Z-]{2,5}$/.test(lang)) return new Response('Not found', { status: 404 })
+  // a performance's video is asked for as p12, a poem's as 12
+  const performance = id.startsWith('p')
+  const docId = performance ? id.slice(1) : id
+  if (!/^\d+$/.test(docId) || !/^[a-zA-Z-]{2,5}$/.test(lang)) return new Response('Not found', { status: 404 })
   try {
-    const vtt = await subtitlesFor(id, lang)
+    const vtt = await subtitlesFor(docId, lang, performance ? 'performances' : 'spoken-word')
     if (vtt === null) return new Response('Not found', { status: 404 })
     return new Response(vtt, {
       headers: {

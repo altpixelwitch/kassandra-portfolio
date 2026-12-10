@@ -21,7 +21,8 @@ type Poem = {
   subtitlesStatus?: string | null
 }
 
-const COLLECTION = 'spoken-word'
+/* the collections whose videos get subtitles; a performance's id is sent as p12 */
+export type CaptionCollection = 'spoken-word' | 'performances'
 const running = new Set<string>()
 let queue: Promise<void> = Promise.resolve()
 
@@ -166,11 +167,11 @@ async function videoFile(poem: Poem) {
   return path.join(dir, media.filename)
 }
 
-async function setPoem(id: Poem['id'], data: Partial<Poem>) {
+async function setPoem(id: Poem['id'], data: Partial<Poem>, collection: CaptionCollection) {
   const payload = await getPayloadClient()
   await payload.update({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    collection: COLLECTION as any,
+    collection: collection as any,
     id,
     data: data as Record<string, unknown>,
     overrideAccess: true,
@@ -178,54 +179,55 @@ async function setPoem(id: Poem['id'], data: Partial<Poem>) {
   })
 }
 
-async function run(id: Poem['id']) {
-  const key = String(id)
+async function run(id: Poem['id'], collection: CaptionCollection) {
+  const key = `${collection}:${id}`
   try {
     const payload = await getPayloadClient()
     const poem = (await payload.findByID({
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    collection: COLLECTION as any,
+    collection: collection as any,
       id,
       depth: 0,
       overrideAccess: true,
     })) as unknown as Poem
     const file = await videoFile(poem)
     if (!file) return
-    await setPoem(id, { subtitlesStatus: 'working' })
+    await setPoem(id, { subtitlesStatus: 'working' }, collection)
     const cues = await transcribe(file)
-    await setPoem(id, { subtitles: cues.length ? toVtt(cues) : '', subtitlesStatus: 'done' })
+    await setPoem(id, { subtitles: cues.length ? toVtt(cues) : '', subtitlesStatus: 'done' }, collection)
   } catch (error) {
     console.error('[captions]', id, error)
-    await setPoem(id, { subtitlesStatus: 'failed' }).catch(() => undefined)
+    await setPoem(id, { subtitlesStatus: 'failed' }, collection).catch(() => undefined)
   } finally {
     running.delete(key)
   }
 }
 
 /* one video at a time, so the server is never listening to two at once */
-export function makeSubtitles(id: Poem['id']) {
-  const key = String(id)
+export function makeSubtitles(id: Poem['id'], collection: CaptionCollection = 'spoken-word') {
+  const key = `${collection}:${id}`
   if (running.has(key)) return
   running.add(key)
-  queue = queue.then(() => run(id))
+  queue = queue.then(() => run(id, collection))
 }
 
-export const isMaking = (id: Poem['id']) => running.has(String(id))
+export const isMaking = (id: Poem['id'], collection: CaptionCollection = 'spoken-word') =>
+  running.has(`${collection}:${id}`)
 
 /* ---------- one language for the player ---------- */
 
-export async function subtitlesFor(id: string, language: string) {
+export async function subtitlesFor(id: string, language: string, collection: CaptionCollection = 'spoken-word') {
   const payload = await getPayloadClient()
   const poem = (await payload
     .findByID({ // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    collection: COLLECTION as any, id, depth: 0, overrideAccess: true })
+    collection: collection as any, id, depth: 0, overrideAccess: true })
     .catch(() => null)) as unknown as Poem | null
   if (!poem) return null
 
   const english = poem.subtitles?.trim()
   if (!english) {
     // not made yet (an older video, or the server restarted mid-way): start now
-    if (poem.video && poem.subtitlesStatus !== 'failed' && !isMaking(id)) makeSubtitles(id)
+    if (poem.video && poem.subtitlesStatus !== 'failed' && !isMaking(id, collection)) makeSubtitles(id, collection)
     return 'WEBVTT\n'
   }
   const cues = fromVtt(english)

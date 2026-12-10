@@ -5,6 +5,10 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'zh-CN' | 'a
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "Performances de Kassandra Stanley Shostle",
+    "Performances will appear here.": "Les performances apparaîtront ici.",
+    "Performance by Kassandra Stanley Shostle.": "Performances de Kassandra Stanley Shostle.",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "Désirée mais pas voulue",
     "Desired But Not Wanted": "Désirée mais pas voulue",
@@ -323,6 +327,10 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "Перформанс Кассандры Стэнли Шостл",
+    "Performances will appear here.": "Здесь появятся перформансы.",
+    "Performance by Kassandra Stanley Shostle.": "Перформанс Кассандры Стэнли Шостл.",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "Желанная, но ненужная",
     "Desired But Not Wanted": "Желанная, но ненужная",
@@ -651,6 +659,10 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "Performance de Kassandra Stanley Shostle",
+    "Performances will appear here.": "Las performances aparecerán aquí.",
+    "Performance by Kassandra Stanley Shostle.": "Performance de Kassandra Stanley Shostle.",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "Deseada pero no querida",
     "Desired But Not Wanted": "Deseada pero no querida",
@@ -969,6 +981,10 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "Performance von Kassandra Stanley Shostle",
+    "Performances will appear here.": "Performances erscheinen hier.",
+    "Performance by Kassandra Stanley Shostle.": "Performance von Kassandra Stanley Shostle.",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "Begehrt, aber nicht gewollt",
     "Desired But Not Wanted": "Begehrt, aber nicht gewollt",
@@ -1287,6 +1303,10 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "Performance di Kassandra Stanley Shostle",
+    "Performances will appear here.": "Le performance appariranno qui.",
+    "Performance by Kassandra Stanley Shostle.": "Performance di Kassandra Stanley Shostle.",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "Desiderata ma non voluta",
     "Desired But Not Wanted": "Desiderata ma non voluta",
@@ -1605,6 +1625,10 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "zh-CN": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "卡桑德拉·斯坦利·肖斯特尔的表演",
+    "Performances will appear here.": "表演将显示在这里。",
+    "Performance by Kassandra Stanley Shostle.": "卡桑德拉·斯坦利·肖斯特尔的表演。",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "被渴望却不被想要",
     "Desired But Not Wanted": "被渴望却不被想要",
@@ -1923,6 +1947,10 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    // Performance page (Emma, 10 Dec)
+    "Performance by Kassandra Stanley Shostle": "أداء كاساندرا ستانلي شوستل",
+    "Performances will appear here.": "ستظهر العروض هنا.",
+    "Performance by Kassandra Stanley Shostle.": "أداء كاساندرا ستانلي شوستل.",
     // the poem title without the repeat, for when it is corrected
     "Desired but not wanted": "مرغوبة لكن غير مُرادة",
     "Desired But Not Wanted": "مرغوبة لكن غير مُرادة",

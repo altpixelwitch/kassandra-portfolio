@@ -11,6 +11,7 @@ import * as migration_20261208_233000_spoken_word from './20261208_233000_spoken
 import * as migration_20261208_235000_poetry_synopsis from './20261208_235000_poetry_synopsis';
 import * as migration_20261209_220000_machine_translations from './20261209_220000_machine_translations';
 import * as migration_20261209_230000_spoken_word_subtitles from './20261209_230000_spoken_word_subtitles';
+import * as migration_20261210_010000_performances from './20261210_010000_performances';
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261209_230000_spoken_word_subtitles.up,
     down: migration_20261209_230000_spoken_word_subtitles.down,
     name: '20261209_230000_spoken_word_subtitles'
+  },
+  {
+    up: migration_20261210_010000_performances.up,
+    down: migration_20261210_010000_performances.down,
+    name: '20261210_010000_performances'
   },
 ];
