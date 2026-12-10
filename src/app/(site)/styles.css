@@ -13783,3 +13783,9 @@ main.works-page .works-page__header > .works-page__actions {
   top: 10px;
   right: 10px;
 }
+
+/* Poetry: the green "Selected works" sits under the heading (Emma, 10 Dec) */
+main.writing-page .works-page__intro .writing-page__selected {
+  order: 2;
+  margin-top: 0.9rem;
+}

@@ -25,6 +25,7 @@ export default async function PoetryWritingPage() {
       <PortfolioHeader />
       <section className="works-page__intro writing-page__intro">
         <h1>Poetry</h1>
+        <p className="writing-page__selected">Selected works</p>
       </section>
 
       {spokenWord.length > 0 && (
