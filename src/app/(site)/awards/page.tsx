@@ -44,7 +44,7 @@ export default async function AwardsPage() {
       <style>{`
         .awards-page { position: relative; isolation: isolate; }
         .awards-constellations { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-        .awards-constellation { position: absolute; top: 110px; width: clamp(160px, 24vw, 350px); height: auto; opacity: .85; overflow: visible; }
+        .awards-constellation { position: absolute; top: 110px; width: clamp(160px, 24vw, 350px); height: auto; opacity: .5; overflow: visible; }
         .awards-constellation--0 { left: 0; }
         .awards-constellation--1 { right: 0; top: auto; bottom: 12px; }
         .awards-constellation__line { stroke: #d7e8f3; stroke-width: .85; filter: drop-shadow(0 0 3px #b4d7ff); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: awards-constellation-draw 16s ease-in-out infinite; }
@@ -53,7 +53,7 @@ export default async function AwardsPage() {
         @keyframes awards-constellation-draw { 0%, 9%, 85%, 100% { stroke-dashoffset: 1; opacity: 0; } 27%, 57% { stroke-dashoffset: 0; opacity: .9; } 75% { stroke-dashoffset: 0; opacity: 0; } }
         @keyframes awards-constellation-light { 0%, 85%, 100% { opacity: .23; } 12%, 58% { opacity: 1; } }
         @media (max-width: 700px) {
-          .awards-constellation { width: 39vw; top: 55px; opacity: .70; }
+          .awards-constellation { width: 39vw; top: 55px; opacity: .5; }
           .awards-constellation--0 { left: -5vw; }
           .awards-constellation--1 { right: 0; top: auto; bottom: 5px; }
         }
