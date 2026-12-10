@@ -849,3 +849,10 @@ a.doc-tab[href$='/api'] {
 .file-meta__size-type {
   display: none !important;
 }
+
+/* the upload screen: just the file itself (Emma, 10 Dec: "nice and simple").
+   No "Original 10.5MB – audio/mpeg", no file-size menu or link/download icons */
+.file-preview__info,
+.file-toolbar {
+  display: none !important;
+}
