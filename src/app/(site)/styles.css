@@ -13731,7 +13731,11 @@ main.works-page.inner-page > .about__intro > span {
 /* Spoken-word desktop: larger synopsis and centred social row. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   .spoken-word .spoken-word__synopsis {
-    font-size: 24px;
+    font-family: var(--body);
+    font-size: 28px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.45;
   }
   body:has(main .spoken-word) .legal-footer .legal-footer__socials {
     grid-column: 1 / -1;
