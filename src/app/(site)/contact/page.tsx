@@ -17,7 +17,6 @@ export default async function ContactPage() {
       <section className="works-page__intro">
         <p>Enquiries</p>
         <h1>Contact</h1>
-        <span>Film · Writing · Performance · Collaboration</span>
       </section>
       <ContactPresentation settings={settings} />
     </main>
