@@ -25,7 +25,6 @@ export default async function PoetryWritingPage() {
       <PortfolioHeader />
       <section className="works-page__intro writing-page__intro">
         <h1>Poetry</h1>
-        <span>Selected poetry by Kassandra Stanley Shostle</span>
       </section>
 
       {spokenWord.length > 0 && (
