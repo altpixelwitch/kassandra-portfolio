@@ -329,6 +329,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Passer"
   },
   "ru": {
+    "Performance Art": "Перформанс",
+    "Performance Art | Kassandra Stanley Shostle": "Перформанс | Кассандра Стэнли Шостл",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "Перформанс Кассандры Стэнли Шостл",
     "Performances will appear here.": "Здесь появятся перформансы.",
@@ -661,6 +663,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Пропустить"
   },
   "es": {
+    "Performance Art": "Arte de performance",
+    "Performance Art | Kassandra Stanley Shostle": "Arte de performance | Kassandra Stanley Shostle",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "Performance de Kassandra Stanley Shostle",
     "Performances will appear here.": "Las performances aparecerán aquí.",
@@ -983,6 +987,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Saltar"
   },
   "de": {
+    "Performance Art": "Performancekunst",
+    "Performance Art | Kassandra Stanley Shostle": "Performancekunst | Kassandra Stanley Shostle",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "Performance von Kassandra Stanley Shostle",
     "Performances will appear here.": "Performances erscheinen hier.",
@@ -1305,6 +1311,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Überspringen"
   },
   "it": {
+    "Performance Art": "Arte performativa",
+    "Performance Art | Kassandra Stanley Shostle": "Arte performativa | Kassandra Stanley Shostle",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "Performance di Kassandra Stanley Shostle",
     "Performances will appear here.": "Le performance appariranno qui.",
@@ -1627,6 +1635,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "Salta"
   },
   "zh-CN": {
+    "Performance Art": "行为艺术",
+    "Performance Art | Kassandra Stanley Shostle": "行为艺术 | 卡桑德拉·斯坦利·肖斯特尔",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "卡桑德拉·斯坦利·肖斯特尔的表演",
     "Performances will appear here.": "表演将显示在这里。",
@@ -1949,6 +1959,8 @@ export const translations: Record<TranslatedLanguage, Record<string, string>> = 
     "Skip": "跳过"
   },
   "ar": {
+    "Performance Art": "فن الأداء",
+    "Performance Art | Kassandra Stanley Shostle": "فن الأداء | كاساندرا ستانلي شوستل",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "أداء كاساندرا ستانلي شوستل",
     "Performances will appear here.": "ستظهر العروض هنا.",
