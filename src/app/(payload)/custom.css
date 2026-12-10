@@ -844,3 +844,8 @@ a.doc-tab[href$='/api'] {
 .columns-button {
   display: none !important;
 }
+
+/* Uploads: no file sizes or file types like "11MB – audio/mpeg" (Emma, 10 Dec) */
+.file-meta__size-type {
+  display: none !important;
+}
