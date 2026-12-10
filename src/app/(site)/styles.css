@@ -12128,10 +12128,12 @@ html:has(.garden) .site-music {
   /* shorter lines read more like a poem's notes than a paragraph */
   max-width: 30em;
   margin: 0;
-  color: var(--bone-dim);
-  font-family: var(--body);
+  color: var(--bone);
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.15rem;
-  line-height: 1.65;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.5;
   white-space: pre-line;
 }
 
@@ -13723,5 +13725,18 @@ main.works-page.inner-page > .about__intro > span {
 @media (max-width: 380px) {
   .site-player__time {
     display: none;
+  }
+}
+
+/* Spoken-word desktop: larger synopsis and centred social row. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .spoken-word .spoken-word__synopsis {
+    font-size: 24px;
+  }
+  body:has(main .spoken-word) .legal-footer .legal-footer__socials {
+    grid-column: 1 / -1;
+    justify-self: center;
+    justify-content: center;
+    margin-inline: 0;
   }
 }
