@@ -856,3 +856,8 @@ a.doc-tab[href$='/api'] {
 .file-toolbar {
   display: none !important;
 }
+
+/* no "None" folder chip on uploads (folders aren't used) */
+.hierarchy-button {
+  display: none !important;
+}
