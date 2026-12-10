@@ -55,7 +55,7 @@ export function toAwardRow(award: {
 }
 
 const COLUMNS = [
-  { key: 'year', label: 'Year' },
+  { key: 'year', label: 'Date' },
   { key: 'festival', label: 'Festival' },
   { key: 'recognition', label: 'Recognition' },
   { key: 'award', label: 'Award' },

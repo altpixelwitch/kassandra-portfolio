@@ -81,9 +81,11 @@ export const Awards: CollectionConfig = {
     {
       name: 'year',
       type: 'text',
-      label: { en: 'Year', ru: 'Год' },
-      // hidden (Emmi): the table shows festival, recognition, award, location
-      admin: { hidden: true },
+      label: { en: 'Date', ru: 'Дата' },
+      // shown again (Emma, 10 Dec): the date goes in the table on the site
+      admin: {
+        description: { en: 'When was it? For example 2024, or March 2024.', ru: 'Когда это было? Например: 2024 или март 2024.' },
+      },
     },
     {
       name: 'result',
