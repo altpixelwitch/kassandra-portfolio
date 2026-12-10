@@ -13768,3 +13768,30 @@ body:not(:has(.cinematic-footer)) .legal-footer .legal-footer__bar nav {
   flex-wrap: wrap !important;
   max-width: 100% !important;
 }
+/* the footer is a grid with the icons in its right-hand column: stack it
+   in one centred column instead */
+body:not(:has(.cinematic-footer)) .legal-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+body:not(:has(.cinematic-footer)) .legal-footer > * {
+  align-self: center !important;
+}
+body:not(:has(.cinematic-footer)) .legal-footer > .legal-footer__bar {
+  align-self: stretch !important;
+}
+
+/* Back pages: the name (left) and the language + menu (right) sit 10px
+   lower and 10px further in (Emma, 10 Dec). Relative offsets, so the
+   menu drawer inside keeps covering the whole screen. */
+main.works-page .works-page__header > .works-page__name {
+  position: relative !important;
+  top: 10px;
+  left: 10px;
+}
+main.works-page .works-page__header > .works-page__actions {
+  position: relative !important;
+  top: 10px;
+  right: 10px;
+}
