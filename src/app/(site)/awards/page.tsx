@@ -14,15 +14,26 @@ export default async function AwardsPage() {
   return (
     <main className="works-page inner-page awards-page">
       <PortfolioHeader />
-      {/* A total eclipse behind the heading (Emma, 10 Dec: "make it better"):
-          the moon covers the sun completely, leaving a thin pale ring, a soft
-          oxblood glow and fine streamers of corona; now and then a bright
-          "diamond ring" flashes on its edge. It sits behind the title and fades
-          out before the table, so the awards always read clearly. */}
+      <section className="works-page__intro">
+        <p>Recognition</p>
+        <h1>Festivals &amp; Awards</h1>
+        <span>Selections · Nominations · Awards</span>
+      </section>
+      {/* every published award as a table (the homepage shows the top five);
+          until any are published, the two from Kass's biography */}
+      <section className="awards-page__table">
+        <AwardsTable rows={awards.length > 0 ? awards.map(toAwardRow) : SAMPLE_AWARDS} />
+      </section>
       <div className="awards-eclipse" aria-hidden="true">
         <div className="awards-eclipse__scene">
           <svg className="awards-eclipse__art" viewBox="0 0 500 500" fill="none">
             <defs>
+              <radialGradient id="eclipse-sun">
+                <stop stopColor="#b7775b" />
+                <stop offset=".65" stopColor="#a35c45" />
+                <stop offset=".94" stopColor="#753e32" />
+                <stop offset="1" stopColor="#e3b698" />
+              </radialGradient>
               <radialGradient id="eclipse-glow">
                 <stop offset=".42" stopColor="#f3dccb" stopOpacity="0" />
                 <stop offset=".445" stopColor="#f3dccb" stopOpacity=".75" />
@@ -69,8 +80,9 @@ export default async function AwardsPage() {
                 )
               })}
             </g>
-            <circle cx="250" cy="250" r="109" fill="#050407" />
+            <circle cx="250" cy="250" r="109" fill="url(#eclipse-sun)" />
             <circle cx="250" cy="250" r="109.6" stroke="#f6e3d4" strokeWidth=".9" opacity=".75" />
+            <g className="awards-eclipse__moon"><circle cx="250" cy="250" r="111" fill="#050407" /></g>
             <g className="awards-eclipse__diamond">
               <circle cx="327" cy="173" r="22" fill="url(#eclipse-diamond)" />
               <circle cx="327" cy="173" r="2.2" fill="#fffaf2" />
@@ -79,42 +91,40 @@ export default async function AwardsPage() {
         </div>
       </div>
 
-      <section className="works-page__intro">
-        <p>Recognition</p>
-        <h1>Festivals &amp; Awards</h1>
-        <span>Selections · Nominations · Awards</span>
-      </section>
-      {/* every published award as a table (the homepage shows the top five);
-          until any are published, the two from Kass's biography */}
-      <section className="awards-page__table">
-        <AwardsTable rows={awards.length > 0 ? awards.map(toAwardRow) : SAMPLE_AWARDS} />
-      </section>
       <style>{`
-        .awards-page { position: relative; isolation: isolate; }
-        .awards-page .awards-eclipse { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-        /* behind the heading, fading away before the table */
-        .awards-eclipse__scene {
-          position: absolute; left: 50%; top: clamp(-20px, 1vw, 30px);
-          width: clamp(340px, 36vw, 520px); aspect-ratio: 1; transform: translateX(-50%);
-          opacity: .62;
-          -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 82%);
-          mask-image: linear-gradient(to bottom, #000 52%, transparent 82%);
+        .awards-page .awards-eclipse {
+          position: relative; width: 100%; height: clamp(250px, 30vw, 400px);
+          overflow: hidden; pointer-events: none; margin: 12px auto 0;
+          display: grid; place-items: center;
         }
-        .awards-eclipse__art { display: block; width: 100%; height: 100%; overflow: visible; }
-        .awards-eclipse__corona, .awards-eclipse__glow { transform-origin: 250px 250px; }
-        .awards-eclipse__corona { animation: awards-eclipse-breathe 18s ease-in-out infinite; }
-        .awards-eclipse__glow { animation: awards-eclipse-glow 18s ease-in-out infinite; }
-        .awards-eclipse__diamond { opacity: 0; transform-origin: 327px 173px; animation: awards-eclipse-diamond 18s ease-in-out infinite; }
-        .awards-page .works-page__intro, .awards-page .awards-page__table { position: relative; z-index: 1; }
-        @keyframes awards-eclipse-breathe { 0%,100% { opacity: .75; transform: scale(.985) rotate(0deg); } 50% { opacity: 1; transform: scale(1.02) rotate(1.5deg); } }
-        @keyframes awards-eclipse-glow { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
-        @keyframes awards-eclipse-diamond { 0%,78%,100% { opacity: 0; transform: scale(.6); } 84% { opacity: 1; transform: scale(1); } 90% { opacity: 0; transform: scale(.7); } }
+        .awards-eclipse__scene {
+          position: relative; width: clamp(260px, 33vw, 440px); aspect-ratio: 1;
+          opacity: .30;
+        }
+        .awards-eclipse__art { display: block; width: 100%; height: 100%; overflow: hidden; }
+        .awards-eclipse__moon { animation: awards-eclipse-transit 30s linear infinite; }
+        .awards-eclipse__corona, .awards-eclipse__glow { animation: awards-eclipse-totality 30s linear infinite; }
+        .awards-eclipse__diamond { opacity: 0; animation: awards-eclipse-diamond 30s linear infinite; }
+        @keyframes awards-eclipse-transit {
+          0% { transform: translateX(-235px); }
+          35%, 65% { transform: translateX(0); }
+          100% { transform: translateX(235px); }
+        }
+        @keyframes awards-eclipse-totality {
+          0%, 15%, 85%, 100% { opacity: .12; }
+          35%, 65% { opacity: 1; }
+        }
+        @keyframes awards-eclipse-diamond {
+          0%, 31%, 38%, 62%, 70%, 100% { opacity: 0; }
+          33%, 67% { opacity: .9; }
+        }
         @media (max-width: 700px) {
-          .awards-eclipse__scene { width: min(96vw, 400px); top: 10px; }
+          .awards-page .awards-eclipse { height: 250px; }
+          .awards-eclipse__scene { width: 285px; max-width: 100%; }
           .awards-eclipse__corona { filter: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .awards-eclipse__corona, .awards-eclipse__glow, .awards-eclipse__diamond { animation: none; }
+          .awards-eclipse__moon, .awards-eclipse__corona, .awards-eclipse__glow, .awards-eclipse__diamond { animation: none; }
         }
       `}</style>
     </main>
