@@ -84,26 +84,6 @@ const tiles: Tile[] = [
    possible (Emma, 9 Dec: no more Emmi's corner, "five year old explanations") */
 const backstage: Tile[] = [
   {
-    label: { en: 'Written poems & writing', ru: 'Тексты и стихи' },
-    description: {
-      en: 'Poems and writing people read as words on a page, not watch.',
-      ru: 'Стихи и тексты, которые читают, а не смотрят.',
-    },
-    href: '/admin/collections/writings',
-    add: '/admin/collections/writings/create',
-    symbol: 'writing',
-    count: { key: 'writings', one: { en: 'piece', ru: 'текст' }, many: { en: 'pieces', ru: 'текстов' } },
-  },
-  {
-    label: { en: 'Writing PDFs', ru: 'PDF текстов' },
-    description: {
-      en: 'Your writing as files people can open or download, like a little book.',
-      ru: 'Ваши тексты в виде файлов, которые можно открыть или скачать, как маленькую книгу.',
-    },
-    href: '/admin/collections/writing-files',
-    symbol: 'pdf',
-  },
-  {
     label: { en: 'Legal pages', ru: 'Юридические страницы' },
     description: {
       en: 'The small print at the bottom: privacy, cookies and the rules.',
