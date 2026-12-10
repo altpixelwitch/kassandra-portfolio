@@ -13746,27 +13746,15 @@ main.works-page.inner-page > .about__intro > span {
 }
 
 /* Back pages: the footer icons and the legal links sit in the middle
-   (Emma, 10 Dec). Last in the file so it wins over the per-page rules. */
+   (Emma, 10 Dec: only the icons, the copyright and legal links stay where they were). Last in the file so it wins over the per-page rules. */
 body:not(:has(.cinematic-footer)) .legal-footer {
   justify-items: center !important;
   justify-content: center !important;
-  text-align: center !important;
 }
 body:not(:has(.cinematic-footer)) .legal-footer .legal-footer__socials {
   justify-content: center !important;
   justify-self: center !important;
   margin-inline: auto !important;
-}
-body:not(:has(.cinematic-footer)) .legal-footer .legal-footer__bar {
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  justify-self: stretch !important;
-}
-body:not(:has(.cinematic-footer)) .legal-footer .legal-footer__bar nav {
-  justify-content: center !important;
-  flex-wrap: wrap !important;
-  max-width: 100% !important;
 }
 /* the footer is a grid with the icons in its right-hand column: stack it
    in one centred column instead */
