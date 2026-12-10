@@ -81,7 +81,7 @@ export default async function AwardsPage() {
       <style>{`
         .awards-page { position: relative; isolation: isolate; }
         .awards-page .awards-eclipse { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-        .awards-eclipse__scene { position: absolute; width: clamp(300px, 43vw, 580px); aspect-ratio: 1; left: 50%; top: clamp(140px, 17vw, 240px); transform: translateX(-50%); opacity: .82; }
+        .awards-eclipse__scene { position: absolute; width: clamp(300px, 43vw, 580px); aspect-ratio: 1; left: 50%; top: clamp(140px, 17vw, 240px); transform: translateX(-50%); opacity: .30; }
         .awards-eclipse__art { display: block; width: 100%; height: 100%; overflow: visible; }
         .awards-eclipse__corona { transform-origin: 250px 250px; animation: awards-eclipse-breathe 24s ease-in-out infinite; }
         .awards-eclipse__moon { animation: awards-eclipse-cross 24s ease-in-out infinite; }
