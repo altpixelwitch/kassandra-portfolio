@@ -529,11 +529,14 @@ function FestivalSpiderPair() {
     let wasVisible = false
     const check = () => {
       const scene = section.closest<HTMLElement>('.fest-scene')
-      const visible = Boolean(!calm.matches && wide.matches &&
-        scene?.classList.contains('is-sideways') &&
+      const rect = section.getBoundingClientRect()
+      const phone = window.matchMedia('(max-width: 700px)').matches
+      const visible = Boolean(!calm.matches && (
+        phone ? rect.top < window.innerHeight * 0.45 && rect.bottom > window.innerHeight * 0.45 :
+        wide.matches && scene?.classList.contains('is-sideways') &&
         scene.classList.contains('is-shown') && !scene.classList.contains('is-news') &&
         scene.getBoundingClientRect().top <= 0 &&
-        scene.getBoundingClientRect().bottom > 0)
+        scene.getBoundingClientRect().bottom > 0))
       if (visible !== wasVisible) {
         wasVisible = visible
         setActive(visible)
