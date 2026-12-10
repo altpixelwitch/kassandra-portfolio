@@ -64,7 +64,12 @@ export default async function AwardsPage() {
         @keyframes awards-laurel-leaves { 0%, 94%, 100% { opacity: 0; } 17%, 61% { opacity: 1; } 82% { opacity: 0; } }
         @keyframes awards-laurel-dust { 0%, 47%, 100% { opacity: 0; transform: translate(0,0) scale(.5); } 58% { opacity: .9; } 84% { opacity: 0; transform: translate(12px,-35px) scale(1.3); } }
         @keyframes awards-laurel-cycle { 0%,100% { opacity: .5; } 25%,55% { opacity: 1; } 85% { opacity: .15; } }
-        @media (max-width: 899px), (pointer: coarse), (prefers-reduced-motion: reduce) { .awards-page .awards-laurels { display: none; } }
+        @media (max-width: 700px) {
+          .awards-page .awards-laurels { inset: 85px 0 auto; height: 220px; opacity: .5; }
+          .awards-laurels svg { width: 125%; max-width: none; margin-left: -12.5%; filter: none; stroke-width: 1.6; }
+        }
+        @media (min-width: 701px) and (max-width: 899px) { .awards-page .awards-laurels { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .awards-page .awards-laurels { display: none; } }
       `}</style>
     </main>
   )
