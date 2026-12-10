@@ -58,37 +58,53 @@ export const Media: CollectionConfig = {
   access: {
     read: () => true,
   },
+  /* Uploading is just: choose the file, save (Emma, 10 Dec: "it just needs
+     to be upload song"). The description the website needs behind the scenes
+     is filled in from the file's name; the other boxes are hidden. */
   fields: [
     {
       name: 'alt',
       type: 'text',
-      required: true,
-      label: 'Description for visitors using screen readers',
-      admin: {
-        description: 'Briefly describe what is shown.',
-      },
+      // filled in on the server (beforeValidate below), so never asked for
+      label: 'Description',
+      admin: { hidden: true },
     },
     {
       name: 'caption',
       type: 'text',
       label: 'Caption',
+      admin: { hidden: true },
     },
     {
       name: 'relatedFilm',
       type: 'relationship',
       relationTo: 'works',
       label: 'Related film',
-      admin: {
-        description: 'Optional. Helps you organise the library.',
-      },
+      admin: { hidden: true },
     },
-    createFolderField({ relationTo: 'folders' }),
-    createTagField({ relationTo: 'tags' }),
+    { ...createFolderField({ relationTo: 'folders' }), admin: { hidden: true } } as never,
+    { ...createTagField({ relationTo: 'tags' }), admin: { hidden: true } } as never,
   ],
   hooks: {
     afterChange: [({ req }) => refreshPagesUsingMedia(req)],
     afterDelete: [({ req }) => refreshPagesUsingMedia(req)],
-    beforeValidate: [validateUploadSize(500 * 1024 * 1024)],
+    beforeValidate: [
+      validateUploadSize(500 * 1024 * 1024),
+      ({ data, req }) => {
+        // a plain description from the file's name, e.g. "let night ab oz"
+        if (data && !String(data.alt ?? '').trim()) {
+          const name = String(data.filename || req.file?.name || 'Upload')
+          data.alt =
+            name
+              .replace(/\.[a-z0-9]+$/i, '')
+              .replace(/-original$/i, '')
+              .replace(/[-_]+/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim() || 'Upload'
+        }
+        return data
+      },
+    ],
   },
   upload: {
     staticDir: path.join(process.env.UPLOADS_DIR || path.join(process.cwd(), 'uploads'), 'media'),
