@@ -44,16 +44,16 @@ export default async function AwardsPage() {
       <style>{`
         .awards-page { position: relative; isolation: isolate; }
         .awards-constellations { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-        .awards-constellation { position: absolute; top: 110px; width: clamp(110px, 15vw, 220px); height: auto; opacity: .28; overflow: visible; }
+        .awards-constellation { position: absolute; top: 110px; width: clamp(110px, 15vw, 220px); height: auto; opacity: 1; overflow: visible; }
         .awards-constellation--0 { left: 0; }
         .awards-constellation--1 { right: 0; top: auto; bottom: 12px; }
         .awards-constellation__line { stroke: #d7e8f3; stroke-width: .42; filter: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: awards-constellation-draw 16s ease-in-out infinite; }
         .awards-constellation__halo { filter: blur(3px); }
-        .awards-constellation__star { filter: drop-shadow(0 0 1.5px #e2edff); opacity: .23; animation: awards-constellation-light 16s ease-in-out infinite; }
-        @keyframes awards-constellation-draw { 0%, 9%, 85%, 100% { stroke-dashoffset: 1; opacity: 0; } 27%, 57% { stroke-dashoffset: 0; opacity: .55; } 75% { stroke-dashoffset: 0; opacity: 0; } }
-        @keyframes awards-constellation-light { 0%, 85%, 100% { opacity: .23; } 12%, 58% { opacity: 1; } }
+        .awards-constellation__star { filter: drop-shadow(0 0 1.5px #e2edff); opacity: .12; animation: awards-constellation-light 16s ease-in-out infinite; }
+        @keyframes awards-constellation-draw { 0%, 9%, 85%, 100% { stroke-dashoffset: 1; opacity: 0; } 27%, 57% { stroke-dashoffset: 0; opacity: .30; } 75% { stroke-dashoffset: 0; opacity: 0; } }
+        @keyframes awards-constellation-light { 0%, 85%, 100% { opacity: .12; } 12%, 58% { opacity: .48; } }
         @media (max-width: 700px) {
-          .awards-constellation { width: 25vw; top: 55px; opacity: .25; }
+          .awards-constellation { width: 25vw; top: 55px; opacity: 1; }
           .awards-constellation--0 { left: -5vw; }
           .awards-constellation--1 { right: 0; top: auto; bottom: 5px; }
         }
