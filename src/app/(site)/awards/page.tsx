@@ -14,56 +14,67 @@ export default async function AwardsPage() {
   return (
     <main className="works-page inner-page awards-page">
       <PortfolioHeader />
+      {/* A total eclipse behind the heading (Emma, 10 Dec: "make it better"):
+          the moon covers the sun completely, leaving a thin pale ring, a soft
+          oxblood glow and fine streamers of corona; now and then a bright
+          "diamond ring" flashes on its edge. It sits behind the title and fades
+          out before the table, so the awards always read clearly. */}
       <div className="awards-eclipse" aria-hidden="true">
         <div className="awards-eclipse__scene">
           <svg className="awards-eclipse__art" viewBox="0 0 500 500" fill="none">
             <defs>
-              <radialGradient id="eclipse-halo">
-                <stop offset=".43" stopColor="#dfb8a2" stopOpacity=".52" />
-                <stop offset=".48" stopColor="#c36b65" stopOpacity=".28" />
-                <stop offset=".62" stopColor="#803446" stopOpacity=".14" />
-                <stop offset="1" stopColor="#3d1420" stopOpacity="0" />
+              <radialGradient id="eclipse-glow">
+                <stop offset=".42" stopColor="#f3dccb" stopOpacity="0" />
+                <stop offset=".445" stopColor="#f3dccb" stopOpacity=".75" />
+                <stop offset=".5" stopColor="#d98a86" stopOpacity=".34" />
+                <stop offset=".62" stopColor="#8e2638" stopOpacity=".2" />
+                <stop offset=".8" stopColor="#4a0e1a" stopOpacity=".08" />
+                <stop offset="1" stopColor="#200407" stopOpacity="0" />
               </radialGradient>
-              <radialGradient id="eclipse-photosphere">
-                <stop stopColor="#b16c59" />
-                <stop offset=".67" stopColor="#9d4b3d" />
-                <stop offset=".94" stopColor="#623029" />
-                <stop offset="1" stopColor="#c08c70" />
-              </radialGradient>
-              <filter id="eclipse-plasma" x="-35%" y="-35%" width="170%" height="170%">
-                <feTurbulence type="fractalNoise" baseFrequency=".027 .041" numOctaves="3" seed="19" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="19" xChannelSelector="R" yChannelSelector="G" />
-                <feGaussianBlur stdDeviation="1.5" />
-              </filter>
-              <filter id="eclipse-grain" x="0%" y="0%" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" seed="8" />
-                <feColorMatrix type="saturate" values="0" />
-                <feComponentTransfer><feFuncA type="linear" slope=".27" /></feComponentTransfer>
-                <feComposite in2="SourceGraphic" operator="in" />
-                <feBlend in2="SourceGraphic" mode="soft-light" />
-              </filter>
-              <clipPath id="eclipse-disc"><circle cx="250" cy="250" r="109" /></clipPath>
-              <radialGradient id="eclipse-ray-fade">
-                <stop offset=".42" stopColor="white" />
-                <stop offset=".57" stopColor="white" stopOpacity=".78" />
+              <radialGradient id="eclipse-streamer-fade">
+                <stop offset=".44" stopColor="white" />
+                <stop offset=".62" stopColor="white" stopOpacity=".6" />
                 <stop offset="1" stopColor="white" stopOpacity="0" />
               </radialGradient>
-              <mask id="eclipse-ray-mask"><circle cx="250" cy="250" r="239" fill="url(#eclipse-ray-fade)" /></mask>
+              <mask id="eclipse-streamer-mask"><circle cx="250" cy="250" r="245" fill="url(#eclipse-streamer-fade)" /></mask>
+              <filter id="eclipse-soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feTurbulence type="fractalNoise" baseFrequency=".02 .035" numOctaves="2" seed="7" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+                <feGaussianBlur stdDeviation=".8" />
+              </filter>
+              <radialGradient id="eclipse-diamond">
+                <stop stopColor="#fff8ee" />
+                <stop offset=".25" stopColor="#ffe9d6" stopOpacity=".8" />
+                <stop offset="1" stopColor="#ffd9c4" stopOpacity="0" />
+              </radialGradient>
             </defs>
-            <circle cx="250" cy="250" r="235" fill="url(#eclipse-halo)" />
-            <g className="awards-eclipse__corona" mask="url(#eclipse-ray-mask)" filter="url(#eclipse-plasma)">
-              {Array.from({ length: 118 }, (_, i) => {
-                const a = i * Math.PI * 2 / 118 + Math.sin(i * 9.19) * .025
-                const fan = .35 + .65 * Math.pow(Math.abs(Math.cos(a - .23)), 3)
-                const length = 14 + fan * (28 + 73 * (.5 + .5 * Math.sin(i * 17.71)))
-                const bend = Math.sin(i * 2.81) * .19
-                const point = (radius: number, angle: number) => `${250 + radius * Math.cos(angle)} ${250 + radius * Math.sin(angle)}`
-                return <path key={i} d={`M ${point(106,a)} Q ${point(125+length*.28,a+bend*.35)} ${point(109+length,a+bend)}`} stroke={i%5===0 ? '#e5bd9e' : i%3===0 ? '#a95052' : '#b78274'} strokeWidth={.7+(i*17%9)*.23} opacity={.22+(i*13%11)*.045} strokeLinecap="round" />
+            <circle className="awards-eclipse__glow" cx="250" cy="250" r="245" fill="url(#eclipse-glow)" />
+            <g className="awards-eclipse__corona" mask="url(#eclipse-streamer-mask)" filter="url(#eclipse-soft)">
+              {Array.from({ length: 72 }, (_, i) => {
+                const a = (i * Math.PI * 2) / 72 + Math.sin(i * 7.3) * 0.03
+                // longer streamers along a slanted axis, like a real corona
+                const reach = 0.3 + 0.7 * Math.pow(Math.abs(Math.cos(a - 0.5)), 2.4)
+                const length = 18 + reach * (40 + 70 * (0.5 + 0.5 * Math.sin(i * 12.9)))
+                const bend = Math.sin(i * 3.1) * 0.08
+                const at = (r: number, t: number) => `${(250 + r * Math.cos(t)).toFixed(1)} ${(250 + r * Math.sin(t)).toFixed(1)}`
+                return (
+                  <path
+                    key={i}
+                    d={`M ${at(110, a)} Q ${at(120 + length * 0.45, a + bend * 0.4)} ${at(110 + length, a + bend)}`}
+                    stroke={i % 4 === 0 ? '#f1d6c4' : '#c46a6e'}
+                    strokeWidth={0.45 + ((i * 7) % 5) * 0.14}
+                    opacity={0.16 + ((i * 11) % 7) * 0.035}
+                    strokeLinecap="round"
+                  />
+                )
               })}
             </g>
-            <circle cx="250" cy="250" r="109" fill="url(#eclipse-photosphere)" filter="url(#eclipse-grain)" clipPath="url(#eclipse-disc)" />
-            <circle cx="250" cy="250" r="109" stroke="#dbb099" strokeWidth="1.3" opacity=".7" />
-            <g className="awards-eclipse__moon"><circle cx="250" cy="250" r="108.5" fill="#09080b" /></g>
+            <circle cx="250" cy="250" r="109" fill="#050407" />
+            <circle cx="250" cy="250" r="109.6" stroke="#f6e3d4" strokeWidth=".9" opacity=".75" />
+            <g className="awards-eclipse__diamond">
+              <circle cx="327" cy="173" r="22" fill="url(#eclipse-diamond)" />
+              <circle cx="327" cy="173" r="2.2" fill="#fffaf2" />
+            </g>
           </svg>
         </div>
       </div>
@@ -81,20 +92,29 @@ export default async function AwardsPage() {
       <style>{`
         .awards-page { position: relative; isolation: isolate; }
         .awards-page .awards-eclipse { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-        .awards-eclipse__scene { position: absolute; width: clamp(300px, 43vw, 580px); aspect-ratio: 1; left: 50%; top: clamp(140px, 17vw, 240px); transform: translateX(-50%); opacity: .30; }
+        /* behind the heading, fading away before the table */
+        .awards-eclipse__scene {
+          position: absolute; left: 50%; top: clamp(-20px, 1vw, 30px);
+          width: clamp(340px, 36vw, 520px); aspect-ratio: 1; transform: translateX(-50%);
+          opacity: .62;
+          -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 82%);
+          mask-image: linear-gradient(to bottom, #000 52%, transparent 82%);
+        }
         .awards-eclipse__art { display: block; width: 100%; height: 100%; overflow: visible; }
-        .awards-eclipse__corona { transform-origin: 250px 250px; animation: awards-eclipse-breathe 24s ease-in-out infinite; }
-        .awards-eclipse__moon { animation: awards-eclipse-cross 24s ease-in-out infinite; }
+        .awards-eclipse__corona, .awards-eclipse__glow { transform-origin: 250px 250px; }
+        .awards-eclipse__corona { animation: awards-eclipse-breathe 18s ease-in-out infinite; }
+        .awards-eclipse__glow { animation: awards-eclipse-glow 18s ease-in-out infinite; }
+        .awards-eclipse__diamond { opacity: 0; transform-origin: 327px 173px; animation: awards-eclipse-diamond 18s ease-in-out infinite; }
         .awards-page .works-page__intro, .awards-page .awards-page__table { position: relative; z-index: 1; }
-        .awards-page .awards-page__table { text-shadow: 0 1px 4px #000, 0 0 10px #000; }
-        @keyframes awards-eclipse-cross { 0%,100% { transform: translateX(-84px); } 37%,58% { transform: translateX(0); } 83% { transform: translateX(84px); } 91% { opacity: 0; } 96% { opacity: 0; } }
-        @keyframes awards-eclipse-breathe { 0%,100% { opacity: .58; transform: scale(.97); } 37%,58% { opacity: 1; transform: scale(1.025); } 83% { opacity: .6; transform: scale(.98); } }
+        @keyframes awards-eclipse-breathe { 0%,100% { opacity: .75; transform: scale(.985) rotate(0deg); } 50% { opacity: 1; transform: scale(1.02) rotate(1.5deg); } }
+        @keyframes awards-eclipse-glow { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
+        @keyframes awards-eclipse-diamond { 0%,78%,100% { opacity: 0; transform: scale(.6); } 84% { opacity: 1; transform: scale(1); } 90% { opacity: 0; transform: scale(.7); } }
         @media (max-width: 700px) {
-          .awards-eclipse__scene { width: min(110vw, 420px); top: 155px; }
+          .awards-eclipse__scene { width: min(96vw, 400px); top: 10px; }
           .awards-eclipse__corona { filter: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .awards-page .awards-eclipse { display: none; }
+          .awards-eclipse__corona, .awards-eclipse__glow, .awards-eclipse__diamond { animation: none; }
         }
       `}</style>
     </main>
