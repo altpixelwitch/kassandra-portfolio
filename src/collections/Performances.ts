@@ -31,8 +31,8 @@ const subtitles: CollectionAfterChangeHook = async ({ doc, previousDoc, context 
 export const Performances: CollectionConfig = {
   slug: 'performances',
   labels: {
-    singular: { en: 'Performance', ru: 'Перформанс' },
-    plural: { en: 'Performance', ru: 'Перформанс' },
+    singular: { en: 'Performance Art', ru: 'Перформанс' },
+    plural: { en: 'Performance Art', ru: 'Перформанс' },
   },
   access: {
     create: isPayloadAdmin,
@@ -44,7 +44,7 @@ export const Performances: CollectionConfig = {
   admin: {
     defaultColumns: ['title', 'updatedAt'],
     description: {
-      en: 'Upload a video, give it a title and a caption, and press Save. It goes straight onto the Performance page.',
+      en: 'Upload a video, give it a title and a caption, and press Save. It goes straight onto the Performance Art page.',
       ru: 'Загрузите видео, добавьте название и подпись и нажмите «Сохранить». Оно сразу появится на странице «Перформанс».',
     },
     group: 'My Website',

@@ -22,7 +22,7 @@ const navItems = [
   { label: 'About', href: '/about' },
   { label: 'Films', href: '/films' },
   { label: 'Poetry', href: '/poetry-writing' },
-  { label: 'Performance', href: '/performance' },
+  { label: 'Performance Art', href: '/performance' },
   { label: 'Festivals & Awards', href: '/awards' },
   { label: 'News', href: '/news' },
   { label: 'Contact', href: '/contact' },

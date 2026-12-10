@@ -4,7 +4,7 @@ import SpokenWordVideo from '../components/SpokenWordVideo'
 import { getPerformances } from '@/lib/performances'
 
 export const metadata: Metadata = {
-  title: 'Performance | Kassandra Stanley Shostle',
+  title: 'Performance Art | Kassandra Stanley Shostle',
   description: 'Performance by Kassandra Stanley Shostle.',
 }
 
@@ -17,12 +17,12 @@ export default async function PerformancePage() {
     <main className="works-page inner-page writing-page">
       <PortfolioHeader />
       <section className="works-page__intro writing-page__intro">
-        <h1>Performance</h1>
+        <h1>Performance Art</h1>
         <span>Performance by Kassandra Stanley Shostle</span>
       </section>
 
       {performances.length > 0 ? (
-        <section aria-label="Performance" className="spoken-word" data-zoom>
+        <section aria-label="Performance Art" className="spoken-word" data-zoom>
           <ol className="spoken-word__list">
             {performances.map((item) => (
               <li className="spoken-word__item" key={item.id}>

@@ -44,7 +44,7 @@ const tiles: Tile[] = [
     count: { key: 'spokenWord', one: { en: 'poem', ru: 'стихотворение' }, many: { en: 'poems', ru: 'стихотворений' } },
   },
   {
-    label: { en: 'Performance', ru: 'Перформанс' },
+    label: { en: 'Performance Art', ru: 'Перформанс' },
     description: { en: 'A video, a title and a caption.', ru: 'Видео, название и подпись.' },
     href: '/admin/collections/performances',
     add: '/admin/collections/performances/create',

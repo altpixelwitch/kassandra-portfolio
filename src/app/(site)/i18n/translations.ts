@@ -5,6 +5,8 @@ export type TranslatedLanguage = 'fr' | 'ru' | 'es' | 'de' | 'it' | 'zh-CN' | 'a
 
 export const translations: Record<TranslatedLanguage, Record<string, string>> = {
   "fr": {
+    "Performance Art": "Art de la performance",
+    "Performance Art | Kassandra Stanley Shostle": "Art de la performance | Kassandra Stanley Shostle",
     // Performance page (Emma, 10 Dec)
     "Performance by Kassandra Stanley Shostle": "Performances de Kassandra Stanley Shostle",
     "Performances will appear here.": "Les performances apparaîtront ici.",
