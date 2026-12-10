@@ -236,9 +236,9 @@ export default async function CmsDashboard({
 
       <ul className="kass-dashboard__tiles">{tiles.map(renderTile)}</ul>
 
-      <h2 className="kass-dashboard__section">{t('Behind the scenes', 'За кулисами')}</h2>
+      <h2 className="kass-dashboard__section">{t('Settings', 'Настройки')}</h2>
       <p className="kass-dashboard__section-lead">
-        {t('The parts you will need less often.', 'То, что понадобится реже.')}
+        {t('The small print, how the website appears, and who can log in.', 'Мелкий шрифт, как выглядит сайт и кто может входить.')}
       </p>
       <ul className="kass-dashboard__tiles kass-dashboard__tiles--backstage">{backstage.map(renderTile)}</ul>
     </section>
