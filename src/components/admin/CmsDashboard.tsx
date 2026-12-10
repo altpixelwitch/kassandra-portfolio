@@ -84,24 +84,6 @@ const tiles: Tile[] = [
    possible (Emma, 9 Dec: no more Emmi's corner, "five year old explanations") */
 const backstage: Tile[] = [
   {
-    label: { en: 'Photos & videos', ru: 'Фото и видео' },
-    description: {
-      en: 'Every picture and video you have put on the website, all in one box.',
-      ru: 'Все фото и видео, которые вы добавили на сайт, в одной коробке.',
-    },
-    href: '/admin/collections/media',
-    symbol: 'media',
-  },
-  {
-    label: { en: 'Private files', ru: 'Личные файлы' },
-    description: {
-      en: 'Files only you can see. Nobody visiting the website can open them.',
-      ru: 'Файлы, которые видите только вы. Посетители сайта их не увидят.',
-    },
-    href: '/admin/collections/private-media',
-    symbol: 'lock',
-  },
-  {
     label: { en: 'Written poems & writing', ru: 'Тексты и стихи' },
     description: {
       en: 'Poems and writing people read as words on a page, not watch.',
