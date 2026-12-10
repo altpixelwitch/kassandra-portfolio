@@ -12966,7 +12966,7 @@ main.works-page .contact-form textarea {
    Two independent silk descents, a brief meeting, and separate exits.
    The overlay is decorative and does not participate in the scroll layout. */
 .poetry-spider-pair { display: none; }
-@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   .poetry-spider-pair {
     display: block;
     position: fixed;
