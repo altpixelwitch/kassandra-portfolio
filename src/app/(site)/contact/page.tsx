@@ -15,7 +15,6 @@ export default async function ContactPage() {
     <main className="works-page inner-page">
       <PortfolioHeader />
       <section className="works-page__intro">
-        <p>Enquiries</p>
         <h1>Contact</h1>
       </section>
       <ContactPresentation settings={settings} />
