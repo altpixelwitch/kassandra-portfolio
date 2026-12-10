@@ -18,7 +18,6 @@ export default async function PerformancePage() {
       <PortfolioHeader />
       <section className="works-page__intro writing-page__intro">
         <h1>Performance Art</h1>
-        <span>Performance by Kassandra Stanley Shostle</span>
       </section>
 
       {performances.length > 0 ? (

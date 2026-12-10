@@ -201,11 +201,12 @@ html[data-theme='dark'] body {
    the simple video, title and synopsis (Emmi, 8 Dec) */
 .nav .nav__link-wrapper:has(a[href^='/admin/collections/writings']) { display: none; }
 .nav .nav__link-wrapper:has(a[href^='/admin/collections/spoken-word']) { order: 3; }
-.nav .nav__link-wrapper:has(a[href^='/admin/collections/awards']) { order: 4; }
-.nav .nav__link-wrapper:has(a[href^='/admin/collections/news']) { order: 5; }
-.nav .nav__link-wrapper:has(a[href^='/admin/globals/biography']) { order: 6; }
-.nav .nav__link-wrapper:has(a[href^='/admin/globals/contact-settings']) { order: 7; }
-.nav .nav__link-wrapper:has(a[href^='/admin/collections/contact-messages']) { order: 8; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/performances']) { order: 4; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/awards']) { order: 5; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/news']) { order: 6; }
+.nav .nav__link-wrapper:has(a[href^='/admin/globals/biography']) { order: 7; }
+.nav .nav__link-wrapper:has(a[href^='/admin/globals/contact-settings']) { order: 8; }
+.nav .nav__link-wrapper:has(a[href^='/admin/collections/contact-messages']) { order: 9; }
 
 .nav .nav__link {
   display: flex;
