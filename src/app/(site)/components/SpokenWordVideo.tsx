@@ -1,22 +1,18 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { getLanguage, languages, onLanguageChange } from '../i18n/pageTranslator'
 
 /* The spoken word player (Emma, 9 Dec: no download, no playback speed, and
    controls that belong to the page). The browser's own controls are replaced
    by the site's: a small bare play triangle, a thin emerald progress line,
-   time in small capitals, sound and CC for subtitles (no full screen), fading away while
+   time in small capitals and sound (no full screen, and no subtitles or
+   translation menu: Emma, 19 Dec), fading away while
    the poem plays and coming back when the pointer moves.
 
    Sound: Kass's videos are recorded on her phone and come out quiet, and a
    browser can't play a video louder than 100% (Emmi, 9 Dec), so the first
-   time one plays its sound goes through a boost with a limiter after it.
+   time one plays its sound goes through a boost with a limiter after it. */
 
-   Subtitles (lib/captions.ts): every site language is offered in the CC menu,
-   and the visitor's own language is chosen by itself, except English, which
-   starts off. They are drawn by the page, not the browser, so they look the
-   same everywhere and stay narrow. */
 const BOOST = 2.5
 const IDLE_MS = 2500
 
@@ -58,7 +54,7 @@ const Icon = {
   ),
 }
 
-export default function SpokenWordVideo({ id, src, title }: Props) {
+export default function SpokenWordVideo({ src, title }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const ctxRef = useRef<AudioContext | null>(null)
@@ -70,36 +66,6 @@ export default function SpokenWordVideo({ id, src, title }: Props) {
   const [duration, setDuration] = useState(0)
   const [muted, setMuted] = useState(false)
   const [idle, setIdle] = useState(false)
-  const [menu, setMenu] = useState(false)
-  const [subtitles, setSubtitles] = useState<string>('off')
-  const [caption, setCaption] = useState('')
-
-  /* ---------- subtitles ---------- */
-  useEffect(() => {
-    const follow = (language: string) => setSubtitles(language === 'en' ? 'off' : language)
-    follow(getLanguage())
-    return onLanguageChange(follow)
-  }, [])
-
-  useEffect(() => {
-    const tracks = videoRef.current?.textTracks
-    if (!tracks) return
-    const shown: TextTrack[] = []
-    const update = () => {
-      const cues = shown[0]?.activeCues
-      setCaption(cues && cues.length ? Array.from(cues, (cue) => (cue as VTTCue).text).join('\n') : '')
-    }
-    for (let i = 0; i < tracks.length; i++) {
-      const track = tracks[i]
-      if (track.language === subtitles) {
-        track.mode = 'hidden' // loaded and timed, drawn by the page
-        shown.push(track)
-        track.addEventListener('cuechange', update)
-      } else track.mode = 'disabled'
-    }
-    update()
-    return () => shown.forEach((track) => track.removeEventListener('cuechange', update))
-  }, [subtitles])
 
   /* ---------- sound boost ---------- */
   const boost = (video: HTMLVideoElement) => {
@@ -166,7 +132,7 @@ export default function SpokenWordVideo({ id, src, title }: Props) {
   }
 
   const progress = duration ? (time / duration) * 100 : 0
-  const quiet = playing && idle && !menu
+  const quiet = playing && idle
 
   return (
     <div
@@ -198,23 +164,7 @@ export default function SpokenWordVideo({ id, src, title }: Props) {
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
         onDurationChange={(event) => setDuration(event.currentTarget.duration)}
         onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
-      >
-        {languages.map((language) => (
-          <track
-            key={language.code}
-            kind="subtitles"
-            label={language.name}
-            srcLang={language.code}
-            src={`/site-captions/${id}/${language.code}.vtt`}
-          />
-        ))}
-      </video>
-
-      {caption && (
-        <div className="site-player__caption notranslate" translate="no" aria-live="off">
-          <span>{caption}</span>
-        </div>
-      )}
+      />
 
       {!playing && (
         <button
@@ -256,39 +206,6 @@ export default function SpokenWordVideo({ id, src, title }: Props) {
         >
           {muted ? Icon.muted : Icon.sound}
         </button>
-        <div className="site-player__subtitles">
-          <button
-            type="button"
-            className={`site-player__button site-player__cc notranslate${subtitles !== 'off' ? ' is-on' : ''}`}
-            translate="no"
-            onClick={() => setMenu((open) => !open)}
-            aria-label="Subtitles"
-            aria-expanded={menu}
-          >
-            CC
-          </button>
-          {menu && (
-            <div className="site-player__menu" role="menu">
-              <p>Subtitles</p>
-              {[{ code: 'off', name: 'Off' }, ...languages].map((language) => (
-                <button
-                  key={language.code}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={subtitles === language.code}
-                  className={language.code === 'off' ? '' : 'notranslate'}
-                  translate={language.code === 'off' ? undefined : 'no'}
-                  onClick={() => {
-                    setSubtitles(language.code)
-                    setMenu(false)
-                  }}
-                >
-                  {language.name}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
     </div>
   )
